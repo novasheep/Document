@@ -81,6 +81,13 @@
         body.theme-dark .sidebar-nav .fold-title {
             color: var(--text-main);
         }
+        /* 深色下子层级颜色梯度，与白天一致 */
+        body.theme-dark .sidebar-nav > ul > li > ul > li > a {
+            color: #98a4b0;
+        }
+        body.theme-dark .sidebar-nav > ul > li > ul > li > ul > li > a {
+            color: #7d8791;
+        }
         body.theme-dark .sidebar-nav li.active > a,
         body.theme-dark .sidebar-nav a.active {
             color: var(--theme-color) !important;
@@ -141,7 +148,7 @@
             animation: none;
         }
         body.theme-dark #lang-selector {
-            background: var(--bg);
+            background: transparent !important;
             border-color: var(--border-soft);
             color: var(--text-muted);
         }
@@ -353,7 +360,7 @@
             display: none !important;
             content: none !important;
         }
-        /* 复制按钮（docsify-copy-code 生成）：隐藏原按钮，脚本会把它移进标题栏 */
+        /* docsify-copy-code 生成的原按钮：隐藏，标题栏里用我们自己的纯文字按钮 */
         .markdown-section pre > .docsify-copy-code-button {
             position: absolute !important;
             width: 1px !important;
@@ -474,7 +481,7 @@
         }
         .sidebar-nav a {
             display: block;
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--text-muted);
             padding: 5px 10px;
             border-bottom: 0 !important;
@@ -486,14 +493,14 @@
             background: var(--hover-bg);
         }
 
-        /* 分组标题：可点击折叠 */
+        /* 分组标题：可点击折叠，父级字号最大、最醒目 */
         .sidebar-nav .fold-title {
             display: flex;
             align-items: center;
             justify-content: space-between;
             cursor: pointer;
             user-select: none;
-            font-size: 14px;
+            font-size: 14.5px;
             font-weight: 600;
             color: var(--text-main);
             padding: 7px 10px;
@@ -518,21 +525,25 @@
             display: none;
         }
 
-        /* 层级缩进与字号递减（图1 风格：层级用缩进区分） */
+        /* 层级：每深一层缩进 + 字号递减 + 颜色变浅，层次清晰 */
         .sidebar-nav > ul > li > ul {
-            padding-left: 8px;
+            padding-left: 14px;
         }
         .sidebar-nav > ul > li > ul > li > a {
             font-size: 13.5px;
-            color: var(--text-muted);
+            color: #6b7a89;
         }
         .sidebar-nav > ul > li > ul > li > ul {
-            padding-left: 10px;
+            padding-left: 14px;
         }
         .sidebar-nav > ul > li > ul > li > ul > li > a {
-            font-size: 13px;
-            color: var(--text-muted);
+            font-size: 12.5px;
+            color: #8b95a1;
             padding: 4px 10px;
+        }
+        /* 三级以下继续缩小 */
+        .sidebar-nav > ul > li > ul > li > ul > li > ul > li > a {
+            font-size: 12px;
         }
 
         /* 当前页/当前章节：右侧绿色竖条 + 浅绿底 + 绿字（图1 效果） */
@@ -623,6 +634,22 @@
             max-width: 100%;
             height: auto;
         }
+        /* KaTeX 数学公式 */
+        .katex-block {
+            overflow-x: auto;
+            overflow-y: hidden;
+            margin: 18px 0;
+            padding: 4px 0;
+        }
+        .katex-block .katex-display {
+            margin: 0;
+        }
+        .katex-error {
+            color: #e74c3c;
+            background: #fdf0ef;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
 
         /* Logo */
         .app-name-link {
@@ -669,13 +696,17 @@
             display: inline-block;
         }
         #lang-selector {
-            background: var(--bg);
+            background: transparent !important;
             border: 1px solid var(--border-soft);
             border-radius: 6px;
             padding: 5px 10px;
             font-size: 13px;
             color: var(--text-muted);
             cursor: pointer;
+        }
+        #lang-selector option {
+            background: var(--bg);
+            color: var(--text-main);
         }
         #lang-selector:hover,
         #lang-selector:focus {
@@ -688,7 +719,7 @@
             width: 32px;
             height: 32px;
             border: 1px solid var(--border-soft);
-            background: var(--bg);
+            background: transparent !important;
             border-radius: 8px;
             color: var(--text-muted);
             display: inline-flex;
@@ -950,6 +981,58 @@
             },
 
             plugins: [
+                // ---------- KaTeX 数学公式渲染 ----------
+                // 在 beforeEach 阶段把 $...$（行内）与 $$...$$（块级）替换成
+                // KaTeX 渲染的 HTML；化学公式 \ce 由 mhchem 扩展支持。
+                // 不用 docsify-katex 插件：它依赖全局 marked 且对参数处理有 bug。
+                function(hook) {
+                    function renderMath(text) {
+                        if (typeof katex === 'undefined') return text;
+                        // 先处理块级 $$...$$（多行），再处理行内 $...$
+                        text = text.replace(/\$\$([\s\S]+?)\$\$/g, function(_, expr) {
+                            try {
+                                return '<div class="katex-block">' +
+                                    katex.renderToString(expr.trim(), { throwOnError: false, displayMode: true }) +
+                                    '</div>';
+                            } catch (e) {
+                                return '<div class="katex-block katex-error">' + escapeHtml(expr) + '</div>';
+                            }
+                        });
+                        text = text.replace(/\$([^$\n]+?)\$/g, function(_, expr) {
+                            // 跳过纯数字（如货币金额）与空内容
+                            if (!expr.trim() || /^\d+(\.\d+)?$/.test(expr.trim())) return _;
+                            try {
+                                return katex.renderToString(expr.trim(), { throwOnError: false, displayMode: false });
+                            } catch (e) {
+                                return '<span class="katex-error">' + escapeHtml(expr) + '</span>';
+                            }
+                        });
+                        return text;
+                    }
+
+                    function escapeHtml(s) {
+                        return String(s).replace(/[&<>"]/g, function(c) {
+                            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+                        });
+                    }
+
+                    hook.beforeEach(function(markdown) {
+                        try {
+                            return renderMath(markdown);
+                        } catch (e) {
+                            return markdown;
+                        }
+                    });
+
+                    // 块级公式独立成行，去掉多余段落间距
+                    hook.doneEach(function() {
+                        document.querySelectorAll('.katex-block').forEach(function(el) {
+                            if (el.parentNode && el.parentNode.tagName === 'P') {
+                                el.parentNode.style.margin = '18px 0';
+                            }
+                        });
+                    });
+                },
                 // ---------- 代码块标题栏：语言名 + 复制 + 折叠 ----------
                 // 把 macOS 窗口风格的标题栏插进每个 pre，点击可收起/展开代码。
                 // docsify-copy-code 生成的按钮会被移进标题栏，变成纯文字「复制」。
@@ -998,23 +1081,66 @@
                         }
                         head.addEventListener('click', toggle);
 
-                        // docsify-copy-code 的按钮是 doneEach 阶段后插入的，
-                        // 用轮询等它出现，然后移进标题栏变成纯文字「复制」。
+                        // 自己创建一个纯文字「复制」按钮，插到语言名和箭头之间。
+                        // 不用 docsify-copy-code 生成的按钮：它用 class 匹配 + 父节点查找 code，
+                        // 移进标题栏后会失效；自己实现可以明确对应到当前 pre 的 code 内容。
+                        var copyBtn = document.createElement('button');
+                        copyBtn.className = 'code-copy';
+                        copyBtn.type = 'button';
+                        copyBtn.textContent = '复制';
+                        copyBtn.setAttribute('aria-label', '复制代码');
+                        copyBtn.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            var text = code ? code.textContent : '';
+                            copyText(text).then(function(ok) {
+                                copyBtn.textContent = ok ? '已复制' : '复制失败';
+                                setTimeout(function() { copyBtn.textContent = '复制'; }, 1800);
+                            });
+                        });
+                        head.insertBefore(copyBtn, btn);
+
+                        // 隐藏 docsify-copy-code 生成的原按钮，避免重复
                         var tries = 0;
                         var timer = setInterval(function() {
                             var raw = pre.querySelector(':scope > .docsify-copy-code-button');
                             if (raw) {
                                 clearInterval(timer);
-                                raw.className = 'code-copy';
-                                raw.textContent = '复制';
-                                // 插到语言名之后、箭头之前
-                                head.insertBefore(raw, btn);
-                                // 阻止点击冒泡，避免触发折叠
-                                raw.addEventListener('click', function(e) { e.stopPropagation(); });
+                                raw.style.display = 'none';
                             } else if (++tries > 20) {
                                 clearInterval(timer);
                             }
                         }, 150);
+                    }
+
+                    // 复制文本：优先 Clipboard API，失败时回退到 execCommand
+                    function copyText(text) {
+                        return new Promise(function(resolve) {
+                            if (navigator.clipboard && navigator.clipboard.writeText) {
+                                navigator.clipboard.writeText(text).then(function() {
+                                    resolve(true);
+                                }).catch(function() {
+                                    resolve(fallbackCopy(text));
+                                });
+                            } else {
+                                resolve(fallbackCopy(text));
+                            }
+                        });
+                    }
+
+                    function fallbackCopy(text) {
+                        try {
+                            var ta = document.createElement('textarea');
+                            ta.value = text;
+                            ta.style.position = 'fixed';
+                            ta.style.opacity = '0';
+                            document.body.appendChild(ta);
+                            ta.select();
+                            var ok = document.execCommand('copy');
+                            document.body.removeChild(ta);
+                            return ok;
+                        } catch (e) {
+                            return false;
+                        }
                     }
 
                     hook.doneEach(function() {
@@ -1638,8 +1764,12 @@
             ]
         }
     </script>
-    <!-- Put them above docsify.min.js -->
+    <!-- docsify 核心：先加载，让全局 marked 就绪 -->
     <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+    <!-- KaTeX + mhchem（化学公式 \ce 扩展）：由页面内的自定义插件调用，不依赖 docsify-katex -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
     <!-- 搜索功能 -->
     <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
     <!-- code render-->
@@ -1658,14 +1788,9 @@
     <script src="//cdn.jsdelivr.net/npm/docsify-copy-code@3"></script>
     <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/marked@3"></script>
-    <!-- CDN files for docsify-katex -->
-    <script src="//cdn.jsdelivr.net/npm/docsify-katex@latest/dist/docsify-katex.js"></script>
     <!-- 字数统计 -->
     <script src="//unpkg.com/docsify-count/dist/countable.js"></script>
-    <!-- Mermaid：v11 与 docsify-mermaid@latest 的 mermaid.run() API 匹配 -->
+    <!-- Mermaid 流程图：v11 与 docsify-mermaid@latest 的 mermaid.run() API 匹配 -->
     <script src="//unpkg.com/docsify-mermaid@latest/dist/docsify-mermaid.js"></script>
     <script>mermaid.initialize({ startOnLoad: false });</script>
 

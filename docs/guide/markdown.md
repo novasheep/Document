@@ -210,6 +210,19 @@ $$
 \end{pmatrix}
 $$
 
+### 3.3.1 流程图（Mermaid）
+
+用 `mermaid` 代码块画流程图，站点会自动渲染成图：
+
+```mermaid
+flowchart LR
+    A[写 Markdown] --> B{推送到 main}
+    B -->|是| C[Actions 部署]
+    B -->|否| D[继续修改]
+    C --> E[线上可见]
+```
+
+也支持时序图、类图等，详见 [Mermaid 文档](https://mermaid.js.org/)。
 
 ### 3.4 TOC
 
