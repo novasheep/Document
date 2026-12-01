@@ -109,25 +109,24 @@
             color: #476582;
         }
 
-        /* ---------- 代码块：macOS 窗口风格，标题栏可折叠 ---------- */
+        /* ---------- 代码块：深色 macOS 窗口风格，标题栏可折叠（图5 风格） ---------- */
         .markdown-section pre {
             position: relative;
-            background: #f6f8fa;
-            border: 1px solid #e4e8ee;
+            background: #292c33;
+            border: 0;
             border-radius: 10px;
             padding: 0;
             margin: 22px 0;
             overflow: hidden;
-            box-shadow: 0 1px 3px rgba(16, 24, 40, .04);
+            box-shadow: 0 2px 8px rgba(16, 24, 40, .1);
         }
         /* 标题栏：红黄绿圆点 + 语言名 + 折叠按钮，点击整栏收起/展开 */
         .code-head {
             display: flex;
             align-items: center;
-            height: 36px;
-            padding: 0 10px 0 66px;
-            background: #eef1f5;
-            border-bottom: 1px solid #e4e8ee;
+            height: 38px;
+            padding: 0 10px 0 24px;
+            background: #292c33;
             cursor: pointer;
             user-select: none;
         }
@@ -137,41 +136,42 @@
             left: 0;
             top: 0;
             width: 66px;
-            height: 36px;
+            height: 38px;
             background-image:
-                radial-gradient(circle at 18px 18px, #ff5f57 5px, transparent 5.5px),
-                radial-gradient(circle at 36px 18px, #febc2e 5px, transparent 5.5px),
-                radial-gradient(circle at 54px 18px, #28c840 5px, transparent 5.5px);
+                radial-gradient(circle at 18px 19px, #ff5f57 5px, transparent 5.5px),
+                radial-gradient(circle at 36px 19px, #febc2e 5px, transparent 5.5px),
+                radial-gradient(circle at 54px 19px, #28c840 5px, transparent 5.5px);
             background-repeat: no-repeat;
         }
         .code-lang {
             margin-left: auto;
             font-size: 12px;
-            color: #8b95a1;
+            color: #9aa4b0;
             font-family: 'SF Mono', Menlo, Consolas, monospace;
+            margin-right: 12px;
         }
         .code-collapse {
-            width: 22px;
-            height: 22px;
-            margin-left: 10px;
-            border: 1px solid #d7dde5;
-            border-radius: 50%;
-            background: #fff;
-            color: #5a6b7b;
+            width: 24px;
+            height: 24px;
+            border: 0;
+            background: transparent;
+            color: #9aa4b0;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             padding: 0;
             flex: none;
+            border-radius: 50%;
+            transition: color .15s ease, background .15s ease;
         }
         .code-collapse:hover {
-            color: var(--theme-color);
-            border-color: var(--theme-color);
+            color: #fff;
+            background: rgba(255, 255, 255, .1);
         }
         .code-collapse svg {
-            width: 11px;
-            height: 11px;
+            width: 12px;
+            height: 12px;
             stroke: currentColor;
             fill: none;
             stroke-width: 2;
@@ -186,28 +186,67 @@
         .markdown-section pre code {
             display: block;
             background: transparent;
-            padding: 16px 20px 18px;
+            padding: 4px 20px 18px;
             font-size: 13.5px;
             line-height: 1.7;
-            color: #3b4a5a;
+            color: #d5dae0;
             font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
             overflow-x: auto;
         }
-        /* 代码块里的复制按钮（docsify-copy-code 生成），放在折叠按钮左边 */
+        /* docsify 核心通过 pre[data-lang] 的 ::after 显示语言名，与标题栏重复，隐藏 */
+        .markdown-section pre[data-lang]::after {
+            display: none !important;
+            content: none !important;
+        }
+        /* 深色底上的代码高亮配色 */
+        .markdown-section pre code .token.comment,
+        .markdown-section pre code .token.prolog,
+        .markdown-section pre code .token.cdata {
+            color: #7f8794;
+        }
+        .markdown-section pre code .token.punctuation {
+            color: #9aa4b0;
+        }
+        .markdown-section pre code .token.keyword,
+        .markdown-section pre code .token.tag,
+        .markdown-section pre code .token.boolean {
+            color: #c792ea;
+        }
+        .markdown-section pre code .token.string,
+        .markdown-section pre code .token.char,
+        .markdown-section pre code .token.attr-value {
+            color: #a5d6a7;
+        }
+        .markdown-section pre code .token.number {
+            color: #f78c6c;
+        }
+        .markdown-section pre code .token.function,
+        .markdown-section pre code .token.class-name {
+            color: #82aaff;
+        }
+        .markdown-section pre code .token.property,
+        .markdown-section pre code .token.attr-name,
+        .markdown-section pre code .token.constant {
+            color: #ffcb6b;
+        }
+        .markdown-section pre code .token.operator {
+            color: #89ddff;
+        }
+        /* 复制按钮（docsify-copy-code 生成）：右下角，不与标题栏重叠 */
         .docsify-copy-code-button {
             position: absolute !important;
-            top: 5px !important;
-            right: 42px !important;
-            padding: 3px 10px !important;
+            bottom: 10px !important;
+            right: 10px !important;
+            top: auto !important;
+            padding: 4px 12px !important;
             font-size: 12px !important;
             line-height: 1.5 !important;
-            color: #5a6b7b !important;
-            background: #ffffff !important;
-            border: 1px solid #dfe4ea !important;
+            color: #d5dae0 !important;
+            background: rgba(255, 255, 255, .08) !important;
+            border: 1px solid rgba(255, 255, 255, .14) !important;
             border-radius: 6px !important;
-            box-shadow: 0 1px 2px rgba(16, 24, 40, .05) !important;
             opacity: 0 !important;
-            transition: opacity .18s ease, color .18s ease, border-color .18s ease !important;
+            transition: opacity .18s ease, color .18s ease, background .18s ease !important;
             cursor: pointer;
             z-index: 3;
         }
@@ -215,8 +254,8 @@
             opacity: 1 !important;
         }
         .docsify-copy-code-button:hover {
-            color: var(--theme-color) !important;
-            border-color: var(--theme-color) !important;
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, .16) !important;
         }
         .docsify-copy-code-button span {
             color: inherit !important;
@@ -341,22 +380,17 @@
             display: block;
             font-size: 14px;
             color: #5a6b7b;
-            padding: 5px 8px;
+            padding: 5px 10px;
             border-bottom: 0 !important;
-            border-radius: 5px;
-            line-height: 1.55;
+            line-height: 1.6;
             transition: color .15s ease, background .15s ease;
         }
         .sidebar-nav a:hover {
             color: var(--theme-color);
             background: #f7fbf9;
         }
-        .sidebar-nav .active > a {
-            color: var(--theme-color);
-            font-weight: 600;
-        }
 
-        /* 分组标题：可点击折叠，比子项更醒目 */
+        /* 分组标题：可点击折叠 */
         .sidebar-nav .fold-title {
             display: flex;
             align-items: center;
@@ -366,9 +400,8 @@
             font-size: 14px;
             font-weight: 600;
             color: var(--text-main);
-            padding: 7px 8px;
-            border-radius: 5px;
-            line-height: 1.55;
+            padding: 7px 10px;
+            line-height: 1.6;
             transition: background .15s ease;
         }
         .sidebar-nav .fold-title:hover {
@@ -389,30 +422,35 @@
             display: none;
         }
 
-        /* 层级缩进与字号递减 */
+        /* 层级缩进与字号递减（图1 风格：层级用缩进区分） */
         .sidebar-nav > ul > li > ul {
-            padding-left: 10px;
+            padding-left: 8px;
         }
         .sidebar-nav > ul > li > ul > li > a {
             font-size: 13.5px;
             color: #6b7a89;
         }
         .sidebar-nav > ul > li > ul > li > ul {
-            padding-left: 12px;
+            padding-left: 10px;
         }
         .sidebar-nav > ul > li > ul > li > ul > li > a {
             font-size: 13px;
             color: #7d8b99;
-            padding: 4px 8px;
+            padding: 4px 10px;
+        }
+
+        /* 当前页/当前章节：右侧绿色竖条 + 浅绿底 + 绿字（图1 效果） */
+        .sidebar-nav li.active > a,
+        .sidebar-nav a.active {
+            color: var(--theme-color) !important;
+            font-weight: 600;
+            background: var(--theme-soft);
+            border-right: 3px solid var(--theme-color);
         }
 
         /* 一级分组之间留出呼吸空间 */
         .sidebar-nav > ul > li {
             margin-bottom: 2px;
-        }
-        .sidebar-nav > ul > li > .fold-title,
-        .sidebar-nav > ul > li > a {
-            margin-top: 4px;
         }
 
         /* 评论区 */
@@ -947,8 +985,17 @@
                                 });
                             }
 
-                            // 初始状态：默认折叠；已有记录则按记录恢复
-                            var shouldOpen = firstRun ? false : !!state[name];
+                            // 初始状态：默认折叠；但包含当前页面的分组强制展开（图1 效果）；
+                            // 已有记录则按记录恢复
+                            var hasActive = !!li.querySelector('.active');
+                            var shouldOpen;
+                            if (hasActive) {
+                                shouldOpen = true;
+                            } else if (firstRun) {
+                                shouldOpen = false;
+                            } else {
+                                shouldOpen = !!state[name];
+                            }
                             if (shouldOpen) {
                                 li.classList.remove('collapsed');
                             } else {
@@ -1435,9 +1482,9 @@
             errorText: '复制失败',
             successText: '已复制',
             style: {
-                background: '#ffffff',
-                color: '#5a6b7b',
-                border: '1px solid #dfe4ea',
+                background: 'rgba(255,255,255,.08)',
+                color: '#d5dae0',
+                border: '1px solid rgba(255,255,255,.14)',
                 borderRadius: '6px'
             }
         };
