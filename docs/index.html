@@ -11,6 +11,7 @@
     <link rel="icon" href="./logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
     <style>
+        /* ---------- 全局明暗模式 ---------- */
         :root {
             --theme-color: #42b883;
             --theme-soft: #f7fbf9;
@@ -18,9 +19,144 @@
             --text-muted: #8b95a1;
             --border-soft: #ebedf0;
             --bg: #ffffff;
+            --text-body: #34495e;
+            --code-bg: #f6f8fa;
+            --code-border: #e8ecf1;
+            --code-text: #3b4a5a;
+            --code-inline-bg: #f4f6f8;
+            --code-inline-text: #476582;
+            --hover-bg: #f7fbf9;
+            --th-bg: #fafbfc;
+            --tr-hover: #fcfdfe;
+            --blockquote-text: #52606d;
+            --placeholder-bg: #fafbfc;
+            --muted-ui: #98a2ad;
+        }
+        /* 深色模式：body.theme-dark 生效 */
+        body.theme-dark {
+            --theme-color: #4ec99a;
+            --theme-soft: #1e2a26;
+            --text-main: #e6eaee;
+            --text-muted: #8b95a1;
+            --border-soft: #2e3540;
+            --bg: #1a1d22;
+            --text-body: #c6ccd2;
+            --code-bg: #23272e;
+            --code-border: #2e3540;
+            --code-text: #c6ccd2;
+            --code-inline-bg: #2e3540;
+            --code-inline-text: #9fc6e0;
+            --hover-bg: #23272e;
+            --th-bg: #23272e;
+            --tr-hover: #20242b;
+            --blockquote-text: #a6adb5;
+            --placeholder-bg: #20242b;
+            --muted-ui: #7d8791;
+        }
+        html {
+            color-scheme: light;
+        }
+        html.dark-scheme {
+            color-scheme: dark;
         }
 
-        /* 全站纯白背景 */
+        /* 深色模式：覆盖 docsify vue 主题自带的固定颜色 */
+        body.theme-dark .markdown-section h1,
+        body.theme-dark .markdown-section h2,
+        body.theme-dark .markdown-section h3,
+        body.theme-dark .markdown-section h4,
+        body.theme-dark .markdown-section strong {
+            color: var(--text-main);
+        }
+        body.theme-dark .markdown-section {
+            color: var(--text-body);
+        }
+        body.theme-dark .sidebar {
+            border-right-color: var(--border-soft);
+        }
+        body.theme-dark .sidebar-nav a,
+        body.theme-dark .sidebar-nav .fold-title {
+            color: var(--text-muted);
+        }
+        body.theme-dark .sidebar-nav .fold-title {
+            color: var(--text-main);
+        }
+        body.theme-dark .sidebar-nav li.active > a,
+        body.theme-dark .sidebar-nav a.active {
+            color: var(--theme-color) !important;
+            background: var(--theme-soft);
+        }
+        body.theme-dark .search {
+            background: transparent;
+        }
+        body.theme-dark .search input,
+        body.theme-dark .search .clear-button {
+            background: var(--code-inline-bg);
+            color: var(--text-body);
+            border-color: var(--border-soft);
+        }
+        body.theme-dark .search input::placeholder {
+            color: var(--text-muted);
+        }
+        body.theme-dark .search .results-panel {
+            background: var(--bg);
+        }
+        body.theme-dark .search .matching-item,
+        body.theme-dark .search-results a {
+            color: var(--text-body);
+            border-bottom-color: var(--border-soft);
+        }
+        body.theme-dark .docsify-pagination-container a {
+            color: var(--text-body);
+            border-color: var(--border-soft);
+        }
+        body.theme-dark .docsify-pagination-item-title,
+        body.theme-dark .pagination-item-title {
+            color: var(--text-main) !important;
+        }
+        body.theme-dark .pagination-item-subtitle,
+        body.theme-dark .docsify-pagination-item-subtitle {
+            color: var(--text-muted) !important;
+        }
+        body.theme-dark .markdown-section tr:hover td {
+            background: var(--tr-hover);
+        }
+        /* docsify 主题对偶数列 hover 有独立白色规则，全部压掉 */
+        body.theme-dark .markdown-section tr:hover td:nth-child(2n),
+        body.theme-dark .markdown-section tr td:nth-child(2n) {
+            background: transparent;
+        }
+        body.theme-dark .markdown-section tr:hover td {
+            background: var(--tr-hover) !important;
+        }
+        body.theme-dark .app-name-link img {
+            /* 深色下 logo 不需要反色，SVG 本身是蓝色的 */
+            opacity: .9;
+        }
+        body.theme-dark .github-corner svg {
+            /* 右上角 GitHub 角标在深色下换成浅绿 */
+            fill: var(--theme-color);
+        }
+        body.theme-dark .github-corner:hover .octo-arm {
+            animation: none;
+        }
+        body.theme-dark #lang-selector {
+            background: var(--bg);
+            border-color: var(--border-soft);
+            color: var(--text-muted);
+        }
+        body.theme-dark .markdown-section blockquote {
+            background: var(--theme-soft);
+            color: var(--blockquote-text);
+        }
+        body.theme-dark .footnote {
+            background: var(--placeholder-bg);
+        }
+        body.theme-dark .count {
+            color: var(--muted-ui) !important;
+        }
+
+        /* 全站背景 */
         body,
         .content,
         .sidebar,
@@ -43,18 +179,20 @@
             padding: 32px 24px 64px;
             font-size: 16px;
             line-height: 1.8;
-            color: #34495e;
+            color: var(--text-body);
         }
         .markdown-section h1 {
             font-size: 30px;
             font-weight: 600;
             letter-spacing: -0.01em;
             margin: 8px 0 20px;
+            color: var(--text-main);
         }
         .markdown-section h2 {
             font-size: 21px;
             font-weight: 600;
             margin: 40px 0 14px;
+            color: var(--text-main);
             padding-bottom: 8px;
             border-bottom: 1px solid var(--border-soft);
         }
@@ -62,6 +200,7 @@
             font-size: 17px;
             font-weight: 600;
             margin: 28px 0 10px;
+            color: var(--text-main);
         }
         .markdown-section p {
             margin: 14px 0;
@@ -92,41 +231,41 @@
             border-bottom: 1px solid var(--border-soft);
             padding: 10px 12px;
             text-align: left;
+            color: var(--text-body);
         }
         .markdown-section th {
-            background: #fafbfc;
+            background: var(--th-bg);
             font-weight: 600;
             color: var(--text-main);
         }
         .markdown-section tr:hover td {
-            background: #fcfdfe;
+            background: var(--tr-hover);
         }
         .markdown-section code {
-            background: #f4f6f8;
+            background: var(--code-inline-bg);
             border-radius: 4px;
             padding: 2px 6px;
             font-size: 0.88em;
-            color: #476582;
+            color: var(--code-inline-text);
         }
 
-        /* ---------- 代码块：深色 macOS 窗口风格，标题栏可折叠（图5 风格） ---------- */
+        /* ---------- 代码块：浅色透明背景，macOS 标题栏可折叠 ---------- */
         .markdown-section pre {
             position: relative;
-            background: #292c33;
-            border: 0;
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
             border-radius: 10px;
             padding: 0;
             margin: 22px 0;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(16, 24, 40, .1);
         }
-        /* 标题栏：红黄绿圆点 + 语言名 + 折叠按钮，点击整栏收起/展开 */
+        /* 标题栏：红黄绿圆点 + 语言名 + 复制 + 折叠，同一行 */
         .code-head {
             display: flex;
             align-items: center;
-            height: 38px;
+            height: 40px;
             padding: 0 10px 0 24px;
-            background: #292c33;
+            background: transparent;
             cursor: pointer;
             user-select: none;
         }
@@ -136,26 +275,42 @@
             left: 0;
             top: 0;
             width: 66px;
-            height: 38px;
+            height: 40px;
             background-image:
-                radial-gradient(circle at 18px 19px, #ff5f57 5px, transparent 5.5px),
-                radial-gradient(circle at 36px 19px, #febc2e 5px, transparent 5.5px),
-                radial-gradient(circle at 54px 19px, #28c840 5px, transparent 5.5px);
+                radial-gradient(circle at 18px 20px, #ff5f57 5px, transparent 5.5px),
+                radial-gradient(circle at 36px 20px, #febc2e 5px, transparent 5.5px),
+                radial-gradient(circle at 54px 20px, #28c840 5px, transparent 5.5px);
             background-repeat: no-repeat;
         }
         .code-lang {
             margin-left: auto;
             font-size: 12px;
-            color: #9aa4b0;
+            color: var(--muted-ui);
             font-family: 'SF Mono', Menlo, Consolas, monospace;
-            margin-right: 12px;
+        }
+        /* 复制：纯文字，嵌在标题栏里（语言名和箭头中间），由插件注入后移到这里 */
+        .code-copy {
+            border: 0;
+            background: transparent;
+            color: var(--muted-ui);
+            font-size: 12px;
+            cursor: pointer;
+            padding: 3px 6px;
+            margin-left: 12px;
+            border-radius: 4px;
+            transition: color .15s ease;
+            flex: none;
+        }
+        .code-copy:hover {
+            color: var(--theme-color);
         }
         .code-collapse {
             width: 24px;
             height: 24px;
+            margin-left: 4px;
             border: 0;
             background: transparent;
-            color: #9aa4b0;
+            color: var(--muted-ui);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -166,8 +321,8 @@
             transition: color .15s ease, background .15s ease;
         }
         .code-collapse:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, .1);
+            color: var(--theme-color);
+            background: var(--theme-soft);
         }
         .code-collapse svg {
             width: 12px;
@@ -189,7 +344,7 @@
             padding: 4px 20px 18px;
             font-size: 13.5px;
             line-height: 1.7;
-            color: #d5dae0;
+            color: var(--code-text);
             font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
             overflow-x: auto;
         }
@@ -198,78 +353,19 @@
             display: none !important;
             content: none !important;
         }
-        /* 深色底上的代码高亮配色 */
-        .markdown-section pre code .token.comment,
-        .markdown-section pre code .token.prolog,
-        .markdown-section pre code .token.cdata {
-            color: #7f8794;
-        }
-        .markdown-section pre code .token.punctuation {
-            color: #9aa4b0;
-        }
-        .markdown-section pre code .token.keyword,
-        .markdown-section pre code .token.tag,
-        .markdown-section pre code .token.boolean {
-            color: #c792ea;
-        }
-        .markdown-section pre code .token.string,
-        .markdown-section pre code .token.char,
-        .markdown-section pre code .token.attr-value {
-            color: #a5d6a7;
-        }
-        .markdown-section pre code .token.number {
-            color: #f78c6c;
-        }
-        .markdown-section pre code .token.function,
-        .markdown-section pre code .token.class-name {
-            color: #82aaff;
-        }
-        .markdown-section pre code .token.property,
-        .markdown-section pre code .token.attr-name,
-        .markdown-section pre code .token.constant {
-            color: #ffcb6b;
-        }
-        .markdown-section pre code .token.operator {
-            color: #89ddff;
-        }
-        /* 复制按钮（docsify-copy-code 生成）：右下角，不与标题栏重叠 */
-        .docsify-copy-code-button {
+        /* 复制按钮（docsify-copy-code 生成）：隐藏原按钮，脚本会把它移进标题栏 */
+        .markdown-section pre > .docsify-copy-code-button {
             position: absolute !important;
-            bottom: 10px !important;
-            right: 10px !important;
-            top: auto !important;
-            padding: 4px 12px !important;
-            font-size: 12px !important;
-            line-height: 1.5 !important;
-            color: #d5dae0 !important;
-            background: rgba(255, 255, 255, .08) !important;
-            border: 1px solid rgba(255, 255, 255, .14) !important;
-            border-radius: 6px !important;
-            opacity: 0 !important;
-            transition: opacity .18s ease, color .18s ease, background .18s ease !important;
-            cursor: pointer;
-            z-index: 3;
-        }
-        .markdown-section pre:hover .docsify-copy-code-button {
-            opacity: 1 !important;
-        }
-        .docsify-copy-code-button:hover {
-            color: #ffffff !important;
-            background: rgba(255, 255, 255, .16) !important;
-        }
-        .docsify-copy-code-button span {
-            color: inherit !important;
-        }
-        /* 触摸设备没有 hover，常显 */
-        @media (hover: none) {
-            .docsify-copy-code-button {
-                opacity: 1 !important;
-            }
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            clip: rect(0 0 0 0) !important;
+            pointer-events: none !important;
         }
         .markdown-section blockquote {
             border-left: 3px solid var(--theme-color);
             background: var(--theme-soft);
-            color: #52606d;
+            color: var(--blockquote-text);
             padding: 12px 18px;
             margin: 18px 0;
             border-radius: 0 6px 6px 0;
@@ -353,7 +449,7 @@
         }
         .home-hero p {
             margin: 0;
-            color: #52606d;
+            color: var(--blockquote-text);
             font-size: 15px;
         }
 
@@ -379,7 +475,7 @@
         .sidebar-nav a {
             display: block;
             font-size: 14px;
-            color: #5a6b7b;
+            color: var(--text-muted);
             padding: 5px 10px;
             border-bottom: 0 !important;
             line-height: 1.6;
@@ -387,7 +483,7 @@
         }
         .sidebar-nav a:hover {
             color: var(--theme-color);
-            background: #f7fbf9;
+            background: var(--hover-bg);
         }
 
         /* 分组标题：可点击折叠 */
@@ -405,13 +501,13 @@
             transition: background .15s ease;
         }
         .sidebar-nav .fold-title:hover {
-            background: #f7fbf9;
+            background: var(--hover-bg);
         }
         .sidebar-nav .fold-title .fold-arrow {
             flex: none;
             margin-left: 8px;
             font-size: 10px;
-            color: #b6bec7;
+            color: var(--muted-ui);
             transition: transform .2s ease;
             transform: rotate(90deg);
         }
@@ -428,14 +524,14 @@
         }
         .sidebar-nav > ul > li > ul > li > a {
             font-size: 13.5px;
-            color: #6b7a89;
+            color: var(--text-muted);
         }
         .sidebar-nav > ul > li > ul > li > ul {
             padding-left: 10px;
         }
         .sidebar-nav > ul > li > ul > li > ul > li > a {
             font-size: 13px;
-            color: #7d8b99;
+            color: var(--text-muted);
             padding: 4px 10px;
         }
 
@@ -473,10 +569,10 @@
             color: var(--text-muted);
             font-size: 14px;
             line-height: 1.75;
-            background: #fafbfc;
+            background: var(--placeholder-bg);
         }
         .giscus-placeholder code {
-            background: #eef1f5;
+            background: var(--code-inline-bg);
             border-radius: 4px;
             padding: 1px 5px;
             color: #476582;
@@ -578,7 +674,7 @@
             border-radius: 6px;
             padding: 5px 10px;
             font-size: 13px;
-            color: #5a6b7b;
+            color: var(--text-muted);
             cursor: pointer;
         }
         #lang-selector:hover,
@@ -586,6 +682,27 @@
             outline: none;
             border-color: var(--theme-color);
             color: var(--theme-color);
+        }
+        /* 明暗模式切换按钮 */
+        #theme-toggle {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border-soft);
+            background: var(--bg);
+            border-radius: 8px;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 10px;
+            transition: color .15s ease, border-color .15s ease;
+            vertical-align: middle;
+        }
+        #theme-toggle:hover {
+            color: var(--theme-color);
+            border-color: var(--theme-color);
         }
 
         /* 字数统计 */
@@ -660,7 +777,7 @@
         .music-close {
             border: 0;
             background: transparent;
-            color: #b6bec7;
+            color: var(--muted-ui);
             font-size: 16px;
             line-height: 1;
             cursor: pointer;
@@ -693,7 +810,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            color: #5a6b7b;
+            color: var(--text-muted);
             transition: color .15s ease, border-color .15s ease;
             padding: 0;
         }
@@ -709,7 +826,7 @@
         .music-progress {
             flex: 1;
             height: 3px;
-            background: #eef1f5;
+            background: var(--code-inline-bg);
             border-radius: 2px;
             overflow: hidden;
             cursor: pointer;
@@ -726,7 +843,7 @@
             height: 3px;
             -webkit-appearance: none;
             appearance: none;
-            background: #eef1f5;
+            background: var(--code-inline-bg);
             border-radius: 2px;
             outline: none;
             margin-top: 2px;
@@ -833,8 +950,9 @@
             },
 
             plugins: [
-                // ---------- 代码块标题栏：语言名 + 折叠 ----------
+                // ---------- 代码块标题栏：语言名 + 复制 + 折叠 ----------
                 // 把 macOS 窗口风格的标题栏插进每个 pre，点击可收起/展开代码。
+                // docsify-copy-code 生成的按钮会被移进标题栏，变成纯文字「复制」。
                 function(hook) {
                     var CHEVRON = '<svg viewBox="0 0 12 12"><polyline points="2.5,4.5 6,8 9.5,4.5"/></svg>';
                     var LANG_MAP = {
@@ -879,6 +997,24 @@
                             pre.classList.toggle('collapsed');
                         }
                         head.addEventListener('click', toggle);
+
+                        // docsify-copy-code 的按钮是 doneEach 阶段后插入的，
+                        // 用轮询等它出现，然后移进标题栏变成纯文字「复制」。
+                        var tries = 0;
+                        var timer = setInterval(function() {
+                            var raw = pre.querySelector(':scope > .docsify-copy-code-button');
+                            if (raw) {
+                                clearInterval(timer);
+                                raw.className = 'code-copy';
+                                raw.textContent = '复制';
+                                // 插到语言名之后、箭头之前
+                                head.insertBefore(raw, btn);
+                                // 阻止点击冒泡，避免触发折叠
+                                raw.addEventListener('click', function(e) { e.stopPropagation(); });
+                            } else if (++tries > 20) {
+                                clearInterval(timer);
+                            }
+                        }, 150);
                     }
 
                     hook.doneEach(function() {
@@ -1101,8 +1237,43 @@
                                     <option value="en">English</option>
                                 </select>
                             </li>
+                            <li>
+                                <button id="theme-toggle" type="button" aria-label="切换明暗模式"></button>
+                            </li>
                         `;
                         nav.appendChild(langSwitcher);
+
+                        // ---------- 全局明暗模式 ----------
+                        var THEME_KEY = 'docsify-theme';
+                        var SUN_ICON = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="4"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4"/></svg>';
+                        var MOON_ICON = '<svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M12.5 2.5a7.5 7.5 0 1 0 5 13 8.5 8.5 0 0 1-5-13z"/></svg>';
+
+                        var themeBtn = document.getElementById('theme-toggle');
+
+                        function applyTheme(dark) {
+                            document.body.classList.toggle('theme-dark', dark);
+                            document.documentElement.classList.toggle('dark-scheme', dark);
+                            themeBtn.innerHTML = dark ? SUN_ICON : MOON_ICON;
+                            themeBtn.setAttribute('aria-label', dark ? '切换到白天模式' : '切换到黑夜模式');
+                            try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+                            // 同步 giscus 主题
+                            var frame = document.querySelector('iframe.giscus-frame');
+                            if (frame && frame.contentWindow) {
+                                frame.contentWindow.postMessage(
+                                    { giscus: { setConfig: { theme: dark ? 'dark' : 'light' } } },
+                                    'https://giscus.app'
+                                );
+                            }
+                        }
+
+                        // 初始：默认白天模式；上次选过深色则恢复
+                        var saved = 'light';
+                        try { saved = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+                        applyTheme(saved === 'dark');
+
+                        themeBtn.addEventListener('click', function() {
+                            applyTheme(!document.body.classList.contains('theme-dark'));
+                        });
 
                         // 监听语言切换
                         var selector = document.getElementById('lang-selector');
@@ -1199,7 +1370,8 @@
                         reactionsEnabled: '1',
                         emitMetadata: '0',
                         inputPosition: 'top',
-                        theme: 'light',
+                        // 主题跟随全局明暗模式，切换时由 postMessage 同步
+                        theme: document.body.classList.contains('theme-dark') ? 'dark' : 'light',
                         lang: 'zh-CN',
                         loading: 'lazy'
                     };
@@ -1384,7 +1556,7 @@
                             '<div class="music-controls">' +
                             '<button class="music-play" type="button" aria-label="播放">' + PLAY_ICON + '</button>' +
                             '<div class="music-progress"><div class="music-progress-bar"></div></div>' +
-                            '<span class="music-time" style="font-size:11px;color:#8b95a1;min-width:34px;text-align:right;">0:00</span>' +
+                            '<span class="music-time" style="font-size:11px;color:var(--text-muted);min-width:34px;text-align:right;">0:00</span>' +
                             '</div>' +
                             '<input class="music-volume" type="range" min="0" max="100" value="60" aria-label="音量">' +
                             '</div>';
@@ -1480,13 +1652,7 @@
         window.$docsify.copyCode = {
             buttonText: '复制',
             errorText: '复制失败',
-            successText: '已复制',
-            style: {
-                background: 'rgba(255,255,255,.08)',
-                color: '#d5dae0',
-                border: '1px solid rgba(255,255,255,.14)',
-                borderRadius: '6px'
-            }
+            successText: '已复制'
         };
     </script>
     <script src="//cdn.jsdelivr.net/npm/docsify-copy-code@3"></script>
