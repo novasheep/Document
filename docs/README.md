@@ -1,99 +1,97 @@
 # Document
 
 <div align="center">
-  <img src="./logo.svg" alt="Logo" width="72">
-  <h2>记录技术与生活的博客文档</h2>
-  <p><em>简约、可检索、随手可写</em></p>
+  <img src="./logo.svg" alt="Logo" width="64">
 </div>
 
 <div align="center">
-  <img src="https://img.shields.io/github/stars/novasheep/Document?style=flat-square&logo=github&color=42b883" alt="GitHub stars"/>
-  <img src="https://img.shields.io/github/last-commit/novasheep/Document?style=flat-square&color=6c8ebf" alt="Last commit"/>
-  <img src="https://img.shields.io/badge/Deploy-GitHub%20Pages-42b883?style=flat-square&logo=githubactions&logoColor=white" alt="Deploy"/>
-  <img src="https://img.shields.io/badge/Stack-docsify-42b883?style=flat-square" alt="docsify"/>
+  <h2>记录技术与生活</h2>
+  <p><em>写下来，才算是真的想清楚了。</em></p>
+</div>
+
+<div class="badge-row">
+  <a href="https://github.com/novasheep/Document" target="_blank" rel="noopener"><img src="https://img.shields.io/github/stars/novasheep/Document?style=flat-square&logo=github&color=42b883" alt="GitHub stars"></a>
+  <a href="https://github.com/novasheep/Document/commits/main" target="_blank" rel="noopener"><img src="https://img.shields.io/github/last-commit/novasheep/Document?style=flat-square&color=6c8ebf" alt="Last commit"></a>
+  <a href="https://github.com/novasheep/Document/actions/workflows/deploy.yml" target="_blank" rel="noopener"><img src="https://img.shields.io/github/actions/workflow/status/novasheep/Document/deploy.yml?style=flat-square&label=deploy&logo=githubactions&logoColor=white" alt="Deploy status"></a>
+  <a href="https://docsify.js.org/" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/built%20with-docsify-42b883?style=flat-square" alt="docsify"></a>
 </div>
 
 <div class="home-hero">
-  <p>这里是 novasheep 的个人文档站：技术笔记、作品集与写作指南放在一起，按目录归类，改完 push 即上线。</p>
+  <p>这里放一些平时写的东西：做过的事、踩过的坑、还没想明白的问题。没有固定主题，也不打算追热点。</p>
 </div>
 
-## 站点分区
+## 站内有什么
 
 <div class="showcase-grid">
   <a class="showcase-card" href="#/blog/">
-    <strong>📝 博客</strong>
-    <span>技术笔记与年度记录，按年份归档。</span>
-    <em>进入博客 →</em>
+    <strong>博客</strong>
+    <span>技术笔记和一些生活记录，按年份归在一起。</span>
+    <em>翻一翻 →</em>
   </a>
   <a class="showcase-card" href="#/showcase/">
-    <strong>🎨 作品集</strong>
-    <span>自己写的可视化页面与互动小作品。</span>
-    <em>浏览作品 →</em>
+    <strong>作品集</strong>
+    <span>几个自己写的小页面，大多是一时兴起做的。</span>
+    <em>看看效果 →</em>
   </a>
-  <a class="showcase-card" href="#/guide/">
-    <strong>📖 使用指南</strong>
-    <span>文档结构、写作语法、部署与评论配置。</span>
-    <em>查看指南 →</em>
+  <a class="showcase-card" href="#/guide/structure">
+    <strong>使用指南</strong>
+    <span>这个站怎么组织的，以及如何自己搭一个。</span>
+    <em>读一下 →</em>
   </a>
   <a class="showcase-card" href="#/stats/">
-    <strong>📊 项目统计</strong>
-    <span>文档字数、代码行数、提交活跃度。</span>
-    <em>查看统计 →</em>
+    <strong>统计</strong>
+    <span>写了多少字、改了多少次，都由脚本自动算。</span>
+    <em>看数据 →</em>
   </a>
 </div>
 
-## 最新作品
+## 最近做的几个页面
 
 <div class="showcase-grid">
   <a class="showcase-card" href="showcase/new-year-countdown.html" target="_blank" rel="noopener">
     <strong>2026 新年倒计时</strong>
-    <span>翻牌时钟 + 彩带祝福，跨年夜的极简仪式感。</span>
-    <em>打开页面 ↗</em>
+    <span>翻牌样式，数字一秒一秒往下走，末尾有彩带。</span>
+    <em>打开 ↗</em>
   </a>
   <a class="showcase-card" href="showcase/new-year-2026.html" target="_blank" rel="noopener">
     <strong>2026 盛世繁花</strong>
-    <span>渐变流光祝福文字与倒计时卡片。</span>
-    <em>打开页面 ↗</em>
+    <span>倒计时结束的那一刻，屏幕上会飘起一行祝福。</span>
+    <em>打开 ↗</em>
   </a>
   <a class="showcase-card" href="showcase/nanjing-trip-2026.html" target="_blank" rel="noopener">
     <strong>南京浪漫之旅 2026</strong>
-    <span>花期、行程与预算的可视化旅行手账。</span>
-    <em>打开页面 ↗</em>
+    <span>把一次旅行的花期、行程和预算摊在一页上看。</span>
+    <em>打开 ↗</em>
   </a>
   <a class="showcase-card" href="showcase/browser-routing-lab.html" target="_blank" rel="noopener">
     <strong>浏览器路由栈实验室</strong>
-    <span>可视化演示浏览器前进后退的栈结构。</span>
-    <em>打开页面 ↗</em>
+    <span>点来点去，看看前进后退到底是怎么存栈的。</span>
+    <em>打开 ↗</em>
   </a>
 </div>
 
-## 怎么更新
+## 这个站怎么跑起来的
 
-1. 在 `docs/` 下新建 Markdown（博客放 `docs/blog/<年份>/`），写内容；
-2. 在 `docs/_sidebar.md` 加一行目录；
-3. 双击根目录的 `sync.bat` 提交并推送，GitHub Actions 自动部署到 <https://novasheep.github.io/Document/>。
+整个站就是一个 `docs` 目录，里面全是 Markdown。浏览器打开时由 docsify 现场解析，没有打包、没有编译，改完文件推上去就能看。
 
-> 写作规范见 [使用指南](/guide/structure.md)，分支与提交规则见仓库根目录的 [CONTRIBUTING.md](https://github.com/novasheep/Document/blob/main/CONTRIBUTING.md)。
+发布走 GitHub Actions：`main` 分支一有变动，就把 `docs` 目录传到 GitHub Pages。我在本地写了个 `sync.bat`，双击一下完成提交和推送，剩下的交给流水线。
 
-## 目录结构
+想自己搭一个的话，可以看 [文档结构](/guide/structure.md)；分支和提交的规矩写在仓库根的 [CONTRIBUTING.md](https://github.com/novasheep/Document/blob/main/CONTRIBUTING.md)。
 
 ```bash
 Document
-├─ docs/               # 站点根目录（GitHub Pages 发布源）
-│  ├─ README.md        # 首页
-│  ├─ _coverpage.md    # 封面
-│  ├─ _sidebar.md      # 侧边栏目录
-│  ├─ blog/            # 博客文章（按年份归档）
-│  ├─ showcase/        # 作品集（独立 HTML 页面）
-│  ├─ guide/           # 使用指南
-│  ├─ stats/           # 统计页（脚本生成，勿手改）
-│  └─ index.html       # docsify 配置
-├─ code/               # 统计脚本
-├─ data/               # 统计数据输出
-├─ scripts/            # 一键同步脚本
-└─ .github/workflows/  # 部署 / 校验 / 统计
+├─ docs/               站点本体，Pages 直接发布这个目录
+│  ├─ README.md        你现在看到的首页
+│  ├─ _sidebar.md      左边那棵目录树
+│  ├─ blog/            文章，按年份分文件夹
+│  ├─ showcase/        独立页面，每个都是单文件 HTML
+│  ├─ guide/           关于本站的说明
+│  └─ stats/           统计数据，脚本生成
+├─ code/               Python 脚本
+├─ data/               统计结果
+└─ scripts/            同步脚本
 ```
 
 <div align="center">
-  <p>如果这个站点对你有帮助，欢迎点一个 ⭐️</p>
+  <p>如果这里的东西恰好帮到你，欢迎去仓库点个 ⭐️</p>
 </div>

@@ -520,8 +520,8 @@ def render_markdown(payload: dict) -> str:
     add("---")
     add("")
     add(
-        "> 统计口径：跳过 `.git`、`.idea`、`node_modules`、`venv` 等目录；"
-        "字数按「中日韩字符逐字 + 拉丁单词」计算，代码块内的文字同样计入。"
+        "> 这些数字由脚本自动算出，跳过 `.git`、`.idea`、`node_modules`、`venv` 等目录。"
+        "字数的算法是中文按字、英文按词，代码块里的内容也算在内。"
     )
     add("")
 

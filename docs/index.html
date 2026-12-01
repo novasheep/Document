@@ -13,10 +13,148 @@
     <style>
         :root {
             --theme-color: #42b883;
-            --theme-soft: #f2fbf7;
+            --theme-soft: #f7fbf9;
+            --text-main: #2c3e50;
             --text-muted: #8b95a1;
-            --border-soft: #e6e9ef;
+            --border-soft: #ebedf0;
+            --bg: #ffffff;
         }
+
+        /* 全站纯白背景 */
+        body,
+        .content,
+        .sidebar,
+        .markdown-section,
+        .app-nav {
+            background-color: var(--bg);
+        }
+        body {
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+        .sidebar {
+            border-right: 1px solid var(--border-soft);
+        }
+        .content {
+            left: 300px;
+        }
+        .markdown-section {
+            max-width: 800px;
+            padding: 32px 24px 64px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #34495e;
+        }
+        .markdown-section h1 {
+            font-size: 30px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin: 8px 0 20px;
+        }
+        .markdown-section h2 {
+            font-size: 21px;
+            font-weight: 600;
+            margin: 40px 0 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .markdown-section h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 28px 0 10px;
+        }
+        .markdown-section p {
+            margin: 14px 0;
+        }
+        .markdown-section a {
+            color: var(--theme-color);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(66, 184, 131, .3);
+        }
+        .markdown-section a:hover {
+            border-bottom-color: var(--theme-color);
+        }
+        .markdown-section hr {
+            border: 0;
+            border-top: 1px solid var(--border-soft);
+            margin: 40px 0;
+        }
+        .markdown-section table {
+            display: table;
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin: 18px 0;
+        }
+        .markdown-section th,
+        .markdown-section td {
+            border: 0;
+            border-bottom: 1px solid var(--border-soft);
+            padding: 10px 12px;
+            text-align: left;
+        }
+        .markdown-section th {
+            background: #fafbfc;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .markdown-section tr:hover td {
+            background: #fcfdfe;
+        }
+        .markdown-section code {
+            background: #f4f6f8;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.88em;
+            color: #476582;
+        }
+        .markdown-section pre {
+            background: #f8f9fb;
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 16px 18px;
+        }
+        .markdown-section pre code {
+            background: transparent;
+            padding: 0;
+            color: #3b4a5a;
+        }
+        .markdown-section blockquote {
+            border-left: 3px solid var(--theme-color);
+            background: var(--theme-soft);
+            color: #52606d;
+            padding: 12px 18px;
+            margin: 18px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .markdown-section blockquote p {
+            margin: 0;
+        }
+        .markdown-section ul,
+        .markdown-section ol {
+            padding-left: 1.4em;
+        }
+        .markdown-section li {
+            margin: 6px 0;
+        }
+
+        /* 首页徽章：可点击，去掉下划线 */
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 18px 0 6px;
+        }
+        .badge-row a {
+            border-bottom: 0 !important;
+            display: inline-block;
+        }
+        .badge-row img {
+            display: block;
+            height: 22px;
+        }
+
         /* 首页作品卡片 */
         .showcase-grid {
             display: grid;
@@ -27,28 +165,28 @@
         .showcase-card {
             display: block;
             border: 1px solid var(--border-soft);
-            border-radius: 12px;
+            border-radius: 10px;
             padding: 16px 18px;
-            background: #fff;
+            background: var(--bg);
             text-decoration: none !important;
-            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+            transition: border-color .18s ease, box-shadow .18s ease;
         }
         .showcase-card:hover {
-            transform: translateY(-2px);
             border-color: var(--theme-color);
-            box-shadow: 0 8px 20px rgba(66, 184, 131, .16);
+            box-shadow: 0 4px 14px rgba(66, 184, 131, .1);
         }
         .showcase-card strong {
             display: block;
             font-size: 15px;
-            color: #2c3e50;
+            font-weight: 600;
+            color: var(--text-main);
             margin-bottom: 6px;
         }
         .showcase-card span {
             display: block;
             font-size: 13px;
             color: var(--text-muted);
-            line-height: 1.55;
+            line-height: 1.6;
         }
         .showcase-card em {
             display: inline-block;
@@ -57,36 +195,100 @@
             font-size: 12px;
             color: var(--theme-color);
         }
+
         /* 首页顶部引导 */
         .home-hero {
-            border: 1px solid var(--border-soft);
-            border-left: 4px solid var(--theme-color);
-            border-radius: 10px;
+            border-left: 3px solid var(--theme-color);
             background: var(--theme-soft);
+            border-radius: 0 8px 8px 0;
             padding: 14px 18px;
-            margin: 18px 0 8px;
+            margin: 20px 0 10px;
         }
-        .home-hero p { margin: 0; color: #4a5568; }
+        .home-hero p {
+            margin: 0;
+            color: #52606d;
+            font-size: 15px;
+        }
+
+        /* 侧边栏折叠 */
+        .sidebar-nav li {
+            position: relative;
+        }
+        .sidebar-nav .section-link {
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            padding-right: 22px !important;
+        }
+        .sidebar-nav .section-link .fold-icon {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 9px;
+            color: #c2c9d1;
+            transition: transform .2s ease, color .2s ease;
+            line-height: 1;
+        }
+        .sidebar-nav .section-link:hover .fold-icon {
+            color: var(--theme-color);
+        }
+        .sidebar-nav .section-link.collapsed .fold-icon {
+            transform: translateY(-50%) rotate(-90deg);
+        }
+        .sidebar-nav li.collapsed > ul {
+            display: none;
+        }
+        .sidebar-nav a {
+            font-size: 14px;
+            color: #5a6b7b;
+            padding: 6px 12px;
+            border-bottom: 0 !important;
+        }
+        .sidebar-nav a:hover {
+            color: var(--theme-color);
+        }
+        .sidebar-nav > ul > li > p.section-link {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            letter-spacing: .02em;
+            padding: 8px 12px;
+            margin: 2px 0 0;
+        }
+        .sidebar-nav .active > a {
+            color: var(--theme-color);
+            font-weight: 600;
+        }
+        .sidebar-nav > ul > li.active > a {
+            border-right: 2px solid var(--theme-color);
+        }
+        /* 侧边栏一级分组之间留白 */
+        .sidebar-nav > ul > li {
+            margin-bottom: 2px;
+        }
+
         /* 评论区 */
         .giscus-wrap {
-            margin-top: 48px;
-            padding-top: 24px;
+            margin-top: 56px;
+            padding-top: 28px;
             border-top: 1px solid var(--border-soft);
         }
         .giscus-title {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 12px;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            letter-spacing: .01em;
         }
         .giscus-placeholder {
-            border: 1px dashed #d7dde5;
-            border-radius: 10px;
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
             padding: 16px 18px;
             color: var(--text-muted);
             font-size: 14px;
-            line-height: 1.7;
-            background: #fbfcfd;
+            line-height: 1.75;
+            background: #fafbfc;
         }
         .giscus-placeholder code {
             background: #eef1f5;
@@ -94,44 +296,54 @@
             padding: 1px 5px;
             color: #476582;
         }
+        /* giscus iframe 内边距微调，去掉多余留白 */
+        .giscus iframe {
+            width: 100% !important;
+            border: 0 !important;
+        }
+
         /* 脚注样式 */
         .footnote {
             margin-top: 20px;
             padding: 10px;
             background-color: #f8f9fa;
-            border-left: 4px solid #42b883;
+            border-left: 3px solid var(--theme-color);
             font-size: 0.9em;
-            line-height: 1.4;
+            line-height: 1.5;
         }
         .footnote p {
             margin: 0;
         }
         sup a {
-            color: #42b883;
+            color: var(--theme-color);
             text-decoration: none;
             font-weight: bold;
+            border-bottom: 0 !important;
         }
         sup a:hover {
             text-decoration: underline;
         }
         .footnote a {
-            color: #42b883;
+            color: var(--theme-color);
             text-decoration: none;
             margin-left: 5px;
+            border-bottom: 0 !important;
         }
         .footnote a:hover {
             text-decoration: underline;
         }
-        /* Mermaid图表样式 */
+
+        /* Mermaid 图表 */
         .mermaid {
             text-align: center;
-            margin: 20px 0;
+            margin: 24px 0;
         }
         .mermaid svg {
             max-width: 100%;
             height: auto;
         }
-        /* Logo样式 */
+
+        /* Logo */
         .app-name-link {
             display: flex !important;
             align-items: center;
@@ -152,16 +364,15 @@
             justify-content: center;
             width: 100%;
         }
-        /* 隐藏文字，只显示logo */
         .app-name-link .app-name-text {
             display: none;
         }
-        /* 调整侧边栏logo区域 */
         .sidebar .app-name {
             text-align: center;
             padding: 15px 0;
         }
-        /* 语言切换器样式 */
+
+        /* 语言切换器 */
         .app-nav {
             position: fixed;
             right: 20px;
@@ -177,21 +388,39 @@
             display: inline-block;
         }
         #lang-selector {
-            background: #fff;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            padding: 6px 12px;
-            font-size: 14px;
+            background: var(--bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 13px;
+            color: #5a6b7b;
             cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
-        #lang-selector:hover {
-            border-color: #42b883;
-        }
+        #lang-selector:hover,
         #lang-selector:focus {
             outline: none;
-            border-color: #42b883;
-            box-shadow: 0 0 0 2px rgba(66, 184, 131, 0.2);
+            border-color: var(--theme-color);
+            color: var(--theme-color);
+        }
+
+        /* 字数统计 */
+        .count {
+            font-size: 12px !important;
+            color: #a8b1ba !important;
+        }
+
+        /* 移动端 */
+        @media screen and (max-width: 768px) {
+            .content {
+                left: 0;
+            }
+            .markdown-section {
+                padding: 24px 18px 56px;
+                font-size: 15px;
+            }
+            .markdown-section h1 {
+                font-size: 25px;
+            }
         }
     </style>
 </head>
@@ -217,7 +446,16 @@
             },
             search: {
                 maxAge: 86400000,
-                paths: 'auto',
+                // 显式列出可搜索的路径，避免 'auto' 模式扫描到非 Markdown 页面时报错
+                paths: [
+                    '/',
+                    '/blog/',
+                    '/blog/2026/',
+                    '/showcase/',
+                    '/guide/',
+                    '/en/',
+                    '/en/guide/'
+                ],
                 placeholder: {
                     '/en/': 'Search',
                     '/': '搜索'
@@ -246,6 +484,130 @@
             },
 
             plugins: [
+                // 侧边栏折叠：点击分组标题收起 / 展开子项，状态存 localStorage
+                function(hook) {
+                    var STORE_KEY = 'docsify-sidebar-collapsed';
+
+                    function loadState() {
+                        try {
+                            return JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+                        } catch (e) {
+                            return {};
+                        }
+                    }
+
+                    function saveState(state) {
+                        try {
+                            localStorage.setItem(STORE_KEY, JSON.stringify(state));
+                        } catch (e) {
+                            // 隐私模式下 localStorage 可能不可用，忽略
+                        }
+                    }
+
+                    function init() {
+                        var nav = document.querySelector('.sidebar-nav');
+                        if (!nav || nav.dataset.foldReady === '1') return;
+                        nav.dataset.foldReady = '1';
+
+                        var state = loadState();
+
+                        // docsify 把 `- 分组` 渲染成 <li>文本<ul>…</ul></li>，
+                        // 文本是裸文本节点，不是 <p> 或 <strong>，需要单独处理。
+                        var items = nav.querySelectorAll('ul > li');
+                        var count = 0;
+
+                        items.forEach(function(li) {
+                            var sub = li.querySelector(':scope > ul');
+                            if (!sub) return;
+
+                            // subMaxLevel 自动生成的子目录不参与折叠
+                            if (sub.classList.contains('app-sub-sidebar')) return;
+
+                            // 找分组标题：可能是 <a>、<p>、<strong>，也可能是一段裸文本
+                            var labelNode = li.querySelector(':scope > a, :scope > p, :scope > strong');
+                            var labelText = '';
+
+                            if (labelNode) {
+                                labelText = (labelNode.textContent || '').trim();
+                            } else {
+                                // 取 <ul> 之前的所有文本节点
+                                var textParts = [];
+                                for (var i = 0; i < li.childNodes.length; i++) {
+                                    var n = li.childNodes[i];
+                                    if (n.nodeType === 3) textParts.push(n.textContent);
+                                    else if (n === sub) break;
+                                }
+                                labelText = textParts.join('').trim();
+                            }
+                            if (!labelText) return;
+
+                            li.classList.add('has-children');
+                            count++;
+
+                            // 裸文本分组：插入一个可点击的标题元素
+                            if (!labelNode) {
+                                labelNode = document.createElement('p');
+                                labelNode.className = 'section-link';
+                                labelNode.textContent = labelText;
+
+                                // 删除 <ul> 之前的所有文本节点，否则会出现
+                                // 「裸文本 + <p>」两行重复标题。
+                                // 注意：文本节点排在 <ul> 之前，必须正序遍历并在遇到
+                                // <ul> 时停止，倒序遍历会先撞上 <ul> 而直接跳出。
+                                var toRemove = [];
+                                for (var j = 0; j < li.childNodes.length; j++) {
+                                    var node = li.childNodes[j];
+                                    if (node === sub) break;
+                                    if (node.nodeType === 3 && node.textContent.trim()) {
+                                        toRemove.push(node);
+                                    }
+                                }
+                                toRemove.forEach(function(n) { li.removeChild(n); });
+
+                                li.insertBefore(labelNode, sub);
+                            } else {
+                                labelNode.classList.add('section-link');
+                            }
+
+                            var icon = document.createElement('span');
+                            icon.className = 'fold-icon';
+                            icon.textContent = '▾';
+                            labelNode.appendChild(icon);
+
+                            // 恢复上次的折叠状态
+                            if (state[labelText]) {
+                                li.classList.add('collapsed');
+                                labelNode.classList.add('collapsed');
+                            }
+
+                            labelNode.addEventListener('click', function(e) {
+                                if (labelNode.tagName === 'A') e.preventDefault();
+
+                                var collapsed = li.classList.toggle('collapsed');
+                                labelNode.classList.toggle('collapsed', collapsed);
+
+                                var s = loadState();
+                                if (collapsed) s[labelText] = 1;
+                                else delete s[labelText];
+                                saveState(s);
+                            });
+                        });
+
+                        if (count === 0) {
+                            // 侧边栏可能还没渲染完，下次再试
+                            delete nav.dataset.foldReady;
+                        }
+                    }
+
+                    hook.doneEach(function() {
+                        // 侧边栏由 docsify 异步渲染，等一帧再绑定
+                        setTimeout(init, 0);
+                    });
+
+                    hook.mounted(function() {
+                        setTimeout(init, 300);
+                    });
+                },
                 function(hook, vm) {
                     hook.beforeEach(function (html) {
                         // 渲染前仅处理脚注“引用”，并避免匹配定义行 [^x]:
@@ -414,7 +776,7 @@
                         reactionsEnabled: '1',
                         emitMetadata: '0',
                         inputPosition: 'top',
-                        theme: 'preferred_color_scheme',
+                        theme: 'light',
                         lang: 'zh-CN',
                         loading: 'lazy'
                     };

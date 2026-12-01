@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-01 16:54:41",
-  "generated_at_iso": "2026-12-01T16:54:41.897072+08:00",
+  "generated_at": "2026-12-01 17:16:39",
+  "generated_at_iso": "2026-12-01T17:16:39.875382+08:00",
   "repo": {
     "name": "Document",
-    "total_files": 45,
-    "total_bytes": 257906,
+    "total_files": 47,
+    "total_bytes": 271191,
     "suffix_counts": {
-      ".md": 23,
+      ".md": 25,
       "(无扩展名)": 5,
       ".html": 5,
       ".py": 3,
@@ -17,11 +17,11 @@
       ".ps1": 1
     },
     "suffix_bytes": {
-      ".html": 118157,
-      ".md": 84057,
-      ".py": 29417,
+      ".html": 130774,
+      ".md": 84475,
+      ".py": 29426,
       ".ps1": 8986,
-      ".json": 7946,
+      ".json": 8187,
       "(无扩展名)": 3164,
       ".svg": 3114,
       ".bat": 2719,
@@ -29,12 +29,12 @@
     },
     "section_files": {
       "仓库根目录": 11,
-      "英文文档": 6,
+      "英文文档": 7,
+      "使用指南": 5,
       "作品集": 5,
       "工作流配置": 4,
       "自动化脚本": 4,
       "站点首页": 4,
-      "使用指南": 4,
       "博客": 3,
       "数据与模型": 1,
       ".nojekyll": 1,
@@ -42,94 +42,94 @@
       "统计面板": 1
     },
     "section_bytes": {
-      "作品集": 97255,
-      "自动化脚本": 38403,
+      "作品集": 97183,
+      "站点首页": 41179,
+      "自动化脚本": 38412,
       "仓库根目录": 28861,
-      "站点首页": 28092,
-      "使用指南": 19162,
-      "英文文档": 18941,
-      "统计面板": 10746,
-      "数据与模型": 7946,
-      "博客": 5185,
+      "英文文档": 19664,
+      "使用指南": 18286,
+      "统计面板": 10811,
+      "数据与模型": 8187,
+      "博客": 5293,
       "工作流配置": 2276,
       "logo.svg": 1038,
       ".nojekyll": 1
     },
     "image_count": 3,
     "image_bytes": 3114,
-    "code_lines": 4656,
+    "code_lines": 5030,
     "code_language_lines": {
-      "HTML": 3103,
+      "HTML": 3465,
       "Python": 820,
-      "JSON": 366,
+      "JSON": 378,
       "PowerShell": 258,
       "Batch": 101,
       "YAML": 8
     }
   },
   "markdown": {
-    "files": 23,
-    "words": 15210,
-    "lines": 2286,
-    "headings": 214,
-    "code_blocks": 57,
+    "files": 25,
+    "words": 15444,
+    "lines": 2274,
+    "headings": 205,
+    "code_blocks": 55,
     "images": 55,
-    "links": 112,
-    "bytes": 84057
+    "links": 121,
+    "bytes": 84475
   },
   "markdown_by_section": {
     "使用指南": {
-      "files": 4,
-      "words": 3778,
-      "lines": 564
+      "files": 5,
+      "words": 3707,
+      "lines": 542
+    },
+    "英文文档": {
+      "files": 6,
+      "words": 3547,
+      "lines": 643
     },
     "仓库根目录": {
       "files": 3,
       "words": 3492,
       "lines": 571
     },
-    "英文文档": {
-      "files": 5,
-      "words": 3434,
-      "lines": 627
-    },
     "统计面板": {
       "files": 1,
-      "words": 1624,
-      "lines": 112
+      "words": 1642,
+      "lines": 113
     },
     "博客": {
       "files": 3,
-      "words": 1183,
-      "lines": 140
+      "words": 1245,
+      "lines": 137
     },
     "站点首页": {
       "files": 3,
-      "words": 890,
-      "lines": 132
-    },
-    "作品集": {
-      "files": 1,
-      "words": 412,
-      "lines": 46
+      "words": 1020,
+      "lines": 130
     },
     "工作流配置": {
       "files": 3,
       "words": 397,
       "lines": 94
+    },
+    "作品集": {
+      "files": 1,
+      "words": 394,
+      "lines": 44
     }
   },
   "top_documents": [
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 10746,
-      "lines": 112,
-      "words": 1624,
+      "bytes": 10811,
+      "lines": 113,
+      "words": 1642,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
-      "links": 14,
+      "links": 15,
       "last_modified": "2026-12-01"
     },
     {
@@ -169,13 +169,25 @@
       "last_modified": "2026-12-01"
     },
     {
-      "path": "docs/guide/comment.md",
-      "title": "评论配置（giscus）",
-      "bytes": 5086,
-      "lines": 115,
-      "words": 990,
-      "headings": 10,
-      "code_blocks": 2,
+      "path": "docs/README.md",
+      "title": "Document",
+      "bytes": 4484,
+      "lines": 97,
+      "words": 824,
+      "headings": 4,
+      "code_blocks": 1,
+      "images": 5,
+      "links": 2,
+      "last_modified": "2026-12-01"
+    },
+    {
+      "path": "docs/blog/2026/site-refactor.md",
+      "title": "把这个模板改成了自己的博客",
+      "bytes": 3513,
+      "lines": 80,
+      "words": 819,
+      "headings": 7,
+      "code_blocks": 3,
       "images": 0,
       "links": 1,
       "last_modified": "2026-12-01"
@@ -193,27 +205,15 @@
       "last_modified": "2026-12-01"
     },
     {
-      "path": "docs/blog/2026/site-refactor.md",
-      "title": "站点重构：从模板到个人博客",
-      "bytes": 3248,
-      "lines": 80,
-      "words": 750,
-      "headings": 7,
-      "code_blocks": 4,
-      "images": 0,
-      "links": 2,
-      "last_modified": "2026-12-01"
-    },
-    {
-      "path": "docs/README.md",
-      "title": "Document",
-      "bytes": 4005,
-      "lines": 99,
-      "words": 694,
-      "headings": 5,
+      "path": "docs/guide/comment.md",
+      "title": "评论是怎么配起来的",
+      "bytes": 3021,
+      "lines": 68,
+      "words": 643,
+      "headings": 6,
       "code_blocks": 1,
-      "images": 5,
-      "links": 2,
+      "images": 0,
+      "links": 1,
       "last_modified": "2026-12-01"
     },
     {
@@ -231,10 +231,10 @@
     {
       "path": "docs/showcase/README.md",
       "title": "作品集",
-      "bytes": 2069,
-      "lines": 46,
-      "words": 412,
-      "headings": 4,
+      "bytes": 1997,
+      "lines": 44,
+      "words": 394,
+      "headings": 3,
       "code_blocks": 0,
       "images": 0,
       "links": 0,
@@ -253,12 +253,24 @@
       "last_modified": "2026-12-01"
     },
     {
+      "path": "docs/guide/README.md",
+      "title": "使用指南",
+      "bytes": 1189,
+      "lines": 25,
+      "words": 276,
+      "headings": 3,
+      "code_blocks": 0,
+      "images": 0,
+      "links": 5,
+      "last_modified": ""
+    },
+    {
       "path": "docs/blog/README.md",
       "title": "博客",
-      "bytes": 1380,
-      "lines": 45,
-      "words": 308,
-      "headings": 13,
+      "bytes": 1177,
+      "lines": 36,
+      "words": 275,
+      "headings": 4,
       "code_blocks": 2,
       "images": 0,
       "links": 2,
@@ -266,40 +278,40 @@
     },
     {
       "path": "docs/blog/2026/README.md",
-      "title": "2026 年度归档",
-      "bytes": 557,
-      "lines": 15,
-      "words": 125,
-      "headings": 3,
+      "title": "2026",
+      "bytes": 603,
+      "lines": 21,
+      "words": 151,
+      "headings": 4,
       "code_blocks": 0,
       "images": 0,
       "links": 1,
       "last_modified": "2026-12-01"
     },
     {
-      "path": "docs/en/guide/structure.md",
-      "title": "第一节 文档结构",
-      "bytes": 691,
-      "lines": 23,
-      "words": 72,
-      "headings": 1,
-      "code_blocks": 1,
+      "path": "docs/en/guide/README.md",
+      "title": "Guides",
+      "bytes": 723,
+      "lines": 16,
+      "words": 113,
+      "headings": 2,
+      "code_blocks": 0,
       "images": 0,
-      "links": 0,
-      "last_modified": "2026-12-01"
+      "links": 4,
+      "last_modified": ""
     }
   ],
   "git": {
     "available": true,
-    "head": "9982b29",
+    "head": "130175c",
     "branch": "main",
-    "total_commits": 19,
+    "total_commits": 20,
     "first_commit_date": "2026-12-01",
     "last_commit_date": "2026-12-01",
-    "last_commit_subject": "docs: 同步站点更新 (2026-12-01 16:23)",
+    "last_commit_subject": "docs: 同步站点更新 (2026-12-01 16:54)",
     "contributors": [
       {
-        "commits": 18,
+        "commits": 19,
         "name": "yangfanao",
         "email": "2364917935@qq.com"
       },
@@ -312,9 +324,14 @@
     "contributor_count": 2,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 3
+      "2026-12": 4
     },
     "recent_commits": [
+      {
+        "hash": "130175c",
+        "date": "2026-12-01",
+        "subject": "docs: 同步站点更新 (2026-12-01 16:54)"
+      },
       {
         "hash": "9982b29",
         "date": "2026-12-01",
@@ -347,11 +364,6 @@
       },
       {
         "hash": "8db6cf6",
-        "date": "2025-12-13",
-        "subject": "first commit"
-      },
-      {
-        "hash": "3866d53",
         "date": "2025-12-13",
         "subject": "first commit"
       }
