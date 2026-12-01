@@ -39,7 +39,7 @@
             left: 300px;
         }
         .markdown-section {
-            max-width: 800px;
+            max-width: 80%;
             padding: 32px 24px 64px;
             font-size: 16px;
             line-height: 1.8;
@@ -210,51 +210,39 @@
             font-size: 15px;
         }
 
-        /* 侧边栏折叠 */
+        /* 侧边栏 */
+        .sidebar-nav {
+            padding: 0 12px;
+        }
+        .sidebar-nav ul {
+            list-style: none;
+            margin: 0;
+            padding-left: 0;
+        }
+        .sidebar-nav ul ul {
+            padding-left: 14px;
+        }
         .sidebar-nav li {
-            position: relative;
+            margin: 0;
         }
-        .sidebar-nav .section-link {
-            cursor: pointer;
-            user-select: none;
-            position: relative;
-            padding-right: 22px !important;
-        }
-        .sidebar-nav .section-link .fold-icon {
-            position: absolute;
-            right: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 9px;
-            color: #c2c9d1;
-            transition: transform .2s ease, color .2s ease;
-            line-height: 1;
-        }
-        .sidebar-nav .section-link:hover .fold-icon {
-            color: var(--theme-color);
-        }
-        .sidebar-nav .section-link.collapsed .fold-icon {
-            transform: translateY(-50%) rotate(-90deg);
-        }
-        .sidebar-nav li.collapsed > ul {
-            display: none;
+        /* 去掉默认的小圆点标记 */
+        .sidebar-nav > ul > li > ul > li::before,
+        .sidebar-nav li::before {
+            display: none !important;
+            content: none !important;
         }
         .sidebar-nav a {
+            display: block;
             font-size: 14px;
             color: #5a6b7b;
-            padding: 6px 12px;
+            padding: 6px 8px;
             border-bottom: 0 !important;
+            border-radius: 4px;
+            line-height: 1.5;
         }
         .sidebar-nav a:hover {
             color: var(--theme-color);
-        }
-        .sidebar-nav > ul > li > p.section-link {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-main);
-            letter-spacing: .02em;
-            padding: 8px 12px;
-            margin: 2px 0 0;
+            background: #f7fbf9;
         }
         .sidebar-nav .active > a {
             color: var(--theme-color);
@@ -263,9 +251,13 @@
         .sidebar-nav > ul > li.active > a {
             border-right: 2px solid var(--theme-color);
         }
-        /* 侧边栏一级分组之间留白 */
+        /* 一级分组标题 */
         .sidebar-nav > ul > li {
-            margin-bottom: 2px;
+            margin-bottom: 4px;
+        }
+        .sidebar-nav > ul > li > ul > li > a {
+            font-size: 13.5px;
+            color: #6b7a89;
         }
 
         /* 评论区 */
@@ -484,130 +476,6 @@
             },
 
             plugins: [
-                // 侧边栏折叠：点击分组标题收起 / 展开子项，状态存 localStorage
-                function(hook) {
-                    var STORE_KEY = 'docsify-sidebar-collapsed';
-
-                    function loadState() {
-                        try {
-                            return JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-                        } catch (e) {
-                            return {};
-                        }
-                    }
-
-                    function saveState(state) {
-                        try {
-                            localStorage.setItem(STORE_KEY, JSON.stringify(state));
-                        } catch (e) {
-                            // 隐私模式下 localStorage 可能不可用，忽略
-                        }
-                    }
-
-                    function init() {
-                        var nav = document.querySelector('.sidebar-nav');
-                        if (!nav || nav.dataset.foldReady === '1') return;
-                        nav.dataset.foldReady = '1';
-
-                        var state = loadState();
-
-                        // docsify 把 `- 分组` 渲染成 <li>文本<ul>…</ul></li>，
-                        // 文本是裸文本节点，不是 <p> 或 <strong>，需要单独处理。
-                        var items = nav.querySelectorAll('ul > li');
-                        var count = 0;
-
-                        items.forEach(function(li) {
-                            var sub = li.querySelector(':scope > ul');
-                            if (!sub) return;
-
-                            // subMaxLevel 自动生成的子目录不参与折叠
-                            if (sub.classList.contains('app-sub-sidebar')) return;
-
-                            // 找分组标题：可能是 <a>、<p>、<strong>，也可能是一段裸文本
-                            var labelNode = li.querySelector(':scope > a, :scope > p, :scope > strong');
-                            var labelText = '';
-
-                            if (labelNode) {
-                                labelText = (labelNode.textContent || '').trim();
-                            } else {
-                                // 取 <ul> 之前的所有文本节点
-                                var textParts = [];
-                                for (var i = 0; i < li.childNodes.length; i++) {
-                                    var n = li.childNodes[i];
-                                    if (n.nodeType === 3) textParts.push(n.textContent);
-                                    else if (n === sub) break;
-                                }
-                                labelText = textParts.join('').trim();
-                            }
-                            if (!labelText) return;
-
-                            li.classList.add('has-children');
-                            count++;
-
-                            // 裸文本分组：插入一个可点击的标题元素
-                            if (!labelNode) {
-                                labelNode = document.createElement('p');
-                                labelNode.className = 'section-link';
-                                labelNode.textContent = labelText;
-
-                                // 删除 <ul> 之前的所有文本节点，否则会出现
-                                // 「裸文本 + <p>」两行重复标题。
-                                // 注意：文本节点排在 <ul> 之前，必须正序遍历并在遇到
-                                // <ul> 时停止，倒序遍历会先撞上 <ul> 而直接跳出。
-                                var toRemove = [];
-                                for (var j = 0; j < li.childNodes.length; j++) {
-                                    var node = li.childNodes[j];
-                                    if (node === sub) break;
-                                    if (node.nodeType === 3 && node.textContent.trim()) {
-                                        toRemove.push(node);
-                                    }
-                                }
-                                toRemove.forEach(function(n) { li.removeChild(n); });
-
-                                li.insertBefore(labelNode, sub);
-                            } else {
-                                labelNode.classList.add('section-link');
-                            }
-
-                            var icon = document.createElement('span');
-                            icon.className = 'fold-icon';
-                            icon.textContent = '▾';
-                            labelNode.appendChild(icon);
-
-                            // 恢复上次的折叠状态
-                            if (state[labelText]) {
-                                li.classList.add('collapsed');
-                                labelNode.classList.add('collapsed');
-                            }
-
-                            labelNode.addEventListener('click', function(e) {
-                                if (labelNode.tagName === 'A') e.preventDefault();
-
-                                var collapsed = li.classList.toggle('collapsed');
-                                labelNode.classList.toggle('collapsed', collapsed);
-
-                                var s = loadState();
-                                if (collapsed) s[labelText] = 1;
-                                else delete s[labelText];
-                                saveState(s);
-                            });
-                        });
-
-                        if (count === 0) {
-                            // 侧边栏可能还没渲染完，下次再试
-                            delete nav.dataset.foldReady;
-                        }
-                    }
-
-                    hook.doneEach(function() {
-                        // 侧边栏由 docsify 异步渲染，等一帧再绑定
-                        setTimeout(init, 0);
-                    });
-
-                    hook.mounted(function() {
-                        setTimeout(init, 300);
-                    });
-                },
                 function(hook, vm) {
                     hook.beforeEach(function (html) {
                         // 渲染前仅处理脚注“引用”，并避免匹配定义行 [^x]:

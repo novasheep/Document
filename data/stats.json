@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01 17:16:39",
-  "generated_at_iso": "2026-12-01T17:16:39.875382+08:00",
+  "generated_at": "2026-12-01 17:26:54",
+  "generated_at_iso": "2026-12-01T17:26:54.807696+08:00",
   "repo": {
     "name": "Document",
     "total_files": 47,
-    "total_bytes": 271191,
+    "total_bytes": 264824,
     "suffix_counts": {
       ".md": 25,
       "(无扩展名)": 5,
@@ -17,11 +17,11 @@
       ".ps1": 1
     },
     "suffix_bytes": {
-      ".html": 130774,
-      ".md": 84475,
+      ".html": 124311,
+      ".md": 84520,
       ".py": 29426,
       ".ps1": 8986,
-      ".json": 8187,
+      ".json": 8238,
       "(无扩展名)": 3164,
       ".svg": 3114,
       ".bat": 2719,
@@ -43,13 +43,13 @@
     },
     "section_bytes": {
       "作品集": 97183,
-      "站点首页": 41179,
       "自动化脚本": 38412,
+      "站点首页": 34716,
       "仓库根目录": 28861,
       "英文文档": 19664,
       "使用指南": 18286,
-      "统计面板": 10811,
-      "数据与模型": 8187,
+      "统计面板": 10856,
+      "数据与模型": 8238,
       "博客": 5293,
       "工作流配置": 2276,
       "logo.svg": 1038,
@@ -57,9 +57,9 @@
     },
     "image_count": 3,
     "image_bytes": 3114,
-    "code_lines": 5030,
+    "code_lines": 4898,
     "code_language_lines": {
-      "HTML": 3465,
+      "HTML": 3333,
       "Python": 820,
       "JSON": 378,
       "PowerShell": 258,
@@ -69,13 +69,13 @@
   },
   "markdown": {
     "files": 25,
-    "words": 15444,
+    "words": 15454,
     "lines": 2274,
     "headings": 205,
     "code_blocks": 55,
     "images": 55,
     "links": 121,
-    "bytes": 84475
+    "bytes": 84520
   },
   "markdown_by_section": {
     "使用指南": {
@@ -95,7 +95,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1642,
+      "words": 1652,
       "lines": 113
     },
     "博客": {
@@ -123,9 +123,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 10811,
+      "bytes": 10856,
       "lines": 113,
-      "words": 1642,
+      "words": 1652,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -262,7 +262,7 @@
       "code_blocks": 0,
       "images": 0,
       "links": 5,
-      "last_modified": ""
+      "last_modified": "2026-12-01"
     },
     {
       "path": "docs/blog/README.md",
@@ -298,20 +298,20 @@
       "code_blocks": 0,
       "images": 0,
       "links": 4,
-      "last_modified": ""
+      "last_modified": "2026-12-01"
     }
   ],
   "git": {
     "available": true,
-    "head": "130175c",
+    "head": "a9a510e",
     "branch": "main",
-    "total_commits": 20,
+    "total_commits": 21,
     "first_commit_date": "2026-12-01",
     "last_commit_date": "2026-12-01",
-    "last_commit_subject": "docs: 同步站点更新 (2026-12-01 16:54)",
+    "last_commit_subject": "docs: 同步站点更新 (2026-12-01 17:16)",
     "contributors": [
       {
-        "commits": 19,
+        "commits": 20,
         "name": "yangfanao",
         "email": "2364917935@qq.com"
       },
@@ -324,9 +324,14 @@
     "contributor_count": 2,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 4
+      "2026-12": 5
     },
     "recent_commits": [
+      {
+        "hash": "a9a510e",
+        "date": "2026-12-01",
+        "subject": "docs: 同步站点更新 (2026-12-01 17:16)"
+      },
       {
         "hash": "130175c",
         "date": "2026-12-01",
@@ -359,11 +364,6 @@
       },
       {
         "hash": "d83e479",
-        "date": "2025-12-13",
-        "subject": "first commit"
-      },
-      {
-        "hash": "8db6cf6",
         "date": "2025-12-13",
         "subject": "first commit"
       }
