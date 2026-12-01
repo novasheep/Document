@@ -52,13 +52,24 @@ function Write-Fail {
 }
 
 # 执行 git 命令；失败时抛出带输出的异常
+#
+# 注意：git 会把进度、提示写到 stderr（例如 "From github.com:..."），而
+# PowerShell 在 $ErrorActionPreference='Stop' 下会把 2>&1 重定向来的 stderr
+# 记录当成终止错误。这里临时改成 Continue，只靠退出码判定成败。
 function Invoke-Git {
     param([string[]]$GitArgs)
 
-    $output = & git @GitArgs 2>&1
-    $code = $LASTEXITCODE
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $output = & git @GitArgs 2>&1
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $previous
+    }
+
     if ($code -ne 0) {
-        $joined = ($output | Out-String).Trim()
+        $joined = ($output | ForEach-Object { $_.ToString() } | Out-String).Trim()
         throw ("git " + ($GitArgs -join ' ') + " 失败（退出码 $code）：`n" + $joined)
     }
     return $output

@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01 16:23:09",
-  "generated_at_iso": "2026-12-01T16:23:09.143022+08:00",
+  "generated_at": "2026-12-01 16:23:39",
+  "generated_at_iso": "2026-12-01T16:23:39.725114+08:00",
   "repo": {
     "name": "Document",
     "total_files": 45,
-    "total_bytes": 253598,
+    "total_bytes": 254674,
     "suffix_counts": {
       ".md": 23,
       "(无扩展名)": 5,
@@ -18,10 +18,10 @@
     },
     "suffix_bytes": {
       ".html": 116791,
-      ".md": 81876,
+      ".md": 82261,
       ".py": 29417,
-      ".ps1": 8521,
-      ".json": 7650,
+      ".ps1": 8986,
+      ".json": 7876,
       "(无扩展名)": 3164,
       ".svg": 3114,
       ".bat": 2719,
@@ -43,13 +43,13 @@
     },
     "section_bytes": {
       "作品集": 97255,
-      "自动化脚本": 37938,
+      "自动化脚本": 38403,
       "仓库根目录": 28861,
       "站点首页": 26726,
       "英文文档": 18941,
       "使用指南": 17444,
-      "统计面板": 10283,
-      "数据与模型": 7650,
+      "统计面板": 10668,
+      "数据与模型": 7876,
       "博客": 5185,
       "工作流配置": 2276,
       "logo.svg": 1038,
@@ -57,25 +57,25 @@
     },
     "image_count": 3,
     "image_bytes": 3114,
-    "code_lines": 4618,
+    "code_lines": 4630,
     "code_language_lines": {
       "HTML": 3078,
       "Python": 820,
-      "JSON": 364,
-      "PowerShell": 247,
+      "JSON": 365,
+      "PowerShell": 258,
       "Batch": 101,
       "YAML": 8
     }
   },
   "markdown": {
     "files": 23,
-    "words": 14806,
-    "lines": 2256,
+    "words": 14865,
+    "lines": 2257,
     "headings": 213,
     "code_blocks": 57,
     "images": 55,
     "links": 112,
-    "bytes": 81876
+    "bytes": 82261
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -95,8 +95,8 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1547,
-      "lines": 111
+      "words": 1606,
+      "lines": 112
     },
     "博客": {
       "files": 3,
@@ -123,9 +123,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 10283,
-      "lines": 111,
-      "words": 1547,
+      "bytes": 10668,
+      "lines": 112,
+      "words": 1606,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -291,15 +291,15 @@
   ],
   "git": {
     "available": true,
-    "head": "b787efb",
+    "head": "099cea4",
     "branch": "main",
-    "total_commits": 17,
+    "total_commits": 18,
     "first_commit_date": "2026-12-01",
     "last_commit_date": "2026-12-01",
-    "last_commit_subject": "feat(site): 重构为个人博客站点并接入自动化",
+    "last_commit_subject": "docs: 同步站点更新 (2026-12-01 16:23)",
     "contributors": [
       {
-        "commits": 16,
+        "commits": 17,
         "name": "yangfanao",
         "email": "2364917935@qq.com"
       },
@@ -312,9 +312,14 @@
     "contributor_count": 2,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 1
+      "2026-12": 2
     },
     "recent_commits": [
+      {
+        "hash": "099cea4",
+        "date": "2026-12-01",
+        "subject": "docs: 同步站点更新 (2026-12-01 16:23)"
+      },
       {
         "hash": "b787efb",
         "date": "2026-12-01",
@@ -347,11 +352,6 @@
       },
       {
         "hash": "69fd104",
-        "date": "2025-12-13",
-        "subject": "first commit"
-      },
-      {
-        "hash": "7816222",
         "date": "2025-12-13",
         "subject": "first commit"
       }
