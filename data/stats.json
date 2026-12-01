@@ -1,0 +1,364 @@
+{
+  "generated_at": "2026-12-01 16:22:04",
+  "generated_at_iso": "2026-12-01T16:22:04.498463+08:00",
+  "repo": {
+    "name": "Document",
+    "total_files": 44,
+    "total_bytes": 252632,
+    "suffix_counts": {
+      ".md": 23,
+      ".html": 5,
+      "(无扩展名)": 4,
+      ".py": 3,
+      ".svg": 3,
+      ".bat": 3,
+      ".yml": 1,
+      ".json": 1,
+      ".ps1": 1
+    },
+    "suffix_bytes": {
+      ".html": 116791,
+      ".md": 81876,
+      ".py": 29417,
+      ".ps1": 8521,
+      ".json": 7700,
+      ".svg": 3114,
+      ".bat": 2719,
+      "(无扩展名)": 2148,
+      ".yml": 346
+    },
+    "section_files": {
+      "仓库根目录": 10,
+      "英文文档": 6,
+      "作品集": 5,
+      "工作流配置": 4,
+      "自动化脚本": 4,
+      "站点首页": 4,
+      "使用指南": 4,
+      "博客": 3,
+      "数据与模型": 1,
+      ".nojekyll": 1,
+      "logo.svg": 1,
+      "统计面板": 1
+    },
+    "section_bytes": {
+      "作品集": 97255,
+      "自动化脚本": 37938,
+      "仓库根目录": 27845,
+      "站点首页": 26726,
+      "英文文档": 18941,
+      "使用指南": 17444,
+      "统计面板": 10283,
+      "数据与模型": 7700,
+      "博客": 5185,
+      "工作流配置": 2276,
+      "logo.svg": 1038,
+      ".nojekyll": 1
+    },
+    "image_count": 3,
+    "image_bytes": 3114,
+    "code_lines": 4620,
+    "code_language_lines": {
+      "HTML": 3078,
+      "Python": 820,
+      "JSON": 366,
+      "PowerShell": 247,
+      "Batch": 101,
+      "YAML": 8
+    }
+  },
+  "markdown": {
+    "files": 23,
+    "words": 14806,
+    "lines": 2256,
+    "headings": 213,
+    "code_blocks": 57,
+    "images": 55,
+    "links": 112,
+    "bytes": 81876
+  },
+  "markdown_by_section": {
+    "仓库根目录": {
+      "files": 3,
+      "words": 3492,
+      "lines": 571
+    },
+    "使用指南": {
+      "files": 4,
+      "words": 3451,
+      "lines": 535
+    },
+    "英文文档": {
+      "files": 5,
+      "words": 3434,
+      "lines": 627
+    },
+    "统计面板": {
+      "files": 1,
+      "words": 1547,
+      "lines": 111
+    },
+    "博客": {
+      "files": 3,
+      "words": 1183,
+      "lines": 140
+    },
+    "站点首页": {
+      "files": 3,
+      "words": 890,
+      "lines": 132
+    },
+    "作品集": {
+      "files": 1,
+      "words": 412,
+      "lines": 46
+    },
+    "工作流配置": {
+      "files": 3,
+      "words": 397,
+      "lines": 94
+    }
+  },
+  "top_documents": [
+    {
+      "path": "docs/stats/README.md",
+      "title": "项目统计",
+      "bytes": 10283,
+      "lines": 111,
+      "words": 1547,
+      "headings": 9,
+      "code_blocks": 0,
+      "images": 0,
+      "links": 14,
+      "last_modified": ""
+    },
+    {
+      "path": "docs/guide/markdown.md",
+      "title": "第二节 写作语法",
+      "bytes": 7085,
+      "lines": 259,
+      "words": 1510,
+      "headings": 25,
+      "code_blocks": 6,
+      "images": 7,
+      "links": 13,
+      "last_modified": ""
+    },
+    {
+      "path": "docs/en/guide/deploy.md",
+      "title": "第一节 部署",
+      "bytes": 6937,
+      "lines": 259,
+      "words": 1469,
+      "headings": 25,
+      "code_blocks": 6,
+      "images": 7,
+      "links": 13,
+      "last_modified": ""
+    },
+    {
+      "path": "docs/en/guide/markdown.md",
+      "title": "第二节 写作语法",
+      "bytes": 6927,
+      "lines": 259,
+      "words": 1469,
+      "headings": 25,
+      "code_blocks": 6,
+      "images": 7,
+      "links": 13,
+      "last_modified": ""
+    },
+    {
+      "path": "docs/guide/deploy.md",
+      "title": "第四节 部署与 Actions",
+      "bytes": 4053,
+      "lines": 123,
+      "words": 788,
+      "headings": 10,
+      "code_blocks": 6,
+      "images": 0,
+      "links": 0,
+      "last_modified": ""
+    },
+    {
+      "path": "docs/blog/2026/site-refactor.md",
+      "title": "站点重构：从模板到个人博客",
+      "bytes": 3248,
+      "lines": 80,
+      "words": 750,
+      "headings": 7,
+      "code_blocks": 4,
+      "images": 0,
+      "links": 2,
+      "last_modified": ""
+    },
+    {
+      "path": "docs/README.md",
+      "title": "Document",
+      "bytes": 4005,
+      "lines": 99,
+      "words": 694,
+      "headings": 5,
+      "code_blocks": 1,
+      "images": 5,
+      "links": 2,
+      "last_modified": "2025-12-13"
+    },
+    {
+      "path": "docs/guide/comment.md",
+      "title": "评论配置（giscus）",
+      "bytes": 3368,
+      "lines": 86,
+      "words": 663,
+      "headings": 9,
+      "code_blocks": 2,
+      "images": 0,
+      "links": 1,
+      "last_modified": ""
+    },
+    {
+      "path": "docs/guide/structure.md",
+      "title": "第一节 文档结构",
+      "bytes": 2938,
+      "lines": 67,
+      "words": 490,
+      "headings": 4,
+      "code_blocks": 2,
+      "images": 0,
+      "links": 0,
+      "last_modified": ""
+    },
+    {
+      "path": "docs/showcase/README.md",
+      "title": "作品集",
+      "bytes": 2069,
+      "lines": 46,
+      "words": 412,
+      "headings": 4,
+      "code_blocks": 0,
+      "images": 0,
+      "links": 0,
+      "last_modified": ""
+    },
+    {
+      "path": "docs/en/README.md",
+      "title": "Document",
+      "bytes": 2943,
+      "lines": 74,
+      "words": 374,
+      "headings": 4,
+      "code_blocks": 1,
+      "images": 5,
+      "links": 2,
+      "last_modified": "2025-12-13"
+    },
+    {
+      "path": "docs/blog/README.md",
+      "title": "博客",
+      "bytes": 1380,
+      "lines": 45,
+      "words": 308,
+      "headings": 13,
+      "code_blocks": 2,
+      "images": 0,
+      "links": 2,
+      "last_modified": ""
+    },
+    {
+      "path": "docs/blog/2026/README.md",
+      "title": "2026 年度归档",
+      "bytes": 557,
+      "lines": 15,
+      "words": 125,
+      "headings": 3,
+      "code_blocks": 0,
+      "images": 0,
+      "links": 1,
+      "last_modified": ""
+    },
+    {
+      "path": "docs/en/guide/structure.md",
+      "title": "第一节 文档结构",
+      "bytes": 691,
+      "lines": 23,
+      "words": 72,
+      "headings": 1,
+      "code_blocks": 1,
+      "images": 0,
+      "links": 0,
+      "last_modified": ""
+    }
+  ],
+  "git": {
+    "available": true,
+    "head": "2974841",
+    "branch": "main",
+    "total_commits": 16,
+    "first_commit_date": "2025-12-14",
+    "last_commit_date": "2025-12-14",
+    "last_commit_subject": "first commit",
+    "contributors": [
+      {
+        "commits": 15,
+        "name": "yangfanao",
+        "email": "2364917935@qq.com"
+      },
+      {
+        "commits": 1,
+        "name": "novasheep",
+        "email": "94628111+novasheep@users.noreply.github.com"
+      }
+    ],
+    "contributor_count": 2,
+    "monthly_commits": {
+      "2025-12": 16
+    },
+    "recent_commits": [
+      {
+        "hash": "2974841",
+        "date": "2025-12-14",
+        "subject": "first commit"
+      },
+      {
+        "hash": "6809821",
+        "date": "2025-12-13",
+        "subject": "first commit"
+      },
+      {
+        "hash": "d83e479",
+        "date": "2025-12-13",
+        "subject": "first commit"
+      },
+      {
+        "hash": "8db6cf6",
+        "date": "2025-12-13",
+        "subject": "first commit"
+      },
+      {
+        "hash": "3866d53",
+        "date": "2025-12-13",
+        "subject": "first commit"
+      },
+      {
+        "hash": "69fd104",
+        "date": "2025-12-13",
+        "subject": "first commit"
+      },
+      {
+        "hash": "7816222",
+        "date": "2025-12-13",
+        "subject": "first commit"
+      },
+      {
+        "hash": "0135758",
+        "date": "2025-12-13",
+        "subject": "first commit put"
+      }
+    ],
+    "tags": [],
+    "remote_branches": [
+      "origin",
+      "origin/main"
+    ]
+  }
+}

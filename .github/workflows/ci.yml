@@ -1,0 +1,54 @@
+name: CI
+
+# 在提交与 PR 阶段做静态校验，避免把坏内容合并进 main
+on:
+  push:
+    branches: ["main", "dev"]
+  pull_request:
+    branches: ["main", "dev"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "ci-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: 校验文档与脚本
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Python 语法检查
+        run: |
+          python -m py_compile code/analyze_docs.py
+          python -m py_compile code/check_links.py
+
+      - name: 统计脚本自检
+        run: python code/analyze_docs.py --check
+
+      - name: 站内链接检查
+        run: python code/check_links.py --all
+
+      - name: 检查站点必需文件
+        run: |
+          set -e
+          for f in docs/index.html docs/README.md docs/_sidebar.md docs/.nojekyll; do
+            if [ ! -f "$f" ]; then
+              echo "::error file=$f::缺少站点必需文件 $f"
+              exit 1
+            fi
+          done
+          echo "站点必需文件齐全"
+
+      - name: 检查 Markdown 文件编码
+        run: python code/check_encoding.py

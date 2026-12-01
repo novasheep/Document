@@ -1,0 +1,61 @@
+name: Update statistics
+
+# 每天定时重新统计一次，也可以在 Actions 页面手动触发。
+# 生成 docs/stats/README.md 与 data/stats.json 后自动提交回仓库。
+#
+# 注意：用 GITHUB_TOKEN 提交的 commit 不会触发新的 push 工作流，
+# 所以提交完成后显式调用一次 deploy.yml，保证统计页及时上线。
+on:
+  schedule:
+    # 02:00 UTC+8 == 18:00 UTC（前一天）
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: "stats"
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    name: 生成统计并提交
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # 需要完整历史才能统计提交活跃度与贡献者
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 生成统计
+        run: python code/analyze_docs.py
+
+      - name: 提交统计结果
+        id: commit
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore(stats): 自动更新项目统计"
+          commit_user_name: "github-actions[bot]"
+          commit_user_email: "41898282+github-actions[bot]@users.noreply.github.com"
+          file_pattern: "docs/stats/README.md data/stats.json"
+
+      - name: 触发站点重新部署
+        if: steps.commit.outputs.changes_detected == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'deploy.yml',
+              ref: 'main',
+            });
+            core.info('已触发 Deploy to GitHub Pages');

@@ -1,19 +1,24 @@
 name: Deploy to GitHub Pages
 
+# 触发条件：
+#   * 推送到 main 分支且改动涉及 docs/ 时发布
+#   * 手动触发（Actions 页面点 Run workflow）
+#   * 统计工作流通过 workflow_dispatch 调用（用 GITHUB_TOKEN 的提交不会触发 push 事件）
 on:
-  # 触发条件：推送到 main 分支时
   push:
-    branches: [ "main" ]
-  # 手动触发
+    branches: ["main"]
+    paths:
+      - "docs/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
-# 设置权限
+# 权限：Pages 部署必需
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# 允许一个并发部署
+# 同一时间只允许一个部署，避免相互覆盖
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -23,8 +28,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest  # 使用 GitHub 托管的运行器，不是 self-hosted
-
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,8 +39,8 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # 上传整个项目
-          path: '.'
+          # 只发布站点目录，不包含 code/ 与 .git/
+          path: "./docs"
 
       - name: Deploy to GitHub Pages
         id: deployment

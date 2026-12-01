@@ -1,6 +1,12 @@
-- 目录
-    - 第一章 Document写作指导
-        - [第一节 文档结构](chapter1/structure.md)
-        - [第二节 写作语法](chapter1/grammar.md)
-    - 第二章 部署GitHub Page
-        - [第一节 部署](chapter2/grammar.md)
+- Contents
+    - [Home](/en/README.md)
+    - [Statistics](/stats/README.md)
+    - Guides
+        - [Structure](/en/guide/structure.md)
+        - [Markdown Syntax](/en/guide/markdown.md)
+        - [Deploy & Actions](/en/guide/deploy.md)
+        - [Comments](/guide/comment.md)
+    - 中文站点
+        - [首页](/README.md)
+        - [博客](/blog/README.md)
+        - [作品集](/showcase/README.md)

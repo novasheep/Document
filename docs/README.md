@@ -1,104 +1,99 @@
-# 文档大标题
+# Document
 
-<div align='center'>
-  <img src="./logo.svg" alt="Logo" width="10%">
+<div align="center">
+  <img src="./logo.svg" alt="Logo" width="72">
+  <h2>记录技术与生活的博客文档</h2>
+  <p><em>简约、可检索、随手可写</em></p>
 </div>
 
 <div align="center">
-  <h2>小标题</h2>
-  <p><em>文档描述</em></p>
+  <img src="https://img.shields.io/github/stars/novasheep/Document?style=flat-square&logo=github&color=42b883" alt="GitHub stars"/>
+  <img src="https://img.shields.io/github/last-commit/novasheep/Document?style=flat-square&color=6c8ebf" alt="Last commit"/>
+  <img src="https://img.shields.io/badge/Deploy-GitHub%20Pages-42b883?style=flat-square&logo=githubactions&logoColor=white" alt="Deploy"/>
+  <img src="https://img.shields.io/badge/Stack-docsify-42b883?style=flat-square" alt="docsify"/>
 </div>
 
-<div align="center">
-  <img src="https://img.shields.io/github/stars/novasheep/Document?style=for-the-badge&logo=github&color=ff6b6b" alt="GitHub stars"/>
-  <img src="https://img.shields.io/github/forks/novasheep/Document?style=for-the-badge&logo=github&color=4ecdc4" alt="GitHub forks"/>
-  <img src="https://img.shields.io/badge/Python-3.12.7-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+<div class="home-hero">
+  <p>这里是 novasheep 的个人文档站：技术笔记、作品集与写作指南放在一起，按目录归类，改完 push 即上线。</p>
 </div>
 
-<div align="center">
-  <a href="https://novasheep.github.io/Document/">
-    <img src="https://img.shields.io/badge/📖_在线阅读-立即开始-success?style=for-the-badge&logoColor=white" alt="在线阅读"/>
+## 站点分区
+
+<div class="showcase-grid">
+  <a class="showcase-card" href="#/blog/">
+    <strong>📝 博客</strong>
+    <span>技术笔记与年度记录，按年份归档。</span>
+    <em>进入博客 →</em>
   </a>
-  <a href="https://novasheep.github.io/Document/#/en/">
-    <img src="https://img.shields.io/badge/🌍_English-Version-blue?style=for-the-badge&logoColor=white" alt="English Version"/>
+  <a class="showcase-card" href="#/showcase/">
+    <strong>🎨 作品集</strong>
+    <span>自己写的可视化页面与互动小作品。</span>
+    <em>浏览作品 →</em>
+  </a>
+  <a class="showcase-card" href="#/guide/">
+    <strong>📖 使用指南</strong>
+    <span>文档结构、写作语法、部署与评论配置。</span>
+    <em>查看指南 →</em>
+  </a>
+  <a class="showcase-card" href="#/stats/">
+    <strong>📊 项目统计</strong>
+    <span>文档字数、代码行数、提交活跃度。</span>
+    <em>查看统计 →</em>
   </a>
 </div>
 
+## 最新作品
 
+<div class="showcase-grid">
+  <a class="showcase-card" href="showcase/new-year-countdown.html" target="_blank" rel="noopener">
+    <strong>2026 新年倒计时</strong>
+    <span>翻牌时钟 + 彩带祝福，跨年夜的极简仪式感。</span>
+    <em>打开页面 ↗</em>
+  </a>
+  <a class="showcase-card" href="showcase/new-year-2026.html" target="_blank" rel="noopener">
+    <strong>2026 盛世繁花</strong>
+    <span>渐变流光祝福文字与倒计时卡片。</span>
+    <em>打开页面 ↗</em>
+  </a>
+  <a class="showcase-card" href="showcase/nanjing-trip-2026.html" target="_blank" rel="noopener">
+    <strong>南京浪漫之旅 2026</strong>
+    <span>花期、行程与预算的可视化旅行手账。</span>
+    <em>打开页面 ↗</em>
+  </a>
+  <a class="showcase-card" href="showcase/browser-routing-lab.html" target="_blank" rel="noopener">
+    <strong>浏览器路由栈实验室</strong>
+    <span>可视化演示浏览器前进后退的栈结构。</span>
+    <em>打开页面 ↗</em>
+  </a>
+</div>
 
+## 怎么更新
 
-## 项目简介（中文 | [English](en/)）
+1. 在 `docs/` 下新建 Markdown（博客放 `docs/blog/<年份>/`），写内容；
+2. 在 `docs/_sidebar.md` 加一行目录；
+3. 双击根目录的 `sync.bat` 提交并推送，GitHub Actions 自动部署到 <https://novasheep.github.io/Document/>。
 
-本项目旨在帮助开发者快速搭建知识文档，构建可部署的在线知识文档。
+> 写作规范见 [使用指南](/guide/structure.md)，分支与提交规则见仓库根目录的 [CONTRIBUTING.md](https://github.com/novasheep/Document/blob/main/CONTRIBUTING.md)。
 
-**主要内容包括：**
-
-1. **项目结构介绍**
-2. **文档语法撰写**
-
-## 项目意义
-
-帮助开发者快速搭建知识文档，构建可部署的在线知识文档。
-
-## 内容大纲
-
-- 目录
-    - 第一章 Document写作指导
-        - [第一节 文档结构](chapter1/structure.md)
-        - [第二节 写作语法](chapter1/grammar.md)
-    - 第二章 部署GitHub Page
-        - [第一节 部署](chapter2/grammar.md)
-
-
-
-## 目录结构说明
+## 目录结构
 
 ```bash
-├─ code           <--- 代码目录
-├─ data           <--- 数据目录
-├─ docs           <--- 笔记目录
-│  ├─ chapter1
-│  │  ├─ images   <--- 静态资源
-│  │  └─ xxx.md   <--- markdown笔记
-│  ├─ chapterX
-│  ├─ en          <--- 英文笔记目录
-│  │  ├─ chapter1
-│  │  │  ├─ images   <--- 静态资源
-│  │  │  └─ xxx.md   <--- markdown笔记
-│  │  └─ chapterX
-│  │─ .nojekyll      <--- 防止Github忽视下划线开头文件
-│  │─ _sidebar.md    <--- 目录页
-│  │─ logo.svg
-│  │─ index.html
-│  └─ README.md      <--- 首页
-├─ .gitignore
-├─ README_en.md
-└─ README.md
+Document
+├─ docs/               # 站点根目录（GitHub Pages 发布源）
+│  ├─ README.md        # 首页
+│  ├─ _coverpage.md    # 封面
+│  ├─ _sidebar.md      # 侧边栏目录
+│  ├─ blog/            # 博客文章（按年份归档）
+│  ├─ showcase/        # 作品集（独立 HTML 页面）
+│  ├─ guide/           # 使用指南
+│  ├─ stats/           # 统计页（脚本生成，勿手改）
+│  └─ index.html       # docsify 配置
+├─ code/               # 统计脚本
+├─ data/               # 统计数据输出
+├─ scripts/            # 一键同步脚本
+└─ .github/workflows/  # 部署 / 校验 / 统计
 ```
 
-## 参与贡献
-
-我们欢迎所有形式的贡献，包括但不限于：
-
-- 🚨 **Bug报告**：发现问题请提交 [Issue](https://github.com/novasheep/Document/issues)
-- 💭 **教程建议**：有好的想法欢迎在 [Discussions](https://github.com/novasheep/Document/discussions) 中讨论
-- 📚 **文档改进**：帮助完善文档内容和示例代码
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=novasheep/Document&type=Date)](https://star-history.com/#novasheep/Document&Date)
-
 <div align="center">
-  <p>如果这个项目对你有帮助，请给我们一个 ⭐️</p>
-  <p>让更多人发现这个项目（护食？发来！）</p>
+  <p>如果这个站点对你有帮助，欢迎点一个 ⭐️</p>
 </div>
-
----
-
-## 许可证
-
-<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="知识共享许可协议" style="border-width:0" src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey" /></a>
-
-本作品采用 [知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议](http://creativecommons.org/licenses/by-nc-sa/4.0/) 进行许可。
-
----

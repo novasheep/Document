@@ -1,0 +1,38 @@
+# 默认：文本文件统一使用 LF 存储，检出时按平台转换
+* text=auto
+
+# 显式声明文本类型
+*.md        text eol=lf
+*.html      text eol=lf
+*.css       text eol=lf
+*.js        text eol=lf
+*.json      text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.py        text eol=lf
+*.svg       text eol=lf
+*.txt       text eol=lf
+
+# Windows 脚本：必须保持 CRLF，否则 cmd.exe 解析会出错
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+
+# PowerShell：CRLF 换行，文件本身带 UTF-8 BOM（Windows PowerShell 5.1 需要 BOM 才能正确读中文）
+*.ps1       text eol=crlf
+
+# 二进制文件不做任何转换
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.webp      binary
+*.ico       binary
+*.pdf       binary
+*.zip       binary
+*.woff      binary
+*.woff2     binary
+*.ttf       binary
+
+# 统计数据：由脚本生成，diff 噪音大，折叠显示
+data/stats.json linguist-generated=true
+docs/stats/README.md linguist-generated=true

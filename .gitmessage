@@ -1,0 +1,12 @@
+# 功能说明
+feat: 新功能、新页面、新文章
+fix: 修复 Bug、错别字、死链
+docs: 纯文档调整
+style: 格式调整，不影响内容
+refactor: 重构，行为不变
+perf: 性能优化
+test: 测试相关
+build: 构建脚本、依赖
+ci: 工作流、Actions 配置
+chore: 杂项维护
+revert: 回滚提交

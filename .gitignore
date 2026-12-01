@@ -22,6 +22,7 @@ wheels/
 
 # Virtual Environment
 venv/
+.venv/
 ENV/
 
 # IDE
@@ -30,9 +31,11 @@ ENV/
 *.swp
 *.swo
 
-# Environment variables
+# Environment variables / secrets
 .env
 .env.local
+*.key
+*.secret
 
 # Logs
 *.log
@@ -49,6 +52,7 @@ logs/
 .Trashes
 ehthumbs.db
 Thumbs.db
+desktop.ini
 
 # python环境相关目录
 rag/
@@ -66,8 +70,10 @@ rag/
 .cache/modelscope/
 .cargo
 
-# Models
+# 本地临时目录（迁移工具、调试脚本等）
+.tmp_tools/
+tmp/
+temp/
 
-# LLM API keys
-*.key
-*.secret
+# 同步脚本运行时产物
+*.sync.log

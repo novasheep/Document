@@ -1,0 +1,575 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""统计本仓库的文档与代码规模，生成统计页与统计数据。
+
+用法::
+
+    python code/analyze_docs.py            # 生成 docs/stats/README.md 与 data/stats.json
+    python code/analyze_docs.py --check    # CI 校验模式：只检查能否正常统计
+    python code/analyze_docs.py --stdout   # 只把 Markdown 打印到标准输出
+
+脚本只依赖 Python 标准库，可在 GitHub Actions 与本地 Python 3.9+ 直接运行。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DOCS_DIR = REPO_ROOT / "docs"
+OUT_MARKDOWN = DOCS_DIR / "stats" / "README.md"
+OUT_JSON = REPO_ROOT / "data" / "stats.json"
+
+# 统计时跳过的目录（相对仓库根目录的任意层级）
+SKIP_DIRS = {
+    ".git",
+    ".github/workflows",  # 工作流本身不算文档，仍会单独统计
+    ".idea",
+    ".vscode",
+    ".venv",
+    "venv",
+    "node_modules",
+    "__pycache__",
+    ".tmp_tools",
+    "logs",
+}
+
+# 站点分区（docs 下的一级目录），用于分类统计
+SECTION_LABELS = {
+    "blog": "博客",
+    "showcase": "作品集",
+    "guide": "使用指南",
+    "stats": "统计面板",
+    "en": "英文文档",
+    "assets": "静态资源",
+}
+
+MARKDOWN_SUFFIXES = {".md", ".markdown"}
+CODE_SUFFIXES = {
+    ".py": "Python",
+    ".js": "JavaScript",
+    ".ts": "TypeScript",
+    ".ps1": "PowerShell",
+    ".bat": "Batch",
+    ".sh": "Shell",
+    ".yml": "YAML",
+    ".yaml": "YAML",
+    ".json": "JSON",
+    ".html": "HTML",
+    ".css": "CSS",
+}
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".bmp"}
+
+CJK_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]")
+WORD_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_'\-]*")
+HEADING_RE = re.compile(r"^#{1,6}\s+\S", re.MULTILINE)
+FENCE_RE = re.compile(r"^```", re.MULTILINE)
+IMAGE_RE = re.compile(r"!\[[^\]]*\]\([^)]+\)|<img\s", re.IGNORECASE)
+LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\([^)]+\)")
+
+
+# --------------------------------------------------------------------------- #
+# 工具函数
+# --------------------------------------------------------------------------- #
+def human_size(num_bytes: float) -> str:
+    """把字节数格式化为便于阅读的字符串。"""
+    units = ["B", "KB", "MB", "GB"]
+    size = float(num_bytes)
+    for unit in units:
+        if size < 1024 or unit == units[-1]:
+            return f"{size:.1f} {unit}" if unit != "B" else f"{int(size)} B"
+        size /= 1024
+    return f"{size:.1f} GB"
+
+
+def human_number(value: int) -> str:
+    """给大数字加千分位。"""
+    return f"{value:,}"
+
+
+def run_git(args: list[str], timeout: int = 20) -> str:
+    """执行 git 命令，失败时返回空字符串而不是抛异常。"""
+    try:
+        proc = subprocess.run(
+            ["git", *args],
+            cwd=str(REPO_ROOT),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=timeout,
+        )
+        if proc.returncode != 0:
+            return ""
+        return proc.stdout.decode("utf-8", errors="replace").strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def is_skipped(rel_path: Path) -> bool:
+    """判断相对路径是否属于需要跳过的目录。"""
+    parts = rel_path.parts
+    for index in range(1, len(parts)):
+        if "/".join(parts[:index]) in SKIP_DIRS or parts[index - 1] in SKIP_DIRS:
+            return True
+    return False
+
+
+def iter_repo_files() -> list[Path]:
+    """遍历仓库中的普通文件（跳过 .git 等目录）。"""
+    files: list[Path] = []
+    for path in REPO_ROOT.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(REPO_ROOT)
+        if is_skipped(rel):
+            continue
+        files.append(rel)
+    return sorted(files)
+
+
+def count_words(text: str) -> int:
+    """中英文混合字数：中日韩字符逐字计数，拉丁文按词计数。"""
+    cjk = len(CJK_RE.findall(text))
+    latin = len(WORD_RE.findall(CJK_RE.sub(" ", text)))
+    return cjk + latin
+
+
+def write_utf8(path: Path, text: str) -> None:
+    """以 UTF-8 + LF 写入文件，保证 Windows 与 Linux 输出一致。"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+
+
+# --------------------------------------------------------------------------- #
+# 统计逻辑
+# --------------------------------------------------------------------------- #
+def extract_title(text: str) -> str:
+    """从 Markdown 正文中提取第一个一级标题。"""
+    match = re.search(r"^#\s+(.+?)\s*$", text, re.MULTILINE)
+    return match.group(1).strip() if match else ""
+
+
+def analyze_markdown(rel_path: Path) -> dict:
+    """统计单个 Markdown 文件的规模。"""
+    absolute = REPO_ROOT / rel_path
+    try:
+        text = absolute.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        text = ""
+    return {
+        "path": rel_path.as_posix(),
+        "title": extract_title(text) or rel_path.stem,
+        "bytes": absolute.stat().st_size if absolute.exists() else 0,
+        "lines": text.count("\n") + (1 if text and not text.endswith("\n") else 0),
+        "words": count_words(text),
+        "headings": len(HEADING_RE.findall(text)),
+        "code_blocks": len(FENCE_RE.findall(text)) // 2,
+        "images": len(IMAGE_RE.findall(text)),
+        "links": len(LINK_RE.findall(text)),
+    }
+
+
+def section_of(rel_path: Path) -> str:
+    """把文件归类到站点分区。"""
+    parts = rel_path.parts
+    if parts and parts[0] == "docs" and len(parts) > 1:
+        head = parts[1]
+        if head.endswith(".md") or head.endswith(".html") or head.startswith("_"):
+            return "站点首页"
+        if head == "en":
+            return "英文文档"
+        return SECTION_LABELS.get(head, head)
+    if parts and parts[0] == "docs":
+        return "站点首页"
+    if parts and parts[0] in {"code", "scripts"}:
+        return "自动化脚本"
+    if parts and parts[0] in {"data", "models"}:
+        return "数据与模型"
+    if parts and parts[0] == ".github":
+        return "工作流配置"
+    return "仓库根目录"
+
+
+def collect_file_stats(files: list[Path]) -> dict:
+    """汇总文件类型、体积与目录分布。"""
+    suffix_counter: Counter[str] = Counter()
+    suffix_bytes: Counter[str] = Counter()
+    section_bytes: Counter[str] = Counter()
+    section_files: Counter[str] = Counter()
+    total_bytes = 0
+    image_count = 0
+    image_bytes = 0
+    code_lines = 0
+    code_language_lines: Counter[str] = Counter()
+
+    for rel in files:
+        absolute = REPO_ROOT / rel
+        try:
+            size = absolute.stat().st_size
+        except OSError:
+            size = 0
+        total_bytes += size
+        suffix = rel.suffix.lower() or "(无扩展名)"
+        suffix_counter[suffix] += 1
+        suffix_bytes[suffix] += size
+        section = section_of(rel)
+        section_bytes[section] += size
+        section_files[section] += 1
+
+        if suffix in IMAGE_SUFFIXES:
+            image_count += 1
+            image_bytes += size
+
+        if suffix in CODE_SUFFIXES:
+            try:
+                text = absolute.read_text(encoding="utf-8", errors="replace")
+                lines = text.count("\n")
+            except OSError:
+                lines = 0
+            code_lines += lines
+            code_language_lines[CODE_SUFFIXES[suffix]] += lines
+
+    return {
+        "total_files": len(files),
+        "total_bytes": total_bytes,
+        "suffix_counts": dict(suffix_counter.most_common()),
+        "suffix_bytes": dict(suffix_bytes.most_common()),
+        "section_files": dict(section_files.most_common()),
+        "section_bytes": dict(section_bytes.most_common()),
+        "image_count": image_count,
+        "image_bytes": image_bytes,
+        "code_lines": code_lines,
+        "code_language_lines": dict(code_language_lines.most_common()),
+    }
+
+
+def collect_git_stats() -> dict:
+    """收集 git 历史相关信息，非 git 仓库时返回空结构。"""
+    if not (REPO_ROOT / ".git").exists():
+        return {"available": False}
+
+    head = run_git(["rev-parse", "--short", "HEAD"])
+    branch = run_git(["rev-parse", "--abbrev-ref", "HEAD"])
+    total_commits = run_git(["rev-list", "--count", "HEAD"])
+    first_commit = run_git(["log", "--reverse", "--date=short", "--format=%cs", "-1"])
+    last_commit_date = run_git(["log", "-1", "--date=short", "--format=%cs"])
+    last_commit_subject = run_git(["log", "-1", "--format=%s"])
+
+    contributors_raw = run_git(["shortlog", "-sne", "HEAD"])
+    contributors = []
+    for line in contributors_raw.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        match = re.match(r"(\d+)\s+(.*?)\s*<(.+)>", line)
+        if match:
+            contributors.append(
+                {"commits": int(match.group(1)), "name": match.group(2), "email": match.group(3)}
+            )
+    contributors.sort(key=lambda item: item["commits"], reverse=True)
+
+    months_raw = run_git(["log", "--date=format:%Y-%m", "--format=%ad"])
+    month_counter = Counter(months_raw.split())
+
+    recent_raw = run_git(["log", "-8", "--date=short", "--format=%h%x1f%cs%x1f%s"])
+    recent = []
+    for line in recent_raw.splitlines():
+        parts = line.split("\x1f")
+        if len(parts) == 3:
+            recent.append({"hash": parts[0], "date": parts[1], "subject": parts[2]})
+
+    tags_raw = run_git(["tag", "--sort=-creatordate"])
+    branches_raw = run_git(["branch", "-r", "--format=%(refname:short)"])
+
+    return {
+        "available": True,
+        "head": head,
+        "branch": branch,
+        "total_commits": int(total_commits) if total_commits.isdigit() else 0,
+        "first_commit_date": first_commit,
+        "last_commit_date": last_commit_date,
+        "last_commit_subject": last_commit_subject,
+        "contributors": contributors[:10],
+        "contributor_count": len(contributors),
+        "monthly_commits": dict(sorted(month_counter.items())[-12:]),
+        "recent_commits": recent,
+        "tags": [tag for tag in tags_raw.splitlines() if tag][:10],
+        "remote_branches": [b for b in branches_raw.splitlines() if b and "HEAD" not in b],
+    }
+
+
+def build_payload() -> dict:
+    """汇总所有统计数据。"""
+    files = iter_repo_files()
+    file_stats = collect_file_stats(files)
+
+    md_files = [rel for rel in files if rel.suffix.lower() in MARKDOWN_SUFFIXES]
+    md_details = [analyze_markdown(rel) for rel in md_files]
+    md_details.sort(key=lambda item: item["words"], reverse=True)
+
+    site_md = [
+        item
+        for item in md_details
+        if item["path"].startswith("docs/") and not Path(item["path"]).name.startswith("_")
+    ]
+
+    for item in site_md[:15]:
+        item["last_modified"] = run_git(["log", "-1", "--date=short", "--format=%cs", "--", item["path"]])
+
+    markdown_summary = {
+        "files": len(md_details),
+        "words": sum(item["words"] for item in md_details),
+        "lines": sum(item["lines"] for item in md_details),
+        "headings": sum(item["headings"] for item in md_details),
+        "code_blocks": sum(item["code_blocks"] for item in md_details),
+        "images": sum(item["images"] for item in md_details),
+        "links": sum(item["links"] for item in md_details),
+        "bytes": sum(item["bytes"] for item in md_details),
+    }
+
+    section_md: dict[str, dict] = {}
+    for item in md_details:
+        section = section_of(Path(item["path"]))
+        bucket = section_md.setdefault(section, {"files": 0, "words": 0, "lines": 0})
+        bucket["files"] += 1
+        bucket["words"] += item["words"]
+        bucket["lines"] += item["lines"]
+
+    generated_at = datetime.now(timezone(timedelta(hours=8)))
+
+    return {
+        "generated_at": generated_at.strftime("%Y-%m-%d %H:%M:%S"),
+        "generated_at_iso": generated_at.isoformat(),
+        "repo": {
+            "name": REPO_ROOT.name,
+            **file_stats,
+        },
+        "markdown": markdown_summary,
+        "markdown_by_section": dict(
+            sorted(section_md.items(), key=lambda kv: kv[1]["words"], reverse=True)
+        ),
+        "top_documents": site_md[:15],
+        "git": collect_git_stats(),
+    }
+
+
+# --------------------------------------------------------------------------- #
+# 渲染
+# --------------------------------------------------------------------------- #
+def bar(value: float, maximum: float, color: str = "#42b883", width: int = 100) -> str:
+    """生成一条内联样式的进度条 HTML。"""
+    ratio = 0 if maximum <= 0 else max(value / maximum, 0.02)
+    percent = round(ratio * 100, 1)
+    return (
+        f'<span style="display:inline-block;width:{width}%;background:#eceff3;'
+        f'border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;">'
+        f'<span style="display:block;height:10px;width:{percent}%;'
+        f'background:{color};border-radius:999px;"></span></span>'
+    )
+
+
+def card(title: str, value: str, hint: str = "", color: str = "#42b883") -> str:
+    """生成一个指标卡片 HTML。"""
+    hint_html = (
+        f'<div style="font-size:12px;color:#8b95a1;margin-top:4px;">{hint}</div>' if hint else ""
+    )
+    return (
+        f'<div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;'
+        f'border-radius:12px;padding:14px 16px;background:#fff;'
+        f'box-shadow:0 1px 2px rgba(16,24,40,.04);">'
+        f'<div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">{title}</div>'
+        f'<div style="font-size:24px;font-weight:700;color:{color};margin-top:6px;'
+        f'line-height:1.2;">{value}</div>{hint_html}</div>'
+    )
+
+
+def render_markdown(payload: dict) -> str:
+    """把统计数据渲染成 docsify 页面。"""
+    repo = payload["repo"]
+    md = payload["markdown"]
+    git = payload["git"]
+
+    lines: list[str] = []
+    add = lines.append
+
+    add("# 项目统计")
+    add("")
+    add(
+        f'> 数据由 `code/analyze_docs.py` 自动生成于 **{payload["generated_at"]}**（UTC+8）。'
+        f' 本地运行 `scripts/stats.bat` 或推送后由 GitHub Actions 自动刷新。'
+    )
+    add("")
+
+    add('<div style="display:flex;flex-wrap:wrap;gap:12px;margin:18px 0;">')
+    add(card("Markdown 文档", human_number(md["files"]), f'{human_number(md["words"])} 字'))
+    add(
+        card(
+            "站点正文",
+            human_number(sum(i["words"] for i in payload["top_documents"])),
+            f'{len(payload["top_documents"])} 篇页面',
+        )
+    )
+    add(card("代码行数", human_number(repo["code_lines"]), "code / scripts / 工作流"))
+    add(card("图片资源", human_number(repo["image_count"]), human_size(repo["image_bytes"]), "#e6a23c"))
+    add(card("仓库体积", human_size(repo["total_bytes"]), f'{human_number(repo["total_files"])} 个文件', "#6c8ebf"))
+    if git.get("available"):
+        add(card("提交次数", human_number(git["total_commits"]), f'最近 {git["last_commit_date"]}', "#b06cbf"))
+    add("</div>")
+    add("")
+
+    add("## 文档规模")
+    add("")
+    add("| 指标 | 数值 |")
+    add("| :--- | ---: |")
+    add(f'| Markdown 文件 | {human_number(md["files"])} |')
+    add(f'| 总字数（中英文混合） | {human_number(md["words"])} |')
+    add(f'| 总行数 | {human_number(md["lines"])} |')
+    add(f'| 标题数量 | {human_number(md["headings"])} |')
+    add(f'| 代码块 | {human_number(md["code_blocks"])} |')
+    add(f'| 图片引用 | {human_number(md["images"])} |')
+    add(f'| 链接数量 | {human_number(md["links"])} |')
+    add(f'| 文档体积 | {human_size(md["bytes"])} |')
+    add("")
+
+    add("## 分区占比")
+    add("")
+    sections = payload["markdown_by_section"]
+    max_words = max((item["words"] for item in sections.values()), default=1)
+    add("| 分区 | 文档数 | 字数 | 占比 |")
+    add("| :--- | ---: | ---: | :--- |")
+    for name, item in sections.items():
+        add(f'| {name} | {item["files"]} | {human_number(item["words"])} | {bar(item["words"], max_words)} |')
+    add("")
+
+    add("## 文件类型分布")
+    add("")
+    suffix_counts = repo["suffix_counts"]
+    max_count = max(suffix_counts.values(), default=1)
+    add("| 类型 | 文件数 | 体积 | 占比 |")
+    add("| :--- | ---: | ---: | :--- |")
+    for suffix, count in list(suffix_counts.items())[:12]:
+        size = repo["suffix_bytes"].get(suffix, 0)
+        label = "无扩展名" if suffix == "(无扩展名)" else f"`{suffix}`"
+        add(f'| {label} | {count} | {human_size(size)} | {bar(count, max_count, "#6c8ebf")} |')
+    add("")
+
+    add("## 篇幅最长的文档")
+    add("")
+    add("| # | 文档 | 字数 | 行数 | 最近更新 |")
+    add("| ---: | :--- | ---: | ---: | :--- |")
+    for index, item in enumerate(payload["top_documents"], start=1):
+        modified = item.get("last_modified") or "—"
+        link = item["path"].replace("docs/", "", 1)
+        title = item["title"]
+        add(
+            f'| {index} | [{title}](/{link}) | {human_number(item["words"])} | '
+            f'{human_number(item["lines"])} | {modified} |'
+        )
+    add("")
+
+    if git.get("available"):
+        add("## 提交活跃度")
+        add("")
+        months = git["monthly_commits"]
+        max_month = max(months.values(), default=1)
+        add("| 月份 | 提交数 | 占比 |")
+        add("| :--- | ---: | :--- |")
+        for month, count in months.items():
+            add(f"| {month} | {count} | {bar(count, max_month, '#e6a23c')} |")
+        add("")
+
+        add("## 贡献者")
+        add("")
+        if git["contributors"]:
+            add("| 贡献者 | 提交数 |")
+            add("| :--- | ---: |")
+            for person in git["contributors"]:
+                add(f'| {person["name"]} | {person["commits"]} |')
+        else:
+            add("暂无提交记录。")
+        add("")
+
+        add("## 最近提交")
+        add("")
+        add("| 提交 | 日期 | 说明 |")
+        add("| :--- | :--- | :--- |")
+        for commit in git["recent_commits"]:
+            subject = commit["subject"].replace("|", "\\|")
+            add(f'| `{commit["hash"]}` | {commit["date"]} | {subject} |')
+        add("")
+
+        add("## 仓库状态")
+        add("")
+        add("| 项目 | 值 |")
+        add("| :--- | :--- |")
+        add(f'| 当前分支 | `{git["branch"]}` |')
+        add(f'| 最新提交 | `{git["head"]}` |')
+        add(f'| 首次提交 | {git["first_commit_date"] or "—"} |')
+        add(f'| 远程分支 | {", ".join(f"`{b}`" for b in git["remote_branches"]) or "—"} |')
+        add(f'| 标签 | {", ".join(f"`{t}`" for t in git["tags"]) or "—"} |')
+        add("")
+
+    add("---")
+    add("")
+    add(
+        "> 统计口径：跳过 `.git`、`.idea`、`node_modules`、`venv` 等目录；"
+        "字数按「中日韩字符逐字 + 拉丁单词」计算，代码块内的文字同样计入。"
+    )
+    add("")
+
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="统计仓库文档规模并生成统计页")
+    parser.add_argument("--check", action="store_true", help="CI 校验模式：只验证脚本可运行")
+    parser.add_argument("--stdout", action="store_true", help="把 Markdown 输出到标准输出")
+    parser.add_argument("--quiet", action="store_true", help="不打印摘要")
+    args = parser.parse_args(argv)
+
+    payload = build_payload()
+    markdown = render_markdown(payload)
+
+    if args.stdout:
+        sys.stdout.write(markdown)
+        return 0
+
+    if args.check:
+        if not markdown.strip().startswith("# "):
+            print("统计页渲染异常：未生成标题", file=sys.stderr)
+            return 1
+        if not args.quiet:
+            print(
+                f"统计校验通过：{payload['repo']['total_files']} 个文件、"
+                f"{payload['markdown']['files']} 篇 Markdown、"
+                f"{payload['markdown']['words']} 字"
+            )
+        return 0
+
+    OUT_MARKDOWN.parent.mkdir(parents=True, exist_ok=True)
+    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+    write_utf8(OUT_MARKDOWN, markdown)
+    write_utf8(OUT_JSON, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+
+    if not args.quiet:
+        print(f"已写入 {OUT_MARKDOWN.relative_to(REPO_ROOT).as_posix()}")
+        print(f"已写入 {OUT_JSON.relative_to(REPO_ROOT).as_posix()}")
+        print(
+            f"共 {payload['repo']['total_files']} 个文件、"
+            f"{payload['markdown']['files']} 篇 Markdown、"
+            f"{payload['markdown']['words']} 字、"
+            f"仓库体积 {human_size(payload['repo']['total_bytes'])}"
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

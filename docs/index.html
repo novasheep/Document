@@ -3,13 +3,97 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>文档模板</title>
+    <title>Document · 文档与博客</title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-    <meta name="description" content="文档描述">
+    <meta name="description" content="novasheep 的博客与文档站：技术笔记、作品集与写作指南。">
     <meta name="viewport"
         content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@latest/lib/themes/vue.css">
+    <link rel="icon" href="./logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
     <style>
+        :root {
+            --theme-color: #42b883;
+            --theme-soft: #f2fbf7;
+            --text-muted: #8b95a1;
+            --border-soft: #e6e9ef;
+        }
+        /* 首页作品卡片 */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin: 18px 0 26px;
+        }
+        .showcase-card {
+            display: block;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 16px 18px;
+            background: #fff;
+            text-decoration: none !important;
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+        }
+        .showcase-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--theme-color);
+            box-shadow: 0 8px 20px rgba(66, 184, 131, .16);
+        }
+        .showcase-card strong {
+            display: block;
+            font-size: 15px;
+            color: #2c3e50;
+            margin-bottom: 6px;
+        }
+        .showcase-card span {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+        .showcase-card em {
+            display: inline-block;
+            margin-top: 10px;
+            font-style: normal;
+            font-size: 12px;
+            color: var(--theme-color);
+        }
+        /* 首页顶部引导 */
+        .home-hero {
+            border: 1px solid var(--border-soft);
+            border-left: 4px solid var(--theme-color);
+            border-radius: 10px;
+            background: var(--theme-soft);
+            padding: 14px 18px;
+            margin: 18px 0 8px;
+        }
+        .home-hero p { margin: 0; color: #4a5568; }
+        /* 评论区 */
+        .giscus-wrap {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-soft);
+        }
+        .giscus-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+        .giscus-placeholder {
+            border: 1px dashed #d7dde5;
+            border-radius: 10px;
+            padding: 16px 18px;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.7;
+            background: #fbfcfd;
+        }
+        .giscus-placeholder code {
+            background: #eef1f5;
+            border-radius: 4px;
+            padding: 1px 5px;
+            color: #476582;
+        }
         /* 脚注样式 */
         .footnote {
             margin-top: 20px;
@@ -125,6 +209,7 @@
             loadSidebar: true,
             auto2top: true,
             subMaxLevel: 3,
+            relativePath: false,
             alias: {
                 '/en/_sidebar.md': '/en/_sidebar.md',
                 '/en/.*/_sidebar.md': '/en/_sidebar.md',
@@ -312,20 +397,111 @@
                             // 忽略整体处理失败，避免影响页面其他功能
                         }
                     });
+                },
+                // giscus 评论：按页面路径加载讨论区，未配置时显示引导占位
+                function(hook, vm) {
+                    // 在 https://giscus.app 完成配置后，把生成结果填到这里即可启用评论
+                    var GISCUS = {
+                        enabled: false,
+                        repo: 'novasheep/Document',
+                        repoId: '',
+                        category: 'Announcements',
+                        categoryId: '',
+                        mapping: 'pathname',
+                        strict: '0',
+                        reactionsEnabled: '1',
+                        emitMetadata: '0',
+                        inputPosition: 'top',
+                        theme: 'light',
+                        lang: 'zh-CN',
+                        loading: 'lazy'
+                    };
+
+                    function routePath() {
+                        var hash = window.location.hash || '#/';
+                        var path = hash.replace(/^#/, '');
+                        if (!path) path = '/';
+                        return path.split('?')[0] || '/';
+                    }
+
+                    function buildPlaceholder() {
+                        return '' +
+                            '<div class="giscus-wrap">' +
+                            '<div class="giscus-title">💬 评论与讨论</div>' +
+                            '<div class="giscus-placeholder">' +
+                            '评论区尚未启用：请先在本仓库开启 <strong>Discussions</strong>，' +
+                            '然后到 <a href="https://giscus.app" target="_blank" rel="noopener">giscus.app</a> ' +
+                            '授权并复制生成的 <code>data-repo-id</code> 与 <code>data-category-id</code>，' +
+                            '填入 <code>docs/index.html</code> 中的 <code>GISCUS</code> 配置并设为 ' +
+                            '<code>enabled: true</code>。详细步骤见 <a href="#/guide/comment">评论配置指南</a>。' +
+                            '</div></div>';
+                    }
+
+                    function mountGiscus(container) {
+                        if (!GISCUS.enabled || !GISCUS.repoId || !GISCUS.categoryId) {
+                            container.innerHTML = buildPlaceholder();
+                            return;
+                        }
+                        var existing = container.querySelector('.giscus');
+                        if (existing) {
+                            existing.setAttribute('data-term', routePath());
+                            return;
+                        }
+                        container.innerHTML = '<div class="giscus-wrap">' +
+                            '<div class="giscus-title">💬 评论与讨论</div>' +
+                            '<div class="giscus"></div></div>';
+
+                        var holder = container.querySelector('.giscus');
+                        Object.keys(GISCUS).forEach(function(key) {
+                            if (key === 'enabled') return;
+                            holder.setAttribute('data-' + key.replace(/[A-Z]/g, function(c) {
+                                return '-' + c.toLowerCase();
+                            }), GISCUS[key]);
+                        });
+                        holder.setAttribute('data-term', routePath());
+
+                        var script = document.createElement('script');
+                        script.src = 'https://giscus.app/client.js';
+                        script.async = true;
+                        script.crossOrigin = 'anonymous';
+                        holder.appendChild(script);
+                    }
+
+                    hook.doneEach(function() {
+                        try {
+                            var section = document.querySelector('.markdown-section');
+                            if (!section) return;
+
+                            // 封面页与统计页不显示评论
+                            var path = routePath();
+                            if (path === '/' && document.querySelector('.cover')) return;
+                            if (/^\/stats\//.test(path)) return;
+
+                            var old = document.getElementById('page-comments');
+                            if (old) old.parentNode.removeChild(old);
+
+                            var box = document.createElement('div');
+                            box.id = 'page-comments';
+                            section.appendChild(box);
+                            mountGiscus(box);
+                        } catch (e) {
+                            // 评论加载失败不影响正文
+                        }
+                    });
                 }
             ]
         }
     </script>
     <!-- Put them above docsify.min.js -->
-    <script src="//cdn.jsdelivr.net/npm/docsify@latest/lib/docsify.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
     <!-- 搜索功能 -->
-    <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
     <!-- code render-->
     <script src="//cdn.jsdelivr.net/npm/prismjs@latest/components/prism-bash.js"></script>
     <script src="//cdn.jsdelivr.net/npm/prismjs@latest/components/prism-python.js"></script>
     <script src="//cdn.jsdelivr.net/npm/docsify-pagination@latest/dist/docsify-pagination.min.js"></script>
     <script src="//cdn.jsdelivr.net/npm/docsify-copy-code"></script>
-    <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/zoom-image.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
     <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
@@ -335,7 +511,6 @@
     <!-- 字数统计 -->
     <script src="//unpkg.com/docsify-count/dist/countable.js"></script>
     <!-- Mermaid -->
-    <script src="//cdn.jsdelivr.net/npm/mermaid@latest/dist/mermaid.min.js"></script>
     <script src="//unpkg.com/docsify-mermaid@latest/dist/docsify-mermaid.js"></script>
     <script>mermaid.initialize({ startOnLoad: true });</script>
 

@@ -2,9 +2,9 @@
 
 > <a href="https://markdown.com.cn" title="Markdown 教程">Markdown 教程</a>
 
-建议使用 **Chrome** 浏览器，体验最佳效果。
-Markdown是一种轻量级的「标记语言」。
-请阅读下方文本熟悉工具使用方法。
+本站所有文章都用 Markdown 编写，docsify 在浏览器里实时解析。建议使用 **Chrome** 或 **Edge** 浏览器，体验最佳效果。
+
+Markdown 是一种轻量级的「标记语言」，用纯文本写内容，靠符号表达格式。下面按常用程度整理，写博客时查这一页就够。
 
 ## 1 Markdown简介
 
@@ -97,9 +97,9 @@ Markdown是一种轻量级的「标记语言」。
 ### 2.8 图片
 
 插入图片，格式如下：
-`![这里写图片描述](../../docs/logo.svg)`
+`![这里写图片描述](../logo.svg)`
 
-![这里写图片描述](../../docs/logo.svg)
+![这里写图片描述](../logo.svg)
 
 支持 jpg、png、gif、svg 等图片格式。
 
@@ -135,7 +135,7 @@ Markdown是一种轻量级的「标记语言」。
 
 有人认为在[大前端时代](https://en.wikipedia.org/wiki/Front-end_web_development "Front-end web development")的背景下，移动端开发（Android、IOS）将逐步退出历史舞台。
 
-[全栈工程师](是指掌握多种技能，并能利用多种技能独立完成产品的人。 "什么是全栈工程师")在业务开发流程中起到了至关重要的作用。
+[全栈工程师](https://en.wikipedia.org/wiki/Full_stack_developer "什么是全栈工程师")是指掌握多种技能，并能利用多种技能独立完成产品的人，在业务开发流程中起到了至关重要的作用。
 
 脚注内容请拉到最下面观看。
 

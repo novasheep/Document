@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 在线阅读站点
+    url: https://novasheep.github.io/Document/
+    about: 先看看线上站点，确认问题是否已修复
+  - name: 💬 页面评论
+    url: https://github.com/novasheep/Document/discussions
+    about: 内容建议、写作讨论请在对应页面评论区留言
