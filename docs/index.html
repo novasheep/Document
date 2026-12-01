@@ -108,16 +108,124 @@
             font-size: 0.88em;
             color: #476582;
         }
+
+        /* ---------- 代码块：macOS 窗口风格，标题栏可折叠 ---------- */
         .markdown-section pre {
-            background: #f8f9fb;
-            border: 1px solid var(--border-soft);
-            border-radius: 8px;
-            padding: 16px 18px;
+            position: relative;
+            background: #f6f8fa;
+            border: 1px solid #e4e8ee;
+            border-radius: 10px;
+            padding: 0;
+            margin: 22px 0;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(16, 24, 40, .04);
+        }
+        /* 标题栏：红黄绿圆点 + 语言名 + 折叠按钮，点击整栏收起/展开 */
+        .code-head {
+            display: flex;
+            align-items: center;
+            height: 36px;
+            padding: 0 10px 0 66px;
+            background: #eef1f5;
+            border-bottom: 1px solid #e4e8ee;
+            cursor: pointer;
+            user-select: none;
+        }
+        .code-head::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 66px;
+            height: 36px;
+            background-image:
+                radial-gradient(circle at 18px 18px, #ff5f57 5px, transparent 5.5px),
+                radial-gradient(circle at 36px 18px, #febc2e 5px, transparent 5.5px),
+                radial-gradient(circle at 54px 18px, #28c840 5px, transparent 5.5px);
+            background-repeat: no-repeat;
+        }
+        .code-lang {
+            margin-left: auto;
+            font-size: 12px;
+            color: #8b95a1;
+            font-family: 'SF Mono', Menlo, Consolas, monospace;
+        }
+        .code-collapse {
+            width: 22px;
+            height: 22px;
+            margin-left: 10px;
+            border: 1px solid #d7dde5;
+            border-radius: 50%;
+            background: #fff;
+            color: #5a6b7b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            flex: none;
+        }
+        .code-collapse:hover {
+            color: var(--theme-color);
+            border-color: var(--theme-color);
+        }
+        .code-collapse svg {
+            width: 11px;
+            height: 11px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            transition: transform .2s ease;
+        }
+        .markdown-section pre.collapsed .code-collapse svg {
+            transform: rotate(-180deg);
+        }
+        .markdown-section pre.collapsed code {
+            display: none;
         }
         .markdown-section pre code {
+            display: block;
             background: transparent;
-            padding: 0;
+            padding: 16px 20px 18px;
+            font-size: 13.5px;
+            line-height: 1.7;
             color: #3b4a5a;
+            font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+            overflow-x: auto;
+        }
+        /* 代码块里的复制按钮（docsify-copy-code 生成），放在折叠按钮左边 */
+        .docsify-copy-code-button {
+            position: absolute !important;
+            top: 5px !important;
+            right: 42px !important;
+            padding: 3px 10px !important;
+            font-size: 12px !important;
+            line-height: 1.5 !important;
+            color: #5a6b7b !important;
+            background: #ffffff !important;
+            border: 1px solid #dfe4ea !important;
+            border-radius: 6px !important;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, .05) !important;
+            opacity: 0 !important;
+            transition: opacity .18s ease, color .18s ease, border-color .18s ease !important;
+            cursor: pointer;
+            z-index: 3;
+        }
+        .markdown-section pre:hover .docsify-copy-code-button {
+            opacity: 1 !important;
+        }
+        .docsify-copy-code-button:hover {
+            color: var(--theme-color) !important;
+            border-color: var(--theme-color) !important;
+        }
+        .docsify-copy-code-button span {
+            color: inherit !important;
+        }
+        /* 触摸设备没有 hover，常显 */
+        @media (hover: none) {
+            .docsify-copy-code-button {
+                opacity: 1 !important;
+            }
         }
         .markdown-section blockquote {
             border-left: 3px solid var(--theme-color);
@@ -210,9 +318,9 @@
             font-size: 15px;
         }
 
-        /* 侧边栏 */
+        /* ---------- 侧边栏：原生风格 + 多级折叠 ---------- */
         .sidebar-nav {
-            padding: 0 12px;
+            padding: 0 10px;
         }
         .sidebar-nav ul {
             list-style: none;
@@ -220,13 +328,11 @@
             padding-left: 0;
         }
         .sidebar-nav ul ul {
-            padding-left: 14px;
+            padding-left: 0;
         }
         .sidebar-nav li {
             margin: 0;
         }
-        /* 去掉默认的小圆点标记 */
-        .sidebar-nav > ul > li > ul > li::before,
         .sidebar-nav li::before {
             display: none !important;
             content: none !important;
@@ -235,10 +341,11 @@
             display: block;
             font-size: 14px;
             color: #5a6b7b;
-            padding: 6px 8px;
+            padding: 5px 8px;
             border-bottom: 0 !important;
-            border-radius: 4px;
-            line-height: 1.5;
+            border-radius: 5px;
+            line-height: 1.55;
+            transition: color .15s ease, background .15s ease;
         }
         .sidebar-nav a:hover {
             color: var(--theme-color);
@@ -248,16 +355,64 @@
             color: var(--theme-color);
             font-weight: 600;
         }
-        .sidebar-nav > ul > li.active > a {
-            border-right: 2px solid var(--theme-color);
+
+        /* 分组标题：可点击折叠，比子项更醒目 */
+        .sidebar-nav .fold-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            padding: 7px 8px;
+            border-radius: 5px;
+            line-height: 1.55;
+            transition: background .15s ease;
         }
-        /* 一级分组标题 */
-        .sidebar-nav > ul > li {
-            margin-bottom: 4px;
+        .sidebar-nav .fold-title:hover {
+            background: #f7fbf9;
+        }
+        .sidebar-nav .fold-title .fold-arrow {
+            flex: none;
+            margin-left: 8px;
+            font-size: 10px;
+            color: #b6bec7;
+            transition: transform .2s ease;
+            transform: rotate(90deg);
+        }
+        .sidebar-nav li.collapsed > .fold-title .fold-arrow {
+            transform: rotate(0deg);
+        }
+        .sidebar-nav li.collapsed > ul {
+            display: none;
+        }
+
+        /* 层级缩进与字号递减 */
+        .sidebar-nav > ul > li > ul {
+            padding-left: 10px;
         }
         .sidebar-nav > ul > li > ul > li > a {
             font-size: 13.5px;
             color: #6b7a89;
+        }
+        .sidebar-nav > ul > li > ul > li > ul {
+            padding-left: 12px;
+        }
+        .sidebar-nav > ul > li > ul > li > ul > li > a {
+            font-size: 13px;
+            color: #7d8b99;
+            padding: 4px 8px;
+        }
+
+        /* 一级分组之间留出呼吸空间 */
+        .sidebar-nav > ul > li {
+            margin-bottom: 2px;
+        }
+        .sidebar-nav > ul > li > .fold-title,
+        .sidebar-nav > ul > li > a {
+            margin-top: 4px;
         }
 
         /* 评论区 */
@@ -401,6 +556,170 @@
             color: #a8b1ba !important;
         }
 
+        /* ---------- 音乐播放器 ---------- */
+        .music-player {
+            position: fixed;
+            right: 20px;
+            bottom: 24px;
+            z-index: 40;
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        .music-toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border-soft);
+            background: var(--bg);
+            box-shadow: 0 4px 14px rgba(16, 24, 40, .1);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+            padding: 0;
+        }
+        .music-toggle:hover {
+            transform: translateY(-2px);
+            border-color: var(--theme-color);
+            box-shadow: 0 6px 18px rgba(66, 184, 131, .18);
+        }
+        .music-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--theme-color);
+        }
+        .music-panel {
+            position: absolute;
+            right: 0;
+            bottom: 56px;
+            width: 260px;
+            background: var(--bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(16, 24, 40, .14);
+            padding: 14px 16px 16px;
+            opacity: 0;
+            transform: translateY(8px) scale(.97);
+            pointer-events: none;
+            transition: opacity .18s ease, transform .18s ease;
+        }
+        .music-player.open .music-panel {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .music-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .music-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .music-close {
+            border: 0;
+            background: transparent;
+            color: #b6bec7;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 2px;
+        }
+        .music-close:hover {
+            color: var(--text-main);
+        }
+        .music-track {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .music-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .music-controls button {
+            border: 1px solid var(--border-soft);
+            background: var(--bg);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #5a6b7b;
+            transition: color .15s ease, border-color .15s ease;
+            padding: 0;
+        }
+        .music-controls button:hover {
+            color: var(--theme-color);
+            border-color: var(--theme-color);
+        }
+        .music-controls button svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+        .music-progress {
+            flex: 1;
+            height: 3px;
+            background: #eef1f5;
+            border-radius: 2px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .music-progress-bar {
+            height: 100%;
+            width: 0;
+            background: var(--theme-color);
+            border-radius: 2px;
+            transition: width .2s linear;
+        }
+        .music-volume {
+            width: 100%;
+            height: 3px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #eef1f5;
+            border-radius: 2px;
+            outline: none;
+            margin-top: 2px;
+        }
+        .music-volume::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--theme-color);
+            cursor: pointer;
+        }
+        .music-volume::-moz-range-thumb {
+            width: 11px;
+            height: 11px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--theme-color);
+            cursor: pointer;
+        }
+        @media screen and (max-width: 768px) {
+            .music-player {
+                right: 14px;
+                bottom: 16px;
+            }
+            .music-panel {
+                width: 230px;
+            }
+        }
+
         /* 移动端 */
         @media screen and (max-width: 768px) {
             .content {
@@ -476,6 +795,195 @@
             },
 
             plugins: [
+                // ---------- 代码块标题栏：语言名 + 折叠 ----------
+                // 把 macOS 窗口风格的标题栏插进每个 pre，点击可收起/展开代码。
+                function(hook) {
+                    var CHEVRON = '<svg viewBox="0 0 12 12"><polyline points="2.5,4.5 6,8 9.5,4.5"/></svg>';
+                    var LANG_MAP = {
+                        js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript',
+                        py: 'Python', python: 'Python', bash: 'Bash', sh: 'Shell',
+                        shell: 'Shell', yml: 'YAML', yaml: 'YAML', json: 'JSON',
+                        html: 'HTML', css: 'CSS', md: 'Markdown', markdown: 'Markdown',
+                        text: '文本', txt: '文本'
+                    };
+
+                    function enhance(pre) {
+                        if (pre.dataset.codeHead === '1') return;
+                        pre.dataset.codeHead = '1';
+
+                        // 语言名：docsify 给 code 加 lang-xxx，Prism 加 language-xxx
+                        var code = pre.querySelector('code');
+                        var lang = '';
+                        if (code) {
+                            var m = (code.className || '').match(/(?:language|lang)-([\w-]+)/);
+                            if (m) lang = m[1].toLowerCase();
+                        }
+                        var label = LANG_MAP[lang] || lang.toUpperCase() || '代码';
+
+                        var head = document.createElement('div');
+                        head.className = 'code-head';
+
+                        var langSpan = document.createElement('span');
+                        langSpan.className = 'code-lang';
+                        langSpan.textContent = label;
+
+                        var btn = document.createElement('button');
+                        btn.className = 'code-collapse';
+                        btn.type = 'button';
+                        btn.setAttribute('aria-label', '折叠 / 展开代码');
+                        btn.innerHTML = CHEVRON;
+
+                        head.appendChild(langSpan);
+                        head.appendChild(btn);
+                        pre.insertBefore(head, pre.firstChild);
+
+                        function toggle() {
+                            pre.classList.toggle('collapsed');
+                        }
+                        head.addEventListener('click', toggle);
+                    }
+
+                    hook.doneEach(function() {
+                        document.querySelectorAll('.markdown-section pre').forEach(enhance);
+                    });
+                },
+                // ---------- 侧边栏多级折叠 ----------
+                // docsify 把 `- 分组` 渲染成 <li>裸文本<ul>…</ul></li>，
+                // 这里把裸文本换成可点击的标题，并支持任意层级、默认全部折叠。
+                function(hook) {
+                    var STORE_KEY = 'docsify-nav-fold';
+                    var DEFAULTS_KEY = 'docsify-nav-fold-init';
+
+                    function load() {
+                        try {
+                            return JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+                        } catch (e) {
+                            return {};
+                        }
+                    }
+
+                    function save(obj) {
+                        try {
+                            localStorage.setItem(STORE_KEY, JSON.stringify(obj));
+                        } catch (e) {
+                            // 隐私模式忽略
+                        }
+                    }
+
+                    // 取得 <li> 中 <ul> 之前的文本（分组名）
+                    function labelOf(li, sub) {
+                        var parts = [];
+                        for (var i = 0; i < li.childNodes.length; i++) {
+                            var n = li.childNodes[i];
+                            if (n === sub) break;
+                            if (n.nodeType === 3) parts.push(n.textContent);
+                            else if (n.nodeType === 1 && n.tagName !== 'UL') parts.push(n.textContent);
+                        }
+                        return parts.join('').replace(/\s+/g, ' ').trim();
+                    }
+
+                    function build(nav) {
+                        if (nav.dataset.foldBuilt === '1') return;
+                        nav.dataset.foldBuilt = '1';
+
+                        var state = load();
+                        var firstRun = !localStorage.getItem(DEFAULTS_KEY);
+
+                        // 从深到浅处理，保证内层先完成
+                        var all = Array.prototype.slice.call(nav.querySelectorAll('li'));
+                        all.reverse().forEach(function(li) {
+                            var sub = li.querySelector(':scope > ul');
+                            if (!sub) return;
+                            // 跳过 subMaxLevel 自动生成的当前页子目录
+                            if (sub.classList.contains('app-sub-sidebar')) return;
+
+                            var name = labelOf(li, sub);
+                            if (!name) return;
+
+                            // 把 <ul> 之前的节点整体替换成一个标题
+                            var title = document.createElement('div');
+                            title.className = 'fold-title';
+                            var text = document.createElement('span');
+                            text.textContent = name;
+                            var arrow = document.createElement('span');
+                            arrow.className = 'fold-arrow';
+                            arrow.textContent = '▸';
+                            title.appendChild(text);
+                            title.appendChild(arrow);
+
+                            // 移除原有文本节点（保留已有 <a> 时改用其内容）
+                            var anchor = null;
+                            for (var i = 0; i < li.childNodes.length; i++) {
+                                var n = li.childNodes[i];
+                                if (n === sub) break;
+                                if (n.nodeType === 1 && n.tagName === 'A') { anchor = n; break; }
+                            }
+                            var keep = [];
+                            for (var j = 0; j < li.childNodes.length; j++) {
+                                var c = li.childNodes[j];
+                                if (c === sub) break;
+                                if (c !== anchor) keep.push(c);
+                            }
+                            keep.forEach(function(n) { li.removeChild(n); });
+
+                            li.insertBefore(title, sub);
+
+                            // 有链接的分组：标题可点击跳转，箭头单独控制折叠
+                            if (anchor) {
+                                anchor.textContent = name;
+                                anchor.className = 'fold-link';
+                                text.replaceWith(anchor);
+                                title.addEventListener('click', function(e) {
+                                    if (e.target === arrow) return;
+                                    window.location.hash = anchor.getAttribute('href') || '';
+                                });
+                                arrow.addEventListener('click', function(e) {
+                                    e.stopPropagation();
+                                    toggle(li, name);
+                                });
+                            } else {
+                                title.addEventListener('click', function() {
+                                    toggle(li, name);
+                                });
+                            }
+
+                            // 初始状态：默认折叠；已有记录则按记录恢复
+                            var shouldOpen = firstRun ? false : !!state[name];
+                            if (shouldOpen) {
+                                li.classList.remove('collapsed');
+                            } else {
+                                li.classList.add('collapsed');
+                            }
+                        });
+
+                        if (firstRun) {
+                            try { localStorage.setItem(DEFAULTS_KEY, '1'); } catch (e) {}
+                        }
+
+                        function toggle(li, name) {
+                            var collapsed = li.classList.toggle('collapsed');
+                            var s = load();
+                            if (collapsed) delete s[name];
+                            else s[name] = 1;
+                            save(s);
+                        }
+                    }
+
+                    function refresh() {
+                        var nav = document.querySelector('.sidebar-nav');
+                        if (!nav) return;
+                        build(nav);
+                    }
+
+                    hook.doneEach(function() {
+                        setTimeout(refresh, 0);
+                        setTimeout(refresh, 200);
+                    });
+                    hook.mounted(function() {
+                        setTimeout(refresh, 300);
+                        setTimeout(refresh, 800);
+                    });
+                },
                 function(hook, vm) {
                     hook.beforeEach(function (html) {
                         // 渲染前仅处理脚注“引用”，并避免匹配定义行 [^x]:
@@ -743,6 +1251,170 @@
                             // 评论加载失败不影响正文
                         }
                     });
+                },
+                // ---------- 音乐播放器 ----------
+                // 曲目列表在 docs/assets/music/playlist.json，可自行替换。
+                // 只出现在博客页面；右下角圆形按钮展开 / 收起。
+                function(hook) {
+                    var PLAYER_ID = 'site-music-player';
+                    var playlist = null;
+                    var audio = null;
+                    var index = 0;
+                    var els = {};
+
+                    function isBlogRoute() {
+                        var hash = window.location.hash || '#/';
+                        return /^#\/(blog|en\/blog)(\/|$)/.test(hash);
+                    }
+
+                    function loadPlaylist() {
+                        if (playlist) return Promise.resolve(playlist);
+                        return fetch('./assets/music/playlist.json')
+                            .then(function(r) { return r.ok ? r.json() : []; })
+                            .catch(function() { return []; })
+                            .then(function(list) {
+                                playlist = Array.isArray(list) ? list : [];
+                                return playlist;
+                            });
+                    }
+
+                    function fmt(sec) {
+                        if (!isFinite(sec) || sec < 0) return '0:00';
+                        var m = Math.floor(sec / 60);
+                        var s = Math.floor(sec % 60);
+                        return m + ':' + (s < 10 ? '0' + s : s);
+                    }
+
+                    function renderTrack() {
+                        if (!els.track) return;
+                        var item = playlist && playlist[index];
+                        els.track.textContent = item
+                            ? (item.title || '未知曲目') + (item.artist ? ' — ' + item.artist : '')
+                            : '暂无曲目';
+                    }
+
+                    function play() {
+                        if (!audio) return;
+                        var item = playlist && playlist[index];
+                        if (!item) return;
+                        if (audio.src !== item.src) {
+                            audio.src = item.src;
+                        }
+                        audio.play().then(function() {
+                            els.play.innerHTML = PAUSE_ICON;
+                            els.player.classList.add('playing');
+                        }).catch(function() {
+                            // 浏览器可能拦截自动播放，保持暂停状态
+                        });
+                    }
+
+                    function pause() {
+                        if (!audio) return;
+                        audio.pause();
+                        els.play.innerHTML = PLAY_ICON;
+                        els.player.classList.remove('playing');
+                    }
+
+                    var PLAY_ICON = '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>';
+                    var PAUSE_ICON = '<svg viewBox="0 0 16 16"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>';
+
+                    function build() {
+                        if (document.getElementById(PLAYER_ID)) return;
+
+                        var wrap = document.createElement('div');
+                        wrap.id = PLAYER_ID;
+                        wrap.className = 'music-player';
+                        wrap.innerHTML = '' +
+                            '<button class="music-toggle" type="button" aria-label="音乐播放器">' +
+                            '<svg viewBox="0 0 16 16"><path d="M13 2.2v8.1a2.3 2.3 0 1 1-1.4-2.1V4.4L6.6 5.6v6.4a2.3 2.3 0 1 1-1.4-2.1V4.2L13 2.2z"/></svg>' +
+                            '</button>' +
+                            '<div class="music-panel">' +
+                            '<div class="music-head">' +
+                            '<span class="music-title">正在播放</span>' +
+                            '<button class="music-close" type="button" aria-label="关闭">×</button>' +
+                            '</div>' +
+                            '<div class="music-track">暂无曲目</div>' +
+                            '<div class="music-controls">' +
+                            '<button class="music-play" type="button" aria-label="播放">' + PLAY_ICON + '</button>' +
+                            '<div class="music-progress"><div class="music-progress-bar"></div></div>' +
+                            '<span class="music-time" style="font-size:11px;color:#8b95a1;min-width:34px;text-align:right;">0:00</span>' +
+                            '</div>' +
+                            '<input class="music-volume" type="range" min="0" max="100" value="60" aria-label="音量">' +
+                            '</div>';
+
+                        document.body.appendChild(wrap);
+
+                        els.player = wrap;
+                        els.panel = wrap.querySelector('.music-panel');
+                        els.toggle = wrap.querySelector('.music-toggle');
+                        els.close = wrap.querySelector('.music-close');
+                        els.play = wrap.querySelector('.music-play');
+                        els.track = wrap.querySelector('.music-track');
+                        els.bar = wrap.querySelector('.music-progress-bar');
+                        els.progress = wrap.querySelector('.music-progress');
+                        els.time = wrap.querySelector('.music-time');
+                        els.volume = wrap.querySelector('.music-volume');
+
+                        audio = new Audio();
+                        audio.preload = 'none';
+                        audio.volume = 0.6;
+
+                        els.toggle.addEventListener('click', function() {
+                            wrap.classList.toggle('open');
+                        });
+                        els.close.addEventListener('click', function() {
+                            wrap.classList.remove('open');
+                        });
+                        els.play.addEventListener('click', function() {
+                            if (audio.paused) play();
+                            else pause();
+                        });
+                        els.progress.addEventListener('click', function(e) {
+                            if (!audio.duration) return;
+                            var r = els.progress.getBoundingClientRect();
+                            audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
+                        });
+                        els.volume.addEventListener('input', function() {
+                            audio.volume = els.volume.value / 100;
+                        });
+                        audio.addEventListener('timeupdate', function() {
+                            if (!audio.duration) return;
+                            els.bar.style.width = (audio.currentTime / audio.duration * 100) + '%';
+                            els.time.textContent = fmt(audio.currentTime);
+                        });
+                        audio.addEventListener('ended', function() {
+                            if (!playlist || !playlist.length) return;
+                            index = (index + 1) % playlist.length;
+                            renderTrack();
+                            play();
+                        });
+                        audio.addEventListener('pause', function() {
+                            els.play.innerHTML = PLAY_ICON;
+                            wrap.classList.remove('playing');
+                        });
+                        audio.addEventListener('play', function() {
+                            els.play.innerHTML = PAUSE_ICON;
+                            wrap.classList.add('playing');
+                        });
+
+                        loadPlaylist().then(function() {
+                            renderTrack();
+                        });
+                    }
+
+                    hook.doneEach(function() {
+                        setTimeout(function() {
+                            if (isBlogRoute()) {
+                                build();
+                            } else {
+                                var el = document.getElementById(PLAYER_ID);
+                                if (el) {
+                                    if (audio && !audio.paused) pause();
+                                    el.parentNode.removeChild(el);
+                                }
+                            }
+                        }, 0);
+                    });
                 }
             ]
         }
@@ -755,7 +1427,22 @@
     <script src="//cdn.jsdelivr.net/npm/prismjs@latest/components/prism-bash.js"></script>
     <script src="//cdn.jsdelivr.net/npm/prismjs@latest/components/prism-python.js"></script>
     <script src="//cdn.jsdelivr.net/npm/docsify-pagination@latest/dist/docsify-pagination.min.js"></script>
-    <script src="//cdn.jsdelivr.net/npm/docsify-copy-code"></script>
+    <!-- 代码块复制按钮：中文文案 + 由下方 CSS 控制外观 -->
+    <script>
+        window.$docsify = window.$docsify || {};
+        window.$docsify.copyCode = {
+            buttonText: '复制',
+            errorText: '复制失败',
+            successText: '已复制',
+            style: {
+                background: '#ffffff',
+                color: '#5a6b7b',
+                border: '1px solid #dfe4ea',
+                borderRadius: '6px'
+            }
+        };
+    </script>
+    <script src="//cdn.jsdelivr.net/npm/docsify-copy-code@3"></script>
     <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
