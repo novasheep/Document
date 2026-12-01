@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01 16:23:39",
-  "generated_at_iso": "2026-12-01T16:23:39.725114+08:00",
+  "generated_at": "2026-12-01 16:54:41",
+  "generated_at_iso": "2026-12-01T16:54:41.897072+08:00",
   "repo": {
     "name": "Document",
     "total_files": 45,
-    "total_bytes": 254674,
+    "total_bytes": 257906,
     "suffix_counts": {
       ".md": 23,
       "(无扩展名)": 5,
@@ -17,11 +17,11 @@
       ".ps1": 1
     },
     "suffix_bytes": {
-      ".html": 116791,
-      ".md": 82261,
+      ".html": 118157,
+      ".md": 84057,
       ".py": 29417,
       ".ps1": 8986,
-      ".json": 7876,
+      ".json": 7946,
       "(无扩展名)": 3164,
       ".svg": 3114,
       ".bat": 2719,
@@ -45,11 +45,11 @@
       "作品集": 97255,
       "自动化脚本": 38403,
       "仓库根目录": 28861,
-      "站点首页": 26726,
+      "站点首页": 28092,
+      "使用指南": 19162,
       "英文文档": 18941,
-      "使用指南": 17444,
-      "统计面板": 10668,
-      "数据与模型": 7876,
+      "统计面板": 10746,
+      "数据与模型": 7946,
       "博客": 5185,
       "工作流配置": 2276,
       "logo.svg": 1038,
@@ -57,11 +57,11 @@
     },
     "image_count": 3,
     "image_bytes": 3114,
-    "code_lines": 4630,
+    "code_lines": 4656,
     "code_language_lines": {
-      "HTML": 3078,
+      "HTML": 3103,
       "Python": 820,
-      "JSON": 365,
+      "JSON": 366,
       "PowerShell": 258,
       "Batch": 101,
       "YAML": 8
@@ -69,24 +69,24 @@
   },
   "markdown": {
     "files": 23,
-    "words": 14865,
-    "lines": 2257,
-    "headings": 213,
+    "words": 15210,
+    "lines": 2286,
+    "headings": 214,
     "code_blocks": 57,
     "images": 55,
     "links": 112,
-    "bytes": 82261
+    "bytes": 84057
   },
   "markdown_by_section": {
+    "使用指南": {
+      "files": 4,
+      "words": 3778,
+      "lines": 564
+    },
     "仓库根目录": {
       "files": 3,
       "words": 3492,
       "lines": 571
-    },
-    "使用指南": {
-      "files": 4,
-      "words": 3451,
-      "lines": 535
     },
     "英文文档": {
       "files": 5,
@@ -95,7 +95,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1606,
+      "words": 1624,
       "lines": 112
     },
     "博客": {
@@ -123,9 +123,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 10668,
+      "bytes": 10746,
       "lines": 112,
-      "words": 1606,
+      "words": 1624,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -169,6 +169,18 @@
       "last_modified": "2026-12-01"
     },
     {
+      "path": "docs/guide/comment.md",
+      "title": "评论配置（giscus）",
+      "bytes": 5086,
+      "lines": 115,
+      "words": 990,
+      "headings": 10,
+      "code_blocks": 2,
+      "images": 0,
+      "links": 1,
+      "last_modified": "2026-12-01"
+    },
+    {
       "path": "docs/guide/deploy.md",
       "title": "第四节 部署与 Actions",
       "bytes": 4053,
@@ -202,18 +214,6 @@
       "code_blocks": 1,
       "images": 5,
       "links": 2,
-      "last_modified": "2026-12-01"
-    },
-    {
-      "path": "docs/guide/comment.md",
-      "title": "评论配置（giscus）",
-      "bytes": 3368,
-      "lines": 86,
-      "words": 663,
-      "headings": 9,
-      "code_blocks": 2,
-      "images": 0,
-      "links": 1,
       "last_modified": "2026-12-01"
     },
     {
@@ -291,15 +291,15 @@
   ],
   "git": {
     "available": true,
-    "head": "099cea4",
+    "head": "9982b29",
     "branch": "main",
-    "total_commits": 18,
+    "total_commits": 19,
     "first_commit_date": "2026-12-01",
     "last_commit_date": "2026-12-01",
     "last_commit_subject": "docs: 同步站点更新 (2026-12-01 16:23)",
     "contributors": [
       {
-        "commits": 17,
+        "commits": 18,
         "name": "yangfanao",
         "email": "2364917935@qq.com"
       },
@@ -312,9 +312,14 @@
     "contributor_count": 2,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 2
+      "2026-12": 3
     },
     "recent_commits": [
+      {
+        "hash": "9982b29",
+        "date": "2026-12-01",
+        "subject": "docs: 同步站点更新 (2026-12-01 16:23)"
+      },
       {
         "hash": "099cea4",
         "date": "2026-12-01",
@@ -349,16 +354,12 @@
         "hash": "3866d53",
         "date": "2025-12-13",
         "subject": "first commit"
-      },
-      {
-        "hash": "69fd104",
-        "date": "2025-12-13",
-        "subject": "first commit"
       }
     ],
     "tags": [],
     "remote_branches": [
       "origin",
+      "origin/dev",
       "origin/main"
     ]
   }

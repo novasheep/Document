@@ -198,7 +198,7 @@
 
 <body>
     <div id="app"></div>
-    <script src="//cdn.jsdelivr.net/npm/mermaid@8.0.0-rc.8/dist/mermaid.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
     <script>
         window.$docsify = {
             name: 'Document',
@@ -398,30 +398,35 @@
                         }
                     });
                 },
-                // giscus 评论：按页面路径加载讨论区，未配置时显示引导占位
+                // giscus 评论：按 docsify 路由加载讨论区，未配置时显示引导占位
                 function(hook, vm) {
-                    // 在 https://giscus.app 完成配置后，把生成结果填到这里即可启用评论
+                    // 在 https://giscus.app 生成的配置；enabled 为 false 时显示占位提示
                     var GISCUS = {
-                        enabled: false,
+                        enabled: true,
                         repo: 'novasheep/Document',
-                        repoId: '',
+                        repoId: 'R_kgDOQnof-w',
                         category: 'Announcements',
-                        categoryId: '',
-                        mapping: 'pathname',
+                        categoryId: 'DIC_kwDOQnof-84DMYQj',
+                        // docsify 用 hash 路由，location.pathname 恒为 /Document/，
+                        // 因此不能用 pathname 映射，改用 specific + 自定义 data-term
+                        mapping: 'specific',
                         strict: '0',
                         reactionsEnabled: '1',
                         emitMetadata: '0',
                         inputPosition: 'top',
-                        theme: 'light',
+                        theme: 'preferred_color_scheme',
                         lang: 'zh-CN',
                         loading: 'lazy'
                     };
 
+                    // 当前路由（去掉查询串与锚点），用作 discussion 的 term
                     function routePath() {
                         var hash = window.location.hash || '#/';
                         var path = hash.replace(/^#/, '');
                         if (!path) path = '/';
-                        return path.split('?')[0] || '/';
+                        path = path.split('?')[0];
+                        if (!path.startsWith('/')) path = '/' + path;
+                        return path || '/';
                     }
 
                     function buildPlaceholder() {
@@ -437,53 +442,73 @@
                             '</div></div>';
                     }
 
-                    function mountGiscus(container) {
+                    function mountGiscus(container, term) {
                         if (!GISCUS.enabled || !GISCUS.repoId || !GISCUS.categoryId) {
                             container.innerHTML = buildPlaceholder();
                             return;
                         }
-                        var existing = container.querySelector('.giscus');
-                        if (existing) {
-                            existing.setAttribute('data-term', routePath());
-                            return;
-                        }
+
                         container.innerHTML = '<div class="giscus-wrap">' +
                             '<div class="giscus-title">💬 评论与讨论</div>' +
                             '<div class="giscus"></div></div>';
 
                         var holder = container.querySelector('.giscus');
-                        Object.keys(GISCUS).forEach(function(key) {
-                            if (key === 'enabled') return;
-                            holder.setAttribute('data-' + key.replace(/[A-Z]/g, function(c) {
-                                return '-' + c.toLowerCase();
-                            }), GISCUS[key]);
-                        });
-                        holder.setAttribute('data-term', routePath());
+                        if (!holder) return;
 
+                        // 注意：giscus 从 document.currentScript.dataset 读取配置，
+                        // data-* 必须写在 <script> 上，写在容器 div 上不生效。
                         var script = document.createElement('script');
                         script.src = 'https://giscus.app/client.js';
                         script.async = true;
                         script.crossOrigin = 'anonymous';
+
+                        var attrs = {
+                            repo: GISCUS.repo,
+                            'repo-id': GISCUS.repoId,
+                            category: GISCUS.category,
+                            'category-id': GISCUS.categoryId,
+                            mapping: GISCUS.mapping,
+                            term: term,
+                            strict: GISCUS.strict,
+                            'reactions-enabled': GISCUS.reactionsEnabled,
+                            'emit-metadata': GISCUS.emitMetadata,
+                            'input-position': GISCUS.inputPosition,
+                            theme: GISCUS.theme,
+                            lang: GISCUS.lang,
+                            loading: GISCUS.loading
+                        };
+                        Object.keys(attrs).forEach(function(key) {
+                            script.setAttribute('data-' + key, attrs[key]);
+                        });
+
                         holder.appendChild(script);
                     }
+
+                    // 记录已挂载的路由，避免同一页面重复注入脚本
+                    var mountedFor = null;
 
                     hook.doneEach(function() {
                         try {
                             var section = document.querySelector('.markdown-section');
                             if (!section) return;
 
-                            // 封面页与统计页不显示评论
                             var path = routePath();
+
+                            // 封面页与统计页不显示评论
                             if (path === '/' && document.querySelector('.cover')) return;
                             if (/^\/stats\//.test(path)) return;
 
                             var old = document.getElementById('page-comments');
                             if (old) old.parentNode.removeChild(old);
 
+                            // 路由未变且容器仍在，无需重建
+                            if (mountedFor === path && document.querySelector('.giscus')) return;
+
                             var box = document.createElement('div');
                             box.id = 'page-comments';
                             section.appendChild(box);
-                            mountGiscus(box);
+                            mountGiscus(box, path);
+                            mountedFor = path;
                         } catch (e) {
                             // 评论加载失败不影响正文
                         }
@@ -510,9 +535,9 @@
     <script src="//cdn.jsdelivr.net/npm/docsify-katex@latest/dist/docsify-katex.js"></script>
     <!-- 字数统计 -->
     <script src="//unpkg.com/docsify-count/dist/countable.js"></script>
-    <!-- Mermaid -->
+    <!-- Mermaid：v11 与 docsify-mermaid@latest 的 mermaid.run() API 匹配 -->
     <script src="//unpkg.com/docsify-mermaid@latest/dist/docsify-mermaid.js"></script>
-    <script>mermaid.initialize({ startOnLoad: true });</script>
+    <script>mermaid.initialize({ startOnLoad: false });</script>
 
 </body>
 
