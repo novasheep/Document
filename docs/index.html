@@ -1065,9 +1065,8 @@
         .app-nav {
             position: fixed;
             right: 20px;
-            /* 搜索框中线在 y=25，控件高 32 → top = 25-16 = 9；再加 5px 抵消
-               搜索栏 1px 下边框带来的视觉偏差，做到真正齐平 */
-            top: 4px;
+            top: 25px;
+            transform: translateY(-50%);
             z-index: 10;
             padding: 0;
             margin: 0;
