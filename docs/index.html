@@ -1490,10 +1490,31 @@
             flex: none;
             margin-left: auto;
             text-align: right;
-            max-width: 42%;
+            max-width: 36%;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+        }
+        /* 同步滚动开关：默认开启（绿色），关闭后变灰 */
+        .ie-sync {
+            flex: none;
+            border: 1px solid var(--border-soft);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 11.5px;
+            font-family: inherit;
+            line-height: 1.5;
+            padding: 3px 9px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .ie-sync.on {
+            color: var(--theme-color);
+            border-color: var(--theme-color);
+            background: var(--theme-soft);
+        }
+        .ie-sync:hover {
+            color: var(--theme-color);
         }
         .inline-editor-file {
             font-family: 'SF Mono', Menlo, Consolas, monospace;
@@ -1612,7 +1633,35 @@
         /* 细滚动条（编辑区 / 预览区）
            Chrome 里只要写了 scrollbar-width 或 scrollbar-color，就会切到标准滚动条
            渲染并忽略 ::-webkit-scrollbar（宽度只能到 10~15px）。
-           这里两者都不写，纯用 webkit 规则，才能真正做到 6px。 */
+           这里两者都不写，纯用 webkit 规则，才能真正做到 8px。 */
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar,
+        .inline-editor-area::-webkit-scrollbar,
+        .inline-editor-preview::-webkit-scrollbar,
+        .sidebar::-webkit-scrollbar,
+        .content::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        html::-webkit-scrollbar-track,
+        body::-webkit-scrollbar-track,
+        .sidebar::-webkit-scrollbar-track,
+        .content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        html::-webkit-scrollbar-thumb,
+        body::-webkit-scrollbar-thumb,
+        .sidebar::-webkit-scrollbar-thumb,
+        .content::-webkit-scrollbar-thumb {
+            background: var(--border-soft);
+            border-radius: 4px;
+        }
+        html::-webkit-scrollbar-thumb:hover,
+        body::-webkit-scrollbar-thumb:hover,
+        .sidebar::-webkit-scrollbar-thumb:hover,
+        .content::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
         .inline-editor-area::-webkit-scrollbar,
         .inline-editor-preview::-webkit-scrollbar {
             width: 6px;
@@ -2008,6 +2057,11 @@
         }
         #music-fav-btn:hover {
             background: var(--theme-soft);
+        }
+        /* 收藏面板打开时按钮实心，提示「再点一次收起」 */
+        #music-fav-btn.active {
+            background: var(--theme-color);
+            color: #fff;
         }
         /* 结果区标题栏：数量 + 清空 */
         .music-results-head {
@@ -3905,6 +3959,7 @@
                                 '<span class="inline-editor-file"></span>' +
                                 '<span class="inline-editor-who"></span>' +
                                 '<span class="inline-editor-spacer"></span>' +
+                                '<button type="button" class="ie-sync on" id="ie-sync" title="左右滚动同步（点击关闭）">同步滚动</button>' +
                                 '<button type="button" class="ie-btn ie-save">保存</button>' +
                                 '<button type="button" class="ie-btn ie-ghost ie-cancel">退出编辑</button>' +
                                 '<span class="inline-editor-status"></span>' +
@@ -3960,6 +4015,33 @@
                             }
                             area.addEventListener('input', schedulePreview);
                             renderPreview();
+
+                            // ---------- 左右滚动同步（默认开启，可按需关掉） ----------
+                            (function setupSyncScroll() {
+                                var toggle = wrap.querySelector('#ie-sync');
+                                var syncing = false;
+
+                                function apply(src, dst) {
+                                    if (!toggle.classList.contains('on') || syncing) return;
+                                    var maxSrc = src.scrollHeight - src.clientHeight;
+                                    var maxDst = dst.scrollHeight - dst.clientHeight;
+                                    if (maxSrc <= 0 || maxDst <= 0) return;
+                                    var ratio = src.scrollTop / maxSrc;
+                                    syncing = true;
+                                    dst.scrollTop = ratio * maxDst;
+                                    // 下一帧再解锁，避免互相触发的抖动
+                                    requestAnimationFrame(function() { syncing = false; });
+                                }
+
+                                area.addEventListener('scroll', function() { apply(area, preview); });
+                                preview.addEventListener('scroll', function() { apply(preview, area); });
+
+                                toggle.addEventListener('click', function() {
+                                    var on = toggle.classList.toggle('on');
+                                    toggle.title = on ? '左右滚动同步（点击关闭）' : '左右滚动不同步（点击开启）';
+                                    if (on) apply(area, preview);
+                                });
+                            })();
 
                             // ---------- 拖动中间分隔条，调整左右宽度 ----------
                             (function setupDivider() {
@@ -4219,6 +4301,7 @@
                     var LIST_KEY = 'docsify-music-list-v4';
                     var ap = null;
                     var searchTimer = null;
+                    var favOpen = false;   // 收藏面板是否展开
 
                     // 播放列表落地到 localStorage：刷新/换页后仍然是上次那一份
                     function savedList() {
@@ -4692,6 +4775,9 @@
                         if (box) box.innerHTML = '';
                         hideNotice();
                         setResultsHead('', false);
+                        favOpen = false;
+                        var fav = document.getElementById('music-fav-btn');
+                        if (fav) fav.classList.remove('active');
                     }
 
                     function build() {
@@ -4867,6 +4953,10 @@
                         function runSearch() {
                             var q = input.value.trim();
                             if (!q) { input.focus(); return; }
+                            // 开始搜索时收起收藏面板的状态
+                            favOpen = false;
+                            var favBtnEl = document.getElementById('music-fav-btn');
+                            if (favBtnEl) favBtnEl.classList.remove('active');
                             var results = document.getElementById('music-results');
                             results.innerHTML = '<div class="music-noresult">搜索中…</div>';
                             setResultsHead('', false);
@@ -4939,6 +5029,11 @@
                         paintVipState();
 
                         document.getElementById('music-fav-btn').addEventListener('click', function() {
+                            // 再点一次收起收藏面板
+                            if (favOpen) {
+                                clearResults();
+                                return;
+                            }
                             var favs = window.__musicFavorites || [];
                             var results = document.getElementById('music-results');
                             if (!favs.length) {
@@ -4946,6 +5041,8 @@
                                 setResultsHead('', false);
                                 return;
                             }
+                            favOpen = true;
+                            this.classList.add('active');
                             results.innerHTML = '';
                             setResultsHead('我的收藏 · 共 ' + favs.length + ' 首', true);
                             favs.slice(0, 100).forEach(function(item, i) {
