@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02 15:16:55",
-  "generated_at_iso": "2026-12-02T15:16:55.641329+08:00",
+  "generated_at": "2026-12-02 15:24:36",
+  "generated_at_iso": "2026-12-02T15:24:36.823961+08:00",
   "repo": {
     "name": "Document",
     "total_files": 49,
-    "total_bytes": 328624,
+    "total_bytes": 327845,
     "suffix_counts": {
       ".md": 25,
       ".html": 6,
@@ -17,7 +17,7 @@
       ".ps1": 1
     },
     "suffix_bytes": {
-      ".html": 185878,
+      ".html": 185099,
       ".md": 86136,
       ".py": 29426,
       ".ps1": 8986,
@@ -45,7 +45,7 @@
     },
     "section_bytes": {
       "作品集": 97183,
-      "站点首页": 77972,
+      "站点首页": 77193,
       "自动化脚本": 38412,
       "仓库根目录": 30355,
       "英文文档": 19664,
@@ -61,9 +61,9 @@
     },
     "image_count": 3,
     "image_bytes": 3114,
-    "code_lines": 6410,
+    "code_lines": 6429,
     "code_language_lines": {
-      "HTML": 4824,
+      "HTML": 4843,
       "Python": 820,
       "JSON": 399,
       "PowerShell": 258,
@@ -307,15 +307,15 @@
   ],
   "git": {
     "available": true,
-    "head": "107761c",
+    "head": "79d5d2e",
     "branch": "main",
-    "total_commits": 28,
+    "total_commits": 29,
     "first_commit_date": "2026-12-02",
     "last_commit_date": "2026-12-02",
-    "last_commit_subject": "docs: 同步站点更新 (2026-12-02 14:31)",
+    "last_commit_subject": "docs: 同步站点更新 (2026-12-02 15:16)",
     "contributors": [
       {
-        "commits": 27,
+        "commits": 28,
         "name": "yangfanao",
         "email": "2364917935@qq.com"
       },
@@ -328,9 +328,14 @@
     "contributor_count": 2,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 12
+      "2026-12": 13
     },
     "recent_commits": [
+      {
+        "hash": "79d5d2e",
+        "date": "2026-12-02",
+        "subject": "docs: 同步站点更新 (2026-12-02 15:16)"
+      },
       {
         "hash": "107761c",
         "date": "2026-12-02",
@@ -365,11 +370,6 @@
         "hash": "35ce14b",
         "date": "2026-12-01",
         "subject": "docs: 同步站点更新 (2026-12-01 17:26)"
-      },
-      {
-        "hash": "a9a510e",
-        "date": "2026-12-01",
-        "subject": "docs: 同步站点更新 (2026-12-01 17:16)"
       }
     ],
     "tags": [],

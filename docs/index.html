@@ -12,7 +12,20 @@
     <!-- docsify 5：核心主题 + Vue 附加组件 + 原生暗色扩展 -->
     <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@5/dist/themes/core.min.css">
     <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@5/dist/themes/addons/vue.min.css">
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@5/dist/themes/addons/core-dark.min.css" media="(prefers-color-scheme: dark)">
+    <!-- 核心暗色：不绑定 media，改由 JS 按用户选择启用/禁用（见 applyTheme） -->
+    <link rel="stylesheet" id="core-dark-theme" href="//cdn.jsdelivr.net/npm/docsify@5/dist/themes/addons/core-dark.min.css" disabled>
+    <script>
+        // 尽早恢复上次的主题，避免深色模式刷新时闪白
+        (function () {
+            try {
+                if (localStorage.getItem('docsify-theme') === 'dark') {
+                    document.documentElement.classList.add('dark-scheme');
+                    var link = document.getElementById('core-dark-theme');
+                    if (link) link.disabled = false;
+                }
+            } catch (e) { }
+        })();
+    </script>
     <style>
         /* ---------- 全局明暗模式 ---------- */
         :root {
@@ -35,8 +48,10 @@
             --placeholder-bg: #fafbfc;
             --muted-ui: #98a2ad;
         }
-        /* 深色模式：body.theme-dark 生效 */
-        body.theme-dark {
+        /* 深色模式：body.theme-dark 生效；
+           html.dark-scheme 是 <head> 里提前恢复的等价标记，用于消除刷新闪白 */
+        body.theme-dark,
+        html.dark-scheme body {
             --theme-color: #4ec99a;
             --theme-soft: #1e2a26;
             --text-main: #e6eaee;
@@ -1319,9 +1334,13 @@
 
                         var themeBtn = document.getElementById('theme-toggle');
 
+                        var coreDarkLink = document.getElementById('core-dark-theme');
+
                         function applyTheme(dark) {
                             document.body.classList.toggle('theme-dark', dark);
                             document.documentElement.classList.toggle('dark-scheme', dark);
+                            // core-dark 扩展按需启用，避免与手动切换冲突
+                            if (coreDarkLink) coreDarkLink.disabled = !dark;
                             themeBtn.innerHTML = dark ? SUN_ICON : MOON_ICON;
                             themeBtn.setAttribute('aria-label', dark ? '切换到白天模式' : '切换到黑夜模式');
                             try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
