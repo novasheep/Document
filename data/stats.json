@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-02 18:49:15",
-  "generated_at_iso": "2026-12-02T18:49:15.626194+08:00",
+  "generated_at": "2026-12-02 19:25:00",
+  "generated_at_iso": "2026-12-02T19:25:00.410224+08:00",
   "repo": {
     "name": "Document",
-    "total_files": 48,
-    "total_bytes": 373936,
+    "total_files": 50,
+    "total_bytes": 403127,
     "suffix_counts": {
-      ".md": 25,
+      ".md": 26,
       "(无扩展名)": 5,
       ".html": 5,
       ".py": 3,
@@ -14,21 +14,23 @@
       ".bat": 3,
       ".json": 2,
       ".yml": 1,
+      ".js": 1,
       ".ps1": 1
     },
     "suffix_bytes": {
-      ".html": 210845,
-      ".md": 86730,
+      ".html": 232463,
+      ".md": 91284,
       ".py": 30059,
       ".json": 27973,
       ".ps1": 8986,
       "(无扩展名)": 3164,
       ".svg": 3114,
+      ".js": 3019,
       ".bat": 2719,
       ".yml": 346
     },
     "section_files": {
-      "仓库根目录": 11,
+      "仓库根目录": 13,
       "英文文档": 7,
       "使用指南": 5,
       "作品集": 5,
@@ -43,14 +45,14 @@
       "统计面板": 1
     },
     "section_bytes": {
-      "站点首页": 121157,
+      "站点首页": 142775,
       "作品集": 97183,
       "自动化脚本": 39045,
-      "仓库根目录": 31012,
+      "仓库根目录": 38511,
       "静态资源": 19729,
       "英文文档": 19664,
-      "使用指南": 18377,
-      "统计面板": 10917,
+      "使用指南": 18450,
+      "统计面板": 10918,
       "数据与模型": 8244,
       "博客": 5293,
       "工作流配置": 2276,
@@ -59,36 +61,37 @@
     },
     "image_count": 3,
     "image_bytes": 3114,
-    "code_lines": 7810,
+    "code_lines": 8332,
     "code_language_lines": {
-      "HTML": 5155,
+      "HTML": 5593,
       "JSON": 1455,
       "Python": 833,
       "PowerShell": 258,
       "Batch": 101,
+      "JavaScript": 84,
       "YAML": 8
     }
   },
   "markdown": {
-    "files": 25,
-    "words": 16053,
-    "lines": 2310,
-    "headings": 208,
-    "code_blocks": 56,
+    "files": 26,
+    "words": 16941,
+    "lines": 2414,
+    "headings": 219,
+    "code_blocks": 58,
     "images": 55,
-    "links": 122,
-    "bytes": 86730
+    "links": 125,
+    "bytes": 91284
   },
   "markdown_by_section": {
     "仓库根目录": {
-      "files": 3,
-      "words": 4012,
-      "lines": 596
+      "files": 4,
+      "words": 4892,
+      "lines": 699
     },
     "使用指南": {
       "files": 5,
-      "words": 3780,
-      "lines": 555
+      "words": 3788,
+      "lines": 556
     },
     "英文文档": {
       "files": 6,
@@ -125,7 +128,7 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 10917,
+      "bytes": 10918,
       "lines": 112,
       "words": 1667,
       "headings": 9,
@@ -221,9 +224,9 @@
     {
       "path": "docs/guide/structure.md",
       "title": "第一节 文档结构",
-      "bytes": 2938,
-      "lines": 67,
-      "words": 490,
+      "bytes": 3011,
+      "lines": 68,
+      "words": 498,
       "headings": 4,
       "code_blocks": 2,
       "images": 0,
@@ -305,15 +308,15 @@
   ],
   "git": {
     "available": true,
-    "head": "ac50472",
+    "head": "de8c3e4",
     "branch": "main",
-    "total_commits": 32,
+    "total_commits": 33,
     "first_commit_date": "2026-12-02",
     "last_commit_date": "2026-12-02",
-    "last_commit_subject": "docs: 同步站点更新 (2026-12-02 17:02)",
+    "last_commit_subject": "feat: 侧边栏折叠修复、音乐搜索接入、编辑入口改进",
     "contributors": [
       {
-        "commits": 32,
+        "commits": 33,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -321,9 +324,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 16
+      "2026-12": 17
     },
     "recent_commits": [
+      {
+        "hash": "de8c3e4",
+        "date": "2026-12-02",
+        "subject": "feat: 侧边栏折叠修复、音乐搜索接入、编辑入口改进"
+      },
       {
         "hash": "ac50472",
         "date": "2026-12-02",
@@ -358,11 +366,6 @@
         "hash": "56f222d",
         "date": "2026-12-01",
         "subject": "docs: 同步站点更新 (2026-12-01 20:56)"
-      },
-      {
-        "hash": "6587aa4",
-        "date": "2026-12-01",
-        "subject": "docs: 同步站点更新 (2026-12-01 20:14)"
       }
     ],
     "tags": [],

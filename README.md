@@ -51,6 +51,8 @@
 - **零构建**：浏览器端解析 Markdown，提交即发布
 - **全文搜索**：内置 docsify 搜索插件，支持中英文
 - **评论系统**：giscus 接入 GitHub Discussions，无需后端
+- **音乐播放器**：博客页右下角的「音乐随心听」，支持搜索、播放、收藏，歌单可增删并自动保存
+- **页内编辑**：GitHub OAuth 官方授权后，直接在页面上改 Markdown 并提交
 - **一键同步**：双击 `sync.bat` 完成提交、拉取、推送
 - **自动统计**：Python 脚本每日统计并更新统计页
 - **多分支协作**：`main` / `dev` / `feat/*` 的轻量分支模型
@@ -118,9 +120,13 @@ sync.bat "feat(blog): 新增 Actions 部署笔记"
 
 ### 6. 网页端编辑
 
-每篇文章右上角、「834 字」左边有一个 **编辑** 按钮。点开后填入一个有 `Contents: Read and write` 权限的 GitHub 令牌，就能在弹窗里直接改这篇 Markdown，保存即提交到 GitHub 并自动部署——不需要本地脚本。
+每篇文章右上角、「834 字」左边有一个 **编辑** 按钮。
 
-令牌只存在当前标签页的 `sessionStorage`，关闭即失效，不会进仓库。登录后还会调用 API 校验该令牌是否真的有这个仓库的写权限，没有权限的账号无法保存。详细步骤见 [CONTRIBUTING.md](CONTRIBUTING.md#在网页端直接编辑)。
+配置好 `window.__GITHUB_OAUTH` 后，点它会弹出 **GitHub 官方授权窗口**，点 `Authorize` 即可在本页直接改 Markdown，保存后自动提交并部署。授权只申请 `public_repo`，令牌只存在当前标签页的 `sessionStorage`，关闭即失效；保存前会校验账号对该仓库确实有写权限。
+
+没配置 OAuth 时，弹窗会回退到「在 GitHub 中编辑此页」（跳 github.dev，用你已登录的会话，无需令牌），以及可选的手动令牌方式。
+
+OAuth App 注册与令牌交换服务的部署步骤见 [`oauth/README.md`](oauth/README.md)，操作说明见 [CONTRIBUTING.md](CONTRIBUTING.md#在网页端直接编辑)。
 
 ## 目录结构
 
@@ -152,6 +158,9 @@ Document
 │  ├─ analyze_docs.py          # 统计文档与代码规模
 │  ├─ check_links.py           # 检查站内死链
 │  └─ check_encoding.py        # 检查文件编码
+├─ oauth/                      # GitHub OAuth 令牌交换服务（Cloudflare Worker）
+│  ├─ worker.js
+│  └─ README.md
 ├─ data/                       # 统计输出（stats.json）
 ├─ scripts/                    # 同步脚本（PowerShell）
 ├─ .github/workflows/          # 部署 / CI / 统计工作流

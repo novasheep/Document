@@ -6,20 +6,31 @@
 
 每篇文章右上角、「834 字」左边有 **编辑** 按钮。点开后在弹窗里改这篇 Markdown，保存即提交到 GitHub，Actions 自动部署，不用开终端。
 
-第一次使用需要建一个 GitHub 访问令牌：
+### 方式一：GitHub 官方授权（推荐，配置一次即可）
+
+站点顶部的 `window.__GITHUB_OAUTH` 填好 `clientId` 与 `exchangeUrl` 之后，「编辑」会直接弹出
+**GitHub 官方授权窗口**：点 `Authorize` → 回到页面自动进入编辑，不需要手动粘贴任何令牌。
+
+- 注册 OAuth App：<https://github.com/settings/developers>，回调地址填站点根地址；
+- 令牌交换服务：部署仓库里 [`oauth/worker.js`](oauth/worker.js) 到 Cloudflare Workers（免费额度足够）；
+- 完整步骤见 [`oauth/README.md`](oauth/README.md)。
+
+授权只申请 `public_repo`；令牌只存在当前标签页的 `sessionStorage`，关闭标签页即失效；
+保存前会调用 API 校验账号对该仓库确实有 `contents: write` 权限，没有权限的账号无法提交。
+
+### 方式二：细粒度访问令牌（没有配置 OAuth 时的回退）
 
 1. 打开 <https://github.com/settings/personal-access-tokens/new>；
 2. Resource owner 选 `novasheep`，Repository access 只勾 `Document` 这一个仓库；
 3. Repository permissions 给 **Contents: Read and write**，其余都不用开；
 4. 过期时间设 30～90 天，生成后复制令牌（只显示一次）。
 
-把令牌粘进弹窗、点「验证并进入编辑」，会先调用 API 确认这个令牌对该仓库有写权限，没有权限会直接拒绝。之后就能编辑当前页并保存。
+把令牌粘进弹窗、点「验证并进入编辑」，同样会先校验写权限。想提前作废，去 <https://github.com/settings/tokens> 撤销它。
 
-令牌只存在当前标签页的 `sessionStorage`，关掉标签页就没了，不会写进仓库任何文件。想提前作废，去 <https://github.com/settings/tokens> 撤销它。
+### 方式三：直接进 GitHub 官方编辑器
 
-> 为什么不是「用 GitHub 账号一键登录」：GitHub Pages 是纯静态托管，没有后端。GitHub 的 OAuth 换 token 必须带 `client_secret`，而且 `github.com/login/oauth/access_token` 不返回 CORS 头，浏览器里无法完成交换。要真正做到一键授权登录，需要额外部署一个很小的 OAuth 代理（例如 Cloudflare Worker）。
->
-> 更省事的替代方案：在仓库页面按 `.` 键进入 github.dev，那是 GitHub 自带的网页版 VS Code，用你已登录的会话直接改文件、提交，连令牌都不用建，权限也由 GitHub 自己校验。
+弹窗里的「在 GitHub 中编辑此页」会跳到 github.dev（GitHub 自带的网页版 VS Code），
+用你已登录的会话直接改文件、提交，连令牌都不用建，权限也由 GitHub 自己校验。
 
 ## 分支模型
 

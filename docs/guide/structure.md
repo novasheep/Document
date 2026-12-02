@@ -28,6 +28,7 @@ Document
 │  └─ .nojekyll           <--- 防止 GitHub 忽略下划线开头文件
 ├─ code/                  <--- Python 脚本
 ├─ data/                  <--- 统计数据输出
+├─ oauth/                 <--- GitHub OAuth 令牌交换（Worker）
 ├─ scripts/               <--- 一键同步脚本
 ├─ sync.bat               <--- 双击同步入口
 ├─ .github/workflows/     <--- 部署 / 校验 / 统计工作流
