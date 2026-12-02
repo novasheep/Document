@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02 23:20:50",
-  "generated_at_iso": "2026-12-02T23:20:50.153800+08:00",
+  "generated_at": "2026-12-02 23:25:26",
+  "generated_at_iso": "2026-12-02T23:25:26.307304+08:00",
   "repo": {
     "name": "Document",
     "total_files": 63,
-    "total_bytes": 35484379,
+    "total_bytes": 35488281,
     "suffix_counts": {
       ".md": 26,
       ".mp3": 8,
@@ -20,9 +20,9 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 329281,
-      ".md": 93575,
-      ".json": 31338,
+      ".html": 333013,
+      ".md": 93658,
+      ".json": 31425,
       ".py": 30714,
       ".ps1": 8986,
       ".svg": 5652,
@@ -49,14 +49,14 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 239656,
+      "站点首页": 243388,
       "作品集": 97183,
       "自动化脚本": 41863,
       "仓库根目录": 39012,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 10822,
-      "数据与模型": 8722,
+      "统计面板": 10905,
+      "数据与模型": 8809,
       "博客": 5293,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -65,9 +65,9 @@
     },
     "image_count": 4,
     "image_bytes": 5652,
-    "code_lines": 10688,
+    "code_lines": 10778,
     "code_language_lines": {
-      "HTML": 7710,
+      "HTML": 7800,
       "JSON": 1582,
       "Python": 866,
       "PowerShell": 258,
@@ -78,13 +78,13 @@
   },
   "markdown": {
     "files": 26,
-    "words": 17419,
+    "words": 17447,
     "lines": 2512,
     "headings": 218,
     "code_blocks": 61,
     "images": 55,
     "links": 133,
-    "bytes": 93575
+    "bytes": 93658
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -104,7 +104,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1654,
+      "words": 1682,
       "lines": 142
     },
     "博客": {
@@ -144,9 +144,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 10822,
+      "bytes": 10905,
       "lines": 142,
-      "words": 1654,
+      "words": 1682,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -312,15 +312,15 @@
   ],
   "git": {
     "available": true,
-    "head": "099db07",
+    "head": "d9e0951",
     "branch": "main",
-    "total_commits": 56,
+    "total_commits": 57,
     "first_commit_date": "2026-12-02",
     "last_commit_date": "2026-12-02",
-    "last_commit_subject": "feat: 音乐提示移到数量下一行独占一行；歌单只剩一首也显示恢复默认歌单按钮",
+    "last_commit_subject": "feat: 收藏按钮再点收起、全站细滚动条8px、编辑器左右滚动同步开关(默认开启)",
     "contributors": [
       {
-        "commits": 56,
+        "commits": 57,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -328,9 +328,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 40
+      "2026-12": 41
     },
     "recent_commits": [
+      {
+        "hash": "d9e0951",
+        "date": "2026-12-02",
+        "subject": "feat: 收藏按钮再点收起、全站细滚动条8px、编辑器左右滚动同步开关(默认开启)"
+      },
       {
         "hash": "099db07",
         "date": "2026-12-02",
@@ -365,11 +370,6 @@
         "hash": "5cc7f3f",
         "date": "2026-12-02",
         "subject": "chore(stats): 自动更新项目统计"
-      },
-      {
-        "hash": "c439143",
-        "date": "2026-12-02",
-        "subject": "feat: 多编辑按钮(页内/网页/在线编辑+退出授权)、令牌居中弹窗、封面列表居中、深色模式logo反色"
       }
     ],
     "tags": [],
