@@ -1,43 +1,45 @@
 {
-  "generated_at": "2026-12-02 20:36:51",
-  "generated_at_iso": "2026-12-02T20:36:51.579191+08:00",
+  "generated_at": "2026-12-02 21:07:42",
+  "generated_at_iso": "2026-12-02T21:07:42.841677+08:00",
   "repo": {
     "name": "Document",
-    "total_files": 52,
-    "total_bytes": 433187,
+    "total_files": 62,
+    "total_bytes": 35409372,
     "suffix_counts": {
       ".md": 26,
+      ".mp3": 8,
       "(无扩展名)": 5,
       ".html": 5,
       ".json": 4,
+      ".bat": 4,
       ".py": 3,
       ".svg": 3,
-      ".bat": 3,
+      ".js": 2,
       ".yml": 1,
-      ".js": 1,
       ".ps1": 1
     },
     "suffix_bytes": {
-      ".html": 245900,
-      ".md": 93205,
-      ".json": 42675,
-      ".py": 30059,
+      ".mp3": 34972921,
+      ".html": 258359,
+      ".md": 92868,
+      ".json": 31357,
+      ".py": 29872,
       ".ps1": 8986,
+      ".js": 5182,
+      ".bat": 3203,
       "(无扩展名)": 3164,
       ".svg": 3114,
-      ".js": 3019,
-      ".bat": 2719,
       ".yml": 346
     },
     "section_files": {
-      "仓库根目录": 13,
+      "仓库根目录": 14,
+      "静态资源": 11,
       "英文文档": 7,
+      "自动化脚本": 5,
       "使用指南": 5,
       "作品集": 5,
       "工作流配置": 4,
-      "自动化脚本": 4,
       "站点首页": 4,
-      "静态资源": 3,
       "博客": 3,
       "数据与模型": 1,
       ".nojekyll": 1,
@@ -45,15 +47,15 @@
       "统计面板": 1
     },
     "section_bytes": {
-      "站点首页": 156212,
+      "静态资源": 34995537,
+      "站点首页": 168707,
       "作品集": 97183,
-      "自动化脚本": 39045,
-      "仓库根目录": 38511,
-      "静态资源": 34250,
-      "使用指南": 19998,
+      "自动化脚本": 41021,
+      "仓库根目录": 38995,
+      "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 11291,
-      "数据与模型": 8425,
+      "统计面板": 10142,
+      "数据与模型": 8741,
       "博客": 5293,
       "工作流配置": 2276,
       "logo.svg": 1038,
@@ -61,26 +63,26 @@
     },
     "image_count": 3,
     "image_bytes": 3114,
-    "code_lines": 9066,
+    "code_lines": 9117,
     "code_language_lines": {
-      "HTML": 5896,
-      "JSON": 1886,
-      "Python": 833,
+      "HTML": 6173,
+      "JSON": 1580,
+      "Python": 834,
       "PowerShell": 258,
-      "Batch": 101,
-      "JavaScript": 84,
+      "JavaScript": 146,
+      "Batch": 118,
       "YAML": 8
     }
   },
   "markdown": {
     "files": 26,
-    "words": 17333,
-    "lines": 2463,
+    "words": 17337,
+    "lines": 2485,
     "headings": 219,
     "code_blocks": 61,
     "images": 55,
     "links": 125,
-    "bytes": 93205
+    "bytes": 92868
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -90,8 +92,8 @@
     },
     "使用指南": {
       "files": 5,
-      "words": 4104,
-      "lines": 604
+      "words": 4271,
+      "lines": 623
     },
     "英文文档": {
       "files": 6,
@@ -100,8 +102,8 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1743,
-      "lines": 113
+      "words": 1571,
+      "lines": 114
     },
     "博客": {
       "files": 3,
@@ -110,8 +112,8 @@
     },
     "站点首页": {
       "files": 3,
-      "words": 1011,
-      "lines": 129
+      "words": 1020,
+      "lines": 131
     },
     "工作流配置": {
       "files": 3,
@@ -128,21 +130,21 @@
     {
       "path": "docs/guide/markdown.md",
       "title": "第二节 写作语法",
-      "bytes": 8724,
-      "lines": 320,
-      "words": 1899,
+      "bytes": 9500,
+      "lines": 339,
+      "words": 2066,
       "headings": 26,
       "code_blocks": 10,
       "images": 7,
       "links": 14,
-      "last_modified": "2026-12-01"
+      "last_modified": "2026-12-02"
     },
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 11291,
-      "lines": 113,
-      "words": 1743,
+      "bytes": 10142,
+      "lines": 114,
+      "words": 1571,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -308,15 +310,15 @@
   ],
   "git": {
     "available": true,
-    "head": "4c5aaeb",
+    "head": "f4ac691",
     "branch": "main",
-    "total_commits": 36,
+    "total_commits": 37,
     "first_commit_date": "2026-12-02",
     "last_commit_date": "2026-12-02",
-    "last_commit_subject": "feat: 侧边栏图3风格、周杰伦默认歌单50首、音乐面板加宽加清空、编辑走 GitHub 官方授权",
+    "last_commit_subject": "feat: 侧边栏图4风格(根级不折叠+chevron+竖条)、表格细边框斑马纹、Mermaid流程图示例、薛之谦歌单与音乐播放修复",
     "contributors": [
       {
-        "commits": 36,
+        "commits": 37,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -324,9 +326,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 20
+      "2026-12": 21
     },
     "recent_commits": [
+      {
+        "hash": "f4ac691",
+        "date": "2026-12-02",
+        "subject": "feat: 侧边栏图4风格(根级不折叠+chevron+竖条)、表格细边框斑马纹、Mermaid流程图示例、薛之谦歌单与音乐播放修复"
+      },
       {
         "hash": "4c5aaeb",
         "date": "2026-12-02",
@@ -361,11 +368,6 @@
         "hash": "79c85b8",
         "date": "2026-12-02",
         "subject": "docs: 同步站点更新 (2026-12-02 15:24)"
-      },
-      {
-        "hash": "79d5d2e",
-        "date": "2026-12-02",
-        "subject": "docs: 同步站点更新 (2026-12-02 15:16)"
       }
     ],
     "tags": [],

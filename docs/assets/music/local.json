@@ -1,0 +1,47 @@
+{
+ "title": "本地歌单",
+ "note": "把音频放进 docs/assets/music/songs/，文件名写成「歌名 - 歌手.mp3」，运行 scripts/music.bat 自动生成。",
+ "count": 8,
+ "tracks": [
+  {
+   "name": "东风破",
+   "artist": "周杰伦",
+   "src": "./assets/music/songs/东风破 - 周杰伦.mp3"
+  },
+  {
+   "name": "反方向的钟",
+   "artist": "周杰伦",
+   "src": "./assets/music/songs/反方向的钟 - 周杰伦.mp3"
+  },
+  {
+   "name": "告白气球",
+   "artist": "周杰伦",
+   "src": "./assets/music/songs/告白气球 - 周杰伦.mp3"
+  },
+  {
+   "name": "可爱女人",
+   "artist": "周杰伦",
+   "src": "./assets/music/songs/可爱女人 - 周杰伦.mp3"
+  },
+  {
+   "name": "念",
+   "artist": "薛之谦",
+   "src": "./assets/music/songs/念 - 薛之谦.mp3"
+  },
+  {
+   "name": "七里香",
+   "artist": "周杰伦",
+   "src": "./assets/music/songs/七里香 - 周杰伦.mp3"
+  },
+  {
+   "name": "晴天",
+   "artist": "周杰伦",
+   "src": "./assets/music/songs/晴天 - 周杰伦.mp3"
+  },
+  {
+   "name": "夜曲",
+   "artist": "周杰伦",
+   "src": "./assets/music/songs/夜曲 - 周杰伦.mp3"
+  }
+ ]
+}

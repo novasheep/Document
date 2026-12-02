@@ -1,15 +1,17 @@
 ![logo](./logo.svg)
 
-# Document 中文文档 <small>2.0</small>
+# Document
 
-> 记录技术与生活的个人博客文档站
+> 记录技术与生活的个人博客
 
-- 简单轻量，无需静态构建
-- 博客 / 作品集 / 指南 三区结构
-- 多分支开发 + 一键同步
+一个用 Markdown 写作、推送即发布的静态站点。
 
+- 无需构建，改完提交就上线
+- 博客 / 作品集 / 指南，按需阅读
+- 支持公式、流程图与站内搜索
+
+[开始阅读](/README.md)
 [GitHub](https://github.com/novasheep/Document/)
-[快速上手](/README.md)
 
 <!-- 背景色 -->
 

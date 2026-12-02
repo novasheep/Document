@@ -382,7 +382,7 @@ def bar(value: float, maximum: float, color: str = "#42b883", width: int = 100) 
     ratio = 0 if maximum <= 0 else max(value / maximum, 0.02)
     percent = round(ratio * 100, 1)
     return (
-        f'<span style="display:inline-block;width:{width}%;background:#eceff3;'
+        f'<span class="stat-bar" style="display:inline-block;width:{width}%;'
         f'border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;">'
         f'<span style="display:block;height:10px;width:{percent}%;'
         f'background:{color};border-radius:999px;"></span></span>'
@@ -390,17 +390,18 @@ def bar(value: float, maximum: float, color: str = "#42b883", width: int = 100) 
 
 
 def card(title: str, value: str, hint: str = "", color: str = "#42b883") -> str:
-    """生成一个指标卡片 HTML。"""
+    """生成一个指标卡片 HTML。
+
+    用 class 承载配色，深色模式由站点 CSS 覆盖；这里只保留强调色。
+    """
     hint_html = (
-        f'<div style="font-size:12px;color:#8b95a1;margin-top:4px;">{hint}</div>' if hint else ""
+        f'<div class="stat-card-hint">{hint}</div>' if hint else ""
     )
     return (
-        f'<div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;'
-        f'border-radius:12px;padding:14px 16px;background:#fff;'
-        f'box-shadow:0 1px 2px rgba(16,24,40,.04);">'
-        f'<div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">{title}</div>'
-        f'<div style="font-size:24px;font-weight:700;color:{color};margin-top:6px;'
-        f'line-height:1.2;">{value}</div>{hint_html}</div>'
+        f'<div class="stat-card">'
+        f'<div class="stat-card-title">{title}</div>'
+        f'<div class="stat-card-value" style="color:{color};">{value}</div>'
+        f'{hint_html}</div>'
     )
 
 
