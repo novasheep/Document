@@ -1,34 +1,34 @@
 {
-  "generated_at": "2026-12-02 21:07:42",
-  "generated_at_iso": "2026-12-02T21:07:42.841677+08:00",
+  "generated_at": "2026-12-02 21:29:24",
+  "generated_at_iso": "2026-12-02T21:29:24.994039+08:00",
   "repo": {
     "name": "Document",
-    "total_files": 62,
-    "total_bytes": 35409372,
+    "total_files": 63,
+    "total_bytes": 35429054,
     "suffix_counts": {
       ".md": 26,
       ".mp3": 8,
       "(无扩展名)": 5,
       ".html": 5,
       ".json": 4,
+      ".svg": 4,
       ".bat": 4,
       ".py": 3,
-      ".svg": 3,
       ".js": 2,
       ".yml": 1,
       ".ps1": 1
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 258359,
-      ".md": 92868,
-      ".json": 31357,
+      ".html": 275169,
+      ".md": 93006,
+      ".json": 31536,
       ".py": 29872,
       ".ps1": 8986,
+      ".svg": 5652,
       ".js": 5182,
-      ".bat": 3203,
+      ".bat": 3220,
       "(无扩展名)": 3164,
-      ".svg": 3114,
       ".yml": 346
     },
     "section_files": {
@@ -43,30 +43,32 @@
       "博客": 3,
       "数据与模型": 1,
       ".nojekyll": 1,
+      "logo-full.svg": 1,
       "logo.svg": 1,
       "统计面板": 1
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 168707,
+      "站点首页": 185541,
       "作品集": 97183,
       "自动化脚本": 41021,
-      "仓库根目录": 38995,
+      "仓库根目录": 39012,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 10142,
-      "数据与模型": 8741,
+      "统计面板": 10256,
+      "数据与模型": 8920,
       "博客": 5293,
+      "logo-full.svg": 2809,
       "工作流配置": 2276,
-      "logo.svg": 1038,
+      "logo.svg": 767,
       ".nojekyll": 1
     },
-    "image_count": 3,
-    "image_bytes": 3114,
-    "code_lines": 9117,
+    "image_count": 4,
+    "image_bytes": 5652,
+    "code_lines": 9471,
     "code_language_lines": {
-      "HTML": 6173,
-      "JSON": 1580,
+      "HTML": 6525,
+      "JSON": 1582,
       "Python": 834,
       "PowerShell": 258,
       "JavaScript": 146,
@@ -76,13 +78,13 @@
   },
   "markdown": {
     "files": 26,
-    "words": 17337,
-    "lines": 2485,
-    "headings": 219,
+    "words": 17372,
+    "lines": 2484,
+    "headings": 218,
     "code_blocks": 61,
     "images": 55,
     "links": 125,
-    "bytes": 92868
+    "bytes": 93006
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -102,7 +104,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1571,
+      "words": 1607,
       "lines": 114
     },
     "博客": {
@@ -112,8 +114,8 @@
     },
     "站点首页": {
       "files": 3,
-      "words": 1020,
-      "lines": 131
+      "words": 1019,
+      "lines": 130
     },
     "工作流配置": {
       "files": 3,
@@ -142,9 +144,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 10142,
+      "bytes": 10256,
       "lines": 114,
-      "words": 1571,
+      "words": 1607,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -176,18 +178,6 @@
       "last_modified": "2026-12-01"
     },
     {
-      "path": "docs/README.md",
-      "title": "Document",
-      "bytes": 4484,
-      "lines": 97,
-      "words": 824,
-      "headings": 4,
-      "code_blocks": 1,
-      "images": 5,
-      "links": 2,
-      "last_modified": "2026-12-01"
-    },
-    {
       "path": "docs/blog/2026/site-refactor.md",
       "title": "把这个模板改成了自己的博客",
       "bytes": 3513,
@@ -197,6 +187,18 @@
       "code_blocks": 3,
       "images": 0,
       "links": 1,
+      "last_modified": "2026-12-01"
+    },
+    {
+      "path": "docs/README.md",
+      "title": "README",
+      "bytes": 4449,
+      "lines": 94,
+      "words": 814,
+      "headings": 3,
+      "code_blocks": 1,
+      "images": 5,
+      "links": 2,
       "last_modified": "2026-12-01"
     },
     {
@@ -310,15 +312,15 @@
   ],
   "git": {
     "available": true,
-    "head": "f4ac691",
+    "head": "c7c43fb",
     "branch": "main",
-    "total_commits": 37,
+    "total_commits": 38,
     "first_commit_date": "2026-12-02",
     "last_commit_date": "2026-12-02",
-    "last_commit_subject": "feat: 侧边栏图4风格(根级不折叠+chevron+竖条)、表格细边框斑马纹、Mermaid流程图示例、薛之谦歌单与音乐播放修复",
+    "last_commit_subject": "feat: 本地歌单默认、音乐按钮全局化、首页简约化、深色纯白字、表格对齐与合并、标题去线可跳转、编辑新标签页授权",
     "contributors": [
       {
-        "commits": 37,
+        "commits": 38,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -326,9 +328,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 21
+      "2026-12": 22
     },
     "recent_commits": [
+      {
+        "hash": "c7c43fb",
+        "date": "2026-12-02",
+        "subject": "feat: 本地歌单默认、音乐按钮全局化、首页简约化、深色纯白字、表格对齐与合并、标题去线可跳转、编辑新标签页授权"
+      },
       {
         "hash": "f4ac691",
         "date": "2026-12-02",
@@ -363,11 +370,6 @@
         "hash": "046b90c",
         "date": "2026-12-02",
         "subject": "docs: 同步站点更新 (2026-12-02 15:50)"
-      },
-      {
-        "hash": "79c85b8",
-        "date": "2026-12-02",
-        "subject": "docs: 同步站点更新 (2026-12-02 15:24)"
       }
     ],
     "tags": [],

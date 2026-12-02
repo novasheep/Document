@@ -1,11 +1,8 @@
-# Document
-
 <div align="center">
-  <img src="./logo.svg" alt="Logo" width="64">
+  <img src="./logo-full.svg" alt="Document" width="240">
 </div>
 
 <div align="center">
-  <h2>记录技术与生活</h2>
   <p><em>写下来，才算是真的想清楚了。</em></p>
 </div>
 

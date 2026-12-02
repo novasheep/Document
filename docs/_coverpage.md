@@ -1,4 +1,6 @@
-![logo](./logo.svg)
+<div align="center">
+  <img src="./logo.svg" alt="Document" width="96">
+</div>
 
 # Document
 
