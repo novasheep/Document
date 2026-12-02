@@ -237,22 +237,7 @@
         /* 深色模式下所有内联 SVG 图标（侧边栏折叠、主题、编辑、搜索等）
            默认黑色会看不见，统一跟随文字色 */
         body.theme-dark .sidebar-nav svg,
-        body.theme-dark #theme-toggle svg,
-        body.theme-dark .page-edit-btn svg,
-        body.theme-dark .music-toggle svg,
-        body.theme-dark .music-remove,
-        body.theme-dark .ie-btn svg,
-        body.theme-dark .sidebar-toggle,
-        body.theme-dark .sidebar-toggle .toggle-icon {
-            color: var(--text-main);
-            stroke: currentColor;
-        }
-        body.theme-dark .music-toggle svg {
-            fill: var(--theme-color);
-        }
-        body.theme-dark .page-edit-btn svg {
-            fill: currentColor;
-        }
+        /* 深色模式下的 SVG 图标统一提亮（具体规则放在样式表末尾，见文件尾部） */
         body.theme-dark .docsify-pagination-container a {
             color: var(--text-body);
             border-color: var(--border-soft);
@@ -2017,6 +2002,46 @@
             .markdown-section h1 {
                 font-size: 25px;
             }
+        }
+
+        /* ============================================================
+           深色模式图标统一提亮（放在样式表最后，避免被前面的规则覆盖）
+           docsify 的图标多是内联 SVG，默认跟着黑色走，深色下会看不见。
+           ============================================================ */
+        body.theme-dark .sidebar-nav .fold-arrow svg,
+        body.theme-dark .sidebar-nav .fold-arrow,
+        body.theme-dark #theme-toggle svg,
+        body.theme-dark #theme-toggle,
+        body.theme-dark .page-edit-btn svg,
+        body.theme-dark .page-edit-btn,
+        body.theme-dark .ie-btn svg,
+        body.theme-dark .inline-editor-bar svg {
+            color: #ffffff !important;
+            stroke: #ffffff;
+            fill: none;
+        }
+        body.theme-dark .page-edit-btn svg {
+            fill: #ffffff;
+            stroke: #ffffff;
+        }
+        /* 已授权的编辑按钮保持绿色 */
+        body.theme-dark .page-edit-btn.authed,
+        body.theme-dark .page-edit-btn.authed svg {
+            color: var(--theme-color) !important;
+            fill: var(--theme-color);
+            stroke: var(--theme-color);
+        }
+        /* 音乐按钮图标保持主题绿 */
+        body.theme-dark .music-toggle svg {
+            fill: var(--theme-color);
+            stroke: none;
+        }
+        /* 侧边栏开关 */
+        body.theme-dark .sidebar-toggle,
+        body.theme-dark .sidebar-toggle .toggle-icon,
+        body.theme-dark .sidebar-toggle:hover {
+            background: var(--bg) !important;
+            color: #ffffff !important;
         }
     </style>
 </head>
