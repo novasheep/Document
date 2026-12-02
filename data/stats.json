@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02 23:08:42",
-  "generated_at_iso": "2026-12-02T23:08:42.120746+08:00",
+  "generated_at": "2026-12-02 23:14:58",
+  "generated_at_iso": "2026-12-02T23:14:58.846283+08:00",
   "repo": {
     "name": "Document",
     "total_files": 63,
-    "total_bytes": 35480072,
+    "total_bytes": 35479765,
     "suffix_counts": {
       ".md": 26,
       ".mp3": 8,
@@ -20,9 +20,9 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 324926,
-      ".md": 93600,
-      ".json": 31361,
+      ".html": 324646,
+      ".md": 93597,
+      ".json": 31337,
       ".py": 30714,
       ".ps1": 8986,
       ".svg": 5652,
@@ -49,14 +49,14 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 235301,
+      "站点首页": 235021,
       "作品集": 97183,
       "自动化脚本": 41863,
       "仓库根目录": 39012,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 10847,
-      "数据与模型": 8745,
+      "统计面板": 10844,
+      "数据与模型": 8721,
       "博客": 5293,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -65,9 +65,9 @@
     },
     "image_count": 4,
     "image_bytes": 5652,
-    "code_lines": 10600,
+    "code_lines": 10591,
     "code_language_lines": {
-      "HTML": 7622,
+      "HTML": 7613,
       "JSON": 1582,
       "Python": 866,
       "PowerShell": 258,
@@ -78,13 +78,13 @@
   },
   "markdown": {
     "files": 26,
-    "words": 17423,
+    "words": 17422,
     "lines": 2512,
     "headings": 218,
     "code_blocks": 61,
     "images": 55,
     "links": 133,
-    "bytes": 93600
+    "bytes": 93597
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -104,7 +104,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1658,
+      "words": 1657,
       "lines": 142
     },
     "博客": {
@@ -144,9 +144,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 10847,
+      "bytes": 10844,
       "lines": 142,
-      "words": 1658,
+      "words": 1657,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -312,15 +312,15 @@
   ],
   "git": {
     "available": true,
-    "head": "8c3afaa",
+    "head": "bcdecf6",
     "branch": "main",
-    "total_commits": 54,
+    "total_commits": 55,
     "first_commit_date": "2026-12-02",
     "last_commit_date": "2026-12-02",
-    "last_commit_subject": "feat: 歌单可全部移除，空时显示「恢复默认歌单」文字按钮",
+    "last_commit_subject": "feat: 音乐提示改为结果栏左侧单行覆盖式提示(带关闭)、编辑栏状态移到最右",
     "contributors": [
       {
-        "commits": 54,
+        "commits": 55,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -328,9 +328,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 38
+      "2026-12": 39
     },
     "recent_commits": [
+      {
+        "hash": "bcdecf6",
+        "date": "2026-12-02",
+        "subject": "feat: 音乐提示改为结果栏左侧单行覆盖式提示(带关闭)、编辑栏状态移到最右"
+      },
       {
         "hash": "8c3afaa",
         "date": "2026-12-02",
@@ -365,11 +370,6 @@
         "hash": "50a1d81",
         "date": "2026-12-02",
         "subject": "docs: 更新 README.md"
-      },
-      {
-        "hash": "ab31493",
-        "date": "2026-12-02",
-        "subject": "feat: 统计表格与正文同宽居中；编辑入口改为可选的 GitHub 网页编辑 / github.dev / 令牌页内编辑"
       }
     ],
     "tags": [],
