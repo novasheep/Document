@@ -1544,26 +1544,17 @@
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-        /* 同步滚动开关：默认开启（绿色），关闭后变灰 */
-        .ie-sync {
+        /* 同步滚动开关：标签 + 胶囊开关，默认开启 */
+        .ie-sync-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
             flex: none;
-            border: 1px solid var(--border-soft);
-            background: transparent;
+        }
+        .ie-sync-label {
+            font-size: 12px;
             color: var(--text-muted);
-            font-size: 11.5px;
-            font-family: inherit;
-            line-height: 1.5;
-            padding: 3px 9px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        .ie-sync.on {
-            color: var(--theme-color);
-            border-color: var(--theme-color);
-            background: var(--theme-soft);
-        }
-        .ie-sync:hover {
-            color: var(--theme-color);
+            white-space: nowrap;
         }
         .inline-editor-file {
             font-family: 'SF Mono', Menlo, Consolas, monospace;
@@ -4008,7 +3999,10 @@
                                 '<span class="inline-editor-file"></span>' +
                                 '<span class="inline-editor-who"></span>' +
                                 '<span class="inline-editor-spacer"></span>' +
-                                '<button type="button" class="ie-sync on" id="ie-sync" title="左右滚动同步（点击关闭）">同步滚动</button>' +
+                                '<span class="ie-sync-wrap">' +
+                                '<span class="ie-sync-label">同步滚动</span>' +
+                                '<button type="button" class="edit-switch ie-sync on" id="ie-sync" role="switch" aria-checked="true" title="左右滚动同步（点击关闭）"></button>' +
+                                '</span>' +
                                 '<button type="button" class="ie-btn ie-save">保存</button>' +
                                 '<button type="button" class="ie-btn ie-ghost ie-cancel">退出编辑</button>' +
                                 '<span class="inline-editor-status"></span>' +
@@ -4087,6 +4081,7 @@
 
                                 toggle.addEventListener('click', function() {
                                     var on = toggle.classList.toggle('on');
+                                    toggle.setAttribute('aria-checked', on ? 'true' : 'false');
                                     toggle.title = on ? '左右滚动同步（点击关闭）' : '左右滚动不同步（点击开启）';
                                     if (on) apply(area, preview);
                                 });
@@ -4281,8 +4276,9 @@
                             setEditUi(next);
                         });
 
-                        tools.appendChild(sw);
+                        // 顺序：按钮组 → 胶囊开关（开关在「退出」右边）
                         tools.appendChild(bar);
+                        tools.appendChild(sw);
 
                         function mkButton(text, cls, title, handler) {
                             var b = document.createElement('button');
@@ -4872,7 +4868,10 @@
 
                     function build() {
                         if (document.getElementById(PLAYER_ID) && ap) return;
+                        // 防止空列表等情况下二次 build 造成监听重复绑定（收藏按钮会点一次触发两次）
+                        if (document.getElementById(PLAYER_ID) && document.getElementById(PLAYER_ID).__bound) return;
                         var box = wrap();
+                        box.__bound = true;
                         box.innerHTML = '' +
                             '<div class="music-toggle" id="music-toggle" title="音乐随心听">' +
                             '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M13 2.2v8.1a2.3 2.3 0 1 1-1.4-2.1V4.4L6.6 5.6v6.4a2.3 2.3 0 1 1-1.4-2.1V4.2L13 2.2z"/></svg>' +
@@ -5119,20 +5118,21 @@
                         paintVipState();
 
                         document.getElementById('music-fav-btn').addEventListener('click', function() {
-                            // 再点一次收起收藏面板
+                            // 再点一次收起收藏面板（不论收藏是否为空都要能收起）
                             if (favOpen) {
                                 clearResults();
                                 return;
                             }
+                            favOpen = true;
+                            this.classList.add('active');
+
                             var favs = window.__musicFavorites || [];
                             var results = document.getElementById('music-results');
                             if (!favs.length) {
                                 results.innerHTML = '<div class="music-noresult">收藏列表为空</div>';
-                                setResultsHead('', false);
+                                setResultsHead('我的收藏 · 共 0 首', false);
                                 return;
                             }
-                            favOpen = true;
-                            this.classList.add('active');
                             results.innerHTML = '';
                             setResultsHead('我的收藏 · 共 ' + favs.length + ' 首', true);
                             favs.slice(0, 100).forEach(function(item, i) {
