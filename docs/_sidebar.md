@@ -3,13 +3,13 @@
     - [项目统计](stats/README.md)
     - 博客
         - [博客索引](blog/README.md)
-        - [2026 年度归档](blog/2026/README.md)
+        - [归档](blog/2026/README.md)
     - 作品集
-        - [作品集总览](showcase/README.md)
-        - [2026 新年倒计时](showcase/new-year-countdown.html ':ignore')
-        - [2026 盛世繁花跨年倒计时](showcase/new-year-2026.html ':ignore')
-        - [南京浪漫之旅 2026](showcase/nanjing-trip-2026.html ':ignore')
-        - [浏览器路由栈实验室](showcase/browser-routing-lab.html ':ignore')
+        - 所有作品
+            - [2026 新年倒计时](showcase/new-year-countdown.html ':ignore')
+            - [2026 盛世繁花跨年倒计时](showcase/new-year-2026.html ':ignore')
+            - [南京浪漫之旅 2026](showcase/nanjing-trip-2026.html ':ignore')
+            - [浏览器路由栈实验室](showcase/browser-routing-lab.html ':ignore')
     - 使用指南
         - [文档结构](guide/structure.md)
         - [写作语法](guide/markdown.md)

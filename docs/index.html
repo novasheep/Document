@@ -82,25 +82,31 @@
             color: var(--text-main);
         }
         /* 深色下各层级颜色梯度，与白天一致 */
-        body.theme-dark .sidebar-nav > ul > li > .fold-title {
-            color: var(--text-muted);
-        }
-        body.theme-dark .sidebar-nav > ul > li > ul > li > .fold-title,
-        body.theme-dark .sidebar-nav > ul > li > ul > li > a {
+        body.theme-dark .sidebar-nav .fold-title {
             color: var(--text-main);
         }
-        body.theme-dark .sidebar-nav > ul > li > ul > li > ul > li > .fold-title,
-        body.theme-dark .sidebar-nav > ul > li > ul > li > ul > li > a {
-            color: #98a4b0;
+        body.theme-dark .sidebar-nav > ul > li > ul > li > a,
+        body.theme-dark .sidebar-nav > ul > li > ul > li > .fold-title {
+            color: var(--text-main);
+        }
+        body.theme-dark .sidebar-nav > ul > li > ul > li > ul > li > a,
+        body.theme-dark .sidebar-nav > ul > li > ul > li > ul > li > .fold-title {
+            color: #a6b1bc;
+        }
+        body.theme-dark .sidebar-nav > ul > li > ul > li > ul > li > ul > li > a {
+            color: #8b95a1;
         }
         body.theme-dark .sidebar-nav .app-sub-sidebar a {
             color: #7d8791;
         }
-        body.theme-dark .sidebar-nav .app-sub-sidebar a::before {
-            color: #5b6670;
-        }
         body.theme-dark .sidebar-nav .app-sub-sidebar .app-sub-sidebar a {
             color: #6b747d;
+        }
+        /* 深色下同样去掉所有前缀 */
+        body.theme-dark .sidebar-nav li::before,
+        body.theme-dark .sidebar-nav .app-sub-sidebar li::before {
+            display: none !important;
+            content: none !important;
         }
         body.theme-dark .sidebar-nav li.active > a,
         body.theme-dark .sidebar-nav a.active {
@@ -507,33 +513,39 @@
             background: var(--hover-bg);
         }
 
-        /* ---------- 侧边栏：四级视觉层次 ----------
-           层级结构（由 DOM 深度决定）：
-           depth0 「目录」            —— 顶部标签，小号浅色
-           depth1 章节（博客/作品集…） —— 字号最大、加粗、深色
-           depth2 小节（博客索引…）    —— 中等字号、缩进
-           depth3 文章内标题           —— 小号、更深缩进、带 - 前缀
+        /* ---------- 侧边栏 ----------
+           层级（由 DOM 深度决定）：
+           depth1  「首页」「项目统计」「博客」「作品集」「使用指南」—— 一级
+           depth2  「博客索引」「归档」「所有作品」「文档结构…」—— 二级，与一级同字体
+           depth3  作品列表（2026 新年倒计时…）—— 三级
+           depth4  文章内标题（app-sub-sidebar）—— 四级
+           所有分组（目录/博客/作品集/使用指南/所有作品）都可折叠。
         */
+
+        /* 折叠标题：章节行，带箭头 */
         .sidebar-nav .fold-title {
             display: flex;
             align-items: center;
             justify-content: space-between;
             cursor: pointer;
             user-select: none;
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 600;
             color: var(--text-main);
-            padding: 7px 10px;
+            padding: 8px 10px;
             line-height: 1.6;
+            border-radius: 5px;
             transition: background .15s ease, color .15s ease;
         }
         .sidebar-nav .fold-title:hover {
             background: var(--hover-bg);
+            color: var(--theme-color);
         }
         .sidebar-nav .fold-title .fold-arrow {
             flex: none;
             margin-left: 8px;
-            font-size: 10px;
+            font-size: 11px;
+            line-height: 1;
             color: var(--muted-ui);
             transition: transform .2s ease;
             transform: rotate(90deg);
@@ -545,43 +557,37 @@
             display: none;
         }
 
-        /* depth0：「目录」顶部标签 */
-        .sidebar-nav > ul > li > .fold-title {
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: .12em;
-            color: var(--text-muted);
-            text-transform: none;
-            padding: 6px 10px 8px;
-        }
-
-        /* depth1：章节，字号最大最醒目 */
-        .sidebar-nav > ul > li > ul > li > .fold-title,
-        .sidebar-nav > ul > li > ul > li > a {
-            font-size: 15px;
+        /* depth1：一级项目（首页 / 项目统计）与可折叠章节（博客 / 作品集 / 使用指南）统一字号 */
+        .sidebar-nav > ul > li > ul > li > a,
+        .sidebar-nav > ul > li > ul > li > .fold-title {
+            font-size: 14px;
             font-weight: 600;
             color: var(--text-main);
-            padding: 9px 10px;
-            line-height: 1.55;
-        }
-        .sidebar-nav > ul > li > ul > li > .fold-title:hover,
-        .sidebar-nav > ul > li > ul > li > a:hover {
-            color: var(--theme-color);
-        }
-
-        /* depth2：小节，缩进 14px，常规字重 */
-        .sidebar-nav > ul > li > ul > li > ul > li > .fold-title,
-        .sidebar-nav > ul > li > ul > li > ul > li > a {
-            font-size: 13.5px;
-            font-weight: 400;
-            color: #5f6f7e;
-            padding: 6px 10px 6px 24px;
+            padding: 8px 10px;
             line-height: 1.6;
         }
 
-        /* 文章内标题：docsify 生成的 app-sub-sidebar
-           注意它可能有多层 UL 嵌套（UL.app-sub-sidebar > UL.app-sub-sidebar），
-           所以用后代选择器而不是精确的 ul/li 交替结构。 */
+        /* depth2：二级项目（博客索引 / 归档 / 所有作品 / 文档结构…）
+           与一级同字号字体，仅用缩进和颜色区分层次 */
+        .sidebar-nav > ul > li > ul > li > ul > li > a,
+        .sidebar-nav > ul > li > ul > li > ul > li > .fold-title {
+            font-size: 14px;
+            font-weight: 400;
+            color: #5f6f7e;
+            padding: 7px 10px 7px 22px;
+            line-height: 1.6;
+        }
+
+        /* depth3：作品列表（所有作品下的各个作品） */
+        .sidebar-nav > ul > li > ul > li > ul > li > ul > li > a {
+            font-size: 13px;
+            font-weight: 400;
+            color: #7d8b99;
+            padding: 6px 10px 6px 36px;
+            line-height: 1.6;
+        }
+
+        /* depth4：文章内标题（docsify 生成的 app-sub-sidebar，可能多层 UL 嵌套） */
         .sidebar-nav .app-sub-sidebar {
             padding-left: 0;
         }
@@ -592,29 +598,22 @@
             font-size: 12.5px;
             font-weight: 400;
             color: #8b95a1;
-            padding: 5px 10px 5px 38px;
+            padding: 5px 10px 5px 36px;
             border-bottom: 0 !important;
-            line-height: 1.6;
-            position: relative;
-        }
-        .sidebar-nav .app-sub-sidebar a::before {
-            content: '-';
-            position: absolute;
-            left: 24px;
-            top: 5px;
-            color: #b6bec7;
-            font-size: 12.5px;
             line-height: 1.6;
         }
         /* 更深一层（H3 标题） */
         .sidebar-nav .app-sub-sidebar .app-sub-sidebar a {
             font-size: 12px;
             color: #9aa4b0;
-            padding-left: 50px;
+            padding-left: 48px;
         }
-        .sidebar-nav .app-sub-sidebar .app-sub-sidebar a::before {
-            left: 36px;
-            font-size: 12px;
+        /* 明确去掉所有列表项前缀（包括主题自带的 - 号） */
+        .sidebar-nav li::before,
+        .sidebar-nav .app-sub-sidebar li::before,
+        .sidebar-nav .app-sub-sidebar a::before {
+            display: none !important;
+            content: none !important;
         }
 
         /* 当前页/当前章节：右侧绿色竖条 + 浅绿底 + 绿字 */
@@ -626,9 +625,9 @@
             border-right: 3px solid var(--theme-color);
         }
 
-        /* 章节之间留白，强化分组感 */
+        /* 分组之间留白，强化结构感 */
         .sidebar-nav > ul > li > ul > li {
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
         .sidebar-nav > ul > li > ul > li > ul {
             margin: 2px 0 6px;

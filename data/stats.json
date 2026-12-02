@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01 21:38:53",
-  "generated_at_iso": "2026-12-01T21:38:53.739148+08:00",
+  "generated_at": "2026-12-02 14:31:35",
+  "generated_at_iso": "2026-12-02T14:31:35.057693+08:00",
   "repo": {
     "name": "Document",
     "total_files": 48,
-    "total_bytes": 313231,
+    "total_bytes": 313224,
     "suffix_counts": {
       ".md": 25,
       "(无扩展名)": 5,
@@ -17,8 +17,8 @@
       ".ps1": 1
     },
     "suffix_bytes": {
-      ".html": 171696,
-      ".md": 84963,
+      ".html": 171981,
+      ".md": 84671,
       ".py": 29426,
       ".ps1": 8986,
       ".json": 8817,
@@ -44,11 +44,11 @@
     },
     "section_bytes": {
       "作品集": 97183,
-      "站点首页": 82101,
+      "站点首页": 82366,
       "自动化脚本": 38412,
       "仓库根目录": 28861,
       "英文文档": 19664,
-      "使用指南": 18649,
+      "使用指南": 18377,
       "统计面板": 10936,
       "数据与模型": 8370,
       "博客": 5293,
@@ -59,9 +59,9 @@
     },
     "image_count": 3,
     "image_bytes": 3114,
-    "code_lines": 6016,
+    "code_lines": 6015,
     "code_language_lines": {
-      "HTML": 4432,
+      "HTML": 4431,
       "Python": 820,
       "JSON": 397,
       "PowerShell": 258,
@@ -71,13 +71,13 @@
   },
   "markdown": {
     "files": 25,
-    "words": 15544,
+    "words": 15537,
     "lines": 2287,
     "headings": 206,
     "code_blocks": 56,
     "images": 55,
-    "links": 122,
-    "bytes": 84963
+    "links": 121,
+    "bytes": 84671
   },
   "markdown_by_section": {
     "使用指南": {
@@ -107,7 +107,7 @@
     },
     "站点首页": {
       "files": 3,
-      "words": 1020,
+      "words": 1013,
       "lines": 130
     },
     "工作流配置": {
@@ -137,7 +137,7 @@
     {
       "path": "docs/guide/markdown.md",
       "title": "第二节 写作语法",
-      "bytes": 7448,
+      "bytes": 7176,
       "lines": 272,
       "words": 1583,
       "headings": 26,
@@ -305,15 +305,15 @@
   ],
   "git": {
     "available": true,
-    "head": "56f222d",
+    "head": "4b6fdd0",
     "branch": "main",
-    "total_commits": 26,
+    "total_commits": 27,
     "first_commit_date": "2026-12-01",
     "last_commit_date": "2026-12-01",
-    "last_commit_subject": "docs: 同步站点更新 (2026-12-01 20:56)",
+    "last_commit_subject": "docs: 同步站点更新 (2026-12-01 21:38)",
     "contributors": [
       {
-        "commits": 25,
+        "commits": 26,
         "name": "yangfanao",
         "email": "2364917935@qq.com"
       },
@@ -326,9 +326,14 @@
     "contributor_count": 2,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 10
+      "2026-12": 11
     },
     "recent_commits": [
+      {
+        "hash": "4b6fdd0",
+        "date": "2026-12-01",
+        "subject": "docs: 同步站点更新 (2026-12-01 21:38)"
+      },
       {
         "hash": "56f222d",
         "date": "2026-12-01",
@@ -363,11 +368,6 @@
         "hash": "130175c",
         "date": "2026-12-01",
         "subject": "docs: 同步站点更新 (2026-12-01 16:54)"
-      },
-      {
-        "hash": "9982b29",
-        "date": "2026-12-01",
-        "subject": "docs: 同步站点更新 (2026-12-01 16:23)"
       }
     ],
     "tags": [],
