@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02 22:49:36",
-  "generated_at_iso": "2026-12-02T22:49:36.907678+08:00",
+  "generated_at": "2026-12-02 22:50:08",
+  "generated_at_iso": "2026-12-02T22:50:08.352909+08:00",
   "repo": {
     "name": "Document",
     "total_files": 63,
-    "total_bytes": 35466478,
+    "total_bytes": 35466566,
     "suffix_counts": {
       ".md": 26,
       ".mp3": 8,
@@ -21,8 +21,8 @@
     "suffix_bytes": {
       ".mp3": 34972921,
       ".html": 311230,
-      ".md": 93639,
-      ".json": 31424,
+      ".md": 93683,
+      ".json": 31468,
       ".py": 30714,
       ".ps1": 8986,
       ".svg": 5652,
@@ -55,8 +55,8 @@
       "仓库根目录": 39012,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 10886,
-      "数据与模型": 8808,
+      "统计面板": 10930,
+      "数据与模型": 8852,
       "博客": 5293,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -65,10 +65,10 @@
     },
     "image_count": 4,
     "image_bytes": 5652,
-    "code_lines": 10299,
+    "code_lines": 10298,
     "code_language_lines": {
       "HTML": 7321,
-      "JSON": 1582,
+      "JSON": 1581,
       "Python": 866,
       "PowerShell": 258,
       "JavaScript": 146,
@@ -78,13 +78,13 @@
   },
   "markdown": {
     "files": 26,
-    "words": 17429,
+    "words": 17442,
     "lines": 2512,
     "headings": 218,
     "code_blocks": 61,
     "images": 55,
     "links": 133,
-    "bytes": 93639
+    "bytes": 93683
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -104,7 +104,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1664,
+      "words": 1677,
       "lines": 142
     },
     "博客": {
@@ -144,9 +144,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 10886,
+      "bytes": 10930,
       "lines": 142,
-      "words": 1664,
+      "words": 1677,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -312,15 +312,15 @@
   ],
   "git": {
     "available": true,
-    "head": "c439143",
+    "head": "b15ad4d",
     "branch": "main",
-    "total_commits": 49,
+    "total_commits": 50,
     "first_commit_date": "2026-12-02",
     "last_commit_date": "2026-12-02",
-    "last_commit_subject": "feat: 多编辑按钮(页内/网页/在线编辑+退出授权)、令牌居中弹窗、封面列表居中、深色模式logo反色",
+    "last_commit_subject": "feat: 页内编辑改为左右分栏实时预览、去掉淡化、在线编辑改用仓库根地址",
     "contributors": [
       {
-        "commits": 49,
+        "commits": 50,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -328,9 +328,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 33
+      "2026-12": 34
     },
     "recent_commits": [
+      {
+        "hash": "b15ad4d",
+        "date": "2026-12-02",
+        "subject": "feat: 页内编辑改为左右分栏实时预览、去掉淡化、在线编辑改用仓库根地址"
+      },
       {
         "hash": "c439143",
         "date": "2026-12-02",
@@ -365,11 +370,6 @@
         "hash": "14e8e24",
         "date": "2026-12-02",
         "subject": "style: 顶部控件容器去掉背景色"
-      },
-      {
-        "hash": "d31f442",
-        "date": "2026-12-02",
-        "subject": "feat: 封面居中、修复顶部控件被遮挡、页内 Markdown 编辑器 + token 持久化"
       }
     ],
     "tags": [],
