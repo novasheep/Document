@@ -441,6 +441,8 @@ def render_markdown(payload: dict) -> str:
 
     add("## 文档规模")
     add("")
+    add('<div class="center-table">')
+    add("")
     add("| 指标 | 数值 |")
     add("| :--- | ---: |")
     add(f'| Markdown 文件 | {human_number(md["files"])} |')
@@ -452,21 +454,29 @@ def render_markdown(payload: dict) -> str:
     add(f'| 链接数量 | {human_number(md["links"])} |')
     add(f'| 文档体积 | {human_size(md["bytes"])} |')
     add("")
+    add("</div>")
+    add("")
 
     add("## 分区占比")
     add("")
     sections = payload["markdown_by_section"]
     max_words = max((item["words"] for item in sections.values()), default=1)
+    add('<div class="center-table">')
+    add("")
     add("| 分区 | 文档数 | 字数 | 占比 |")
     add("| :--- | ---: | ---: | :--- |")
     for name, item in sections.items():
         add(f'| {name} | {item["files"]} | {human_number(item["words"])} | {bar(item["words"], max_words)} |')
+    add("")
+    add("</div>")
     add("")
 
     add("## 文件类型分布")
     add("")
     suffix_counts = repo["suffix_counts"]
     max_count = max(suffix_counts.values(), default=1)
+    add('<div class="center-table">')
+    add("")
     add("| 类型 | 文件数 | 体积 | 占比 |")
     add("| :--- | ---: | ---: | :--- |")
     for suffix, count in list(suffix_counts.items())[:12]:
@@ -474,11 +484,15 @@ def render_markdown(payload: dict) -> str:
         label = "无扩展名" if suffix == "(无扩展名)" else f"`{suffix}`"
         add(f'| {label} | {count} | {human_size(size)} | {bar(count, max_count, "#6c8ebf")} |')
     add("")
+    add("</div>")
+    add("")
 
     add("## 篇幅最长的文档")
     add("")
+    add('<div class="center-table">')
+    add("")
     add("| # | 文档 | 字数 | 行数 | 最近更新 |")
-    add("| ---: | :--- | ---: | ---: | :--- |")
+    add("| ---: | :---: | ---: | ---: | :---: |")
     for index, item in enumerate(payload["top_documents"], start=1):
         modified = item.get("last_modified") or "—"
         link = item["path"].replace("docs/", "", 1)
@@ -488,25 +502,35 @@ def render_markdown(payload: dict) -> str:
             f'{human_number(item["lines"])} | {modified} |'
         )
     add("")
+    add("</div>")
+    add("")
 
     if git.get("available"):
         add("## 提交活跃度")
         add("")
         months = git["monthly_commits"]
         max_month = max(months.values(), default=1)
+        add('<div class="center-table">')
+        add("")
         add("| 月份 | 提交数 | 占比 |")
         add("| :--- | ---: | :--- |")
         for month, count in months.items():
             add(f"| {month} | {count} | {bar(count, max_month, '#e6a23c')} |")
         add("")
+        add("</div>")
+        add("")
 
         add("## 贡献者")
         add("")
         if git["contributors"]:
+            add('<div class="center-table">')
+            add("")
             add("| 贡献者 | 提交数 |")
             add("| :--- | ---: |")
             for person in git["contributors"]:
                 add(f'| {person["name"]} | {person["commits"]} |')
+            add("")
+            add("</div>")
         else:
             add("暂无提交记录。")
         add("")
@@ -514,21 +538,29 @@ def render_markdown(payload: dict) -> str:
         add("## 最近提交")
         add("")
         add("| 提交 | 日期 | 说明 |")
-        add("| :--- | :--- | :--- |")
+        add("| :---: | :---: | :--- |")
+        repo_slug = "novasheep/Document"
         for commit in git["recent_commits"]:
             subject = commit["subject"].replace("|", "\\|")
-            add(f'| `{commit["hash"]}` | {commit["date"]} | {subject} |')
+            sha = commit["hash"]
+            # 提交哈希直接跳到 GitHub 上对应的 commit 页面
+            link = f"[`{sha}`](https://github.com/{repo_slug}/commit/{sha})"
+            add(f'| {link} | {commit["date"]} | {subject} |')
         add("")
 
         add("## 仓库状态")
         add("")
+        add('<div class="center-table">')
+        add("")
         add("| 项目 | 值 |")
-        add("| :--- | :--- |")
+        add("| :---: | :---: |")
         add(f'| 当前分支 | `{git["branch"]}` |')
         add(f'| 最新提交 | `{git["head"]}` |')
         add(f'| 首次提交 | {git["first_commit_date"] or "—"} |')
         add(f'| 远程分支 | {", ".join(f"`{b}`" for b in git["remote_branches"]) or "—"} |')
         add(f'| 标签 | {", ".join(f"`{t}`" for t in git["tags"]) or "—"} |')
+        add("")
+        add("</div>")
         add("")
 
     add("---")

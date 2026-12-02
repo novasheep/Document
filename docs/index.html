@@ -50,9 +50,11 @@
                 var err = q.get('error');
                 if (!code && !err) return;
 
-                // 存授权码（含错误信息），随后清掉 query
+                // 存授权码（含错误信息），随后清掉 query。
+                // 用 localStorage：新标签页与主页面共享同一份存储，
+                // 主页面（或刷新后的本页）都能读到。
                 try {
-                    sessionStorage.setItem('docsify-edit-code', JSON.stringify({
+                    localStorage.setItem('docsify-edit-code', JSON.stringify({
                         code: code || '',
                         state: state || '',
                         error: err || '',
@@ -61,7 +63,10 @@
                 } catch (e) {}
 
                 var back = '';
-                try { back = sessionStorage.getItem('docsify-oauth-return') || ''; } catch (e) {}
+                try {
+                    back = localStorage.getItem('docsify-oauth-return') ||
+                           sessionStorage.getItem('docsify-oauth-return') || '';
+                } catch (e) {}
                 var target = window.location.origin + window.location.pathname + (back && back.charAt(0) === '#' ? back : '');
 
                 // 有 opener（老式弹窗流程）就顺手通知一声，免得那边一直等
@@ -75,6 +80,12 @@
                             errorDescription: q.get('error_description') || ''
                         }, window.location.origin);
                     } catch (e) {}
+                }
+
+                // 若是被 window.open 打开的新标签页，授权完直接关掉，
+                // 让用户回到原页面（原页面会通过 storage 事件自动接手）
+                if (window.opener && !err) {
+                    setTimeout(function() { try { window.close(); } catch (e) {} }, 100);
                 }
 
                 window.location.replace(target);
@@ -182,6 +193,16 @@
         body.theme-dark .search {
             background: transparent;
         }
+        /* 去掉搜索框底部的分割线（图4 红框那条） */
+        .search,
+        .sidebar .search,
+        .search input {
+            border: 0 !important;
+            border-bottom: 0 !important;
+        }
+        .sidebar > .search {
+            border-bottom: 0 !important;
+        }
         body.theme-dark .search input,
         body.theme-dark .search .clear-button {
             background: var(--code-inline-bg);
@@ -198,6 +219,25 @@
         body.theme-dark .search-results a {
             color: var(--text-body);
             border-bottom-color: var(--border-soft);
+        }
+        /* 深色模式下所有内联 SVG 图标（侧边栏折叠、主题、编辑、搜索等）
+           默认黑色会看不见，统一跟随文字色 */
+        body.theme-dark .sidebar-nav svg,
+        body.theme-dark #theme-toggle svg,
+        body.theme-dark .page-edit-btn svg,
+        body.theme-dark .music-toggle svg,
+        body.theme-dark .music-remove,
+        body.theme-dark .ie-btn svg,
+        body.theme-dark .sidebar-toggle,
+        body.theme-dark .sidebar-toggle .toggle-icon {
+            color: var(--text-main);
+            stroke: currentColor;
+        }
+        body.theme-dark .music-toggle svg {
+            fill: var(--theme-color);
+        }
+        body.theme-dark .page-edit-btn svg {
+            fill: currentColor;
         }
         body.theme-dark .docsify-pagination-container a {
             color: var(--text-body);
@@ -436,7 +476,30 @@
             font-weight: 700;
             color: var(--text-main);
             font-size: 14px;
-            text-align: left;
+        }
+        /* 统计页这类「短内容」表格：整表水平居中，单元格内容也居中。
+           注意：docsify 会给每个 td/th 写 align="left"，必须提高优先级才能覆盖。 */
+        .center-table {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .markdown-section .center-table table {
+            width: auto;
+            min-width: 58%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .markdown-section .center-table th,
+        .markdown-section .center-table td,
+        .markdown-section .center-table td[align],
+        .markdown-section .center-table th[align] {
+            text-align: center !important;
+        }
+        /* 但纯数字列仍然右对齐，读数字更顺 */
+        .markdown-section .center-table td.num,
+        .markdown-section .center-table td.num[align] {
+            text-align: right !important;
         }
         /* Markdown 的冒号对齐：:--- 左、:---: 中、---: 右 */
         .markdown-section th[align="center"],
@@ -1210,6 +1273,13 @@
         }
         .page-edit-btn:hover {
             color: var(--theme-color);
+        }
+        /* 已授权状态：按钮变绿 */
+        .page-edit-btn.authed {
+            color: var(--theme-color);
+        }
+        .page-edit-btn.authed:hover {
+            opacity: .8;
         }
         .page-edit-btn svg {
             width: 12px;
@@ -2798,6 +2868,7 @@
                     var OAUTH_STATE_KEY = 'docsify-oauth-state';
                     var OAUTH_CODE_KEY = 'docsify-edit-code';
                     var OAUTH_RETURN_KEY = 'docsify-oauth-return';
+                    var OAUTH_TS_KEY = 'docsify-oauth-ts';
 
                     var state = { token: '', user: null, path: '', sha: '', canPush: false };
 
@@ -2891,17 +2962,19 @@
                         return window.location.origin + window.location.pathname;
                     }
 
-                    // 在新标签页打开 GitHub 官方授权页（不弹自有窗、不开新浏览器窗口）。
-                    // PKCE 的 verifier 存在 sessionStorage 里，新标签页是同源同会话，
-                    // 授权完回到本站后能直接读到它完成换 token。
+                    // 在新标签页打开 GitHub 官方授权页。
+                    // 关键：sessionStorage 不跨标签页共享，而 localStorage 共享，
+                    // 所以 PKCE 的 verifier 必须放 localStorage，否则换 token 时
+                    // 拿不到 verifier → GitHub 报 incorrect_client_credentials。
                     function startOAuthInNewTab() {
                         if (!oauthReady()) return;
                         var verifier = randomString(64);
                         var oauthState = randomString(20);
                         try {
-                            sessionStorage.setItem(OAUTH_VERIFIER_KEY, verifier);
-                            sessionStorage.setItem(OAUTH_STATE_KEY, oauthState);
-                            sessionStorage.setItem(OAUTH_RETURN_KEY, window.location.hash || '#/');
+                            localStorage.setItem(OAUTH_VERIFIER_KEY, verifier);
+                            localStorage.setItem(OAUTH_STATE_KEY, oauthState);
+                            localStorage.setItem(OAUTH_RETURN_KEY, window.location.hash || '#/');
+                            localStorage.setItem(OAUTH_TS_KEY, String(Date.now()));
                         } catch (e) {}
 
                         pkceChallenge(verifier).then(function(challenge) {
@@ -2914,7 +2987,7 @@
                                 'code_challenge_method=S256'
                             ].join('&');
                             // 直接新开标签页，浏览器不会把它当弹窗拦截
-                            window.open(url, '_blank', 'noopener');
+                            window.open(url, '_blank');
                         });
                     }
 
@@ -2923,8 +2996,11 @@
                     }
 
                     function exchangeCode(code, onSuccess) {
+                        // verifier 优先从 localStorage 读（跨标签页共享），再退回 sessionStorage
                         var verifier = '';
-                        try { verifier = sessionStorage.getItem(OAUTH_VERIFIER_KEY) || ''; } catch (e) {}
+                        try {
+                            verifier = localStorage.getItem(OAUTH_VERIFIER_KEY) || sessionStorage.getItem(OAUTH_VERIFIER_KEY) || '';
+                        } catch (e) {}
                         // 页内编辑流程没有弹窗，这里不写状态栏
                         if (typeof onSuccess !== 'function') setStatus('正在用授权码换取访问令牌…');
 
@@ -2989,7 +3065,7 @@
                             return;
                         }
                         var expected = '';
-                        try { expected = sessionStorage.getItem(OAUTH_STATE_KEY) || ''; } catch (err) {}
+                        try { expected = localStorage.getItem(OAUTH_STATE_KEY) || sessionStorage.getItem(OAUTH_STATE_KEY) || ''; } catch (err) {}
                         if (expected && d.state && d.state !== expected) {
                             setStatus('授权状态校验失败，请重试', true);
                             return;
@@ -2997,11 +3073,26 @@
                         exchangeCode(d.code);
                     });
 
-                    // 从新标签页授权回来：授权码先存在 sessionStorage 里
+                    // 授权在新标签页完成 → 该页写 localStorage → 原页面收到 storage 事件后
+                    // 自动接手换 token 并打开编辑器，用户无需手动刷新。
+                    window.addEventListener('storage', function(e) {
+                        if (!e.key) return;
+                        if (e.key === OAUTH_CODE_KEY || e.key === OAUTH_RETURN_KEY) {
+                            setTimeout(consumePendingCode, 100);
+                        }
+                        if (e.key === TOKEN_KEY && e.newValue) {
+                            verifyToken(e.newValue).then(function() {
+                                setTimeout(injectButton, 100);
+                            }).catch(function() {});
+                        }
+                    });
+
+                    // 从新标签页授权回来：授权码存在 localStorage 里（跨标签页共享）
                     function consumePendingCode() {
                         var raw = null;
                         try {
-                            raw = sessionStorage.getItem(OAUTH_CODE_KEY);
+                            raw = localStorage.getItem(OAUTH_CODE_KEY) || sessionStorage.getItem(OAUTH_CODE_KEY);
+                            localStorage.removeItem(OAUTH_CODE_KEY);
                             sessionStorage.removeItem(OAUTH_CODE_KEY);
                         } catch (e) {}
                         if (!raw) return;
@@ -3010,11 +3101,12 @@
                         try { d = JSON.parse(raw); } catch (e) { return; }
                         if (!d) return;
 
+                        // 用完就清掉 state，避免重复使用
+                        try { localStorage.removeItem(OAUTH_STATE_KEY); } catch (e) {}
+
                         // 用户点了 Cancel 或授权出错
                         if (!d.code) {
-                            if (!dialog) dialog = buildDialog();
-                            dialog.mask.classList.add('open');
-                            setStatus('GitHub 授权未完成：' + (d.errorDescription || d.error || '已取消'), true);
+                            alert('GitHub 授权未完成：' + (d.errorDescription || d.error || '已取消'));
                             return;
                         }
 
@@ -3405,7 +3497,10 @@
                         btn.id = 'page-edit-btn';
                         btn.type = 'button';
                         btn.innerHTML = EDIT_ICON + '<span>编辑</span>';
-                        btn.title = (state.token && state.canPush) ? '编辑此页（已授权，直接在本页编辑）' : '编辑此页（首次需在新标签页授权）';
+                        // 未授权：灰色；已授权：绿色
+                        var authed = !!(state.token && state.canPush);
+                        btn.classList.toggle('authed', authed);
+                        btn.title = authed ? '编辑此页（已授权，直接在本页编辑）' : '编辑此页（首次需在新标签页授权）';
                         btn.addEventListener('click', onEditClick);
 
                         // 放在字数统计左边（docsify-count 生成的是一个无 class 的 span）
@@ -4161,14 +4256,26 @@
                         });
                     }
 
-                    // 音乐按钮全局可见，只有封面首页（#/）不显示
+                    // 只有「封面页」(根路径、无 hash) 不显示音乐按钮；
+                    // 站内首页 (#/README) 属于正常页面，要有播放器。
                     function isCoverPage() {
-                        var hash = (window.location.hash || '').replace(/^#/, '');
-                        return hash === '' || hash === '/' || hash === '/README' || hash === '/README.md';
+                        var hash = window.location.hash || '';
+                        if (hash === '' || hash === '#') return true;
+                        // docsify 封面只在根路由展示
+                        var path = hash.replace(/^#/, '').split('?')[0];
+                        return path === '/' || path === '';
+                    }
+
+                    // 封面页也不显示语言 / 明暗切换按钮
+                    function syncTopControls() {
+                        var nav = document.querySelector('.app-nav');
+                        if (!nav) return;
+                        nav.style.display = isCoverPage() ? 'none' : '';
                     }
 
                     hook.doneEach(function() {
                         setTimeout(function() {
+                            syncTopControls();
                             if (isCoverPage()) {
                                 var el = document.getElementById(PLAYER_ID);
                                 if (el) { el.parentNode.removeChild(el); ap = null; }
@@ -4179,8 +4286,10 @@
                     });
                     hook.mounted(function() {
                         setTimeout(function() {
+                            syncTopControls();
                             if (!isCoverPage()) build();
                         }, 100);
+                        setTimeout(syncTopControls, 600);
                     });
                 }
             ]
