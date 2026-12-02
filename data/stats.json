@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02 21:53:39",
-  "generated_at_iso": "2026-12-02T21:53:39.173360+08:00",
+  "generated_at": "2026-12-02 21:56:24",
+  "generated_at_iso": "2026-12-02T21:56:24.610505+08:00",
   "repo": {
     "name": "Document",
     "total_files": 63,
-    "total_bytes": 35440274,
+    "total_bytes": 35440402,
     "suffix_counts": {
       ".md": 26,
       ".mp3": 8,
@@ -20,9 +20,9 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 286297,
-      ".md": 93111,
-      ".json": 31523,
+      ".html": 286436,
+      ".md": 93098,
+      ".json": 31525,
       ".py": 29872,
       ".ps1": 8986,
       ".svg": 5652,
@@ -49,14 +49,14 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 196669,
+      "站点首页": 196808,
       "作品集": 97183,
       "自动化脚本": 41021,
       "仓库根目录": 39012,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 10361,
-      "数据与模型": 8907,
+      "统计面板": 10348,
+      "数据与模型": 8909,
       "博客": 5293,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -65,9 +65,9 @@
     },
     "image_count": 4,
     "image_bytes": 5652,
-    "code_lines": 9725,
+    "code_lines": 9727,
     "code_language_lines": {
-      "HTML": 6779,
+      "HTML": 6781,
       "JSON": 1582,
       "Python": 834,
       "PowerShell": 258,
@@ -78,13 +78,13 @@
   },
   "markdown": {
     "files": 26,
-    "words": 17408,
+    "words": 17403,
     "lines": 2484,
     "headings": 218,
     "code_blocks": 61,
     "images": 55,
     "links": 125,
-    "bytes": 93111
+    "bytes": 93098
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -104,7 +104,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1643,
+      "words": 1638,
       "lines": 114
     },
     "博客": {
@@ -144,9 +144,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 10361,
+      "bytes": 10348,
       "lines": 114,
-      "words": 1643,
+      "words": 1638,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -312,15 +312,15 @@
   ],
   "git": {
     "available": true,
-    "head": "6aacc4a",
+    "head": "d31f442",
     "branch": "main",
-    "total_commits": 41,
+    "total_commits": 42,
     "first_commit_date": "2026-12-02",
     "last_commit_date": "2026-12-02",
-    "last_commit_subject": "fix: 顶部控件用 translateY 精确居中于搜索栏",
+    "last_commit_subject": "feat: 封面居中、修复顶部控件被遮挡、页内 Markdown 编辑器 + token 持久化",
     "contributors": [
       {
-        "commits": 41,
+        "commits": 42,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -328,9 +328,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 25
+      "2026-12": 26
     },
     "recent_commits": [
+      {
+        "hash": "d31f442",
+        "date": "2026-12-02",
+        "subject": "feat: 封面居中、修复顶部控件被遮挡、页内 Markdown 编辑器 + token 持久化"
+      },
       {
         "hash": "6aacc4a",
         "date": "2026-12-02",
@@ -365,11 +370,6 @@
         "hash": "47697ba",
         "date": "2026-12-02",
         "subject": "fix: 搜索结果封面加载失败时不再显示碎图标"
-      },
-      {
-        "hash": "09fee8a",
-        "date": "2026-12-02",
-        "subject": "feat: 侧边栏三级目录重做、音乐列表可增删并真正可播、编辑支持 GitHub 官方授权"
       }
     ],
     "tags": [],

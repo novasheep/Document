@@ -1087,10 +1087,12 @@
             right: 100px;
             top: 25px;
             transform: translateY(-50%);
-            z-index: 30;
+            z-index: 60;
             padding: 0;
             margin: 0;
             line-height: 1;
+            /* 导航容器本身不要底色，只有内部两个小控件自带边框 */
+            background: transparent !important;
         }
         .app-nav ul {
             list-style: none;
