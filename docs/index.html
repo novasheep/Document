@@ -1539,10 +1539,12 @@
         .inline-editor-area {
             display: block;
             width: 100%;
-            min-height: 60vh;
+            height: 100%;
+            min-height: 0;
             border: 0;
+            border-right: 1px solid var(--border-soft);
             outline: none;
-            resize: vertical;
+            resize: none;
             padding: 16px 18px;
             font-family: 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
             font-size: 13.5px;
@@ -1551,9 +1553,48 @@
             background: var(--bg);
             tab-size: 2;
             box-sizing: border-box;
+            overflow-y: auto;
         }
         body.theme-dark .inline-editor-area {
             background: var(--code-bg);
+        }
+        /* 左右分栏：左编辑、右实时预览 */
+        .inline-editor-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 74vh;
+            min-height: 420px;
+        }
+        /* 编辑时隐藏原正文，避免「淡化半透明」那种糊掉的感觉 */
+        .markdown-section.ie-editing > *:not(.inline-editor) {
+            display: none !important;
+        }
+        /* 预览区沿用正文排版，但去掉外框与限宽 */
+        .inline-editor-preview.markdown-section {
+            max-width: none;
+            margin: 0;
+            padding: 16px 20px 40px;
+            overflow-y: auto;
+            background: var(--placeholder-bg);
+        }
+        .inline-editor-preview.markdown-section > :first-child {
+            margin-top: 0;
+        }
+        .inline-editor-preview .ie-preview-empty {
+            color: var(--text-muted);
+            font-size: 13px;
+            padding: 8px 0;
+        }
+        @media screen and (max-width: 1000px) {
+            .inline-editor-split {
+                grid-template-columns: 1fr;
+                grid-template-rows: 46vh 46vh;
+                height: auto;
+            }
+            .inline-editor-area {
+                border-right: 0;
+                border-bottom: 1px solid var(--border-soft);
+            }
         }
 
         /* ---------- 编辑弹窗（已不再使用，保留兜底样式） ---------- */
@@ -3593,9 +3634,11 @@
                     // ---------- 注入「编辑」按钮组 ----------
                     var EDIT_ICON = '<svg viewBox="0 0 16 16"><path d="M11.5 1.6a1.6 1.6 0 0 1 2.3 0l.6.6a1.6 1.6 0 0 1 0 2.3L5.8 13 2 14l1-3.8zM10 3.9l2.1 2.1"/></svg>';
 
-                    // github.dev 在线编辑器（浏览器里的 VS Code，无需任何令牌）
+                    // github.dev 在线编辑器：打开整个仓库工作区（浏览器版 VS Code）
+                    // 用仓库根地址而不是单文件路径——单文件 blob 链接会重定向到
+                    // vscode.dev 并额外拉取文件内容，容易触发 GitHub API 限流。
                     function devEditorUrl() {
-                        return 'https://github.dev/' + OWNER + '/' + REPO + '/blob/' + BRANCH + '/' + routeFiles()[0];
+                        return 'https://github.dev/' + OWNER + '/' + REPO;
                     }
 
                     // GitHub 官方网页编辑（github.com 自带编辑页，登录态即可用）
@@ -3707,8 +3750,6 @@
                         if (!section) return;
                         if (inline) return; // 已经在编辑
 
-                        section.style.opacity = '0.5';
-
                         findFile(routeFiles()).then(function(file) {
                             state.path = file.path;
                             state.sha = file.sha;
@@ -3724,15 +3765,55 @@
                                 '<button type="button" class="ie-btn ie-save">保存</button>' +
                                 '<button type="button" class="ie-btn ie-ghost ie-cancel">退出编辑</button>' +
                                 '</div>' +
-                                '<textarea class="inline-editor-area" spellcheck="false"></textarea>';
+                                '<div class="inline-editor-split">' +
+                                '<textarea class="inline-editor-area" spellcheck="false"></textarea>' +
+                                '<div class="inline-editor-preview markdown-section"></div>' +
+                                '</div>';
 
                             wrap.querySelector('.inline-editor-file').textContent = file.path;
                             wrap.querySelector('.inline-editor-who').textContent = state.user ? ('@' + (state.user.login || '')) : '';
                             var area = wrap.querySelector('.inline-editor-area');
+                            var preview = wrap.querySelector('.inline-editor-preview');
                             area.value = file.text;
 
-                            // 插到正文最前面，原内容淡出保留（退出时恢复）
+                            // 隐藏原正文（不淡化、不模糊），只留编辑器
+                            section.classList.add('ie-editing');
                             section.insertBefore(wrap, section.firstChild);
+
+                            // ---------- 实时预览：把 Markdown 渲染成 HTML ----------
+                            function renderPreview() {
+                                var text = area.value;
+                                if (!text.trim()) {
+                                    preview.innerHTML = '<div class="ie-preview-empty">左侧输入 Markdown，这里实时预览。</div>';
+                                    return;
+                                }
+                                try {
+                                    // docsify 全局暴露了 marked，直接用同一套解析器保证效果一致
+                                    if (window.marked && typeof window.marked.parse === 'function') {
+                                        preview.innerHTML = window.marked.parse(text, { breaks: true });
+                                    } else if (typeof window.marked === 'function') {
+                                        preview.innerHTML = window.marked(text, { breaks: true });
+                                    } else {
+                                        // 兜底：极简渲染，至少能看出标题和段落
+                                        preview.innerHTML = text
+                                            .split(/\n{2,}/)
+                                            .map(function(block) {
+                                                var t = escapeHtml(block);
+                                                return '<p>' + t.replace(/\n/g, '<br>') + '</p>';
+                                            }).join('');
+                                    }
+                                } catch (e) {
+                                    preview.innerHTML = '<div class="ie-preview-empty">预览渲染失败：' + escapeHtml(e.message) + '</div>';
+                                }
+                            }
+
+                            var previewTimer = null;
+                            function schedulePreview() {
+                                if (previewTimer) clearTimeout(previewTimer);
+                                previewTimer = setTimeout(renderPreview, 120);
+                            }
+                            area.addEventListener('input', schedulePreview);
+                            renderPreview();
 
                             var statusEl = wrap.querySelector('.inline-editor-status');
                             function say(t, err) {
@@ -3773,20 +3854,30 @@
                                 }
                             });
 
+                            // Tab 键插入两个空格，不跳出编辑框
+                            area.addEventListener('keydown', function(e) {
+                                if (e.key !== 'Tab') return;
+                                e.preventDefault();
+                                var s = area.selectionStart, en = area.selectionEnd;
+                                area.value = area.value.slice(0, s) + '  ' + area.value.slice(en);
+                                area.selectionStart = area.selectionEnd = s + 2;
+                                schedulePreview();
+                            });
+
                             inline = { wrap: wrap, area: area, section: section };
                             area.focus();
                             area.setSelectionRange(0, 0);
                             wrap.scrollIntoView({ block: 'start', behavior: 'smooth' });
                         }).catch(function(e) {
-                            section.style.opacity = '';
+                            section.classList.remove('ie-editing');
                             alert('读取文件失败：' + e.message);
                         });
                     }
 
                     function exitInlineEdit() {
                         if (!inline) return;
+                        inline.section.classList.remove('ie-editing');
                         inline.wrap.remove();
-                        inline.section.style.opacity = '';
                         inline = null;
                         injectButton();
                     }
