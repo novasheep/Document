@@ -2766,8 +2766,17 @@
 
                             var art = document.createElement('img');
                             art.className = 'music-result-cover';
-                            art.src = coverUrl(t);
                             art.alt = '';
+                            var cov = coverUrl(t);
+                            if (cov) {
+                                art.src = cov;
+                                // 网易云图床偶尔 403，加载失败就显示一个占位块，避免碎图标
+                                art.addEventListener('error', function() {
+                                    art.style.visibility = 'hidden';
+                                });
+                            } else {
+                                art.style.visibility = 'hidden';
+                            }
 
                             var meta = document.createElement('div');
                             meta.className = 'music-result-meta';
