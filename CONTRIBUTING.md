@@ -4,7 +4,7 @@
 
 ## 在网页端直接编辑
 
-不想开终端的话，打开 <https://novasheep.github.io/Document/edit/> 就能在线改内容，保存后直接提交到 GitHub，Actions 自动部署，不用本地脚本。
+每篇文章右上角、「834 字」左边有 **编辑** 按钮。点开后在弹窗里改这篇 Markdown，保存即提交到 GitHub，Actions 自动部署，不用开终端。
 
 第一次使用需要建一个 GitHub 访问令牌：
 
@@ -13,11 +13,13 @@
 3. Repository permissions 给 **Contents: Read and write**，其余都不用开；
 4. 过期时间设 30～90 天，生成后复制令牌（只显示一次）。
 
-在编辑页粘贴令牌、登录，就能看到 `docs/` 下所有 Markdown 文件。选中文件、修改、点「保存到 GitHub」即可。
+把令牌粘进弹窗、点「验证并进入编辑」，会先调用 API 确认这个令牌对该仓库有写权限，没有权限会直接拒绝。之后就能编辑当前页并保存。
 
 令牌只存在当前标签页的 `sessionStorage`，关掉标签页就没了，不会写进仓库任何文件。想提前作废，去 <https://github.com/settings/tokens> 撤销它。
 
-> 更省事的办法：在仓库页面按 `.` 键进入 github.dev，那是 GitHub 自带的网页版 VS Code，用你已登录的会话直接改文件、提交，连令牌都不用建。
+> 为什么不是「用 GitHub 账号一键登录」：GitHub Pages 是纯静态托管，没有后端。GitHub 的 OAuth 换 token 必须带 `client_secret`，而且 `github.com/login/oauth/access_token` 不返回 CORS 头，浏览器里无法完成交换。要真正做到一键授权登录，需要额外部署一个很小的 OAuth 代理（例如 Cloudflare Worker）。
+>
+> 更省事的替代方案：在仓库页面按 `.` 键进入 github.dev，那是 GitHub 自带的网页版 VS Code，用你已登录的会话直接改文件、提交，连令牌都不用建，权限也由 GitHub 自己校验。
 
 ## 分支模型
 

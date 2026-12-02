@@ -1,6 +1,5 @@
 - [首页](README.md)
 - [项目统计](stats/README.md)
-- [编辑内容](edit/index.html ':ignore')
 - 博客
     - [博客索引](blog/README.md)
     - [归档](blog/2026/README.md)
