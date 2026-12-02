@@ -2202,6 +2202,33 @@
             border: 1px solid var(--border-soft);
             font-family: inherit;
         }
+        /* 歌单被清空后的提示 + 恢复默认按钮 */
+        .music-empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px 12px;
+            border: 1px dashed var(--border-soft);
+            border-radius: 10px;
+            background: var(--placeholder-bg);
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+        .music-empty-restore {
+            border: 0;
+            background: transparent;
+            color: var(--theme-color);
+            font-size: 12.5px;
+            font-family: inherit;
+            cursor: pointer;
+            padding: 2px 4px;
+            border-bottom: 1px solid transparent;
+            transition: border-color .15s ease;
+        }
+        .music-empty-restore:hover {
+            border-bottom-color: var(--theme-color);
+        }
         .aplayer-holder .aplayer-list {
             max-height: 240px;
         }
@@ -4230,6 +4257,37 @@
                         });
                     }
 
+                    // 歌单为空时：藏起播放器，显示「已清空 + 恢复默认歌单」
+                    function syncEmptyState() {
+                        var empty = document.getElementById('music-empty');
+                        var holder = document.getElementById('music-aplayer');
+                        var isEmpty = !ap || !ap.list.audios.length;
+                        if (empty) empty.style.display = isEmpty ? 'flex' : 'none';
+                        if (holder) holder.style.display = isEmpty ? 'none' : '';
+                    }
+
+                    // 恢复默认歌单：用启动时拿到的本地曲目重建列表
+                    function restoreDefaultList() {
+                        var list = (window.__musicDefaults || []).slice();
+                        if (!list.length) {
+                            notice('没有可恢复的默认歌单');
+                            return;
+                        }
+                        if (!ap) return;
+                        try {
+                            ap.list.clear();
+                            ap.list.add(list);
+                            ap.list.switch(0);
+                        } catch (e) {
+                            notice('恢复失败：' + e.message);
+                            return;
+                        }
+                        saveList();
+                        syncEmptyState();
+                        setTimeout(decorateList, 60);
+                        notice('已恢复默认歌单');
+                    }
+
                     function removeTrack(btn) {
                         if (!ap || removing) return;
                         var ol = document.querySelector('#music-aplayer .aplayer-list ol');
@@ -4243,13 +4301,19 @@
                         }
                         if (idx < 0 || idx >= ap.list.audios.length) return;
 
+                        removing = true;
+                        var current = ap.list.index;
+
+                        // 最后一首：直接清空整个列表，露出「恢复默认歌单」
                         if (ap.list.audios.length <= 1) {
-                            notice('列表里至少保留一首歌');
+                            try { ap.pause(); } catch (e) {}
+                            try { ap.list.clear(); } catch (e) {}
+                            try { localStorage.removeItem(LIST_KEY); } catch (e) {}
+                            removing = false;
+                            syncEmptyState();
                             return;
                         }
 
-                        removing = true;
-                        var current = ap.list.index;
                         try {
                             ap.list.remove(idx);
                             // 删掉正在播的那首时，让播放器落到合法索引，避免串位/停摆
@@ -4265,6 +4329,7 @@
                         setTimeout(function() {
                             removing = false;
                             decorateList();
+                            syncEmptyState();
                         }, 120);
                     }
 
@@ -4604,6 +4669,10 @@
                             '</div>' +
                             '<div class="music-results" id="music-results"></div>' +
                             '<div class="aplayer-holder" id="music-aplayer"></div>' +
+                            '<div class="music-empty" id="music-empty" style="display:none;">' +
+                            '<span class="music-empty-text">歌单已清空</span>' +
+                            '<button type="button" class="music-empty-restore" id="music-restore">恢复默认歌单</button>' +
+                            '</div>' +
                             '</div>';
 
                         // 默认歌单：本地歌曲（local.json）。把 mp3 放进
@@ -4622,18 +4691,25 @@
                             })
                             .then(function(ctx) {
                                 var saved = savedList();
-                                var audios;
-                                if (saved && saved.length) {
-                                    audios = saved;
-                                } else if (ctx.album) {
-                                    audios = ctx.album.tracks.map(function(t) {
+                                var defaults;
+                                if (ctx.album) {
+                                    defaults = ctx.album.tracks.map(function(t) {
                                         return { name: t.name, artist: t.artist, url: t.src, cover: t.cover || '' };
                                     });
                                 } else {
-                                    audios = [{ name: '暂无曲目', artist: '', url: '', cover: '' }];
+                                    defaults = [{ name: '暂无曲目', artist: '', url: '', cover: '' }];
+                                }
+                                // 记住默认歌单，「恢复默认歌单」按钮用它重建
+                                window.__musicDefaults = defaults.slice();
+
+                                var audios;
+                                if (saved && saved.length) {
+                                    audios = saved;
+                                } else {
+                                    audios = defaults.slice();
                                 }
                                 if (!audios.length) {
-                                    audios = [{ name: '暂无曲目', artist: '', url: '', cover: '' }];
+                                    audios = defaults.slice();
                                 }
                                 window.__musicFavorites = ctx.favs;
                                 window.__musicResolveAdd = function(item) {
@@ -4683,11 +4759,12 @@
                                 });
 
                                 // 列表增删后重新挂“移除”按钮，并把当前列表存起来
-                                ap.on('listadd', function() { setTimeout(decorateList, 30); saveList(); });
-                                ap.on('listremove', function() { setTimeout(decorateList, 30); saveList(); });
-                                ap.on('listclear', function() { saveList(); });
+                                ap.on('listadd', function() { setTimeout(decorateList, 30); saveList(); syncEmptyState(); });
+                                ap.on('listremove', function() { setTimeout(decorateList, 30); saveList(); syncEmptyState(); });
+                                ap.on('listclear', function() { saveList(); syncEmptyState(); });
                                 decorateList();
                                 setTimeout(decorateList, 200);
+                                syncEmptyState();
                                 // 便于排查问题：控制台可以拿到播放器实例
                                 window.__musicPlayer = ap;
                             });
@@ -4698,6 +4775,7 @@
                         document.getElementById('music-close').addEventListener('click', function() {
                             box.classList.remove('open');
                         });
+                        document.getElementById('music-restore').addEventListener('click', restoreDefaultList);
 
                         var input = document.getElementById('music-q');
                         var btn = document.getElementById('music-search-btn');
