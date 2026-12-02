@@ -2,6 +2,23 @@
 
 这个仓库是个人文档站，但也欢迎提 Issue / PR。下面是我自己用的分支与提交规则，照着做能省掉很多来回沟通。
 
+## 在网页端直接编辑
+
+不想开终端的话，打开 <https://novasheep.github.io/Document/edit/> 就能在线改内容，保存后直接提交到 GitHub，Actions 自动部署，不用本地脚本。
+
+第一次使用需要建一个 GitHub 访问令牌：
+
+1. 打开 <https://github.com/settings/personal-access-tokens/new>；
+2. Resource owner 选 `novasheep`，Repository access 只勾 `Document` 这一个仓库；
+3. Repository permissions 给 **Contents: Read and write**，其余都不用开；
+4. 过期时间设 30～90 天，生成后复制令牌（只显示一次）。
+
+在编辑页粘贴令牌、登录，就能看到 `docs/` 下所有 Markdown 文件。选中文件、修改、点「保存到 GitHub」即可。
+
+令牌只存在当前标签页的 `sessionStorage`，关掉标签页就没了，不会写进仓库任何文件。想提前作废，去 <https://github.com/settings/tokens> 撤销它。
+
+> 更省事的办法：在仓库页面按 `.` 键进入 github.dev，那是 GitHub 自带的网页版 VS Code，用你已登录的会话直接改文件、提交，连令牌都不用建。
+
 ## 分支模型
 
 项目用「主干 + 短生命周期功能分支」的轻量模型，不搞 Git Flow 那一套。

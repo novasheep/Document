@@ -116,6 +116,10 @@ sync.bat "feat(blog): 新增 Actions 部署笔记"
 | `preview.bat` | 本地预览站点（<http://localhost:3000>） |
 | `stats.bat` | 重新生成项目统计页 |
 
+### 6. 网页端编辑
+
+打开 <https://novasheep.github.io/Document/edit/>，填入一个有 `Contents: Read and write` 权限的 GitHub 令牌，就能在线修改 `docs/` 下的 Markdown，保存后自动提交并部署——不需要本地脚本。令牌只存在浏览器会话里，不会进仓库。详细步骤见 [CONTRIBUTING.md](CONTRIBUTING.md#在网页端直接编辑)。
+
 ## 目录结构
 
 ```bash

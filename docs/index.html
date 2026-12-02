@@ -9,7 +9,10 @@
     <meta name="viewport"
         content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <link rel="icon" href="./logo.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+    <!-- docsify 5：核心主题 + Vue 附加组件 + 原生暗色扩展 -->
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@5/dist/themes/core.min.css">
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@5/dist/themes/addons/vue.min.css">
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@5/dist/themes/addons/core-dark.min.css" media="(prefers-color-scheme: dark)">
     <style>
         /* ---------- 全局明暗模式 ---------- */
         :root {
@@ -75,25 +78,28 @@
             border-right-color: var(--border-soft);
         }
         body.theme-dark .sidebar-nav a,
-        body.theme-dark .sidebar-nav .fold-title {
+        body.theme-dark .sidebar-nav .group-title > a,
+        body.theme-dark .sidebar-nav .group-toggle {
             color: var(--text-muted);
         }
-        body.theme-dark .sidebar-nav .fold-title {
+        body.theme-dark .sidebar-nav .group-title > a,
+        body.theme-dark .sidebar-nav .group-toggle {
             color: var(--text-main);
         }
         /* 深色下各层级颜色梯度，与白天一致 */
-        body.theme-dark .sidebar-nav .fold-title {
+        body.theme-dark .sidebar-nav .group-title > a,
+        body.theme-dark .sidebar-nav .group-toggle {
+            color: var(--text-main);
+        }
+        body.theme-dark .sidebar-nav > ul > li > a,
+        body.theme-dark .sidebar-nav > ul > li > .group-title > a {
             color: var(--text-main);
         }
         body.theme-dark .sidebar-nav > ul > li > ul > li > a,
-        body.theme-dark .sidebar-nav > ul > li > ul > li > .fold-title {
-            color: var(--text-main);
-        }
-        body.theme-dark .sidebar-nav > ul > li > ul > li > ul > li > a,
-        body.theme-dark .sidebar-nav > ul > li > ul > li > ul > li > .fold-title {
+        body.theme-dark .sidebar-nav > ul > li > ul > li > .group-title > a {
             color: #a6b1bc;
         }
-        body.theme-dark .sidebar-nav > ul > li > ul > li > ul > li > ul > li > a {
+        body.theme-dark .sidebar-nav > ul > li > ul > li > ul > li > a {
             color: #8b95a1;
         }
         body.theme-dark .sidebar-nav .app-sub-sidebar a {
@@ -522,8 +528,14 @@
            所有分组（目录/博客/作品集/使用指南/所有作品）都可折叠。
         */
 
-        /* 折叠标题：章节行，带箭头 */
-        .sidebar-nav .fold-title {
+        /* docsify 5 原生分组折叠：group-title / group-toggle / collapse */
+        .sidebar-nav .group-title {
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+        .sidebar-nav .group-title > a,
+        .sidebar-nav .group-toggle {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -535,31 +547,26 @@
             padding: 8px 10px;
             line-height: 1.6;
             border-radius: 5px;
+            text-decoration: none !important;
             transition: background .15s ease, color .15s ease;
         }
-        .sidebar-nav .fold-title:hover {
+        .sidebar-nav .group-title > a:hover,
+        .sidebar-nav .group-toggle:hover {
             background: var(--hover-bg);
             color: var(--theme-color);
         }
-        .sidebar-nav .fold-title .fold-arrow {
-            flex: none;
-            margin-left: 8px;
-            font-size: 11px;
-            line-height: 1;
-            color: var(--muted-ui);
-            transition: transform .2s ease;
-            transform: rotate(90deg);
+        /* 原生 chevron 箭头颜色与旋转 */
+        .sidebar-nav .group-toggle::before {
+            border-color: var(--muted-ui);
         }
-        .sidebar-nav li.collapsed > .fold-title .fold-arrow {
-            transform: rotate(0deg);
-        }
-        .sidebar-nav li.collapsed > ul {
-            display: none;
+        .sidebar-nav li.collapse > .group-title .group-toggle::before,
+        .sidebar-nav li.collapsed > .group-title .group-toggle::before {
+            transform: rotate(-45deg);
         }
 
-        /* depth1：一级项目（首页 / 项目统计）与可折叠章节（博客 / 作品集 / 使用指南）统一字号 */
-        .sidebar-nav > ul > li > ul > li > a,
-        .sidebar-nav > ul > li > ul > li > .fold-title {
+        /* depth1：一级项目（首页 / 项目统计）与分组标题统一字号 */
+        .sidebar-nav > ul > li > a,
+        .sidebar-nav > ul > li > .group-title > a {
             font-size: 14px;
             font-weight: 600;
             color: var(--text-main);
@@ -567,19 +574,24 @@
             line-height: 1.6;
         }
 
-        /* depth2：二级项目（博客索引 / 归档 / 所有作品 / 文档结构…）
-           与一级同字号字体，仅用缩进和颜色区分层次 */
-        .sidebar-nav > ul > li > ul > li > ul > li > a,
-        .sidebar-nav > ul > li > ul > li > ul > li > .fold-title {
+        /* depth2：二级项目（博客索引 / 归档 / 所有作品 / 文档结构…） */
+        .sidebar-nav > ul > li > ul > li > a,
+        .sidebar-nav > ul > li > ul > li > .group-title > a,
+        .sidebar-nav > ul > li > ul > li > p {
             font-size: 14px;
             font-weight: 400;
             color: #5f6f7e;
             padding: 7px 10px 7px 22px;
             line-height: 1.6;
         }
+        /* 「所有作品」这类二级分组标题：略粗一点，与链接区分 */
+        .sidebar-nav > ul > li > ul > li > p {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
 
         /* depth3：作品列表（所有作品下的各个作品） */
-        .sidebar-nav > ul > li > ul > li > ul > li > ul > li > a {
+        .sidebar-nav > ul > li > ul > li > ul > li > a {
             font-size: 13px;
             font-weight: 400;
             color: #7d8b99;
@@ -995,7 +1007,8 @@
     </style>
 </head>
 
-<body>
+<!-- sidebar-chevron-right：原生折叠箭头（配合 collapsibleSidebarGroups） -->
+<body class="sidebar-chevron-right">
     <div id="app"></div>
     <script src="//cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
     <script>
@@ -1009,6 +1022,9 @@
             auto2top: true,
             subMaxLevel: 3,
             relativePath: false,
+            // docsify 5 原生侧边栏折叠：默认折叠所有根分组，可点击标题展开/收起
+            collapsibleSidebarGroups: true,
+            collapseSidebarGroups: true,
             alias: {
                 '/en/_sidebar.md': '/en/_sidebar.md',
                 '/en/.*/_sidebar.md': '/en/_sidebar.md',
@@ -1218,152 +1234,6 @@
 
                     hook.doneEach(function() {
                         document.querySelectorAll('.markdown-section pre').forEach(enhance);
-                    });
-                },
-                // ---------- 侧边栏多级折叠 ----------
-                // docsify 把 `- 分组` 渲染成 <li>裸文本<ul>…</ul></li>，
-                // 这里把裸文本换成可点击的标题，并支持任意层级、默认全部折叠。
-                function(hook) {
-                    var STORE_KEY = 'docsify-nav-fold';
-                    var DEFAULTS_KEY = 'docsify-nav-fold-init';
-
-                    function load() {
-                        try {
-                            return JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-                        } catch (e) {
-                            return {};
-                        }
-                    }
-
-                    function save(obj) {
-                        try {
-                            localStorage.setItem(STORE_KEY, JSON.stringify(obj));
-                        } catch (e) {
-                            // 隐私模式忽略
-                        }
-                    }
-
-                    // 取得 <li> 中 <ul> 之前的文本（分组名）
-                    function labelOf(li, sub) {
-                        var parts = [];
-                        for (var i = 0; i < li.childNodes.length; i++) {
-                            var n = li.childNodes[i];
-                            if (n === sub) break;
-                            if (n.nodeType === 3) parts.push(n.textContent);
-                            else if (n.nodeType === 1 && n.tagName !== 'UL') parts.push(n.textContent);
-                        }
-                        return parts.join('').replace(/\s+/g, ' ').trim();
-                    }
-
-                    function build(nav) {
-                        if (nav.dataset.foldBuilt === '1') return;
-                        nav.dataset.foldBuilt = '1';
-
-                        var state = load();
-                        var firstRun = !localStorage.getItem(DEFAULTS_KEY);
-
-                        // 从深到浅处理，保证内层先完成
-                        var all = Array.prototype.slice.call(nav.querySelectorAll('li'));
-                        all.reverse().forEach(function(li) {
-                            var sub = li.querySelector(':scope > ul');
-                            if (!sub) return;
-                            // 跳过 subMaxLevel 自动生成的当前页子目录
-                            if (sub.classList.contains('app-sub-sidebar')) return;
-
-                            var name = labelOf(li, sub);
-                            if (!name) return;
-
-                            // 把 <ul> 之前的节点整体替换成一个标题
-                            var title = document.createElement('div');
-                            title.className = 'fold-title';
-                            var text = document.createElement('span');
-                            text.textContent = name;
-                            var arrow = document.createElement('span');
-                            arrow.className = 'fold-arrow';
-                            arrow.textContent = '▸';
-                            title.appendChild(text);
-                            title.appendChild(arrow);
-
-                            // 移除原有文本节点（保留已有 <a> 时改用其内容）
-                            var anchor = null;
-                            for (var i = 0; i < li.childNodes.length; i++) {
-                                var n = li.childNodes[i];
-                                if (n === sub) break;
-                                if (n.nodeType === 1 && n.tagName === 'A') { anchor = n; break; }
-                            }
-                            var keep = [];
-                            for (var j = 0; j < li.childNodes.length; j++) {
-                                var c = li.childNodes[j];
-                                if (c === sub) break;
-                                if (c !== anchor) keep.push(c);
-                            }
-                            keep.forEach(function(n) { li.removeChild(n); });
-
-                            li.insertBefore(title, sub);
-
-                            // 有链接的分组：标题可点击跳转，箭头单独控制折叠
-                            if (anchor) {
-                                anchor.textContent = name;
-                                anchor.className = 'fold-link';
-                                text.replaceWith(anchor);
-                                title.addEventListener('click', function(e) {
-                                    if (e.target === arrow) return;
-                                    window.location.hash = anchor.getAttribute('href') || '';
-                                });
-                                arrow.addEventListener('click', function(e) {
-                                    e.stopPropagation();
-                                    toggle(li, name);
-                                });
-                            } else {
-                                title.addEventListener('click', function() {
-                                    toggle(li, name);
-                                });
-                            }
-
-                            // 初始状态：默认折叠；但包含当前页面的分组强制展开（图1 效果）；
-                            // 已有记录则按记录恢复
-                            var hasActive = !!li.querySelector('.active');
-                            var shouldOpen;
-                            if (hasActive) {
-                                shouldOpen = true;
-                            } else if (firstRun) {
-                                shouldOpen = false;
-                            } else {
-                                shouldOpen = !!state[name];
-                            }
-                            if (shouldOpen) {
-                                li.classList.remove('collapsed');
-                            } else {
-                                li.classList.add('collapsed');
-                            }
-                        });
-
-                        if (firstRun) {
-                            try { localStorage.setItem(DEFAULTS_KEY, '1'); } catch (e) {}
-                        }
-
-                        function toggle(li, name) {
-                            var collapsed = li.classList.toggle('collapsed');
-                            var s = load();
-                            if (collapsed) delete s[name];
-                            else s[name] = 1;
-                            save(s);
-                        }
-                    }
-
-                    function refresh() {
-                        var nav = document.querySelector('.sidebar-nav');
-                        if (!nav) return;
-                        build(nav);
-                    }
-
-                    hook.doneEach(function() {
-                        setTimeout(refresh, 0);
-                        setTimeout(refresh, 200);
-                    });
-                    hook.mounted(function() {
-                        setTimeout(refresh, 300);
-                        setTimeout(refresh, 800);
                     });
                 },
                 function(hook, vm) {
@@ -1838,13 +1708,13 @@
         }
     </script>
     <!-- docsify 核心：先加载，让全局 marked 就绪 -->
-    <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/docsify@5/dist/docsify.min.js"></script>
     <!-- KaTeX + mhchem（化学公式 \ce 扩展）：由页面内的自定义插件调用，不依赖 docsify-katex -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
     <!-- 搜索功能 -->
-    <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/docsify@5/dist/plugins/search.min.js"></script>
     <!-- code render-->
     <script src="//cdn.jsdelivr.net/npm/prismjs@latest/components/prism-bash.js"></script>
     <script src="//cdn.jsdelivr.net/npm/prismjs@latest/components/prism-python.js"></script>
@@ -1859,7 +1729,7 @@
         };
     </script>
     <script src="//cdn.jsdelivr.net/npm/docsify-copy-code@3"></script>
-    <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/docsify@5/dist/plugins/zoom-image.min.js"></script>
 
     <!-- 字数统计 -->
     <script src="//unpkg.com/docsify-count/dist/countable.js"></script>
