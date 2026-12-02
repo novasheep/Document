@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02 22:19:19",
-  "generated_at_iso": "2026-12-02T22:19:19.028103+08:00",
+  "generated_at": "2026-12-02 22:41:58",
+  "generated_at_iso": "2026-12-02T22:41:58.208595+08:00",
   "repo": {
     "name": "Document",
     "total_files": 63,
-    "total_bytes": 35456555,
+    "total_bytes": 35461620,
     "suffix_counts": {
       ".md": 26,
       ".mp3": 8,
@@ -20,9 +20,9 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 301173,
-      ".md": 93740,
-      ".json": 31457,
+      ".html": 306363,
+      ".md": 93663,
+      ".json": 31409,
       ".py": 30714,
       ".ps1": 8986,
       ".svg": 5652,
@@ -49,14 +49,14 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 211545,
+      "站点首页": 216735,
       "作品集": 97183,
       "自动化脚本": 41863,
       "仓库根目录": 39012,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 10990,
-      "数据与模型": 8841,
+      "统计面板": 10913,
+      "数据与模型": 8793,
       "博客": 5293,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -65,9 +65,9 @@
     },
     "image_count": 4,
     "image_bytes": 5652,
-    "code_lines": 10086,
+    "code_lines": 10208,
     "code_language_lines": {
-      "HTML": 7108,
+      "HTML": 7230,
       "JSON": 1582,
       "Python": 866,
       "PowerShell": 258,
@@ -78,13 +78,13 @@
   },
   "markdown": {
     "files": 26,
-    "words": 17461,
+    "words": 17438,
     "lines": 2512,
     "headings": 218,
     "code_blocks": 61,
     "images": 55,
     "links": 133,
-    "bytes": 93740
+    "bytes": 93663
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -104,7 +104,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1696,
+      "words": 1673,
       "lines": 142
     },
     "博客": {
@@ -144,9 +144,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 10990,
+      "bytes": 10913,
       "lines": 142,
-      "words": 1696,
+      "words": 1673,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -312,15 +312,15 @@
   ],
   "git": {
     "available": true,
-    "head": "130a2d3",
+    "head": "ab31493",
     "branch": "main",
-    "total_commits": 46,
+    "total_commits": 47,
     "first_commit_date": "2026-12-02",
     "last_commit_date": "2026-12-02",
-    "last_commit_subject": "style: 深色模式 SVG 图标统一白色（放在样式表末尾确保生效）",
+    "last_commit_subject": "feat: 统计表格与正文同宽居中；编辑入口改为可选的 GitHub 网页编辑 / github.dev / 令牌页内编辑",
     "contributors": [
       {
-        "commits": 46,
+        "commits": 47,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -328,9 +328,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 30
+      "2026-12": 31
     },
     "recent_commits": [
+      {
+        "hash": "ab31493",
+        "date": "2026-12-02",
+        "subject": "feat: 统计表格与正文同宽居中；编辑入口改为可选的 GitHub 网页编辑 / github.dev / 令牌页内编辑"
+      },
       {
         "hash": "130a2d3",
         "date": "2026-12-02",
@@ -365,11 +370,6 @@
         "hash": "876b5a4",
         "date": "2026-12-02",
         "subject": "fix: 顶部控件与搜索栏精确对齐"
-      },
-      {
-        "hash": "c40a785",
-        "date": "2026-12-02",
-        "subject": "feat: 新 logo、标题白/黑修复、顶部控件贴合内容并上移、编辑按钮字号统一、音乐播放中可移除、会员歌解锁面板"
       }
     ],
     "tags": [],
