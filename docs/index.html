@@ -1009,11 +1009,13 @@
             padding: 15px 0;
         }
 
-        /* ---------- 封面页（首页） ---------- */
+        /* ---------- 封面页（首页）：整体居中 ---------- */
         section.cover .cover-main {
             max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
         }
-        /* 封面 logo：限制成小图标，别被撑成整屏 */
+        /* 封面 logo：限制成小图标，别被撑成整屏，并居中 */
         section.cover .cover-main img:not([alt="color"]) {
             width: 96px !important;
             max-width: 96px !important;
@@ -1033,22 +1035,28 @@
             letter-spacing: -0.01em;
             margin: 0 0 12px;
             color: var(--text-main);
+            text-align: center;
         }
         section.cover .cover-main blockquote {
             margin: 0 0 10px;
             color: var(--text-body);
             font-size: 16px;
             font-weight: 500;
+            text-align: center;
+            border-left: 0 !important;
+            padding-left: 0 !important;
         }
         section.cover .cover-main p {
             margin: 6px 0;
             color: var(--text-muted);
             font-size: 14.5px;
+            text-align: center;
         }
         section.cover .cover-main ul {
             margin: 18px 0 24px;
             padding: 0;
             list-style: none;
+            text-align: center;
         }
         section.cover .cover-main ul li {
             display: block;
@@ -1056,18 +1064,30 @@
             color: var(--text-muted);
             font-size: 14px;
             line-height: 1.7;
+            text-align: center;
         }
         section.cover .cover-main ul li::before {
             content: none !important;
         }
+        /* 按钮也居中 */
+        section.cover .cover-main > p:last-child,
+        section.cover .cover-main .cover-buttons {
+            text-align: center;
+        }
+        section.cover .cover-main a.button,
+        section.cover .cover-main > p > a {
+            display: inline-block;
+            margin: 6px 5px;
+        }
 
-        /* 语言切换器 + 主题按钮：贴在搜索栏同一高度，各自贴合内容大小 */
+        /* 语言切换器 + 主题按钮：贴在搜索栏同一高度，各自贴合内容大小。
+           right 留够 100px，避开右上角 80px 宽的 GitHub 角标，避免被遮挡点不到 */
         .app-nav {
             position: fixed;
-            right: 20px;
+            right: 100px;
             top: 25px;
             transform: translateY(-50%);
-            z-index: 10;
+            z-index: 30;
             padding: 0;
             margin: 0;
             line-height: 1;
@@ -1084,6 +1104,26 @@
         .app-nav li {
             display: inline-flex;
             align-items: center;
+        }
+        /* docsify 在封面页给 body 加 .close，会把 .app-nav / 角标一起隐藏。
+           这里强制显示，并抬到封面之上，保证首页也能切换语言 / 明暗模式。 */
+        body.close .app-nav,
+        body.close .github-corner {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+        body.close .app-nav ul {
+            display: flex !important;
+        }
+        /* 封面是 position:relative 的全屏层，会盖住 fixed 定位的控件，
+           这里把控件抬到更高层 */
+        .app-nav {
+            z-index: 60;
+        }
+        .github-corner {
+            z-index: 59;
         }
         /* 两个控件都按自身内容收缩，背景只覆盖小块本身 */
         #lang-selector,
@@ -1175,7 +1215,103 @@
             fill: currentColor;
         }
 
-        /* ---------- 编辑弹窗 ---------- */
+        /* ---------- 页内 Markdown 编辑器 ---------- */
+        .inline-editor {
+            margin: 0 0 28px;
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--bg);
+            box-shadow: 0 2px 8px rgba(16, 24, 40, .05);
+        }
+        .inline-editor-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            /* 右侧留出 320px，避让固定在右上角的语言 / 明暗按钮 */
+            padding-right: 330px;
+            background: var(--placeholder-bg);
+            border-bottom: 1px solid var(--border-soft);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+            /* 常驻顶部：编辑长文时按钮不会滚出视野 */
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        @media screen and (max-width: 900px) {
+            .inline-editor-bar {
+                padding-right: 12px;
+                top: 52px;
+            }
+        }
+        .inline-editor-file {
+            font-family: 'SF Mono', Menlo, Consolas, monospace;
+            color: var(--text-body);
+            font-size: 12px;
+        }
+        .inline-editor-who {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+        .inline-editor-spacer {
+            flex: 1;
+        }
+        .inline-editor-status {
+            font-size: 12px;
+            color: var(--theme-color);
+        }
+        .ie-btn {
+            border: 0;
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-size: 12.5px;
+            cursor: pointer;
+            background: var(--theme-color);
+            color: #fff;
+            font-family: inherit;
+            flex: none;
+        }
+        .ie-btn:hover {
+            filter: brightness(1.06);
+        }
+        .ie-btn:disabled {
+            opacity: .6;
+            cursor: default;
+        }
+        .ie-ghost {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-soft);
+        }
+        .ie-ghost:hover {
+            color: #e05656;
+            border-color: #e05656;
+            filter: none;
+        }
+        .inline-editor-area {
+            display: block;
+            width: 100%;
+            min-height: 60vh;
+            border: 0;
+            outline: none;
+            resize: vertical;
+            padding: 16px 18px;
+            font-family: 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
+            font-size: 13.5px;
+            line-height: 1.75;
+            color: var(--text-body);
+            background: var(--bg);
+            tab-size: 2;
+            box-sizing: border-box;
+        }
+        body.theme-dark .inline-editor-area {
+            background: var(--code-bg);
+        }
+
+        /* ---------- 编辑弹窗（已不再使用，保留兜底样式） ---------- */
         .edit-mask {
             position: fixed;
             inset: 0;
@@ -2382,18 +2518,26 @@
                 // 语言切换插件
                 function(hook, vm) {
                     hook.mounted(function() {
-                        // 添加语言切换按钮到导航栏
-                        var nav = document.querySelector('.app-nav');
+                        // 幂等：如果已经注入过就跳过（mounted 可能被多次触发）
+                        if (document.getElementById('lang-selector')) return;
+
+                        // 关键：不能挂在 main 里——封面页时 docsify 会给 main 加
+                        // hidden（display:none），控件会跟着消失。统一挂到 body。
+                        var nav = document.querySelector('body > .app-nav');
                         if (!nav) {
+                            // 如果已有 .app-nav 但不在 body 下（docsify 放在 main 里），先摘掉
+                            var stray = document.querySelector('.app-nav');
+                            if (stray && stray.parentElement !== document.body) stray.parentElement.removeChild(stray);
                             nav = document.createElement('nav');
                             nav.className = 'app-nav';
-                            document.querySelector('main').appendChild(nav);
+                            document.body.appendChild(nav);
                         }
 
                         var langSwitcher = document.createElement('ul');
+                        langSwitcher.className = 'app-nav-list';
                         langSwitcher.innerHTML = `
                             <li>
-                                <select id="lang-selector" style="background: transparent; border: 1px solid #ccc; border-radius: 4px; padding: 4px 8px;">
+                                <select id="lang-selector">
                                     <option value="">中文</option>
                                     <option value="en">English</option>
                                 </select>
@@ -2402,6 +2546,7 @@
                                 <button id="theme-toggle" type="button" aria-label="切换明暗模式"></button>
                             </li>
                         `;
+                        nav.innerHTML = '';
                         nav.appendChild(langSwitcher);
 
                         // ---------- 全局明暗模式 ----------
@@ -2775,10 +2920,11 @@
                         startOAuthInNewTab();
                     }
 
-                    function exchangeCode(code) {
+                    function exchangeCode(code, onSuccess) {
                         var verifier = '';
                         try { verifier = sessionStorage.getItem(OAUTH_VERIFIER_KEY) || ''; } catch (e) {}
-                        setStatus('正在用授权码换取访问令牌…');
+                        // 页内编辑流程没有弹窗，这里不写状态栏
+                        if (typeof onSuccess !== 'function') setStatus('正在用授权码换取访问令牌…');
 
                         // PKCE 流程：表单提交到转发服务（简单请求，不触发预检）
                         var body = [
@@ -2813,12 +2959,19 @@
                             state.token = token;
                             return verifyToken(token);
                         }).then(function() {
-                            enterEdit();
+                            if (typeof onSuccess === 'function') onSuccess();
                         }).catch(function(e) {
+                            var msg;
                             if (e && (e.name === 'TypeError' || /Failed to fetch|NetworkError/i.test(e.message || ''))) {
-                                setStatus('连不上令牌转发服务，请稍后重试（可改用「在 GitHub 中编辑此页」）', true);
+                                msg = '连不上令牌转发服务，请稍后重试';
                             } else {
-                                setStatus('授权失败：' + (e.message || e), true);
+                                msg = '授权失败：' + (e.message || e);
+                            }
+                            if (typeof onSuccess === 'function') {
+                                // 页内编辑流程：不用弹窗，直接 alert 提示
+                                alert(msg);
+                            } else {
+                                setStatus(msg, true);
                             }
                         });
                     }
@@ -2863,15 +3016,32 @@
                             return;
                         }
 
-                        // 有授权码：直接进编辑态，不再让用户点第二次
-                        if (!dialog) dialog = buildDialog();
-                        dialog.mask.classList.add('open');
-                        dialog.oauthPane.style.display = 'none';
-                        dialog.authPane.style.display = 'none';
-                        dialog.oauthBtn.style.display = 'none';
-                        dialog.login.style.display = 'none';
-                        setStatus('授权成功，正在读取文件…');
-                        exchangeCode(d.code);
+                        // 有授权码：换 token 后直接进页内编辑器，不再弹窗
+                        exchangeCode(d.code, function() {
+                            enterInlineEdit();
+                        });
+                    }
+
+                    // token 持久保存：授权一次后，下次点「编辑」直接进编辑态
+                    // （localStorage 而不是 sessionStorage，否则关掉标签页就要重新授权）
+                    function saveToken(v) {
+                        try {
+                            localStorage.setItem(TOKEN_KEY, v);
+                            sessionStorage.setItem(TOKEN_KEY, v);
+                        } catch (e) {}
+                    }
+
+                    function loadToken() {
+                        try {
+                            return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || '';
+                        } catch (e) { return ''; }
+                    }
+
+                    function clearToken() {
+                        try {
+                            localStorage.removeItem(TOKEN_KEY);
+                            sessionStorage.removeItem(TOKEN_KEY);
+                        } catch (e) {}
                     }
 
                     function verifyToken(token) {
@@ -2889,7 +3059,7 @@
                             if (!state.canPush) {
                                 throw new Error('这个账号没有 ' + OWNER + '/' + REPO + ' 的写权限');
                             }
-                            try { sessionStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+                            saveToken(token);
                         });
                     }
 
@@ -3116,33 +3286,111 @@
                     // ---------- 注入「编辑」按钮 ----------
                     var EDIT_ICON = '<svg viewBox="0 0 16 16"><path d="M11.5 1.6a1.6 1.6 0 0 1 2.3 0l.6.6a1.6 1.6 0 0 1 0 2.3L5.8 13 2 14l1-3.8zM10 3.9l2.1 2.1"/></svg>';
 
-                    // 点「编辑」：已授权就直接进编辑；没授权就【新标签页】打开
-                    // GitHub 官方授权页——不弹自有弹窗，也不开浏览器新窗口。
+                    // 点「编辑」：
+                    //   已授权 → 直接把正文区换成 Markdown 编辑器（不弹窗、不跳转）
+                    //   未授权 → 新标签页打开 GitHub 官方授权页，回来自动进入编辑
                     function onEditClick() {
                         if (state.token && state.canPush) {
-                            // 已经授权过：直接打开编辑弹窗
-                            if (!dialog) dialog = buildDialog();
-                            dialog.mask.classList.add('open');
-                            var devUrl = 'https://github.dev/' + OWNER + '/' + REPO + '/blob/' + BRANCH + '/' + routeFiles()[0];
-                            ['#edit-github-dev', '#edit-github-dev-oauth'].forEach(function(sel) {
-                                var a = dialog.mask.querySelector(sel);
-                                if (a) a.href = devUrl;
-                            });
-                            setStatus('');
-                            dialog.oauthPane.style.display = 'none';
-                            dialog.authPane.style.display = 'none';
-                            dialog.oauthBtn.style.display = 'none';
-                            dialog.login.style.display = 'none';
-                            dialog.save.style.display = '';
-                            enterEdit();
+                            enterInlineEdit();
                             return;
                         }
-                        // 未授权：直接在新标签页打开 GitHub 官方授权页
                         if (!oauthReady()) {
                             window.open('https://github.dev/' + OWNER + '/' + REPO + '/blob/' + BRANCH + '/' + routeFiles()[0], '_blank', 'noopener');
                             return;
                         }
                         startOAuthInNewTab();
+                    }
+
+                    // ---------- 页内 Markdown 编辑器 ----------
+                    var inline = null;
+
+                    function enterInlineEdit() {
+                        var section = document.querySelector('.markdown-section');
+                        if (!section) return;
+                        if (inline) return; // 已经在编辑
+
+                        section.style.opacity = '0.5';
+
+                        findFile(routeFiles()).then(function(file) {
+                            state.path = file.path;
+                            state.sha = file.sha;
+
+                            var wrap = document.createElement('div');
+                            wrap.className = 'inline-editor';
+                            wrap.innerHTML = '' +
+                                '<div class="inline-editor-bar">' +
+                                '<span class="inline-editor-file"></span>' +
+                                '<span class="inline-editor-who"></span>' +
+                                '<span class="inline-editor-spacer"></span>' +
+                                '<span class="inline-editor-status"></span>' +
+                                '<button type="button" class="ie-btn ie-save">保存</button>' +
+                                '<button type="button" class="ie-btn ie-ghost ie-cancel">退出编辑</button>' +
+                                '</div>' +
+                                '<textarea class="inline-editor-area" spellcheck="false"></textarea>';
+
+                            wrap.querySelector('.inline-editor-file').textContent = file.path;
+                            wrap.querySelector('.inline-editor-who').textContent = state.user ? ('@' + (state.user.login || '')) : '';
+                            var area = wrap.querySelector('.inline-editor-area');
+                            area.value = file.text;
+
+                            // 插到正文最前面，原内容淡出保留（退出时恢复）
+                            section.insertBefore(wrap, section.firstChild);
+
+                            var statusEl = wrap.querySelector('.inline-editor-status');
+                            function say(t, err) {
+                                statusEl.textContent = t || '';
+                                statusEl.style.color = err ? '#e74c3c' : 'var(--theme-color)';
+                            }
+
+                            wrap.querySelector('.ie-cancel').addEventListener('click', function() {
+                                if (area.value !== file.text && !confirm('有未保存的修改，确定退出编辑？')) return;
+                                exitInlineEdit();
+                            });
+
+                            wrap.querySelector('.ie-save').addEventListener('click', function() {
+                                var btn = this;
+                                var text = area.value;
+                                if (!text.trim()) { say('内容不能为空', true); return; }
+                                if (text === file.text) { say('没有修改'); return; }
+                                btn.disabled = true;
+                                say('正在提交到 GitHub…');
+                                saveFile(state.path, state.sha, text).then(function(res) {
+                                    if (res && res.content && res.content.sha) state.sha = res.content.sha;
+                                    file.text = text;
+                                    btn.disabled = false;
+                                    say('✅ 已提交，约 1 分钟后线上生效');
+                                }).catch(function(e) {
+                                    btn.disabled = false;
+                                    if (e.status === 409) say('文件已被别处修改，请退出后重新编辑', true);
+                                    else if (e.status === 401) { clearToken(); say('授权已过期，请重新点「编辑」授权', true); }
+                                    else say('提交失败：' + e.message, true);
+                                });
+                            });
+
+                            // Esc 退出、Ctrl/Cmd+S 保存
+                            area.addEventListener('keydown', function(e) {
+                                if (e.key === 'Escape') { e.preventDefault(); wrap.querySelector('.ie-cancel').click(); }
+                                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                                    e.preventDefault(); wrap.querySelector('.ie-save').click();
+                                }
+                            });
+
+                            inline = { wrap: wrap, area: area, section: section };
+                            area.focus();
+                            area.setSelectionRange(0, 0);
+                            wrap.scrollIntoView({ block: 'start', behavior: 'smooth' });
+                        }).catch(function(e) {
+                            section.style.opacity = '';
+                            alert('读取文件失败：' + e.message);
+                        });
+                    }
+
+                    function exitInlineEdit() {
+                        if (!inline) return;
+                        inline.wrap.remove();
+                        inline.section.style.opacity = '';
+                        inline = null;
+                        injectButton();
                     }
 
                     function injectButton() {
@@ -3155,7 +3403,7 @@
                         btn.id = 'page-edit-btn';
                         btn.type = 'button';
                         btn.innerHTML = EDIT_ICON + '<span>编辑</span>';
-                        btn.title = '编辑此页（点击后在新标签页授权）';
+                        btn.title = (state.token && state.canPush) ? '编辑此页（已授权，直接在本页编辑）' : '编辑此页（首次需在新标签页授权）';
                         btn.addEventListener('click', onEditClick);
 
                         // 放在字数统计左边（docsify-count 生成的是一个无 class 的 span）
@@ -3192,22 +3440,28 @@
                         setTimeout(injectButton, 600);
                     });
 
-                    // 恢复当前标签页的登录态
+                    // 恢复登录态：token 存在 localStorage 里，关掉浏览器也还在，
+                    // 下次点「编辑」就不用再授权，直接进页内编辑器。
                     try {
-                        var saved = sessionStorage.getItem(TOKEN_KEY);
+                        var saved = loadToken();
                         var savedBranch = sessionStorage.getItem(BRANCH_KEY);
                         if (savedBranch) BRANCH = savedBranch;
                         if (saved) {
                             state.token = saved;
-                            verifyToken(saved).catch(function() {
+                            verifyToken(saved).then(function() {
+                                // 刷新按钮提示，变成“已授权，直接编辑”
+                                setTimeout(injectButton, 100);
+                            }).catch(function() {
+                                // token 失效（被撤销/过期）：清掉，下次重新授权
+                                clearToken();
                                 state.token = '';
                                 state.canPush = false;
                             });
                         }
                     } catch (e) {}
 
-                    // 整页跳转回来的授权码（弹窗被拦截时的兜底）
-                    setTimeout(consumePendingCode, 800);
+                    // 从授权页跳回来的授权码：直接进入页内编辑
+                    setTimeout(consumePendingCode, 600);
                 },
                 // ---------- 音乐播放器（APlayer + Audius 搜索） ----------
                 // 用 APlayer 官方 UI（封面 / 曲名 / 进度 / 播放列表），
