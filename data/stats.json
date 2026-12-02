@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02 17:02:11",
-  "generated_at_iso": "2026-12-02T17:02:11.869934+08:00",
+  "generated_at": "2026-12-02 18:49:15",
+  "generated_at_iso": "2026-12-02T18:49:15.626194+08:00",
   "repo": {
     "name": "Document",
     "total_files": 48,
-    "total_bytes": 371695,
+    "total_bytes": 373936,
     "suffix_counts": {
       ".md": 25,
       "(无扩展名)": 5,
@@ -17,10 +17,10 @@
       ".ps1": 1
     },
     "suffix_bytes": {
-      ".html": 207524,
+      ".html": 210845,
       ".md": 86730,
       ".py": 30059,
-      ".json": 29053,
+      ".json": 27973,
       ".ps1": 8986,
       "(无扩展名)": 3164,
       ".svg": 3114,
@@ -43,11 +43,11 @@
       "统计面板": 1
     },
     "section_bytes": {
-      "站点首页": 117836,
+      "站点首页": 121157,
       "作品集": 97183,
       "自动化脚本": 39045,
       "仓库根目录": 31012,
-      "静态资源": 20809,
+      "静态资源": 19729,
       "英文文档": 19664,
       "使用指南": 18377,
       "统计面板": 10917,
@@ -59,9 +59,9 @@
     },
     "image_count": 3,
     "image_bytes": 3114,
-    "code_lines": 7762,
+    "code_lines": 7810,
     "code_language_lines": {
-      "HTML": 5107,
+      "HTML": 5155,
       "JSON": 1455,
       "Python": 833,
       "PowerShell": 258,
@@ -305,15 +305,15 @@
   ],
   "git": {
     "available": true,
-    "head": "046b90c",
+    "head": "ac50472",
     "branch": "main",
-    "total_commits": 31,
+    "total_commits": 32,
     "first_commit_date": "2026-12-02",
     "last_commit_date": "2026-12-02",
-    "last_commit_subject": "docs: 同步站点更新 (2026-12-02 15:50)",
+    "last_commit_subject": "docs: 同步站点更新 (2026-12-02 17:02)",
     "contributors": [
       {
-        "commits": 31,
+        "commits": 32,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -321,9 +321,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 15
+      "2026-12": 16
     },
     "recent_commits": [
+      {
+        "hash": "ac50472",
+        "date": "2026-12-02",
+        "subject": "docs: 同步站点更新 (2026-12-02 17:02)"
+      },
       {
         "hash": "046b90c",
         "date": "2026-12-02",
@@ -358,11 +363,6 @@
         "hash": "6587aa4",
         "date": "2026-12-01",
         "subject": "docs: 同步站点更新 (2026-12-01 20:14)"
-      },
-      {
-        "hash": "febb038",
-        "date": "2026-12-01",
-        "subject": "docs: 同步站点更新 (2026-12-01 19:51)"
       }
     ],
     "tags": [],

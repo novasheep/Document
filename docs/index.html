@@ -1428,16 +1428,24 @@
                     function refresh() {
                         var nav = document.querySelector('.sidebar-nav');
                         if (!nav) return;
+                        // docsify 切换页面会重建侧边栏 DOM，原来的 fold-title 会消失。
+                        // 这时必须清掉标记重新构建，否则折叠标题全丢、层级变扁平。
+                        var hasGroups = nav.querySelector('li > ul') !== null;
+                        var hasBuiltTitles = nav.querySelector('.fold-title') !== null;
+                        if (hasGroups && !hasBuiltTitles) {
+                            nav.dataset.foldBuilt = '0';
+                        }
                         build(nav);
                     }
 
                     hook.doneEach(function() {
                         setTimeout(refresh, 0);
-                        setTimeout(refresh, 200);
+                        setTimeout(refresh, 120);
+                        setTimeout(refresh, 400);
                     });
                     hook.mounted(function() {
-                        setTimeout(refresh, 300);
-                        setTimeout(refresh, 800);
+                        setTimeout(refresh, 200);
+                        setTimeout(refresh, 600);
                     });
                 },
                 // ---------- KaTeX 数学公式渲染 ----------
@@ -2274,7 +2282,7 @@
                 // 曲目来自 assets/music/playlist.json；支持通过 Audius 公开 API 搜歌加入。
                 function(hook) {
                     var PLAYER_ID = 'site-music-player';
-                    var AUDIO_API = 'https://api.audius.co/v1';
+                    var NCM_API = 'https://ncm-api.vercel.app';
                     var ap = null;
                     var searchTimer = null;
 
@@ -2294,16 +2302,32 @@
                         return box;
                     }
 
-                    function audiusTrackUrl(id) {
-                        return AUDIO_API + '/tracks/' + encodeURIComponent(id) + '/stream?app_name=Document';
-                    }
-
+                    // 搜索：网易云搜索 API（有 CORS），再取播放直链
                     function search(q) {
                         if (!q || !q.trim()) return Promise.resolve([]);
-                        return fetch(AUDIO_API + '/tracks/search?query=' + encodeURIComponent(q) + '&app_name=Document&limit=20')
-                            .then(function(r) { return r.ok ? r.json() : { data: [] }; })
-                            .then(function(j) { return (j.data || []).filter(function(t) { return t && t.id; }); })
+                        return fetch(NCM_API + '/search?keywords=' + encodeURIComponent(q) + '&limit=20&type=1')
+                            .then(function(r) { return r.ok ? r.json() : { result: { songs: [] } }; })
+                            .then(function(j) { return ((j.result && j.result.songs) || []).filter(function(t) { return t && t.id; }); })
                             .catch(function() { return []; });
+                    }
+
+                    // 取真实播放直链（返回 http 时转 https，否则浏览器会拦截）
+                    function trackUrl(id) {
+                        return fetch(NCM_API + '/song/url?id=' + encodeURIComponent(id))
+                            .then(function(r) { return r.ok ? r.json() : null; })
+                            .then(function(j) {
+                                var d = j && j.data && j.data[0];
+                                if (!d || !d.url) return '';
+                                return String(d.url).replace(/^http:\/\//i, 'https://');
+                            })
+                            .catch(function() { return ''; });
+                    }
+
+                    function coverUrl(item) {
+                        var al = item && (item.album || item.al);
+                        if (!al) return '';
+                        var pic = al.picUrl || al.pic;
+                        return pic ? String(pic).replace(/^http:\/\//i, 'https://') : '';
                     }
 
                     function renderResults(list) {
@@ -2320,34 +2344,53 @@
 
                             var art = document.createElement('img');
                             art.className = 'music-result-cover';
-                            art.src = (t.artwork && (t.artwork['480x480'] || t.artwork['150x150'])) || '';
+                            art.src = coverUrl(t);
                             art.alt = '';
 
                             var meta = document.createElement('div');
                             meta.className = 'music-result-meta';
                             var name = document.createElement('div');
                             name.className = 'music-result-title';
-                            name.textContent = t.title || '未知曲目';
+                            name.textContent = t.name || '未知曲目';
                             var artist = document.createElement('div');
                             artist.className = 'music-result-artist';
-                            artist.textContent = t.user ? t.user.name : '';
+                            artist.textContent = (t.artists || []).map(function(a) { return a.name; }).join('/');
                             meta.appendChild(name);
                             meta.appendChild(artist);
 
                             var play = document.createElement('button');
                             play.className = 'music-result-add';
                             play.type = 'button';
-                            play.textContent = '加入';
+                            play.textContent = '播放';
                             play.addEventListener('click', function() {
                                 if (!ap) return;
-                                ap.list.add([{
-                                    name: t.title || '未知曲目',
-                                    artist: t.user ? t.user.name : '',
-                                    src: audiusTrackUrl(t.id),
-                                    cover: (t.artwork && (t.artwork['480x480'] || t.artwork['150x150'])) || ''
-                                }]);
-                                ap.list.switch(ap.list.audios.length - 1);
-                                ap.play();
+                                play.textContent = '查找…';
+                                // 优先当前这首，失败则试搜索结果里的其他版本（翻唱/现场等免费源更多）
+                                var candidates = [t].concat(list.filter(function(x) { return x.id !== t.id; }).slice(0, 5));
+                                var i = 0;
+                                function tryNext() {
+                                    if (i >= candidates.length) {
+                                        play.textContent = '播放';
+                                        var results = document.getElementById('music-results');
+                                        if (results) results.insertAdjacentHTML('afterbegin',
+                                            '<div class="music-noresult">这几个版本都没有免费播放源（VIP/版权限制），换个关键词试试</div>');
+                                        return;
+                                    }
+                                    var c = candidates[i++];
+                                    trackUrl(c.id).then(function(url) {
+                                        if (!url) return tryNext();
+                                        play.textContent = '播放';
+                                        ap.list.add([{
+                                            name: c.name || '未知曲目',
+                                            artist: (c.artists || []).map(function(a) { return a.name; }).join('/'),
+                                            src: url,
+                                            cover: coverUrl(c)
+                                        }]);
+                                        ap.list.switch(ap.list.audios.length - 1);
+                                        ap.play();
+                                    }).catch(tryNext);
+                                }
+                                tryNext();
                             });
 
                             row.appendChild(art);
@@ -2401,25 +2444,30 @@
                                 window.__musicFavorites = favorites;
                                 window.__musicResolveAdd = function(item) {
                                     var q = (item.title || '') + ' ' + (item.artist || '');
-                                    fetch(AUDIO_API + '/tracks/search?query=' + encodeURIComponent(q) + '&app_name=Document&limit=5')
-                                        .then(function(r) { return r.ok ? r.json() : { data: [] }; })
-                                        .then(function(j) {
-                                            var t = (j.data || [])[0];
-                                            var results = document.getElementById('music-results');
-                                            if (!t) {
-                                                if (results) results.innerHTML = '<div class="music-noresult">音源里没找到这首歌，试试搜索关键词</div>';
+                                    var results = document.getElementById('music-results');
+                                    if (results) results.insertAdjacentHTML('afterbegin', '<div class="music-noresult">正在查找「' + q + '」…</div>');
+                                    search(q).then(function(list) {
+                                        var t = list[0];
+                                        if (!t) {
+                                            if (results) results.insertAdjacentHTML('afterbegin', '<div class="music-noresult">没找到这首歌，试试手动搜索</div>');
+                                            return;
+                                        }
+                                        return trackUrl(t.id).then(function(url) {
+                                            if (!url) {
+                                                if (results) results.insertAdjacentHTML('afterbegin', '<div class="music-noresult">这首歌没有免费播放源，试试手动搜索</div>');
                                                 return;
                                             }
                                             if (!ap) return;
                                             ap.list.add([{
-                                                name: t.title || '未知曲目',
-                                                artist: t.user ? t.user.name : '',
-                                                src: audiusTrackUrl(t.id),
-                                                cover: (t.artwork && (t.artwork['480x480'] || t.artwork['150x150'])) || ''
+                                                name: t.name || '未知曲目',
+                                                artist: (t.artists || []).map(function(a) { return a.name; }).join('/'),
+                                                src: url,
+                                                cover: coverUrl(t)
                                             }]);
                                             ap.list.switch(ap.list.audios.length - 1);
                                             ap.play();
                                         });
+                                    });
                                 };
                                 ap = new APlayer({
                                     container: document.getElementById('music-aplayer'),
