@@ -1474,23 +1474,26 @@
             align-items: center;
             gap: 10px;
             padding: 9px 12px;
-            /* 右侧留出 320px，避让固定在右上角的语言 / 明暗按钮 */
-            padding-right: 330px;
             background: var(--placeholder-bg);
             border-bottom: 1px solid var(--border-soft);
             font-size: 12.5px;
             color: var(--text-muted);
             flex-wrap: wrap;
-            /* 常驻顶部：编辑长文时按钮不会滚出视野 */
+            /* 常驻顶部：编辑长文时按钮不会滚出视野。
+               z-index 高于右上角固定的语言 / 明暗按钮，避免被压住。 */
             position: sticky;
             top: 0;
-            z-index: 20;
+            z-index: 70;
         }
-        @media screen and (max-width: 900px) {
-            .inline-editor-bar {
-                padding-right: 12px;
-                top: 52px;
-            }
+        /* 状态文字贴最右边，不挤压按钮 */
+        .inline-editor-status {
+            flex: none;
+            margin-left: auto;
+            text-align: right;
+            max-width: 42%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
         .inline-editor-file {
             font-family: 'SF Mono', Menlo, Consolas, monospace;
@@ -1627,6 +1630,10 @@
         .inline-editor-area::-webkit-scrollbar-thumb:hover,
         .inline-editor-preview::-webkit-scrollbar-thumb:hover {
             background: var(--text-muted);
+        }
+        /* 编辑时把右上角的语言 / 明暗按钮收起来，避免和编辑栏顶部重叠 */
+        body.ie-active .app-nav {
+            display: none !important;
         }
         /* 编辑时隐藏原正文，避免「淡化半透明」那种糊掉的感觉 */
         .markdown-section.ie-editing > *:not(.inline-editor) {
@@ -2007,9 +2014,56 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             padding: 0 2px 6px;
             font-size: 11.5px;
             color: var(--text-muted);
+        }
+        /* 「找到 N 个版本」左边那一组：提示 + 数量 */
+        .music-head-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+        .music-notice {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+            max-width: 70%;
+            padding: 1px 4px 1px 7px;
+            border-radius: 4px;
+            background: var(--placeholder-bg);
+            color: var(--theme-color);
+            font-size: 11px;
+            line-height: 1.6;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: music-notice-in .16s ease;
+        }
+        .music-notice-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .music-notice-close {
+            flex: none;
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1;
+            padding: 0 2px;
+            cursor: pointer;
+        }
+        .music-notice-close:hover {
+            color: #e05656;
+        }
+        @keyframes music-notice-in {
+            from { opacity: 0; transform: translateY(-2px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .music-results-head button {
             border: 0;
@@ -3859,9 +3913,9 @@
                                 '<span class="inline-editor-file"></span>' +
                                 '<span class="inline-editor-who"></span>' +
                                 '<span class="inline-editor-spacer"></span>' +
-                                '<span class="inline-editor-status"></span>' +
                                 '<button type="button" class="ie-btn ie-save">保存</button>' +
                                 '<button type="button" class="ie-btn ie-ghost ie-cancel">退出编辑</button>' +
+                                '<span class="inline-editor-status"></span>' +
                                 '</div>' +
                                 '<div class="inline-editor-split">' +
                                 '<textarea class="inline-editor-area" spellcheck="false"></textarea>' +
@@ -3877,6 +3931,7 @@
 
                             // 隐藏原正文（不淡化、不模糊），只留编辑器
                             section.classList.add('ie-editing');
+                            document.body.classList.add('ie-active');
                             section.insertBefore(wrap, section.firstChild);
 
                             // ---------- 实时预览：把 Markdown 渲染成 HTML ----------
@@ -4047,6 +4102,7 @@
                     function exitInlineEdit() {
                         if (!inline) return;
                         inline.section.classList.remove('ie-editing');
+                        document.body.classList.remove('ie-active');
                         inline.wrap.remove();
                         inline = null;
                         injectButton();
@@ -4333,17 +4389,32 @@
                         }, 120);
                     }
 
-                    // 面板顶部的轻提示，3 秒后自动消失
+                    // 结果栏左侧的单行轻提示：同时只存在一条，新的直接覆盖旧的
+                    var noticeTimer = null;
+
+                    function hideNotice() {
+                        var box = document.getElementById('music-notice');
+                        if (box) box.style.display = 'none';
+                        if (noticeTimer) {
+                            clearTimeout(noticeTimer);
+                            noticeTimer = null;
+                        }
+                    }
+
                     function notice(text) {
-                        var box = document.getElementById('music-results');
-                        if (!box) return;
-                        var el = document.createElement('div');
-                        el.className = 'music-noresult';
-                        el.textContent = text;
-                        box.insertBefore(el, box.firstChild);
-                        setTimeout(function() {
-                            if (el.parentNode) el.parentNode.removeChild(el);
-                        }, 3200);
+                        var box = document.getElementById('music-notice');
+                        var txt = document.getElementById('music-notice-text');
+                        var head = document.getElementById('music-results-head');
+                        if (!box || !txt) return;
+
+                        // 覆盖式：先把上一条彻底撤掉，再显示新的
+                        hideNotice();
+                        txt.textContent = text || '';
+                        txt.title = text || '';
+                        box.style.display = 'inline-flex';
+                        if (head) head.style.display = 'flex';
+
+                        noticeTimer = setTimeout(hideNotice, 4200);
                     }
 
                     function isBlogRoute() {
@@ -4583,9 +4654,7 @@
                                     if (i >= candidates.length) {
                                         play.disabled = false;
                                         play.textContent = '播放';
-                                        var results = document.getElementById('music-results');
-                                        if (results) results.insertAdjacentHTML('afterbegin',
-                                            '<div class="music-noresult">「' + escapeHtml(t.name || '') + '」暂无公开播放源（会员 / 版权曲目）</div>');
+                                        notice('「' + (t.name || '') + '」暂无公开播放源（会员 / 版权曲目）');
                                         return;
                                     }
                                     var c = candidates[i++];
@@ -4614,11 +4683,13 @@
                         });
                     }
 
-                    // 渲染结果区标题栏：数量 + 清空
+                    // 渲染结果区标题栏：数量 + 清空（有提示时即使没数量也要显示）
                     function setResultsHead(text, showClear) {
                         var head = document.getElementById('music-results-head');
                         if (!head) return;
-                        head.style.display = text ? 'flex' : 'none';
+                        var n = document.getElementById('music-notice');
+                        var noticeVisible = !!(n && n.style.display !== 'none');
+                        head.style.display = (text || noticeVisible) ? 'flex' : 'none';
                         head.querySelector('.music-results-count').textContent = text || '';
                         head.querySelector('.music-results-clear').style.display = showClear ? '' : 'none';
                     }
@@ -4626,6 +4697,7 @@
                     function clearResults() {
                         var box = document.getElementById('music-results');
                         if (box) box.innerHTML = '';
+                        hideNotice();
                         setResultsHead('', false);
                     }
 
@@ -4664,7 +4736,13 @@
                             '<button type="button" id="music-fav-btn" title="我的收藏">收藏</button>' +
                             '</div>' +
                             '<div class="music-results-head" id="music-results-head" style="display:none;">' +
+                            '<span class="music-head-left">' +
+                            '<span class="music-notice" id="music-notice" style="display:none;">' +
+                            '<span class="music-notice-text" id="music-notice-text"></span>' +
+                            '<button type="button" class="music-notice-close" id="music-notice-close" aria-label="关闭提示">×</button>' +
+                            '</span>' +
                             '<span class="music-results-count"></span>' +
+                            '</span>' +
                             '<button type="button" class="music-results-clear" title="清空搜索结果">清空</button>' +
                             '</div>' +
                             '<div class="music-results" id="music-results"></div>' +
@@ -4714,18 +4792,17 @@
                                 window.__musicFavorites = ctx.favs;
                                 window.__musicResolveAdd = function(item) {
                                     var q = (item.title || '') + ' ' + (item.artist || '');
-                                    var results = document.getElementById('music-results');
-                                    if (results) results.insertAdjacentHTML('afterbegin', '<div class="music-noresult">正在查找「' + q + '」…</div>');
+                                    notice('正在查找「' + q + '」…');
                                     search(q).then(function(found) {
                                         if (!found.length) {
-                                            if (results) results.insertAdjacentHTML('afterbegin', '<div class="music-noresult">没找到这首歌，试试手动搜索</div>');
+                                            notice('没找到这首歌，试试手动搜索');
                                             return;
                                         }
                                         var candidates = found.slice(0, 4);
                                         var i = 0;
                                         function tryNext() {
                                             if (i >= candidates.length) {
-                                                if (results) results.insertAdjacentHTML('afterbegin', '<div class="music-noresult">这首歌没有公开播放源（会员 / 版权曲目），试试手动搜索</div>');
+                                                notice('这首歌没有公开播放源（会员 / 版权曲目），试试手动搜索');
                                                 return;
                                             }
                                             var t = candidates[i++];
@@ -4740,6 +4817,7 @@
                                                 }]);
                                                 ap.list.switch(ap.list.audios.length - 1);
                                                 ap.play();
+                                                hideNotice();
                                             }).catch(tryNext);
                                         }
                                         tryNext();
@@ -4776,6 +4854,8 @@
                             box.classList.remove('open');
                         });
                         document.getElementById('music-restore').addEventListener('click', restoreDefaultList);
+                        var noticeClose = document.getElementById('music-notice-close');
+                        if (noticeClose) noticeClose.addEventListener('click', hideNotice);
 
                         var input = document.getElementById('music-q');
                         var btn = document.getElementById('music-search-btn');
