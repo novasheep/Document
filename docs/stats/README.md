@@ -1,14 +1,14 @@
 # 项目统计
 
-> 数据由 `code/analyze_docs.py` 自动生成于 **2026-12-02 15:50:08**（UTC+8）。 本地运行 `scripts/stats.bat` 或推送后由 GitHub Actions 自动刷新。
+> 数据由 `code/analyze_docs.py` 自动生成于 **2026-12-02 17:02:11**（UTC+8）。 本地运行 `scripts/stats.bat` 或推送后由 GitHub Actions 自动刷新。
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:18px 0;">
-<div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;border-radius:12px;padding:14px 16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);"><div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">Markdown 文档</div><div style="font-size:24px;font-weight:700;color:#42b883;margin-top:6px;line-height:1.2;">25</div><div style="font-size:12px;color:#8b95a1;margin-top:4px;">16,091 字</div></div>
-<div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;border-radius:12px;padding:14px 16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);"><div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">站点正文</div><div style="font-size:24px;font-weight:700;color:#42b883;margin-top:6px;line-height:1.2;">11,373</div><div style="font-size:12px;color:#8b95a1;margin-top:4px;">15 篇页面</div></div>
-<div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;border-radius:12px;padding:14px 16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);"><div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">代码行数</div><div style="font-size:24px;font-weight:700;color:#42b883;margin-top:6px;line-height:1.2;">6,899</div><div style="font-size:12px;color:#8b95a1;margin-top:4px;">code / scripts / 工作流</div></div>
+<div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;border-radius:12px;padding:14px 16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);"><div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">Markdown 文档</div><div style="font-size:24px;font-weight:700;color:#42b883;margin-top:6px;line-height:1.2;">25</div><div style="font-size:12px;color:#8b95a1;margin-top:4px;">16,053 字</div></div>
+<div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;border-radius:12px;padding:14px 16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);"><div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">站点正文</div><div style="font-size:24px;font-weight:700;color:#42b883;margin-top:6px;line-height:1.2;">11,335</div><div style="font-size:12px;color:#8b95a1;margin-top:4px;">15 篇页面</div></div>
+<div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;border-radius:12px;padding:14px 16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);"><div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">代码行数</div><div style="font-size:24px;font-weight:700;color:#42b883;margin-top:6px;line-height:1.2;">7,762</div><div style="font-size:12px;color:#8b95a1;margin-top:4px;">code / scripts / 工作流</div></div>
 <div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;border-radius:12px;padding:14px 16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);"><div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">图片资源</div><div style="font-size:24px;font-weight:700;color:#e6a23c;margin-top:6px;line-height:1.2;">3</div><div style="font-size:12px;color:#8b95a1;margin-top:4px;">3.0 KB</div></div>
-<div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;border-radius:12px;padding:14px 16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);"><div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">仓库体积</div><div style="font-size:24px;font-weight:700;color:#6c8ebf;margin-top:6px;line-height:1.2;">348.8 KB</div><div style="font-size:12px;color:#8b95a1;margin-top:4px;">48 个文件</div></div>
-<div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;border-radius:12px;padding:14px 16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);"><div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">提交次数</div><div style="font-size:24px;font-weight:700;color:#b06cbf;margin-top:6px;line-height:1.2;">30</div><div style="font-size:12px;color:#8b95a1;margin-top:4px;">最近 2026-12-02</div></div>
+<div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;border-radius:12px;padding:14px 16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);"><div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">仓库体积</div><div style="font-size:24px;font-weight:700;color:#6c8ebf;margin-top:6px;line-height:1.2;">363.0 KB</div><div style="font-size:12px;color:#8b95a1;margin-top:4px;">48 个文件</div></div>
+<div style="flex:1 1 150px;max-width:260px;min-width:150px;border:1px solid #e6e9ef;border-radius:12px;padding:14px 16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);"><div style="font-size:12px;color:#8b95a1;letter-spacing:.04em;">提交次数</div><div style="font-size:24px;font-weight:700;color:#b06cbf;margin-top:6px;line-height:1.2;">31</div><div style="font-size:12px;color:#8b95a1;margin-top:4px;">最近 2026-12-02</div></div>
 </div>
 
 ## 文档规模
@@ -16,13 +16,13 @@
 | 指标 | 数值 |
 | :--- | ---: |
 | Markdown 文件 | 25 |
-| 总字数（中英文混合） | 16,091 |
-| 总行数 | 2,312 |
+| 总字数（中英文混合） | 16,053 |
+| 总行数 | 2,310 |
 | 标题数量 | 208 |
 | 代码块 | 56 |
 | 图片引用 | 55 |
 | 链接数量 | 122 |
-| 文档体积 | 85.0 KB |
+| 文档体积 | 84.7 KB |
 
 ## 分区占比
 
@@ -31,7 +31,7 @@
 | 仓库根目录 | 3 | 4,012 | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:100.0%;background:#42b883;border-radius:999px;"></span></span> |
 | 使用指南 | 5 | 3,780 | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:94.2%;background:#42b883;border-radius:999px;"></span></span> |
 | 英文文档 | 6 | 3,547 | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:88.4%;background:#42b883;border-radius:999px;"></span></span> |
-| 统计面板 | 1 | 1,705 | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:42.5%;background:#42b883;border-radius:999px;"></span></span> |
+| 统计面板 | 1 | 1,667 | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:41.6%;background:#42b883;border-radius:999px;"></span></span> |
 | 博客 | 3 | 1,245 | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:31.0%;background:#42b883;border-radius:999px;"></span></span> |
 | 站点首页 | 3 | 1,011 | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:25.2%;background:#42b883;border-radius:999px;"></span></span> |
 | 工作流配置 | 3 | 397 | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:9.9%;background:#42b883;border-radius:999px;"></span></span> |
@@ -41,13 +41,13 @@
 
 | 类型 | 文件数 | 体积 | 占比 |
 | :--- | ---: | ---: | :--- |
-| `.md` | 25 | 85.0 KB | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:100.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
+| `.md` | 25 | 84.7 KB | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:100.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | 无扩展名 | 5 | 3.1 KB | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:20.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
-| `.html` | 5 | 208.3 KB | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:20.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
-| `.py` | 3 | 28.7 KB | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:12.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
+| `.html` | 5 | 202.7 KB | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:20.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
+| `.py` | 3 | 29.4 KB | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:12.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | `.svg` | 3 | 3.0 KB | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:12.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | `.bat` | 3 | 2.7 KB | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:12.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
-| `.json` | 2 | 8.9 KB | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:8.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
+| `.json` | 2 | 28.4 KB | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:8.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | `.yml` | 1 | 346 B | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:4.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | `.ps1` | 1 | 8.8 KB | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:4.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
 
@@ -55,7 +55,7 @@
 
 | # | 文档 | 字数 | 行数 | 最近更新 |
 | ---: | :--- | ---: | ---: | :--- |
-| 1 | [项目统计](/stats/README.md) | 1,705 | 114 | 2026-12-02 |
+| 1 | [项目统计](/stats/README.md) | 1,667 | 112 | 2026-12-02 |
 | 2 | [第二节 写作语法](/guide/markdown.md) | 1,583 | 272 | 2026-12-01 |
 | 3 | [第一节 部署](/en/guide/deploy.md) | 1,469 | 259 | 2026-12-01 |
 | 4 | [第二节 写作语法](/en/guide/markdown.md) | 1,469 | 259 | 2026-12-01 |
@@ -76,19 +76,19 @@
 | 月份 | 提交数 | 占比 |
 | :--- | ---: | :--- |
 | 2025-12 | 16 | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:100.0%;background:#e6a23c;border-radius:999px;"></span></span> |
-| 2026-12 | 14 | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:87.5%;background:#e6a23c;border-radius:999px;"></span></span> |
+| 2026-12 | 15 | <span style="display:inline-block;width:100%;background:#eceff3;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:93.8%;background:#e6a23c;border-radius:999px;"></span></span> |
 
 ## 贡献者
 
 | 贡献者 | 提交数 |
 | :--- | ---: |
-| yangfanao | 29 |
-| novasheep | 1 |
+| novasheep | 31 |
 
 ## 最近提交
 
 | 提交 | 日期 | 说明 |
 | :--- | :--- | :--- |
+| `046b90c` | 2026-12-02 | docs: 同步站点更新 (2026-12-02 15:50) |
 | `79c85b8` | 2026-12-02 | docs: 同步站点更新 (2026-12-02 15:24) |
 | `79d5d2e` | 2026-12-02 | docs: 同步站点更新 (2026-12-02 15:16) |
 | `107761c` | 2026-12-02 | docs: 同步站点更新 (2026-12-02 14:31) |
@@ -96,14 +96,13 @@
 | `56f222d` | 2026-12-01 | docs: 同步站点更新 (2026-12-01 20:56) |
 | `6587aa4` | 2026-12-01 | docs: 同步站点更新 (2026-12-01 20:14) |
 | `febb038` | 2026-12-01 | docs: 同步站点更新 (2026-12-01 19:51) |
-| `b0837f2` | 2026-12-01 | docs: 同步站点更新 (2026-12-01 19:28) |
 
 ## 仓库状态
 
 | 项目 | 值 |
 | :--- | :--- |
 | 当前分支 | `main` |
-| 最新提交 | `79c85b8` |
+| 最新提交 | `046b90c` |
 | 首次提交 | 2026-12-02 |
 | 远程分支 | `origin`, `origin/dev`, `origin/main` |
 | 标签 | — |

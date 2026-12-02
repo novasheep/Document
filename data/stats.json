@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02 15:50:08",
-  "generated_at_iso": "2026-12-02T15:50:08.343562+08:00",
+  "generated_at": "2026-12-02 17:02:11",
+  "generated_at_iso": "2026-12-02T17:02:11.869934+08:00",
   "repo": {
     "name": "Document",
     "total_files": 48,
-    "total_bytes": 357216,
+    "total_bytes": 371695,
     "suffix_counts": {
       ".md": 25,
       "(无扩展名)": 5,
@@ -17,10 +17,10 @@
       ".ps1": 1
     },
     "suffix_bytes": {
-      ".html": 213279,
-      ".md": 87031,
-      ".py": 29426,
-      ".json": 9151,
+      ".html": 207524,
+      ".md": 86730,
+      ".py": 30059,
+      ".json": 29053,
       ".ps1": 8986,
       "(无扩展名)": 3164,
       ".svg": 3114,
@@ -43,27 +43,27 @@
       "统计面板": 1
     },
     "section_bytes": {
-      "站点首页": 123607,
+      "站点首页": 117836,
       "作品集": 97183,
-      "自动化脚本": 38412,
+      "自动化脚本": 39045,
       "仓库根目录": 31012,
+      "静态资源": 20809,
       "英文文档": 19664,
       "使用指南": 18377,
-      "统计面板": 11202,
-      "数据与模型": 8408,
+      "统计面板": 10917,
+      "数据与模型": 8244,
       "博客": 5293,
       "工作流配置": 2276,
       "logo.svg": 1038,
-      "静态资源": 743,
       ".nojekyll": 1
     },
     "image_count": 3,
     "image_bytes": 3114,
-    "code_lines": 6899,
+    "code_lines": 7762,
     "code_language_lines": {
-      "HTML": 5303,
-      "Python": 820,
-      "JSON": 409,
+      "HTML": 5107,
+      "JSON": 1455,
+      "Python": 833,
       "PowerShell": 258,
       "Batch": 101,
       "YAML": 8
@@ -71,13 +71,13 @@
   },
   "markdown": {
     "files": 25,
-    "words": 16091,
-    "lines": 2312,
+    "words": 16053,
+    "lines": 2310,
     "headings": 208,
     "code_blocks": 56,
     "images": 55,
     "links": 122,
-    "bytes": 87031
+    "bytes": 86730
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -97,8 +97,8 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1705,
-      "lines": 114
+      "words": 1667,
+      "lines": 112
     },
     "博客": {
       "files": 3,
@@ -125,9 +125,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 11202,
-      "lines": 114,
-      "words": 1705,
+      "bytes": 10917,
+      "lines": 112,
+      "words": 1667,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -305,30 +305,30 @@
   ],
   "git": {
     "available": true,
-    "head": "79c85b8",
+    "head": "046b90c",
     "branch": "main",
-    "total_commits": 30,
+    "total_commits": 31,
     "first_commit_date": "2026-12-02",
     "last_commit_date": "2026-12-02",
-    "last_commit_subject": "docs: 同步站点更新 (2026-12-02 15:24)",
+    "last_commit_subject": "docs: 同步站点更新 (2026-12-02 15:50)",
     "contributors": [
       {
-        "commits": 29,
-        "name": "yangfanao",
-        "email": "2364917935@qq.com"
-      },
-      {
-        "commits": 1,
+        "commits": 31,
         "name": "novasheep",
-        "email": "94628111+novasheep@users.noreply.github.com"
+        "email": "2364917935@qq.com"
       }
     ],
-    "contributor_count": 2,
+    "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 14
+      "2026-12": 15
     },
     "recent_commits": [
+      {
+        "hash": "046b90c",
+        "date": "2026-12-02",
+        "subject": "docs: 同步站点更新 (2026-12-02 15:50)"
+      },
       {
         "hash": "79c85b8",
         "date": "2026-12-02",
@@ -363,11 +363,6 @@
         "hash": "febb038",
         "date": "2026-12-01",
         "subject": "docs: 同步站点更新 (2026-12-01 19:51)"
-      },
-      {
-        "hash": "b0837f2",
-        "date": "2026-12-01",
-        "subject": "docs: 同步站点更新 (2026-12-01 19:28)"
       }
     ],
     "tags": [],

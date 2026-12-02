@@ -11,6 +11,8 @@
     <link rel="icon" href="./logo.svg" type="image/svg+xml">
     <!-- docsify 4 + Vue 主题（原来的样式） -->
     <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+    <!-- APlayer 音乐播放器 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css">
     <script>
         // 尽早恢复上次的主题，避免深色模式刷新时闪白
         (function () {
@@ -104,10 +106,6 @@
         }
         body.theme-dark .sidebar-nav > ul > li > ul > li > ul > li > a {
             color: #8b95a1;
-        }
-        body.theme-dark .sidebar-nav > ul > li > ul > li > ul > li > a::before,
-        body.theme-dark .sidebar-nav .app-sub-sidebar a::before {
-            color: #5b6670;
         }
         body.theme-dark .sidebar-nav .app-sub-sidebar a {
             color: #7d8791;
@@ -497,16 +495,6 @@
         .sidebar-nav {
             padding: 0 10px;
         }
-        /* 顶部「目录」标签（图3 那种小标题） */
-        .sidebar-nav::before {
-            content: '目录';
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: .12em;
-            color: var(--text-muted);
-            padding: 2px 10px 10px;
-        }
         .sidebar-nav ul {
             list-style: none;
             margin: 0;
@@ -591,11 +579,6 @@
             padding: 6px 10px 6px 22px;
             line-height: 1.6;
         }
-        /* 「所有作品」这类二级分组：稍加粗以示分组 */
-        .sidebar-nav > ul > li > ul > li > .fold-title {
-            font-weight: 500;
-            color: var(--text-muted);
-        }
 
         /* depth3：作品列表，带 - 前缀 */
         .sidebar-nav > ul > li > ul > li > ul > li > a {
@@ -604,14 +587,6 @@
             color: #7d8b99;
             padding: 5px 10px 5px 34px;
             line-height: 1.6;
-            position: relative;
-        }
-        .sidebar-nav > ul > li > ul > li > ul > li > a::before {
-            content: '-';
-            position: absolute;
-            left: 22px;
-            top: 5px;
-            color: #b6bec7;
         }
 
         /* depth4：文章内标题（app-sub-sidebar），带 - 前缀 */
@@ -625,23 +600,11 @@
             padding: 5px 10px 5px 48px;
             border-bottom: 0 !important;
             line-height: 1.6;
-            position: relative;
         }
-        .sidebar-nav .app-sub-sidebar a::before {
-            content: '-';
-            position: absolute;
-            left: 36px;
-            top: 5px;
-            color: #b6bec7;
-        }
-        /* 更深一层（H3 标题） */
         .sidebar-nav .app-sub-sidebar .app-sub-sidebar a {
             font-size: 12px;
             color: #9aa4b0;
             padding-left: 60px;
-        }
-        .sidebar-nav .app-sub-sidebar .app-sub-sidebar a::before {
-            left: 48px;
         }
 
         /* 当前页/当前章节：右侧绿色竖条 + 浅绿底 + 绿字 */
@@ -792,15 +755,20 @@
             list-style: none;
             margin: 0;
             padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
         .app-nav li {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
         }
         #lang-selector {
             background: transparent !important;
             border: 1px solid var(--border-soft);
             border-radius: 6px;
-            padding: 5px 10px;
+            padding: 6px 10px;
+            height: 32px;
             font-size: 13px;
             color: var(--text-muted);
             cursor: pointer;
@@ -821,14 +789,14 @@
             height: 32px;
             border: 1px solid var(--border-soft);
             background: transparent !important;
-            border-radius: 8px;
+            border-radius: 6px;
             color: var(--text-muted);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             padding: 0;
-            margin-left: 10px;
+            margin-left: 0;
             transition: color .15s ease, border-color .15s ease;
             vertical-align: middle;
         }
@@ -851,17 +819,14 @@
             font-size: 12px;
             color: var(--text-muted);
             background: transparent;
-            border: 1px solid var(--border-soft);
-            border-radius: 6px;
-            padding: 3px 9px;
+            border: 0;
+            padding: 3px 0;
             cursor: pointer;
-            margin-right: 10px;
             vertical-align: middle;
-            transition: color .15s ease, border-color .15s ease;
+            transition: color .15s ease;
         }
         .page-edit-btn:hover {
             color: var(--theme-color);
-            border-color: var(--theme-color);
         }
         .page-edit-btn svg {
             width: 12px;
@@ -1056,8 +1021,8 @@
             border-radius: 50%;
         }
 
-        /* ---------- 音乐播放器 ---------- */
-        .music-player {
+        /* ---------- 音乐播放器（APlayer） ---------- */
+        .music-wrap {
             position: fixed;
             right: 20px;
             bottom: 24px;
@@ -1070,13 +1035,13 @@
             border-radius: 50%;
             border: 1px solid var(--border-soft);
             background: var(--bg);
-            box-shadow: 0 4px 14px rgba(16, 24, 40, .1);
+            box-shadow: 0 4px 14px rgba(16, 24, 40, .12);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-            padding: 0;
+            margin-left: auto;
         }
         .music-toggle:hover {
             transform: translateY(-2px);
@@ -1088,300 +1053,177 @@
             height: 20px;
             fill: var(--theme-color);
         }
-        .music-player.playing .music-toggle {
-            border-color: var(--theme-color);
-            box-shadow: 0 0 0 4px rgba(66, 184, 131, .12), 0 4px 14px rgba(16, 24, 40, .1);
-        }
         .music-panel {
             position: absolute;
             right: 0;
             bottom: 58px;
-            width: 300px;
-            max-height: 70vh;
+            width: 340px;
+            max-height: 74vh;
             display: flex;
             flex-direction: column;
             background: var(--bg);
             border: 1px solid var(--border-soft);
             border-radius: 14px;
-            box-shadow: 0 12px 32px rgba(16, 24, 40, .14);
-            padding: 14px 16px 10px;
+            box-shadow: 0 12px 32px rgba(16, 24, 40, .16);
+            padding: 12px;
             opacity: 0;
             transform: translateY(8px) scale(.97);
             pointer-events: none;
             transition: opacity .18s ease, transform .18s ease;
         }
-        .music-player.open .music-panel {
+        .music-wrap.open .music-panel {
             opacity: 1;
             transform: translateY(0) scale(1);
             pointer-events: auto;
         }
-        .music-head {
+        .music-panel-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 12px;
+            padding: 2px 4px 10px;
         }
-        .music-heading {
+        .music-panel-title {
             font-size: 13px;
             font-weight: 600;
             color: var(--text-main);
         }
-        .music-close {
+        .music-panel-close {
             border: 0;
             background: transparent;
             color: var(--muted-ui);
-            font-size: 16px;
+            font-size: 18px;
             line-height: 1;
             cursor: pointer;
             padding: 0 2px;
         }
-        .music-close:hover {
+        .music-panel-close:hover {
             color: var(--text-main);
         }
-        .music-head-actions {
+        /* 搜索框 */
+        .music-search {
             display: flex;
-            align-items: center;
-            gap: 2px;
-        }
-        .music-gear {
-            border: 0;
-            background: transparent;
-            color: var(--muted-ui);
-            font-size: 13px;
-            line-height: 1;
-            cursor: pointer;
-            padding: 0 4px;
-        }
-        .music-gear:hover {
-            color: var(--theme-color);
-        }
-        /* 歌单设置表单 */
-        .music-settings {
-            display: none;
-            flex-direction: column;
-            gap: 8px;
-            padding: 10px;
+            gap: 6px;
             margin-bottom: 10px;
-            border: 1px dashed var(--border-soft);
-            border-radius: 8px;
-            background: var(--placeholder-bg);
         }
-        .music-settings.open {
-            display: flex;
-        }
-        .music-settings input {
-            width: 100%;
-            padding: 6px 9px;
+        .music-search input {
+            flex: 1;
+            min-width: 0;
+            padding: 7px 10px;
             border: 1px solid var(--border-soft);
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 12.5px;
             font-family: inherit;
             background: var(--bg);
             color: var(--text-body);
             outline: none;
         }
-        .music-settings input:focus {
+        .music-search input:focus {
             border-color: var(--theme-color);
         }
-        .music-set-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .music-set-add {
-            border: 1px solid var(--theme-color);
-            background: transparent;
-            color: var(--theme-color);
-            border-radius: 6px;
-            padding: 4px 12px;
-            font-size: 12px;
-            cursor: pointer;
-        }
-        .music-set-add:hover {
-            background: var(--theme-soft);
-        }
-        .music-set-hint {
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-        /* 封面 + 曲名 */
-        .music-now {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-        .music-cover {
-            width: 46px;
-            height: 46px;
-            border-radius: 8px;
-            object-fit: cover;
-            flex: none;
-            background: var(--code-inline-bg);
-        }
-        .music-meta {
-            min-width: 0;
-            flex: 1;
-        }
-        .music-title {
-            font-size: 13.5px;
-            font-weight: 600;
-            color: var(--text-main);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .music-artist {
-            font-size: 12px;
-            color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin-top: 2px;
-        }
-        /* 进度条 */
-        .music-progress {
-            height: 4px;
-            background: var(--code-inline-bg);
-            border-radius: 2px;
-            overflow: hidden;
-            cursor: pointer;
-        }
-        .music-progress-bar {
-            height: 100%;
-            width: 0;
-            background: var(--theme-color);
-            border-radius: 2px;
-            transition: width .2s linear;
-        }
-        .music-time-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 11px;
-            color: var(--text-muted);
-            margin: 5px 0 8px;
-        }
-        /* 控制按钮 */
-        .music-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .music-controls button {
+        .music-search button {
             border: 0;
-            background: transparent;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            padding: 4px;
-            border-radius: 50%;
-            transition: color .15s ease, background .15s ease;
-        }
-        .music-controls button:hover {
-            color: var(--theme-color);
-            background: var(--hover-bg);
-        }
-        .music-play {
-            width: 34px;
-            height: 34px;
-            border: 1px solid var(--border-soft) !important;
-            border-radius: 50%;
-            color: var(--theme-color) !important;
-        }
-        .music-controls svg {
-            width: 15px;
-            height: 15px;
-        }
-        .music-volume {
-            flex: 1;
-            height: 3px;
-            -webkit-appearance: none;
-            appearance: none;
-            background: var(--code-inline-bg);
-            border-radius: 2px;
-            outline: none;
-        }
-        .music-volume::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
             background: var(--theme-color);
-            cursor: pointer;
-        }
-        .music-volume::-moz-range-thumb {
-            width: 11px;
-            height: 11px;
-            border: 0;
-            border-radius: 50%;
-            background: var(--theme-color);
-            cursor: pointer;
-        }
-        /* 曲目列表 */
-        .music-list {
-            list-style: none;
-            margin: 12px 0 0;
-            padding: 8px 0 0;
-            border-top: 1px solid var(--border-soft);
-            overflow-y: auto;
-            max-height: 240px;
-        }
-        .music-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 8px;
-            border-radius: 6px;
-            cursor: pointer;
+            color: #fff;
+            border-radius: 7px;
+            padding: 0 12px;
             font-size: 12.5px;
-            color: var(--text-body);
-            transition: background .12s ease;
+            cursor: pointer;
+            flex: none;
         }
-        .music-item:hover {
-            background: var(--hover-bg);
-        }
-        .music-item.active {
-            background: var(--theme-soft);
+        #music-fav-btn {
+            background: transparent;
             color: var(--theme-color);
-            font-weight: 600;
+            border: 1px solid var(--theme-color);
         }
-        .music-idx {
-            width: 18px;
+        #music-fav-btn:hover {
+            background: var(--theme-soft);
+        }
+        .music-result-index {
+            width: 22px;
             flex: none;
             text-align: right;
             font-size: 11px;
             color: var(--text-muted);
         }
-        .music-item.active .music-idx {
-            color: var(--theme-color);
+        .music-results {
+            max-height: 220px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            background: var(--placeholder-bg);
         }
-        .music-name {
+        .music-result {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 8px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .music-result:last-child {
+            border-bottom: 0;
+        }
+        .music-result-cover {
+            width: 34px;
+            height: 34px;
+            border-radius: 5px;
+            object-fit: cover;
+            flex: none;
+            background: var(--code-inline-bg);
+        }
+        .music-result-meta {
             flex: 1;
             min-width: 0;
+        }
+        .music-result-title,
+        .music-result-artist {
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        .music-singer {
-            flex: none;
-            max-width: 42%;
-            font-size: 11.5px;
+        .music-result-title {
+            font-size: 12.5px;
+            color: var(--text-main);
+        }
+        .music-result-artist {
+            font-size: 11px;
             color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            margin-top: 2px;
         }
-        .music-empty {
-            padding: 12px 8px;
+        .music-result-add {
+            border: 1px solid var(--theme-color);
+            background: transparent;
+            color: var(--theme-color);
+            border-radius: 6px;
+            font-size: 11.5px;
+            padding: 3px 9px;
+            cursor: pointer;
+            flex: none;
+        }
+        .music-result-add:hover {
+            background: var(--theme-soft);
+        }
+        .music-noresult {
+            padding: 16px 8px;
             font-size: 12px;
             color: var(--text-muted);
             text-align: center;
-            list-style: none;
         }
+        /* APlayer 容器：去掉圆角外框，融进面板 */
+        .aplayer-holder .aplayer {
+            margin: 0;
+            border-radius: 10px;
+            box-shadow: none;
+            border: 1px solid var(--border-soft);
+            font-family: inherit;
+        }
+        .aplayer-holder .aplayer-list {
+            max-height: 240px;
+        }
+        .aplayer-holder .aplayer-list li {
+            font-size: 12px;
+        }
+
         @media screen and (max-width: 768px) {
             .music-player {
                 right: 14px;
@@ -1421,7 +1263,7 @@
             onlyCover: true,
             loadSidebar: true,
             auto2top: true,
-            subMaxLevel: 3,
+            subMaxLevel: 0,
             relativePath: false,
             alias: {
                 '/en/_sidebar.md': '/en/_sidebar.md',
@@ -2181,8 +2023,15 @@
                             '</div>' +
                             '<div class="edit-dialog-body">' +
                             '<div class="edit-auth-pane">' +
-                            '<p>在网页里直接修改 Markdown，保存后会提交到 GitHub 并自动部署。<strong>只有对该仓库有写权限的账号才能保存</strong>。</p>' +
-                            '<p>GitHub Pages 是纯静态托管，浏览器无法完成 OAuth 授权码交换（需要服务端密钥），' +
+                            '<p style="margin-bottom:14px;padding:12px;border:1px solid var(--border-soft);border-radius:8px;background:var(--placeholder-bg);">' +
+                            '<strong>推荐：用 GitHub 官方编辑器</strong><br>' +
+                            '下面是「在 GitHub 中打开」按钮，点一下即跳转到 GitHub 官方网页编辑器，' +
+                            '用你已登录的账号直接改这个文件，保存后自动部署。无需令牌，权限由 GitHub 自己校验。' +
+                            '</p>' +
+                            '<div style="margin-bottom:14px;">' +
+                            '<a class="edit-btn-ghost" id="edit-github-dev" target="_blank" rel="noopener" href="#" style="text-decoration:none;display:inline-block;">在 GitHub 中编辑此页 ↗</a>' +
+                            '</div>' +
+                            '<p style="font-size:12.5px;color:var(--text-muted);">或者在本页直接编辑：GitHub Pages 是纯静态托管，浏览器无法完成 OAuth 授权码交换（GitHub 不返回 CORS 头且需要服务端密钥），' +
                             '所以这里使用 <strong>细粒度访问令牌</strong>。令牌只存在当前标签页，关闭即失效。</p>' +
                             '<div class="edit-field">' +
                             '<label>GitHub 访问令牌（Fine-grained PAT）</label>' +
@@ -2247,6 +2096,12 @@
 
                     function openDialog() {
                         if (!dialog) dialog = buildDialog();
+                        // 设置 GitHub 官方编辑器链接（用已登录会话，无需令牌）
+                        var ghLink = dialog.mask.querySelector('#edit-github-dev');
+                        if (ghLink) {
+                            var candidates = routeFiles();
+                            ghLink.href = 'https://github.dev/' + OWNER + '/' + REPO + '/blob/' + BRANCH + '/' + candidates[0];
+                        }
                         dialog.mask.classList.add('open');
                         setStatus('');
                         if (state.token && state.canPush) {
@@ -2414,281 +2269,232 @@
                         }
                     } catch (e) {}
                 },
-                // ---------- 音乐播放器 ----------
-                // 曲目列表在 docs/assets/music/playlist.json，改这个文件即可换歌单。
-                // 右下角圆形按钮展开面板：封面 + 信息 + 进度 + 曲目列表，点列表切歌。
+                // ---------- 音乐播放器（APlayer + Audius 搜索） ----------
+                // 用 APlayer 官方 UI（封面 / 曲名 / 进度 / 播放列表），
+                // 曲目来自 assets/music/playlist.json；支持通过 Audius 公开 API 搜歌加入。
                 function(hook) {
                     var PLAYER_ID = 'site-music-player';
-                    var playlist = null;
-                    var audio = null;
-                    var index = 0;
-                    var els = {};
+                    var AUDIO_API = 'https://api.audius.co/v1';
+                    var ap = null;
+                    var searchTimer = null;
 
                     function isBlogRoute() {
                         var hash = window.location.hash || '#/';
                         return /^#\/(blog|en\/blog)(\/|$)/.test(hash);
                     }
 
-                    var LOCAL_KEY = 'docsify-music-local';
-
-                    function loadLocal() {
-                        try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); }
-                        catch (e) { return []; }
+                    function wrap() {
+                        var box = document.getElementById(PLAYER_ID);
+                        if (!box) {
+                            box = document.createElement('div');
+                            box.id = PLAYER_ID;
+                            box.className = 'music-wrap';
+                            document.body.appendChild(box);
+                        }
+                        return box;
                     }
 
-                    function saveLocal(list) {
-                        try { localStorage.setItem(LOCAL_KEY, JSON.stringify(list)); } catch (e) {}
+                    function audiusTrackUrl(id) {
+                        return AUDIO_API + '/tracks/' + encodeURIComponent(id) + '/stream?app_name=Document';
                     }
 
-                    function loadPlaylist() {
-                        if (playlist) return Promise.resolve(playlist);
-                        return fetch('./assets/music/playlist.json?v=' + Date.now())
-                            .then(function(r) { return r.ok ? r.json() : []; })
-                            .catch(function() { return []; })
-                            .then(function(list) {
-                                // 站点歌单 + 本机添加的曲目
-                                playlist = (Array.isArray(list) ? list : []).concat(loadLocal());
-                                return playlist;
-                            });
+                    function search(q) {
+                        if (!q || !q.trim()) return Promise.resolve([]);
+                        return fetch(AUDIO_API + '/tracks/search?query=' + encodeURIComponent(q) + '&app_name=Document&limit=20')
+                            .then(function(r) { return r.ok ? r.json() : { data: [] }; })
+                            .then(function(j) { return (j.data || []).filter(function(t) { return t && t.id; }); })
+                            .catch(function() { return []; });
                     }
 
-                    function fmt(sec) {
-                        if (!isFinite(sec) || sec < 0) return '0:00';
-                        var m = Math.floor(sec / 60);
-                        var s = Math.floor(sec % 60);
-                        return m + ':' + (s < 10 ? '0' + s : s);
-                    }
-
-                    function current() {
-                        return playlist && playlist[index];
-                    }
-
-                    function renderInfo() {
-                        var item = current();
-                        if (!item) {
-                            els.title.textContent = '暂无曲目';
-                            els.artist.textContent = '';
+                    function renderResults(list) {
+                        var box = document.getElementById('music-results');
+                        if (!box) return;
+                        if (!list.length) {
+                            box.innerHTML = '<div class="music-noresult">没有找到歌曲，换个关键词试试</div>';
                             return;
                         }
-                        els.title.textContent = item.title || '未知曲目';
-                        els.artist.textContent = item.artist || '';
-                        if (item.cover) {
-                            els.cover.src = item.cover;
-                            els.cover.style.display = 'block';
-                        } else {
-                            els.cover.removeAttribute('src');
-                            els.cover.style.display = 'none';
-                        }
-                    }
+                        box.innerHTML = '';
+                        list.forEach(function(t) {
+                            var row = document.createElement('div');
+                            row.className = 'music-result';
 
-                    function renderList() {
-                        if (!els.list) return;
-                        els.list.innerHTML = '';
-                        if (!playlist || !playlist.length) {
-                            els.list.innerHTML = '<li class="music-empty">歌单是空的，编辑 assets/music/playlist.json 添加曲目</li>';
-                            return;
-                        }
-                        playlist.forEach(function(item, i) {
-                            var li = document.createElement('li');
-                            li.className = 'music-item' + (i === index ? ' active' : '');
-                            li.innerHTML =
-                                '<span class="music-idx">' + (i + 1) + '</span>' +
-                                '<span class="music-name">' + (item.title || '未知曲目') + '</span>' +
-                                '<span class="music-singer">' + (item.artist || '') + '</span>';
-                            li.addEventListener('click', function() {
-                                index = i;
-                                renderInfo();
-                                renderList();
-                                play();
+                            var art = document.createElement('img');
+                            art.className = 'music-result-cover';
+                            art.src = (t.artwork && (t.artwork['480x480'] || t.artwork['150x150'])) || '';
+                            art.alt = '';
+
+                            var meta = document.createElement('div');
+                            meta.className = 'music-result-meta';
+                            var name = document.createElement('div');
+                            name.className = 'music-result-title';
+                            name.textContent = t.title || '未知曲目';
+                            var artist = document.createElement('div');
+                            artist.className = 'music-result-artist';
+                            artist.textContent = t.user ? t.user.name : '';
+                            meta.appendChild(name);
+                            meta.appendChild(artist);
+
+                            var play = document.createElement('button');
+                            play.className = 'music-result-add';
+                            play.type = 'button';
+                            play.textContent = '加入';
+                            play.addEventListener('click', function() {
+                                if (!ap) return;
+                                ap.list.add([{
+                                    name: t.title || '未知曲目',
+                                    artist: t.user ? t.user.name : '',
+                                    src: audiusTrackUrl(t.id),
+                                    cover: (t.artwork && (t.artwork['480x480'] || t.artwork['150x150'])) || ''
+                                }]);
+                                ap.list.switch(ap.list.audios.length - 1);
+                                ap.play();
                             });
-                            els.list.appendChild(li);
+
+                            row.appendChild(art);
+                            row.appendChild(meta);
+                            row.appendChild(play);
+                            box.appendChild(row);
                         });
                     }
-
-                    function play() {
-                        var item = current();
-                        if (!item || !item.src) return;
-                        // 换歌时重置
-                        if (audio.dataset.src !== item.src) {
-                            audio.src = item.src;
-                            audio.dataset.src = item.src;
-                            els.bar.style.width = '0%';
-                            els.cur.textContent = '0:00';
-                        }
-                        audio.play().then(function() {
-                            els.play.innerHTML = PAUSE_ICON;
-                            els.player.classList.add('playing');
-                        }).catch(function() {
-                            // 浏览器可能拦截自动播放，保持暂停状态
-                        });
-                    }
-
-                    function pause() {
-                        if (!audio) return;
-                        audio.pause();
-                        els.play.innerHTML = PLAY_ICON;
-                        els.player.classList.remove('playing');
-                    }
-
-                    var PLAY_ICON = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>';
-                    var PAUSE_ICON = '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>';
-                    var NEXT_ICON = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 3v10l7-5z"/><rect x="11" y="3" width="2" height="10" rx="1"/></svg>';
-                    var PREV_ICON = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M13 3v10L6 8z"/><rect x="3" y="3" width="2" height="10" rx="1"/></svg>';
 
                     function build() {
-                        if (document.getElementById(PLAYER_ID)) return;
-
-                        var wrap = document.createElement('div');
-                        wrap.id = PLAYER_ID;
-                        wrap.className = 'music-player';
-                        wrap.innerHTML = '' +
-                            '<button class="music-toggle" type="button" aria-label="音乐播放器">' +
+                        if (document.getElementById(PLAYER_ID) && ap) return;
+                        var box = wrap();
+                        box.innerHTML = '' +
+                            '<div class="music-toggle" id="music-toggle" title="音乐随心听">' +
                             '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M13 2.2v8.1a2.3 2.3 0 1 1-1.4-2.1V4.4L6.6 5.6v6.4a2.3 2.3 0 1 1-1.4-2.1V4.2L13 2.2z"/></svg>' +
-                            '</button>' +
-                            '<div class="music-panel">' +
-                            '<div class="music-head">' +
-                            '<span class="music-heading">音乐随心听</span>' +
-                            '<span class="music-head-actions">' +
-                            '<button class="music-gear" type="button" aria-label="歌单设置" title="歌单设置">⚙</button>' +
-                            '<button class="music-close" type="button" aria-label="关闭">×</button>' +
-                            '</span>' +
                             '</div>' +
-                            '<div class="music-settings">' +
-                            '<input class="music-set-title" type="text" placeholder="曲名">' +
-                            '<input class="music-set-artist" type="text" placeholder="歌手（可选）">' +
-                            '<input class="music-set-src" type="text" placeholder="音频直链（mp3/m4a，https 开头）">' +
-                            '<div class="music-set-row">' +
-                            '<button class="music-set-add" type="button">添加到歌单</button>' +
-                            '<span class="music-set-hint">保存在本机浏览器</span>' +
+                            '<div class="music-panel" id="music-panel">' +
+                            '<div class="music-panel-head">' +
+                            '<span class="music-panel-title">音乐随心听</span>' +
+                            '<button class="music-panel-close" id="music-close" type="button" aria-label="收起">×</button>' +
                             '</div>' +
+                            '<div class="music-search">' +
+                            '<input type="text" id="music-q" placeholder="搜歌名 / 歌手">' +
+                            '<button type="button" id="music-search-btn">搜索</button>' +
+                            '<button type="button" id="music-fav-btn" title="我的收藏（261 首）">收藏</button>' +
                             '</div>' +
-                            '<div class="music-now">' +
-                            '<img class="music-cover" alt="" style="display:none;">' +
-                            '<div class="music-meta">' +
-                            '<div class="music-title">正在载入…</div>' +
-                            '<div class="music-artist"></div>' +
-                            '</div>' +
-                            '</div>' +
-                            '<div class="music-progress"><div class="music-progress-bar"></div></div>' +
-                            '<div class="music-time-row">' +
-                            '<span class="music-cur">0:00</span>' +
-                            '<span class="music-dur">0:00</span>' +
-                            '</div>' +
-                            '<div class="music-controls">' +
-                            '<button class="music-prev" type="button" aria-label="上一首">' + PREV_ICON + '</button>' +
-                            '<button class="music-play" type="button" aria-label="播放">' + PLAY_ICON + '</button>' +
-                            '<button class="music-next" type="button" aria-label="下一首">' + NEXT_ICON + '</button>' +
-                            '<input class="music-volume" type="range" min="0" max="100" value="60" aria-label="音量">' +
-                            '</div>' +
-                            '<ul class="music-list"></ul>' +
+                            '<div class="music-results" id="music-results"></div>' +
+                            '<div class="aplayer-holder" id="music-aplayer"></div>' +
                             '</div>';
 
-                        document.body.appendChild(wrap);
+                        // 默认歌单
+                        fetch('./assets/music/playlist.json?v=' + Date.now())
+                            .then(function(r) { return r.ok ? r.json() : {}; })
+                            .catch(function() { return {}; })
+                            .then(function(data) {
+                                var list = Array.isArray(data) ? data : (data.audio || []);
+                                var favorites = (data && data.favorites) || [];
+                                var audios = list.map(function(item) {
+                                    return {
+                                        name: item.title || '未知曲目',
+                                        artist: item.artist || '',
+                                        src: item.src,
+                                        cover: item.cover || '',
+                                        theme: (item.theme || '#ebd0c2')
+                                    };
+                                });
+                                if (!audios.length) {
+                                    audios = [{ name: '暂无曲目', artist: '', src: '', cover: '' }];
+                                }
+                                // 收藏曲目（歌名/歌手）用 Audius 实时解析后加入播放列表
+                                window.__musicFavorites = favorites;
+                                window.__musicResolveAdd = function(item) {
+                                    var q = (item.title || '') + ' ' + (item.artist || '');
+                                    fetch(AUDIO_API + '/tracks/search?query=' + encodeURIComponent(q) + '&app_name=Document&limit=5')
+                                        .then(function(r) { return r.ok ? r.json() : { data: [] }; })
+                                        .then(function(j) {
+                                            var t = (j.data || [])[0];
+                                            var results = document.getElementById('music-results');
+                                            if (!t) {
+                                                if (results) results.innerHTML = '<div class="music-noresult">音源里没找到这首歌，试试搜索关键词</div>';
+                                                return;
+                                            }
+                                            if (!ap) return;
+                                            ap.list.add([{
+                                                name: t.title || '未知曲目',
+                                                artist: t.user ? t.user.name : '',
+                                                src: audiusTrackUrl(t.id),
+                                                cover: (t.artwork && (t.artwork['480x480'] || t.artwork['150x150'])) || ''
+                                            }]);
+                                            ap.list.switch(ap.list.audios.length - 1);
+                                            ap.play();
+                                        });
+                                };
+                                ap = new APlayer({
+                                    container: document.getElementById('music-aplayer'),
+                                    fixed: false,
+                                    theme: '#ebd0c2',
+                                    loop: 'all',
+                                    order: 'list',
+                                    preload: 'none',
+                                    volume: 0.6,
+                                    listFolded: false,
+                                    listMaxHeight: '240px',
+                                    audio: audios
+                                });
+                            });
 
-                        els.player = wrap;
-                        els.panel = wrap.querySelector('.music-panel');
-                        els.toggle = wrap.querySelector('.music-toggle');
-                        els.close = wrap.querySelector('.music-close');
-                        els.play = wrap.querySelector('.music-play');
-                        els.prev = wrap.querySelector('.music-prev');
-                        els.next = wrap.querySelector('.music-next');
-                        els.title = wrap.querySelector('.music-title');
-                        els.artist = wrap.querySelector('.music-artist');
-                        els.cover = wrap.querySelector('.music-cover');
-                        els.bar = wrap.querySelector('.music-progress-bar');
-                        els.progress = wrap.querySelector('.music-progress');
-                        els.cur = wrap.querySelector('.music-cur');
-                        els.dur = wrap.querySelector('.music-dur');
-                        els.volume = wrap.querySelector('.music-volume');
-                        els.list = wrap.querySelector('.music-list');
-                        els.gear = wrap.querySelector('.music-gear');
-                        els.settings = wrap.querySelector('.music-settings');
-                        els.setTitle = wrap.querySelector('.music-set-title');
-                        els.setArtist = wrap.querySelector('.music-set-artist');
-                        els.setSrc = wrap.querySelector('.music-set-src');
-                        els.setAdd = wrap.querySelector('.music-set-add');
+                        document.getElementById('music-toggle').addEventListener('click', function() {
+                            box.classList.toggle('open');
+                        });
+                        document.getElementById('music-close').addEventListener('click', function() {
+                            box.classList.remove('open');
+                        });
 
-                        audio = new Audio();
-                        audio.preload = 'none';
-                        audio.volume = 0.6;
-
-                        els.toggle.addEventListener('click', function() {
-                            wrap.classList.toggle('open');
-                            if (wrap.classList.contains('open')) loadPlaylist().then(renderList);
+                        var input = document.getElementById('music-q');
+                        var btn = document.getElementById('music-search-btn');
+                        function runSearch() {
+                            var q = input.value.trim();
+                            if (!q) return;
+                            var results = document.getElementById('music-results');
+                            results.innerHTML = '<div class="music-noresult">搜索中…</div>';
+                            search(q).then(renderResults);
+                        }
+                        btn.addEventListener('click', runSearch);
+                        input.addEventListener('keydown', function(e) {
+                            if (e.key === 'Enter') { e.preventDefault(); runSearch(); }
                         });
-                        els.close.addEventListener('click', function() {
-                            wrap.classList.remove('open');
-                        });
-                        // 歌单设置：展开表单，添加自定义曲目（存本机）
-                        els.gear.addEventListener('click', function(e) {
-                            e.stopPropagation();
-                            els.settings.classList.toggle('open');
-                        });
-                        els.setAdd.addEventListener('click', function() {
-                            var title = els.setTitle.value.trim();
-                            var artist = els.setArtist.value.trim();
-                            var src = els.setSrc.value.trim();
-                            if (!src) {
-                                els.setSrc.focus();
+                        document.getElementById('music-fav-btn').addEventListener('click', function() {
+                            var favs = window.__musicFavorites || [];
+                            var results = document.getElementById('music-results');
+                            if (!favs.length) {
+                                results.innerHTML = '<div class="music-noresult">收藏列表为空</div>';
                                 return;
                             }
-                            if (!/^https?:\/\//i.test(src)) {
-                                alert('请填 https 开头的音频直链');
-                                return;
-                            }
-                            var local = loadLocal();
-                            local.push({ title: title || '未命名曲目', artist: artist, src: src });
-                            saveLocal(local);
-                            if (playlist) playlist.push({ title: title || '未命名曲目', artist: artist, src: src });
-                            els.setTitle.value = '';
-                            els.setArtist.value = '';
-                            els.setSrc.value = '';
-                            renderList();
-                        });
-                        els.play.addEventListener('click', function() {
-                            if (audio.paused) play(); else pause();
-                        });
-                        els.next.addEventListener('click', function() {
-                            if (!playlist || !playlist.length) return;
-                            index = (index + 1) % playlist.length;
-                            renderInfo(); renderList(); play();
-                        });
-                        els.prev.addEventListener('click', function() {
-                            if (!playlist || !playlist.length) return;
-                            index = (index - 1 + playlist.length) % playlist.length;
-                            renderInfo(); renderList(); play();
-                        });
-                        els.progress.addEventListener('click', function(e) {
-                            if (!audio.duration) return;
-                            var r = els.progress.getBoundingClientRect();
-                            audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
-                        });
-                        els.volume.addEventListener('input', function() {
-                            audio.volume = els.volume.value / 100;
-                        });
-                        audio.addEventListener('timeupdate', function() {
-                            if (!audio.duration) return;
-                            els.bar.style.width = (audio.currentTime / audio.duration * 100) + '%';
-                            els.cur.textContent = fmt(audio.currentTime);
-                            els.dur.textContent = fmt(audio.duration);
-                        });
-                        audio.addEventListener('ended', function() {
-                            if (!playlist || !playlist.length) return;
-                            index = (index + 1) % playlist.length;
-                            renderInfo(); renderList(); play();
-                        });
-                        audio.addEventListener('pause', function() {
-                            els.play.innerHTML = PLAY_ICON;
-                            wrap.classList.remove('playing');
-                        });
-                        audio.addEventListener('play', function() {
-                            els.play.innerHTML = PAUSE_ICON;
-                            wrap.classList.add('playing');
-                        });
-
-                        loadPlaylist().then(function() {
-                            renderInfo();
-                            renderList();
+                            results.innerHTML = '';
+                            favs.slice(0, 100).forEach(function(item, i) {
+                                var row = document.createElement('div');
+                                row.className = 'music-result';
+                                var idx = document.createElement('span');
+                                idx.className = 'music-result-index';
+                                idx.textContent = String(i + 1);
+                                var meta = document.createElement('div');
+                                meta.className = 'music-result-meta';
+                                var name = document.createElement('div');
+                                name.className = 'music-result-title';
+                                name.textContent = item.title || '未知曲目';
+                                var artist = document.createElement('div');
+                                artist.className = 'music-result-artist';
+                                artist.textContent = item.artist || '';
+                                meta.appendChild(name);
+                                meta.appendChild(artist);
+                                var add = document.createElement('button');
+                                add.className = 'music-result-add';
+                                add.type = 'button';
+                                add.textContent = '点播';
+                                add.addEventListener('click', function() {
+                                    if (window.__musicResolveAdd) window.__musicResolveAdd(item);
+                                });
+                                row.appendChild(idx);
+                                row.appendChild(meta);
+                                row.appendChild(add);
+                                results.appendChild(row);
+                            });
+                            var more = document.createElement('div');
+                            more.className = 'music-noresult';
+                            more.textContent = '显示前 100 首，共 ' + favs.length + ' 首（音源搜索不到时请用上方搜索）';
+                            results.appendChild(more);
                         });
                     }
 
@@ -2698,10 +2504,7 @@
                                 build();
                             } else {
                                 var el = document.getElementById(PLAYER_ID);
-                                if (el) {
-                                    if (audio && !audio.paused) pause();
-                                    el.parentNode.removeChild(el);
-                                }
+                                if (el) { el.parentNode.removeChild(el); ap = null; }
                             }
                         }, 0);
                     });
@@ -2711,6 +2514,7 @@
     </script>
     <!-- docsify 核心：先加载，让全局 marked 就绪 -->
     <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script>
     <!-- KaTeX + mhchem（化学公式 \ce 扩展）：由页面内的自定义插件调用，不依赖 docsify-katex -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>

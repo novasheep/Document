@@ -1,27 +1,1080 @@
-[
-  {
-    "title": "SoundHelix Song 1",
-    "artist": "T. Schürger",
-    "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
-  },
-  {
-    "title": "SoundHelix Song 2",
-    "artist": "T. Schürger",
-    "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
-  },
-  {
-    "title": "SoundHelix Song 3",
-    "artist": "T. Schürger",
-    "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
-  },
-  {
-    "title": "SoundHelix Song 4",
-    "artist": "T. Schürger",
-    "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
-  },
-  {
-    "title": "SoundHelix Song 5",
-    "artist": "T. Schürger",
-    "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
-  }
-]
+{
+  "audio": [
+    {
+      "title": "SoundHelix Song 1",
+      "artist": "T. Schürger",
+      "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      "cover": ""
+    },
+    {
+      "title": "SoundHelix Song 2",
+      "artist": "T. Schürger",
+      "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+      "cover": ""
+    },
+    {
+      "title": "SoundHelix Song 3",
+      "artist": "T. Schürger",
+      "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+      "cover": ""
+    },
+    {
+      "title": "SoundHelix Song 4",
+      "artist": "T. Schürger",
+      "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+      "cover": ""
+    },
+    {
+      "title": "SoundHelix Song 5",
+      "artist": "T. Schürger",
+      "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
+      "cover": ""
+    }
+  ],
+  "favorites": [
+    {
+      "title": "别让爱凋落",
+      "artist": "卢润泽"
+    },
+    {
+      "title": "风催雨",
+      "artist": "费戚戚"
+    },
+    {
+      "title": "西厢寻他",
+      "artist": "伯爵Johnny / 唐伯虎Annie"
+    },
+    {
+      "title": "相思遥",
+      "artist": "玉慧同学"
+    },
+    {
+      "title": "春不晚",
+      "artist": "闻人听書"
+    },
+    {
+      "title": "青丝",
+      "artist": "时光胶囊"
+    },
+    {
+      "title": "风经过，唱离合",
+      "artist": "婉枫/张朕"
+    },
+    {
+      "title": "折风渡夜",
+      "artist": "泽国同学"
+    },
+    {
+      "title": "列车开往春天",
+      "artist": "就是南方凯"
+    },
+    {
+      "title": "带我到山顶",
+      "artist": "王睿卓"
+    },
+    {
+      "title": "5:20AM",
+      "artist": "刀酱"
+    },
+    {
+      "title": "离别开出花",
+      "artist": "就是南方凯"
+    },
+    {
+      "title": "未必",
+      "artist": "言瑾羽"
+    },
+    {
+      "title": "我期待的不是雪",
+      "artist": "张妙格"
+    },
+    {
+      "title": "向云端",
+      "artist": "小霞/海洋Bo"
+    },
+    {
+      "title": "年少的你啊",
+      "artist": "浩然H.R"
+    },
+    {
+      "title": "失眠情歌",
+      "artist": "L（桃籽）"
+    },
+    {
+      "title": "悲伤的爱情",
+      "artist": "任夏"
+    },
+    {
+      "title": "等不到的你",
+      "artist": "一只白羊"
+    },
+    {
+      "title": "吹安静的风",
+      "artist": "一只白羊"
+    },
+    {
+      "title": "听悲伤的情歌",
+      "artist": "苏星婕"
+    },
+    {
+      "title": "流不完的眼泪",
+      "artist": "黄静美"
+    },
+    {
+      "title": "不问别离",
+      "artist": "指尖笑"
+    },
+    {
+      "title": "可能",
+      "artist": "程响"
+    },
+    {
+      "title": "若把你",
+      "artist": "刘瑾睿"
+    },
+    {
+      "title": "我来人间一趟",
+      "artist": "魏佳艺"
+    },
+    {
+      "title": "三两三",
+      "artist": "小鬼阿秋"
+    },
+    {
+      "title": "赐我",
+      "artist": "一只白羊"
+    },
+    {
+      "title": "可能",
+      "artist": "李怡然"
+    },
+    {
+      "title": "你不要担心",
+      "artist": "鱼大仙儿"
+    },
+    {
+      "title": "缺氧",
+      "artist": "轩姨"
+    },
+    {
+      "title": "你的眼神",
+      "artist": "胜屿"
+    },
+    {
+      "title": "后来的你在哪",
+      "artist": "范茹"
+    },
+    {
+      "title": "听说你",
+      "artist": "于冬然"
+    },
+    {
+      "title": "独到",
+      "artist": "晓悠"
+    },
+    {
+      "title": "再见莫妮卡",
+      "artist": "晓悠"
+    },
+    {
+      "title": "See Tình",
+      "artist": "Hoàng Thùy Linh"
+    },
+    {
+      "title": "就忘了吧",
+      "artist": "1K"
+    },
+    {
+      "title": "妈妈的话",
+      "artist": "苏星婕"
+    },
+    {
+      "title": "浮生记",
+      "artist": "海来阿木"
+    },
+    {
+      "title": "三生三幸",
+      "artist": "海来阿木"
+    },
+    {
+      "title": "晚风作酒",
+      "artist": "桃籽"
+    },
+    {
+      "title": "夜夜夜漫长",
+      "artist": "小鱼儿"
+    },
+    {
+      "title": "太想念",
+      "artist": "豆包"
+    },
+    {
+      "title": "晚风心里吹",
+      "artist": "阿梨粤"
+    },
+    {
+      "title": "氧化氢",
+      "artist": "李尖尖"
+    },
+    {
+      "title": "cococola",
+      "artist": "一定要爱你"
+    },
+    {
+      "title": "踏雪",
+      "artist": "等什么君"
+    },
+    {
+      "title": "她会魔法吧",
+      "artist": "小鱼儿"
+    },
+    {
+      "title": "作酒",
+      "artist": "豆包"
+    },
+    {
+      "title": "海市蜃楼",
+      "artist": "一颗狼星"
+    },
+    {
+      "title": "一个俗人",
+      "artist": "怂鱼喵"
+    },
+    {
+      "title": "与你无关",
+      "artist": "陕西牛犇"
+    },
+    {
+      "title": "要不你把我删了吧",
+      "artist": "利群男孩"
+    },
+    {
+      "title": "哭泣站台",
+      "artist": "王小帅"
+    },
+    {
+      "title": "想某人",
+      "artist": "白嘉峻/王优秀"
+    },
+    {
+      "title": "以爱为囚",
+      "artist": "满舒克"
+    },
+    {
+      "title": "探窗",
+      "artist": "416女团"
+    },
+    {
+      "title": "秒针",
+      "artist": "阿梨粤"
+    },
+    {
+      "title": "金玉良缘",
+      "artist": "付雪"
+    },
+    {
+      "title": "漠河舞厅",
+      "artist": "柳爽"
+    },
+    {
+      "title": "画离弦",
+      "artist": "海伦"
+    },
+    {
+      "title": "专属天使",
+      "artist": "yihuik苡慧"
+    },
+    {
+      "title": "银河与星斗",
+      "artist": "yihuik苡慧"
+    },
+    {
+      "title": "危险派对",
+      "artist": "王以太/刘至佳"
+    },
+    {
+      "title": "外婆说",
+      "artist": "程jiajia"
+    },
+    {
+      "title": "孤城",
+      "artist": "洛先生"
+    },
+    {
+      "title": "New Boy",
+      "artist": "房东的猫"
+    },
+    {
+      "title": "hallo每一天",
+      "artist": "薛廷佑"
+    },
+    {
+      "title": "难渡",
+      "artist": "等什么君"
+    },
+    {
+      "title": "曾经你说",
+      "artist": "赵乃吉"
+    },
+    {
+      "title": "伯虎说",
+      "artist": "伯爵Johnny/唐伯虎Annie"
+    },
+    {
+      "title": "阿衣莫",
+      "artist": "阿吉太组合"
+    },
+    {
+      "title": "不如",
+      "artist": "秦海清"
+    },
+    {
+      "title": "窗",
+      "artist": "虎二"
+    },
+    {
+      "title": "你应该很快乐",
+      "artist": "虎二"
+    },
+    {
+      "title": "归来是故乡",
+      "artist": "亦伊"
+    },
+    {
+      "title": "吉他初恋",
+      "artist": "刘大壮"
+    },
+    {
+      "title": "别错过",
+      "artist": "程jiajia"
+    },
+    {
+      "title": "下辈子不一定还能遇见你",
+      "artist": "莫叫姐姐"
+    },
+    {
+      "title": "不该用情",
+      "artist": "莫叫姐姐"
+    },
+    {
+      "title": "你的眼睛像星星",
+      "artist": "郭正正 /Old crab"
+    },
+    {
+      "title": "爱的暴风雨",
+      "artist": "梦涵"
+    },
+    {
+      "title": "热爱105°C的你",
+      "artist": "阿肆"
+    },
+    {
+      "title": "奔赴星空",
+      "artist": "尹昔眠"
+    },
+    {
+      "title": "来迟",
+      "artist": "戴羽彤"
+    },
+    {
+      "title": "失眠播报",
+      "artist": "林晨阳"
+    },
+    {
+      "title": "等你归来",
+      "artist": "程响"
+    },
+    {
+      "title": "虞兮叹",
+      "artist": "闻人听書"
+    },
+    {
+      "title": "西楼别序",
+      "artist": "尹昔眠"
+    },
+    {
+      "title": "1022-比尔的歌",
+      "artist": "Bomb比尔"
+    },
+    {
+      "title": "失恋不怪她阵线联盟",
+      "artist": "拾贰"
+    },
+    {
+      "title": "灵灵",
+      "artist": "张冬玲"
+    },
+    {
+      "title": "弃佛入魔",
+      "artist": "残雪"
+    },
+    {
+      "title": "求魔",
+      "artist": "残雪"
+    },
+    {
+      "title": "渡我不渡她",
+      "artist": "残雪"
+    },
+    {
+      "title": "察觉",
+      "artist": "逸霄"
+    },
+    {
+      "title": "Ke Cap Gap Ba Gia",
+      "artist": "电音"
+    },
+    {
+      "title": "If You Feel My Love",
+      "artist": "Blaxy Girls"
+    },
+    {
+      "title": "大雨还在下",
+      "artist": "1个球"
+    },
+    {
+      "title": "沦陷",
+      "artist": "王靖雯不胖"
+    },
+    {
+      "title": "偏向",
+      "artist": "陈子晴"
+    },
+    {
+      "title": "爱人错过",
+      "artist": "无孟子"
+    },
+    {
+      "title": "TA",
+      "artist": "不是花火呀"
+    },
+    {
+      "title": "Drown",
+      "artist": "Martin Garrix / Clinton Kane"
+    },
+    {
+      "title": "清空",
+      "artist": "王忻辰/苏星婕"
+    },
+    {
+      "title": "错位时空",
+      "artist": "艾辰"
+    },
+    {
+      "title": "白月光与朱砂痣",
+      "artist": "大籽"
+    },
+    {
+      "title": "燕无歇",
+      "artist": "蒋雪儿"
+    },
+    {
+      "title": "千千万万",
+      "artist": "深海鱼子酱"
+    },
+    {
+      "title": "错季",
+      "artist": "秋原依"
+    },
+    {
+      "title": "四季予你",
+      "artist": "程响"
+    },
+    {
+      "title": "Dear John",
+      "artist": "比莉"
+    },
+    {
+      "title": "踏山河",
+      "artist": "是七叔呢"
+    },
+    {
+      "title": "醒不来的梦",
+      "artist": "回小仙"
+    },
+    {
+      "title": "探清水河",
+      "artist": "师葭希"
+    },
+    {
+      "title": "迷失幻境",
+      "artist": "IN-K / 王忻辰"
+    },
+    {
+      "title": "执迷不悟",
+      "artist": "小乐哥"
+    },
+    {
+      "title": "浪子闲话",
+      "artist": "花僮"
+    },
+    {
+      "title": "你不配我的泪",
+      "artist": "付豪"
+    },
+    {
+      "title": "沉醉的青丝",
+      "artist": "夏艺韩"
+    },
+    {
+      "title": "大天蓬",
+      "artist": "清水er"
+    },
+    {
+      "title": "醉倾城",
+      "artist": "小阿枫"
+    },
+    {
+      "title": "不过人间",
+      "artist": "海来阿木"
+    },
+    {
+      "title": "笑纳",
+      "artist": "花僮"
+    },
+    {
+      "title": "游京",
+      "artist": "海伦"
+    },
+    {
+      "title": "忘川彼岸",
+      "artist": "零一九零贰"
+    },
+    {
+      "title": "游山恋",
+      "artist": "海伦"
+    },
+    {
+      "title": "光明",
+      "artist": "赵梓婷"
+    },
+    {
+      "title": "兄弟想你了",
+      "artist": "潇公子"
+    },
+    {
+      "title": "飞鸟和蝉",
+      "artist": "任然"
+    },
+    {
+      "title": "你快听滴答滴",
+      "artist": "龙儿"
+    },
+    {
+      "title": "热火斯卡拉",
+      "artist": "承利"
+    },
+    {
+      "title": "凤舞九天",
+      "artist": "承利"
+    },
+    {
+      "title": "春庭雪",
+      "artist": "等什么君"
+    },
+    {
+      "title": "夏天的风",
+      "artist": "Uu"
+    },
+    {
+      "title": "微微",
+      "artist": "傅如乔"
+    },
+    {
+      "title": "你若三冬",
+      "artist": "阿悠悠"
+    },
+    {
+      "title": "一生与你擦肩而过",
+      "artist": "阿悠悠"
+    },
+    {
+      "title": "再见只是陌生人",
+      "artist": "庄心妍"
+    },
+    {
+      "title": "无人之岛",
+      "artist": "任然"
+    },
+    {
+      "title": "辞九门回忆",
+      "artist": "等什么君"
+    },
+    {
+      "title": "惊雷",
+      "artist": "皮卡丘多多"
+    },
+    {
+      "title": "旧梦一场",
+      "artist": "阿悠悠"
+    },
+    {
+      "title": "想起了你",
+      "artist": "程响"
+    },
+    {
+      "title": "回到夏天",
+      "artist": "爱写歌的小田,傲七爷"
+    },
+    {
+      "title": "苏幕遮",
+      "artist": "张晓棠"
+    },
+    {
+      "title": "万有引力",
+      "artist": "Fyy"
+    },
+    {
+      "title": "莫问归期",
+      "artist": "蒋雪儿"
+    },
+    {
+      "title": "点歌的人",
+      "artist": "海来阿木"
+    },
+    {
+      "title": "后来遇见他",
+      "artist": "胡66"
+    },
+    {
+      "title": "赤伶",
+      "artist": "HITA"
+    },
+    {
+      "title": "嚣张",
+      "artist": "祁闻冥轩"
+    },
+    {
+      "title": "少年",
+      "artist": "梦然"
+    },
+    {
+      "title": "一个人挺好",
+      "artist": "周森"
+    },
+    {
+      "title": "你笑起来真好看",
+      "artist": "刘苏萱"
+    },
+    {
+      "title": "世界这么大还是遇见你",
+      "artist": "程响"
+    },
+    {
+      "title": "百花香",
+      "artist": "魏新雨"
+    },
+    {
+      "title": "下山",
+      "artist": "要不要买菜"
+    },
+    {
+      "title": "桥边姑娘",
+      "artist": "张茜"
+    },
+    {
+      "title": "你的答案",
+      "artist": "阿冗"
+    },
+    {
+      "title": "生而为人",
+      "artist": "尚士达"
+    },
+    {
+      "title": "火红的萨日朗",
+      "artist": "要不要买菜"
+    },
+    {
+      "title": "画",
+      "artist": "韩甜甜"
+    },
+    {
+      "title": "飞云之下",
+      "artist": "韩甜甜"
+    },
+    {
+      "title": "世间美好与你环环相扣",
+      "artist": "柏松"
+    },
+    {
+      "title": "大田後生仔",
+      "artist": "丫蛋蛋"
+    },
+    {
+      "title": "野狼disco",
+      "artist": "宝石Gem"
+    },
+    {
+      "title": "像我这样的人",
+      "artist": "毛不易"
+    },
+    {
+      "title": "孤芳自赏",
+      "artist": "杨小壮"
+    },
+    {
+      "title": "别想她",
+      "artist": "小阿枫"
+    },
+    {
+      "title": "最远的你是我最近的爱",
+      "artist": "小阿枫"
+    },
+    {
+      "title": "想死却又不敢",
+      "artist": "井胧"
+    },
+    {
+      "title": "把孤独当做晚餐",
+      "artist": "南铃子"
+    },
+    {
+      "title": "Lil Mama",
+      "artist": "Jain"
+    },
+    {
+      "title": "说好不哭",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "晴天",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "七里香",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "搁浅",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "夜曲",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "听妈妈的话",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "可爱女人",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "简单爱",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "爱在西元前",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "世界末日",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "半岛铁盒",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "回到过去",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "轨迹",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "断了的弦",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "发如雪",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "东风破",
+      "artist": "周杰伦"
+    },
+    {
+      "title": "很任性",
+      "artist": "兔子牙"
+    },
+    {
+      "title": "小白兔遇上卡布奇诺",
+      "artist": "兔子牙"
+    },
+    {
+      "title": "红昭愿",
+      "artist": "音阙诗听"
+    },
+    {
+      "title": "我曾",
+      "artist": "隔壁老樊"
+    },
+    {
+      "title": "多想在平庸的生活拥抱你",
+      "artist": "隔壁老樊"
+    },
+    {
+      "title": "走马",
+      "artist": "摩登兄弟"
+    },
+    {
+      "title": "病变",
+      "artist": "江澈"
+    },
+    {
+      "title": "浪人琵琶",
+      "artist": "胡66"
+    },
+    {
+      "title": "芒种",
+      "artist": "赵方婧"
+    },
+    {
+      "title": "逆流成河",
+      "artist": "金南玲"
+    },
+    {
+      "title": "写给黄淮",
+      "artist": "张怡"
+    },
+    {
+      "title": "东西",
+      "artist": "林俊呈"
+    },
+    {
+      "title": "选择失忆",
+      "artist": "季彦霖"
+    },
+    {
+      "title": "38度6",
+      "artist": "黑龙"
+    },
+    {
+      "title": "童话镇",
+      "artist": "陈一发"
+    },
+    {
+      "title": "夜之光",
+      "artist": "花姐"
+    },
+    {
+      "title": "那个人",
+      "artist": "周延英"
+    },
+    {
+      "title": "9420",
+      "artist": "麦小兜"
+    },
+    {
+      "title": "春风吹",
+      "artist": "阿冷"
+    },
+    {
+      "title": "来自天堂的魔鬼",
+      "artist": "邓紫棋"
+    },
+    {
+      "title": "倒数",
+      "artist": "邓紫棋"
+    },
+    {
+      "title": "光年之外",
+      "artist": "邓紫棋"
+    },
+    {
+      "title": "不再犹豫",
+      "artist": "Beyond"
+    },
+    {
+      "title": "大地",
+      "artist": "Beyond"
+    },
+    {
+      "title": "光辉岁月",
+      "artist": "Beyond"
+    },
+    {
+      "title": "海阔天空",
+      "artist": "Beyond"
+    },
+    {
+      "title": "灰色轨迹",
+      "artist": "Beyond"
+    },
+    {
+      "title": "冷雨夜",
+      "artist": "Beyond"
+    },
+    {
+      "title": "情人",
+      "artist": "Beyond"
+    },
+    {
+      "title": "谁伴我闯荡",
+      "artist": "Beyond"
+    },
+    {
+      "title": "喜欢你",
+      "artist": "Beyond"
+    },
+    {
+      "title": "真的爱你",
+      "artist": "Beyond"
+    },
+    {
+      "title": "The Spectre",
+      "artist": "Alan Walker"
+    },
+    {
+      "title": "All Falls Down",
+      "artist": "Alan Walker"
+    },
+    {
+      "title": "Alone",
+      "artist": "Alan Walker"
+    },
+    {
+      "title": "Faded",
+      "artist": "Alan Walker"
+    },
+    {
+      "title": "PDD 洪荒之力",
+      "artist": "Hoaprox"
+    },
+    {
+      "title": "Kattrina",
+      "artist": "Fly Project"
+    },
+    {
+      "title": "Zuehlsdorff",
+      "artist": "Vicetone"
+    },
+    {
+      "title": "Run Free",
+      "artist": "Deep Chills"
+    },
+    {
+      "title": "Something Just Like This",
+      "artist": "The Chainsmokers"
+    },
+    {
+      "title": "Wild",
+      "artist": "Monogem"
+    },
+    {
+      "title": "Sunshine Girl",
+      "artist": "Moumoon"
+    },
+    {
+      "title": "Friendships (Original Mix)",
+      "artist": "Pascal Letoublon"
+    },
+    {
+      "title": "Williams - Lullaby",
+      "artist": "R3hab,Mike"
+    },
+    {
+      "title": "Move Your Body (Alan Walker Remix)",
+      "artist": "Sia,Alan Walker"
+    },
+    {
+      "title": "Unity",
+      "artist": "The Fat Rat"
+    },
+    {
+      "title": "Seve",
+      "artist": "Tez Cadey"
+    },
+    {
+      "title": "一曲相思",
+      "artist": "阿悠悠"
+    },
+    {
+      "title": "流浪",
+      "artist": "半阳"
+    },
+    {
+      "title": "画",
+      "artist": "赵雷"
+    },
+    {
+      "title": "说书人",
+      "artist": "暗杠,寅子"
+    },
+    {
+      "title": "不染",
+      "artist": "简弘亦"
+    },
+    {
+      "title": "陷阱",
+      "artist": "王北车"
+    },
+    {
+      "title": "遥远的你",
+      "artist": "不靠谱组合"
+    },
+    {
+      "title": "月牙湾",
+      "artist": "刘至佳"
+    },
+    {
+      "title": "去年夏天",
+      "artist": "王大毛"
+    },
+    {
+      "title": "带你去旅行",
+      "artist": "校长"
+    },
+    {
+      "title": "心如止水",
+      "artist": "Ice Paper"
+    },
+    {
+      "title": "侧脸",
+      "artist": "于果"
+    },
+    {
+      "title": "绿色",
+      "artist": "陈雪凝"
+    },
+    {
+      "title": "出山",
+      "artist": "花粥"
+    },
+    {
+      "title": "遥不可及的你",
+      "artist": "花粥"
+    },
+    {
+      "title": "相思如意",
+      "artist": "兔子牙"
+    },
+    {
+      "title": "江南夜色",
+      "artist": "程响"
+    },
+    {
+      "title": "过客",
+      "artist": "周思涵"
+    },
+    {
+      "title": "年少有为",
+      "artist": "李荣浩"
+    },
+    {
+      "title": "曾经的你",
+      "artist": "许巍"
+    },
+    {
+      "title": "出现又离开",
+      "artist": "梁博"
+    },
+    {
+      "title": "A Little Story",
+      "artist": "Valentin"
+    }
+  ]
+}

@@ -264,16 +264,29 @@ def collect_git_stats() -> dict:
     last_commit_subject = run_git(["log", "-1", "--format=%s"])
 
     contributors_raw = run_git(["shortlog", "-sne", "HEAD"])
-    contributors = []
+    # 同一个人的不同 git 身份合并展示（本地 commit 用 yangfanao，GitHub 上用 novasheep）
+    IDENTITY_ALIASES = {
+        "yangfanao": "novasheep",
+        "2364917935@qq.com": "novasheep",
+    }
+    merged: dict[str, dict] = {}
     for line in contributors_raw.splitlines():
         line = line.strip()
         if not line:
             continue
         match = re.match(r"(\d+)\s+(.*?)\s*<(.+)>", line)
         if match:
-            contributors.append(
-                {"commits": int(match.group(1)), "name": match.group(2), "email": match.group(3)}
-            )
+            count = int(match.group(1))
+            name = match.group(2)
+            email = match.group(3)
+            canonical = IDENTITY_ALIASES.get(name.lower(), IDENTITY_ALIASES.get(email.lower(), name))
+            bucket = merged.setdefault(canonical, {"commits": 0, "name": canonical, "emails": set()})
+            bucket["commits"] += count
+            bucket["emails"].add(email)
+    contributors = [
+        {"commits": item["commits"], "name": item["name"], "email": sorted(item["emails"])[0]}
+        for item in merged.values()
+    ]
     contributors.sort(key=lambda item: item["commits"], reverse=True)
 
     months_raw = run_git(["log", "--date=format:%Y-%m", "--format=%ad"])
