@@ -1299,25 +1299,74 @@
         }
 
         /* ---------- 编辑按钮组（页内编辑 / 网页编辑 / 在线编辑 / 退出） ---------- */
+        /* 排版：胶囊开关 + 按钮组，按钮尺寸对齐编辑栏里的「保存」 */
+        .edit-tools {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            vertical-align: middle;
+        }
         .edit-actions {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
             flex-wrap: wrap;
         }
         .edit-actions .page-edit-btn {
-            padding: 2px 6px;
-            border-radius: 5px;
+            /* 与 .ie-btn（保存）同高：6px 内边距 + 1px 边框 + 12.5px 字号 */
+            padding: 5px 13px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            font-size: 12.5px;
+            line-height: 1.5;
         }
         .edit-actions .page-edit-btn:hover {
             background: var(--hover-bg);
+            border-color: var(--border-soft);
         }
         .edit-actions .page-edit-out {
             color: #e05656;
         }
         .edit-actions .page-edit-out:hover {
             background: rgba(224, 86, 86, .1);
+            border-color: rgba(224, 86, 86, .35);
             color: #e05656;
+        }
+        /* 胶囊开关：控制上面这排编辑按钮显示与否 */
+        .edit-switch {
+            position: relative;
+            flex: none;
+            width: 36px;
+            height: 20px;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: var(--border-soft);
+            cursor: pointer;
+            vertical-align: middle;
+            transition: background .18s ease;
+        }
+        .edit-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, .25);
+            transition: transform .18s ease;
+        }
+        .edit-switch.on {
+            background: var(--theme-color);
+        }
+        .edit-switch.on::after {
+            transform: translateX(16px);
+        }
+        .edit-switch:focus-visible {
+            outline: 2px solid var(--theme-color);
+            outline-offset: 2px;
         }
 
         /* ---------- 令牌弹窗（居中模态，替代原来模糊的小面板） ---------- */
@@ -4182,17 +4231,58 @@
                         injectButton();
                     }
 
-                    // 编辑区右侧：一排短名称按钮（页内编辑 / 网页编辑 / 在线编辑 / 退出）
+                    // 编辑按钮是否显示（窄开关控制），默认关闭
+                    var EDIT_UI_KEY = 'docsify-edit-ui';
+
+                    function editUiOn() {
+                        try { return localStorage.getItem(EDIT_UI_KEY) === '1'; } catch (e) { return false; }
+                    }
+
+                    function setEditUi(on) {
+                        try { localStorage.setItem(EDIT_UI_KEY, on ? '1' : '0'); } catch (e) {}
+                    }
+
+                    // 编辑区右侧：胶囊开关 + 一排短名称按钮（页内编辑 / 网页编辑 / 在线编辑 / 退出）
                     function injectButton() {
                         var section = document.querySelector('.markdown-section');
                         if (!section) return;
+                        var oldTools = document.getElementById('edit-tools');
+                        if (oldTools) oldTools.remove();
                         var oldBar = document.getElementById('edit-actions');
                         if (oldBar) oldBar.remove();
 
                         var authed = !!(state.token && state.canPush);
+                        var on = editUiOn();
+
+                        var tools = document.createElement('span');
+                        tools.id = 'edit-tools';
+                        tools.className = 'edit-tools';
+
+                        // 胶囊开关：控制右边这排编辑按钮是否显示
+                        var sw = document.createElement('button');
+                        sw.type = 'button';
+                        sw.id = 'edit-switch';
+                        sw.className = 'edit-switch' + (on ? ' on' : '');
+                        sw.setAttribute('role', 'switch');
+                        sw.setAttribute('aria-checked', on ? 'true' : 'false');
+                        sw.title = on ? '隐藏编辑按钮' : '显示编辑按钮';
+
                         var bar = document.createElement('span');
                         bar.id = 'edit-actions';
                         bar.className = 'edit-actions';
+                        bar.style.display = on ? '' : 'none';
+
+                        sw.addEventListener('click', function() {
+                            var next = !sw.classList.contains('on');
+                            sw.classList.toggle('on', next);
+                            sw.setAttribute('aria-checked', next ? 'true' : 'false');
+                            sw.title = next ? '隐藏编辑按钮' : '显示编辑按钮';
+                            bar.style.display = next ? '' : 'none';
+                            setEditUi(next);
+                        });
+
+                        tools.appendChild(sw);
+                        tools.appendChild(bar);
 
                         function mkButton(text, cls, title, handler) {
                             var b = document.createElement('button');
@@ -4246,8 +4336,8 @@
                         }
                         if (count && count.parentNode) {
                             var box = count.parentNode;
-                            box.insertBefore(bar, count);
-                            // 让按钮组与字数统计同一行、靠右对齐
+                            box.insertBefore(tools, count);
+                            // 让开关 + 按钮组与字数统计同一行、靠右对齐
                             box.style.display = 'flex';
                             box.style.alignItems = 'center';
                             box.style.justifyContent = 'flex-end';
@@ -4255,11 +4345,11 @@
                             box.style.flexWrap = 'wrap';
                         } else {
                             // 兜底：吸附到正文右上角
-                            bar.style.position = 'absolute';
-                            bar.style.top = '18px';
-                            bar.style.right = '0';
+                            tools.style.position = 'absolute';
+                            tools.style.top = '18px';
+                            tools.style.right = '0';
                             section.style.position = 'relative';
-                            section.appendChild(bar);
+                            section.appendChild(tools);
                         }
                     }
 
