@@ -476,18 +476,20 @@
             color: var(--text-main);
             font-size: 14px;
         }
-        /* 统计页这类「短内容」表格：整表水平居中，单元格内容也居中。
+        /* 统计页表格：宽度与正文对齐（占满内容区），内容居中。
            注意：docsify 会给每个 td/th 写 align="left"，必须提高优先级才能覆盖。 */
         .center-table {
             text-align: center;
             margin: 20px 0;
         }
         .markdown-section .center-table table {
-            width: auto;
-            min-width: 58%;
+            /* 与正文同宽，左右不缩进 —— 这样和上下段落边界完全对齐 */
+            width: 100%;
+            min-width: 0;
             max-width: 100%;
-            margin-left: auto;
-            margin-right: auto;
+            margin-left: 0;
+            margin-right: 0;
+            table-layout: auto;
         }
         .markdown-section .center-table th,
         .markdown-section .center-table td,
@@ -1284,6 +1286,103 @@
             width: 12px;
             height: 12px;
             fill: currentColor;
+        }
+
+        /* ---------- 编辑方式选择面板 ---------- */
+        .edit-picker {
+            position: fixed;
+            right: 24px;
+            top: 74px;
+            z-index: 200;
+            width: 330px;
+            background: var(--bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(16, 24, 40, .16);
+            padding: 8px;
+            font-family: inherit;
+        }
+        .edit-picker-head {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding: 6px 8px 8px;
+            letter-spacing: .03em;
+        }
+        .edit-picker-item {
+            display: block;
+            padding: 10px 10px;
+            border-radius: 7px;
+            text-decoration: none !important;
+            border-bottom: 0 !important;
+            transition: background .14s ease;
+        }
+        .edit-picker-item:hover {
+            background: var(--hover-bg);
+        }
+        .edit-picker-item strong {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--theme-color);
+            margin-bottom: 2px;
+        }
+        .edit-picker-item span {
+            display: block;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+        .edit-picker-sep {
+            height: 1px;
+            background: var(--border-soft);
+            margin: 8px 6px;
+        }
+        .edit-picker-token {
+            display: flex;
+            gap: 6px;
+            padding: 0 6px;
+        }
+        .edit-picker-token input {
+            flex: 1;
+            min-width: 0;
+            padding: 7px 9px;
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            font-size: 12px;
+            font-family: inherit;
+            background: var(--bg);
+            color: var(--text-body);
+            outline: none;
+        }
+        .edit-picker-token input:focus {
+            border-color: var(--theme-color);
+        }
+        .edit-picker-token button {
+            flex: none;
+            border: 0;
+            border-radius: 6px;
+            padding: 0 10px;
+            font-size: 11.5px;
+            cursor: pointer;
+            background: var(--theme-color);
+            color: #fff;
+            font-family: inherit;
+        }
+        .edit-picker-hint {
+            margin: 8px 8px 2px;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .edit-picker-status {
+            margin: 4px 8px 4px;
+            font-size: 11.5px;
+            color: var(--theme-color);
+        }
+        body.theme-dark .edit-picker {
+            background: var(--code-bg);
+            border-color: var(--table-border);
         }
 
         /* ---------- 页内 Markdown 编辑器 ---------- */
@@ -3419,19 +3518,99 @@
                     // ---------- 注入「编辑」按钮 ----------
                     var EDIT_ICON = '<svg viewBox="0 0 16 16"><path d="M11.5 1.6a1.6 1.6 0 0 1 2.3 0l.6.6a1.6 1.6 0 0 1 0 2.3L5.8 13 2 14l1-3.8zM10 3.9l2.1 2.1"/></svg>';
 
-                    // 点「编辑」：
-                    //   已授权 → 直接把正文区换成 Markdown 编辑器（不弹窗、不跳转）
-                    //   未授权 → 新标签页打开 GitHub 官方授权页，回来自动进入编辑
+                    // 当前路由对应的 GitHub 网页编辑器地址（官方 . 编辑器，无需任何令牌）
+                    function devEditorUrl() {
+                        return 'https://github.dev/' + OWNER + '/' + REPO + '/blob/' + BRANCH + '/' + routeFiles()[0];
+                    }
+
+                    // GitHub 官方网页版编辑（github.com 自带的编辑页，登录态即可用）
+                    function webEditorUrl() {
+                        return 'https://github.com/' + OWNER + '/' + REPO + '/edit/' + BRANCH + '/' + routeFiles()[0];
+                    }
+
+                    // 点「编辑」的三种走向：
+                    //   1. 本机已存令牌 → 页内 Markdown 编辑器（最快）
+                    //   2. 否则给一个选择：GitHub 网页编辑 / github.dev 官方编辑器
+                    //   3. 也可以直接填令牌，用页内编辑器
                     function onEditClick() {
                         if (state.token && state.canPush) {
                             enterInlineEdit();
                             return;
                         }
-                        if (!oauthReady()) {
-                            window.open('https://github.dev/' + OWNER + '/' + REPO + '/blob/' + BRANCH + '/' + routeFiles()[0], '_blank', 'noopener');
-                            return;
+                        openEditPicker();
+                    }
+
+                    // 轻量选择面板（不用模态遮罩，点外部即关闭）
+                    function openEditPicker() {
+                        var old = document.getElementById('edit-picker');
+                        if (old) old.remove();
+
+                        var wrap = document.createElement('div');
+                        wrap.id = 'edit-picker';
+                        wrap.className = 'edit-picker';
+                        wrap.innerHTML = '' +
+                            '<div class="edit-picker-head">选择编辑方式</div>' +
+                            '<a class="edit-picker-item" id="ep-web" target="_blank" rel="noopener">' +
+                            '<strong>GitHub 网页编辑</strong>' +
+                            '<span>官方编辑页，用你已登录的 GitHub 账号，改完直接提交</span>' +
+                            '</a>' +
+                            '<a class="edit-picker-item" id="ep-dev" target="_blank" rel="noopener">' +
+                            '<strong>github.dev 在线编辑器</strong>' +
+                            '<span>浏览器里的 VS Code，支持预览、多文件编辑</span>' +
+                            '</a>' +
+                            '<div class="edit-picker-sep"></div>' +
+                            '<div class="edit-picker-token">' +
+                            '<input type="password" id="ep-token" placeholder="粘贴 GitHub 令牌（可选）" autocomplete="off">' +
+                            '<button type="button" id="ep-save">用令牌在页内编辑</button>' +
+                            '</div>' +
+                            '<p class="edit-picker-hint">令牌方式可在当前页面直接改 Markdown 并保存；令牌只存本机。</p>' +
+                            '<p class="edit-picker-status" id="ep-status"></p>';
+
+                        document.body.appendChild(wrap);
+                        wrap.querySelector('#ep-web').href = webEditorUrl();
+                        wrap.querySelector('#ep-dev').href = devEditorUrl();
+
+                        var statusEl = wrap.querySelector('#ep-status');
+                        function say(t, err) {
+                            statusEl.textContent = t;
+                            statusEl.style.color = err ? '#e74c3c' : 'var(--theme-color)';
                         }
-                        startOAuthInNewTab();
+
+                        wrap.querySelector('#ep-save').addEventListener('click', function() {
+                            var v = (wrap.querySelector('#ep-token').value || '').trim();
+                            if (!v) { say('请先粘贴令牌', true); return; }
+                            if (!/^(ghp_|github_pat_|gho_|ghu_|ghs_)/.test(v)) {
+                                say('令牌应以 github_pat_ 或 ghp_ 开头', true);
+                                return;
+                            }
+                            say('正在校验令牌…');
+                            verifyToken(v).then(function() {
+                                wrap.remove();
+                                injectButton();
+                                enterInlineEdit();
+                            }).catch(function(e) {
+                                say('校验失败：' + (e.status === 401 ? '令牌无效或已过期' : e.message), true);
+                            });
+                        });
+
+                        wrap.querySelector('#ep-token').addEventListener('keydown', function(e) {
+                            if (e.key === 'Enter') wrap.querySelector('#ep-save').click();
+                        });
+
+                        // 点外部关闭
+                        setTimeout(function() {
+                            document.addEventListener('click', function close(ev) {
+                                if (!document.getElementById('edit-picker')) {
+                                    document.removeEventListener('click', close);
+                                    return;
+                                }
+                                if (!ev.target.closest || !ev.target.closest('#edit-picker')) {
+                                    var p = document.getElementById('edit-picker');
+                                    if (p && ev.target.id !== 'page-edit-btn') p.remove();
+                                    document.removeEventListener('click', close);
+                                }
+                            });
+                        }, 0);
                     }
 
                     // ---------- 页内 Markdown 编辑器 ----------
