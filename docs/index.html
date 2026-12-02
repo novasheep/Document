@@ -193,6 +193,20 @@
         body.theme-dark .search {
             background: transparent;
         }
+        /* 深色模式下搜索框背景跟随主题，不要留浅色块 */
+        body.theme-dark .search input {
+            background: var(--code-inline-bg) !important;
+            color: var(--text-main) !important;
+        }
+        body.theme-dark .search input::placeholder {
+            color: var(--text-muted) !important;
+        }
+        /* 左下角侧边栏开关：深色下换成深底浅图标，别留白块 */
+        body.theme-dark .sidebar-toggle,
+        body.theme-dark .sidebar-toggle .toggle-icon {
+            background: var(--bg) !important;
+            color: var(--text-main) !important;
+        }
         /* 去掉搜索框底部的分割线（图4 红框那条） */
         .search,
         .sidebar .search,
