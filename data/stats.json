@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02 21:29:24",
-  "generated_at_iso": "2026-12-02T21:29:24.994039+08:00",
+  "generated_at": "2026-12-02 21:33:28",
+  "generated_at_iso": "2026-12-02T21:33:28.920108+08:00",
   "repo": {
     "name": "Document",
     "total_files": 63,
-    "total_bytes": 35429054,
+    "total_bytes": 35429145,
     "suffix_counts": {
       ".md": 26,
       ".mp3": 8,
@@ -20,7 +20,7 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 275169,
+      ".html": 275260,
       ".md": 93006,
       ".json": 31536,
       ".py": 29872,
@@ -49,7 +49,7 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 185541,
+      "站点首页": 185632,
       "作品集": 97183,
       "自动化脚本": 41021,
       "仓库根目录": 39012,
@@ -65,9 +65,9 @@
     },
     "image_count": 4,
     "image_bytes": 5652,
-    "code_lines": 9471,
+    "code_lines": 9472,
     "code_language_lines": {
-      "HTML": 6525,
+      "HTML": 6526,
       "JSON": 1582,
       "Python": 834,
       "PowerShell": 258,
@@ -199,7 +199,7 @@
       "code_blocks": 1,
       "images": 5,
       "links": 2,
-      "last_modified": "2026-12-01"
+      "last_modified": "2026-12-02"
     },
     {
       "path": "docs/guide/deploy.md",
@@ -312,15 +312,15 @@
   ],
   "git": {
     "available": true,
-    "head": "c7c43fb",
+    "head": "c40a785",
     "branch": "main",
-    "total_commits": 38,
+    "total_commits": 39,
     "first_commit_date": "2026-12-02",
     "last_commit_date": "2026-12-02",
-    "last_commit_subject": "feat: 本地歌单默认、音乐按钮全局化、首页简约化、深色纯白字、表格对齐与合并、标题去线可跳转、编辑新标签页授权",
+    "last_commit_subject": "feat: 新 logo、标题白/黑修复、顶部控件贴合内容并上移、编辑按钮字号统一、音乐播放中可移除、会员歌解锁面板",
     "contributors": [
       {
-        "commits": 38,
+        "commits": 39,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -328,9 +328,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 22
+      "2026-12": 23
     },
     "recent_commits": [
+      {
+        "hash": "c40a785",
+        "date": "2026-12-02",
+        "subject": "feat: 新 logo、标题白/黑修复、顶部控件贴合内容并上移、编辑按钮字号统一、音乐播放中可移除、会员歌解锁面板"
+      },
       {
         "hash": "c7c43fb",
         "date": "2026-12-02",
@@ -365,11 +370,6 @@
         "hash": "ac50472",
         "date": "2026-12-02",
         "subject": "docs: 同步站点更新 (2026-12-02 17:02)"
-      },
-      {
-        "hash": "046b90c",
-        "date": "2026-12-02",
-        "subject": "docs: 同步站点更新 (2026-12-02 15:50)"
       }
     ],
     "tags": [],
