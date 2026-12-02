@@ -2019,31 +2019,23 @@
             font-size: 11.5px;
             color: var(--text-muted);
         }
-        /* 「找到 N 个版本」左边那一组：提示 + 数量 */
-        .music-head-left {
+        /* 「找到 N 个版本 · 清空」那一行下面，单独一行的提示 */
+        .music-notice-row {
             display: flex;
             align-items: center;
-            gap: 8px;
-            min-width: 0;
-            flex: 1 1 auto;
-        }
-        .music-notice {
-            display: inline-flex;
-            align-items: center;
             gap: 4px;
-            min-width: 0;
-            max-width: 70%;
-            padding: 1px 4px 1px 7px;
-            border-radius: 4px;
+            margin: 0 2px 6px;
+            padding: 4px 6px 4px 8px;
+            border-radius: 5px;
             background: var(--placeholder-bg);
             color: var(--theme-color);
             font-size: 11px;
             line-height: 1.6;
-            white-space: nowrap;
-            overflow: hidden;
             animation: music-notice-in .16s ease;
         }
         .music-notice-text {
+            flex: 1 1 auto;
+            min-width: 0;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -4313,13 +4305,18 @@
                         });
                     }
 
-                    // 歌单为空时：藏起播放器，显示「已清空 + 恢复默认歌单」
+                    // 歌单只剩 0~1 首时：显示「恢复默认歌单」文字按钮
+                    //   0 首 → 藏起播放器，提示「歌单已清空」
+                    //   1 首 → 播放器保留，提示「列表只剩一首」
                     function syncEmptyState() {
-                        var empty = document.getElementById('music-empty');
+                        var bar = document.getElementById('music-empty');
                         var holder = document.getElementById('music-aplayer');
-                        var isEmpty = !ap || !ap.list.audios.length;
-                        if (empty) empty.style.display = isEmpty ? 'flex' : 'none';
-                        if (holder) holder.style.display = isEmpty ? 'none' : '';
+                        var label = document.getElementById('music-empty-text');
+                        var n = ap && ap.list && ap.list.audios ? ap.list.audios.length : 0;
+
+                        if (bar) bar.style.display = n <= 1 ? 'flex' : 'none';
+                        if (holder) holder.style.display = n === 0 ? 'none' : '';
+                        if (label) label.textContent = n === 0 ? '歌单已清空' : '列表只剩一首';
                     }
 
                     // 恢复默认歌单：用启动时拿到的本地曲目重建列表
@@ -4404,15 +4401,13 @@
                     function notice(text) {
                         var box = document.getElementById('music-notice');
                         var txt = document.getElementById('music-notice-text');
-                        var head = document.getElementById('music-results-head');
                         if (!box || !txt) return;
 
                         // 覆盖式：先把上一条彻底撤掉，再显示新的
                         hideNotice();
                         txt.textContent = text || '';
                         txt.title = text || '';
-                        box.style.display = 'inline-flex';
-                        if (head) head.style.display = 'flex';
+                        box.style.display = 'flex';
 
                         noticeTimer = setTimeout(hideNotice, 4200);
                     }
@@ -4683,13 +4678,11 @@
                         });
                     }
 
-                    // 渲染结果区标题栏：数量 + 清空（有提示时即使没数量也要显示）
+                    // 渲染结果区标题栏：数量 + 清空
                     function setResultsHead(text, showClear) {
                         var head = document.getElementById('music-results-head');
                         if (!head) return;
-                        var n = document.getElementById('music-notice');
-                        var noticeVisible = !!(n && n.style.display !== 'none');
-                        head.style.display = (text || noticeVisible) ? 'flex' : 'none';
+                        head.style.display = text ? 'flex' : 'none';
                         head.querySelector('.music-results-count').textContent = text || '';
                         head.querySelector('.music-results-clear').style.display = showClear ? '' : 'none';
                     }
@@ -4736,19 +4729,17 @@
                             '<button type="button" id="music-fav-btn" title="我的收藏">收藏</button>' +
                             '</div>' +
                             '<div class="music-results-head" id="music-results-head" style="display:none;">' +
-                            '<span class="music-head-left">' +
-                            '<span class="music-notice" id="music-notice" style="display:none;">' +
+                            '<span class="music-results-count"></span>' +
+                            '<button type="button" class="music-results-clear" title="清空搜索结果">清空</button>' +
+                            '</div>' +
+                            '<div class="music-notice-row" id="music-notice" style="display:none;">' +
                             '<span class="music-notice-text" id="music-notice-text"></span>' +
                             '<button type="button" class="music-notice-close" id="music-notice-close" aria-label="关闭提示">×</button>' +
-                            '</span>' +
-                            '<span class="music-results-count"></span>' +
-                            '</span>' +
-                            '<button type="button" class="music-results-clear" title="清空搜索结果">清空</button>' +
                             '</div>' +
                             '<div class="music-results" id="music-results"></div>' +
                             '<div class="aplayer-holder" id="music-aplayer"></div>' +
                             '<div class="music-empty" id="music-empty" style="display:none;">' +
-                            '<span class="music-empty-text">歌单已清空</span>' +
+                            '<span class="music-empty-text" id="music-empty-text">歌单已清空</span>' +
                             '<button type="button" class="music-empty-restore" id="music-restore">恢复默认歌单</button>' +
                             '</div>' +
                             '</div>';
