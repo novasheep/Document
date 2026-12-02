@@ -25,14 +25,16 @@
     </script>
     <script>
         // ---------- GitHub OAuth App 配置 ----------
-        // 在 https://github.com/settings/developers 新建 OAuth App：
-        //   Homepage URL：https://novasheep.github.io/Document/
-        //   Authorization callback URL：https://novasheep.github.io/Document/
-        // 然后把 Client ID 填到下面，再按 oauth/README.md 部署一个令牌交换服务，
-        // 就能用 GitHub 官方授权弹窗登录（不需要再手填访问令牌）。
+        // 已注册的 OAuth App：https://github.com/settings/developers
+        //   Homepage URL / Authorization callback URL：
+        //     https://novasheep.github.io/Document/
+        // 纯静态站点换令牌需要一个转发服务（GitHub 的令牌端点不返回 CORS 头），
+        // 这里默认用公开的 cors-anywhere Worker 转发，无需自己部署后端。
         window.__GITHUB_OAUTH = {
-            clientId: '',          // 例如 'Ov23liAbCdEfGhIjKlMn'
-            exchangeUrl: '',       // 令牌交换服务地址，例如 'https://dsh-oauth.<name>.workers.dev'
+            clientId: 'Ov23ct5WKGCuIOcjqZKk',
+            // 留空则使用下面的默认转发服务
+            exchangeUrl: '',
+            proxyUrl: 'https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token',
             scope: 'public_repo'
         };
 
@@ -539,9 +541,9 @@
             font-size: 15px;
         }
 
-        /* ---------- 侧边栏（三级结构：章节 / 小节 / 条目） ---------- */
+        /* ---------- 侧边栏（图3 风格：纯缩进层级，无“-”，无分割线） ---------- */
         .sidebar-nav {
-            padding: 2px 12px 28px;
+            padding: 0 10px 28px;
         }
         .sidebar-nav ul {
             list-style: none;
@@ -550,23 +552,25 @@
         }
         .sidebar-nav li {
             margin: 0;
+            list-style: none;
         }
-        /* 去掉主题自带的圆点 / 横线 */
+        /* 彻底去掉主题自带的圆点、“-” 前缀与下划线 */
         .sidebar-nav li::before,
-        .sidebar-nav .app-sub-sidebar li::before {
+        .sidebar-nav li::after,
+        .sidebar-nav .app-sub-sidebar li::before,
+        .sidebar-nav .app-sub-sidebar li::after {
             display: none !important;
             content: none !important;
         }
-        /* 行通用：整行可点、圆角高亮 */
         .sidebar-nav a,
         .sidebar-nav .fold-title {
             display: flex;
             align-items: center;
             border-bottom: 0 !important;
-            border-radius: 6px;
-            line-height: 1.5;
-            text-decoration: none;
-            transition: color .15s ease, background .15s ease;
+            border-radius: 5px;
+            line-height: 1.55;
+            text-decoration: none !important;
+            transition: color .14s ease, background .14s ease;
         }
         .sidebar-nav a:hover,
         .sidebar-nav .fold-title:hover {
@@ -574,61 +578,67 @@
             background: var(--hover-bg);
         }
 
-        /* 一级：章节标题与独立页面，最醒目 */
+        /* 一级（根）：加粗、字号最大 */
         .sidebar-nav > ul > li > a,
         .sidebar-nav > ul > li > .fold-title {
-            font-size: 15px;
-            font-weight: 600;
+            font-size: 15.5px;
+            font-weight: 700;
             letter-spacing: .01em;
             color: var(--nav-l1);
-            padding: 8px 10px;
+            padding: 7px 8px;
         }
-        .sidebar-nav > ul > li {
-            margin-top: 2px;
-        }
-
-        /* 一级分组之间加一条细分割线，目录结构一眼看清 */
+        /* 根级之间只留呼吸间距，不画分割线 */
         .sidebar-nav > ul > li + li {
-            border-top: 1px solid var(--border-soft);
-            padding-top: 2px;
-            margin-top: 4px;
+            margin-top: 6px;
         }
 
-        /* 二级：小节，缩进 + 竖向引导线 */
+        /* 二级 */
         .sidebar-nav > ul > li > ul {
-            margin: 2px 0 6px 10px;
-            padding-left: 8px;
-            border-left: 1px solid var(--nav-guide);
+            margin: 1px 0 2px;
+            padding-left: 16px;
         }
         .sidebar-nav > ul > li > ul > li > a,
         .sidebar-nav > ul > li > ul > li > .fold-title {
             font-size: 14px;
             font-weight: 500;
             color: var(--nav-l2);
-            padding: 6px 8px;
+            padding: 5px 8px;
         }
 
-        /* 三级：具体条目 */
+        /* 三级 */
         .sidebar-nav > ul > li > ul > li > ul {
-            margin: 2px 0 4px 8px;
-            padding-left: 8px;
-            border-left: 1px solid var(--nav-guide);
+            margin: 1px 0 2px;
+            padding-left: 16px;
         }
-        .sidebar-nav > ul > li > ul > li > ul > li > a {
+        .sidebar-nav > ul > li > ul > li > ul > li > a,
+        .sidebar-nav > ul > li > ul > li > ul > li > .fold-title {
             font-size: 13.5px;
             font-weight: 400;
             color: var(--nav-l3);
-            padding: 6px 8px;
+            padding: 4px 8px;
         }
 
-        /* 折叠箭头：贴近文字右侧、弱化存在感 */
+        /* 四级及更深：继续缩进，字号再小一档 */
+        .sidebar-nav > ul > li > ul > li > ul > li > ul {
+            margin: 1px 0 2px;
+            padding-left: 14px;
+        }
+        .sidebar-nav > ul > li > ul > li > ul > li > ul li > a {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--nav-l3);
+            padding: 3px 8px;
+            opacity: .88;
+        }
+
+        /* 折叠箭头：小、靠右、不抢视线 */
         .sidebar-nav .fold-title .fold-arrow {
             flex: none;
-            margin-left: 6px;
-            font-size: 9px;
+            margin-left: 5px;
+            font-size: 8px;
             line-height: 1;
             color: var(--nav-arrow);
-            transition: transform .2s ease, color .15s ease;
+            transition: transform .18s ease, color .14s ease;
             transform: rotate(90deg);
         }
         .sidebar-nav li.collapsed > .fold-title .fold-arrow {
@@ -641,39 +651,43 @@
             cursor: pointer;
             user-select: none;
         }
-        /* 有链接的分组标题：链接占满整行，悬停高亮由 .fold-title 统一负责 */
+        /* 带链接的分组标题：链接铺满整行，高亮交给 .fold-title */
         .sidebar-nav .fold-title .fold-link {
             flex: 1 1 auto;
             min-width: 0;
             padding: 0;
+            font-size: inherit;
+            font-weight: inherit;
+            color: inherit;
             background: none !important;
             border-radius: 0;
         }
         .sidebar-nav .fold-title .fold-link:hover {
-            color: var(--theme-color);
             background: none !important;
         }
         .sidebar-nav .fold-title .fold-arrow:hover {
             color: var(--theme-color);
         }
 
-        /* 文章内标题（subMaxLevel>0 时才会出现）：最浅一级 */
+        /* 文章内标题（subMaxLevel>0 时才会出现） */
         .sidebar-nav .app-sub-sidebar a {
             font-size: 13px;
             font-weight: 400;
             color: var(--nav-l3);
-            padding: 5px 8px;
+            padding: 4px 8px;
+            opacity: .88;
         }
 
-        /* 当前页/当前章节：右侧绿色竖条 + 浅绿底 + 绿字 */
+        /* 当前页：绿字 + 右侧绿色竖条 + 极浅绿底（图3 效果） */
         .sidebar-nav li.active > a,
-        .sidebar-nav a.active {
+        .sidebar-nav a.active,
+        .sidebar-nav li.active > .fold-title {
             color: var(--theme-color) !important;
-            font-weight: 600;
+            font-weight: 700;
             background: var(--theme-soft);
-            box-shadow: inset -3px 0 0 var(--theme-color);
+            box-shadow: inset -2px 0 0 var(--theme-color);
         }
-        /* 当前页所在的分组标题略微加深，方便定位 */
+        /* 当前页所在分组：标题保持原色，便于区分“当前页” */
         .sidebar-nav li.contains-active > .fold-title {
             color: var(--nav-l1);
         }
@@ -1111,15 +1125,15 @@
             position: absolute;
             right: 0;
             bottom: 58px;
-            width: 340px;
-            max-height: 74vh;
+            width: 420px;
+            max-height: 78vh;
             display: flex;
             flex-direction: column;
             background: var(--bg);
             border: 1px solid var(--border-soft);
             border-radius: 14px;
             box-shadow: 0 12px 32px rgba(16, 24, 40, .16);
-            padding: 12px;
+            padding: 14px;
             opacity: 0;
             transform: translateY(8px) scale(.97);
             pointer-events: none;
@@ -1158,14 +1172,15 @@
             display: flex;
             gap: 6px;
             margin-bottom: 10px;
+            align-items: center;
         }
         .music-search input {
             flex: 1;
             min-width: 0;
-            padding: 7px 10px;
+            padding: 8px 11px;
             border: 1px solid var(--border-soft);
             border-radius: 7px;
-            font-size: 12.5px;
+            font-size: 13px;
             font-family: inherit;
             background: var(--bg);
             color: var(--text-body);
@@ -1179,10 +1194,38 @@
             background: var(--theme-color);
             color: #fff;
             border-radius: 7px;
-            padding: 0 12px;
+            padding: 8px 13px;
             font-size: 12.5px;
             cursor: pointer;
             flex: none;
+        }
+        /* 输入框内的清除“×” */
+        .music-search-input-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+        }
+        #music-clear-input {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: var(--code-inline-bg);
+            color: var(--text-muted);
+            font-size: 12px;
+            line-height: 1;
+            cursor: pointer;
+            display: none;
+        }
+        #music-clear-input:hover {
+            background: var(--border-soft);
+            color: var(--text-main);
         }
         #music-fav-btn {
             background: transparent;
@@ -1192,6 +1235,28 @@
         #music-fav-btn:hover {
             background: var(--theme-soft);
         }
+        /* 结果区标题栏：数量 + 清空 */
+        .music-results-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2px 6px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+        .music-results-head button {
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 11.5px;
+            cursor: pointer;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        .music-results-head button:hover {
+            color: #e05656;
+            background: var(--hover-bg);
+        }
         .music-result-index {
             width: 22px;
             flex: none;
@@ -1200,12 +1265,15 @@
             color: var(--text-muted);
         }
         .music-results {
-            max-height: 220px;
+            max-height: 236px;
             overflow-y: auto;
             margin-bottom: 10px;
             border: 1px solid var(--border-soft);
             border-radius: 8px;
             background: var(--placeholder-bg);
+        }
+        .music-results:empty {
+            display: none;
         }
         .music-result {
             display: flex;
@@ -1499,16 +1567,23 @@
                         li.insertBefore(title, sub);
                     }
 
-                    // 根据“记忆状态 / 默认值 / 当前页”决定展开还是收起
+                    // 根据“记忆状态 / 默认值 / 当前页”决定展开还是收起。
+                    // 默认策略（“多的自动隐藏”）：
+                    //   · 当前页所在的分组一定展开；
+                    //   · 一级分组子项不多（≤6 项）时默认展开，多了就收起；
+                    //   · 更深层级一律默认收起，避免长目录把侧边栏撑爆。
                     function applyState(li) {
                         if (!li.classList.contains('fold-group')) return;
                         var key = keyOf(li);
                         var store = load();
                         var hasActive = !!li.querySelector(':scope > ul .active');
+                        var direct = li.querySelectorAll(':scope > ul > li').length;
+                        var depth = depthOf(li);
+
                         var open;
                         if (hasActive) open = true;
                         else if (Object.prototype.hasOwnProperty.call(store, key)) open = !!store[key];
-                        else open = depthOf(li) === 0;
+                        else open = (depth === 0) && direct <= 6;
 
                         li.classList.toggle('collapsed', !open);
                         li.classList.toggle('contains-active', hasActive);
@@ -2129,11 +2204,17 @@
                     }
 
                     // ---------- GitHub 官方授权（OAuth App 弹窗 + PKCE） ----------
-                    // 站点是纯静态的，授权码换令牌这一步离不开服务端（GitHub 的令牌端点
-                    // 不返回 CORS 头）。所以这里走：弹窗授权 → 回调页 postMessage 把 code
-                    // 交回主页面 → 主页面把 code + PKCE verifier 发给 oauth/worker.js 换 token。
+                    // 流程：弹窗走 GitHub 官方授权页 → 回调页把 code postMessage 回主页
+                    // → 主页面用 PKCE（verifier）经 CORS 转发把 code 换成 token。
+                    // GitHub 的令牌端点自身不带 CORS 头，所以换 token 这一步要经过
+                    // OAUTH.proxyUrl 转发；已实测该转发在浏览器里可用。
                     function oauthReady() {
-                        return !!(OAUTH.clientId && OAUTH.exchangeUrl);
+                        return !!OAUTH.clientId;
+                    }
+
+                    function tokenEndpoint() {
+                        if (OAUTH.exchangeUrl) return OAUTH.exchangeUrl;
+                        return OAUTH.proxyUrl || 'https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token';
                     }
 
                     function randomString(n) {
@@ -2194,31 +2275,43 @@
                         try { verifier = sessionStorage.getItem(OAUTH_VERIFIER_KEY) || ''; } catch (e) {}
                         setStatus('正在用授权码换取访问令牌…');
 
-                        return fetch(OAUTH.exchangeUrl, {
+                        // PKCE 流程：表单提交到转发服务（简单请求，不触发预检）
+                        var body = [
+                            'client_id=' + encodeURIComponent(OAUTH.clientId),
+                            'code=' + encodeURIComponent(code),
+                            'redirect_uri=' + encodeURIComponent(callbackUrl())
+                        ];
+                        if (verifier) body.push('code_verifier=' + encodeURIComponent(verifier));
+
+                        return fetch(tokenEndpoint(), {
                             method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                code: code,
-                                code_verifier: verifier,
-                                redirect_uri: callbackUrl(),
-                                client_id: OAUTH.clientId
-                            })
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                                'Accept': 'application/json'
+                            },
+                            body: body.join('&')
                         }).then(function(r) {
-                            return r.json().catch(function() { return {}; }).then(function(body) {
-                                if (!r.ok || !body.access_token) {
-                                    throw new Error(body.error_description || body.error || ('HTTP ' + r.status));
+                            return r.text().then(function(text) {
+                                var data = {};
+                                try { data = JSON.parse(text); }
+                                catch (e) {
+                                    // 少数转发会把 JSON 包一层，这里兜底抓 access_token
+                                    var m = /"access_token"\s*:\s*"([^"]+)"/.exec(text);
+                                    if (m) data = { access_token: m[1] };
+                                    else throw new Error('令牌服务返回了无法解析的内容');
                                 }
-                                return body.access_token;
+                                if (data.access_token) return data.access_token;
+                                if (data.error === 'bad_verification_code') throw new Error('授权码已失效，请重新授权');
+                                throw new Error(data.error_description || data.error || ('HTTP ' + r.status));
                             });
                         }).then(function(token) {
                             state.token = token;
-                            try { sessionStorage.setItem(TOKEN_KEY, token); } catch (e) {}
                             return verifyToken(token);
                         }).then(function() {
                             enterEdit();
                         }).catch(function(e) {
                             if (e && (e.name === 'TypeError' || /Failed to fetch|NetworkError/i.test(e.message || ''))) {
-                                setStatus('连不上令牌交换服务，请检查 exchangeUrl 与 Worker 的 CORS 配置', true);
+                                setStatus('连不上令牌转发服务，请稍后重试（可改用「在 GitHub 中编辑此页」）', true);
                             } else {
                                 setStatus('授权失败：' + (e.message || e), true);
                             }
@@ -2324,29 +2417,22 @@
                             '<button class="edit-dialog-close" type="button" aria-label="关闭">×</button>' +
                             '</div>' +
                             '<div class="edit-dialog-body">' +
-                            '<div class="edit-auth-oauth" style="display:none;">' +
-                            '<p style="margin:0 0 12px;color:var(--text-body);font-size:14px;line-height:1.75;">' +
-                            '点下面的按钮会弹出 <strong>GitHub 官方授权窗口</strong>，点「Authorize」后就能在本页直接改 Markdown，' +
-                            '保存即提交到仓库并自动部署。' +
+                            '<div class="edit-auth-oauth">' +
+                            '<p style="margin:0 0 14px;padding:12px;border:1px solid var(--border-soft);border-radius:8px;background:var(--placeholder-bg);color:var(--text-body);font-size:13.5px;line-height:1.75;">' +
+                            '点下面的按钮会弹出 <strong>GitHub 官方授权窗口</strong>，在窗口里点「Authorize」即可。' +
+                            '之后就能在本页直接改这篇 Markdown，保存会自动提交到仓库并部署。' +
                             '</p>' +
-                            '<p style="margin:0 0 14px;font-size:12.5px;color:var(--text-muted);line-height:1.7;">' +
-                            '只有对 <code>' + OWNER + '/' + REPO + '</code> 有写权限的账号才能提交；授权只申请 <code>public_repo</code>，' +
-                            '令牌保存在本标签页，关掉即失效。' +
+                            '<p style="margin:0 0 14px;font-size:12.5px;color:var(--text-muted);line-height:1.75;">' +
+                            '只有对 <code>' + OWNER + '/' + REPO + '</code> 有写权限的账号才能提交；' +
+                            '授权只申请 <code>public_repo</code>，令牌保存在本标签页，关掉浏览器即失效。' +
                             '</p>' +
                             '<a class="edit-btn-ghost" id="edit-github-dev-oauth" target="_blank" rel="noopener" href="#" style="text-decoration:none;display:inline-block;">在 GitHub 中编辑此页 ↗</a>' +
                             '</div>' +
-                            '<div class="edit-auth-pane">' +
-                            '<p style="margin-bottom:14px;padding:12px;border:1px solid var(--border-soft);border-radius:8px;background:var(--placeholder-bg);">' +
-                            '<strong>推荐：用 GitHub 官方编辑器</strong><br>' +
-                            '下面是「在 GitHub 中打开」按钮，点一下即跳转到 GitHub 官方网页编辑器，' +
-                            '用你已登录的账号直接改这个文件，保存后自动部署。无需令牌，权限由 GitHub 自己校验。' +
-                            '</p>' +
-                            '<div style="margin-bottom:14px;">' +
+                            '<div class="edit-auth-pane" style="display:none;">' +
+                            '<p style="font-size:12.5px;color:var(--text-muted);">OAuth 授权暂不可用时，可以改用下面两种方式。</p>' +
+                            '<div style="margin:10px 0 14px;">' +
                             '<a class="edit-btn-ghost" id="edit-github-dev" target="_blank" rel="noopener" href="#" style="text-decoration:none;display:inline-block;">在 GitHub 中编辑此页 ↗</a>' +
                             '</div>' +
-                            '<p style="font-size:12.5px;color:var(--text-muted);">想用 GitHub 官方授权弹窗登录，按 <a href="https://github.com/' + OWNER + '/' + REPO + '/blob/main/oauth/README.md" target="_blank" rel="noopener">oauth/README.md</a> 配置一次 OAuth App 即可' +
-                            '（纯静态站点换令牌需要一个小 Worker 帮忙，见说明）。' +
-                            '<br>没配置时，也可以用下面的 <strong>细粒度访问令牌</strong>：令牌只存在当前标签页，关闭即失效。</p>' +
                             '<div class="edit-field">' +
                             '<label>GitHub 访问令牌（Fine-grained PAT）</label>' +
                             '<input type="password" class="edit-token" placeholder="github_pat_..." autocomplete="off">' +
@@ -2354,7 +2440,6 @@
                             '<p style="font-size:12.5px;">' +
                             '<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建令牌</a>' +
                             '：仓库只选 <code>' + OWNER + '/' + REPO + '</code>，权限给 <strong>Contents: Read and write</strong>。' +
-                            '<br>或者在 GitHub 里按 <kbd>.</kbd> 键用官方网页编辑器直接改（无需令牌）。' +
                             '</p>' +
                             '</div>' +
                             '<div class="edit-edit-pane" style="display:none;">' +
@@ -2365,8 +2450,8 @@
                             '<div class="edit-dialog-foot">' +
                             '<span class="status-text"></span>' +
                             '<button class="edit-btn-ghost edit-cancel" type="button">取消</button>' +
-                            '<button class="edit-btn-primary edit-do-oauth" type="button" style="display:none;">使用 GitHub 授权</button>' +
-                            '<button class="edit-btn-primary edit-do-login" type="button">验证并进入编辑</button>' +
+                            '<button class="edit-btn-primary edit-do-oauth" type="button">使用 GitHub 授权</button>' +
+                            '<button class="edit-btn-primary edit-do-login" type="button" style="display:none;">验证并进入编辑</button>' +
                             '<button class="edit-btn-primary edit-do-save" type="button" style="display:none;">保存到 GitHub</button>' +
                             '</div>' +
                             '</div>';
@@ -2427,7 +2512,7 @@
                             return;
                         }
 
-                        // 配置了 OAuth App 就只给官方授权入口，没配置才回退到令牌/官方编辑器
+                        // 有 Client ID 就默认走官方授权；没有才回退到令牌/官方编辑器
                         var ready = oauthReady();
                         dialog.oauthPane.style.display = ready ? 'block' : 'none';
                         dialog.authPane.style.display = ready ? 'none' : 'block';
@@ -2583,7 +2668,8 @@
                 function(hook) {
                     var PLAYER_ID = 'site-music-player';
                     var NCM_API = 'https://ncm-api.vercel.app';
-                    var LIST_KEY = 'docsify-music-list';
+                    // 换 key 让旧版（SoundHelix 示例曲）的缓存失效，直接吃新的周杰伦歌单
+                    var LIST_KEY = 'docsify-music-list-v2';
                     var ap = null;
                     var searchTimer = null;
 
@@ -2831,6 +2917,21 @@
                         });
                     }
 
+                    // 渲染结果区标题栏：数量 + 清空
+                    function setResultsHead(text, showClear) {
+                        var head = document.getElementById('music-results-head');
+                        if (!head) return;
+                        head.style.display = text ? 'flex' : 'none';
+                        head.querySelector('.music-results-count').textContent = text || '';
+                        head.querySelector('.music-results-clear').style.display = showClear ? '' : 'none';
+                    }
+
+                    function clearResults() {
+                        var box = document.getElementById('music-results');
+                        if (box) box.innerHTML = '';
+                        setResultsHead('', false);
+                    }
+
                     function build() {
                         if (document.getElementById(PLAYER_ID) && ap) return;
                         var box = wrap();
@@ -2844,37 +2945,50 @@
                             '<button class="music-panel-close" id="music-close" type="button" aria-label="收起">×</button>' +
                             '</div>' +
                             '<div class="music-search">' +
-                            '<input type="text" id="music-q" placeholder="搜歌名 / 歌手">' +
+                            '<span class="music-search-input-wrap">' +
+                            '<input type="text" id="music-q" placeholder="搜歌名 / 歌手" autocomplete="off">' +
+                            '<button type="button" id="music-clear-input" title="清空输入" aria-label="清空输入">×</button>' +
+                            '</span>' +
                             '<button type="button" id="music-search-btn">搜索</button>' +
-                            '<button type="button" id="music-fav-btn" title="我的收藏（261 首）">收藏</button>' +
+                            '<button type="button" id="music-fav-btn" title="我的收藏">收藏</button>' +
+                            '</div>' +
+                            '<div class="music-results-head" id="music-results-head" style="display:none;">' +
+                            '<span class="music-results-count"></span>' +
+                            '<button type="button" class="music-results-clear" title="清空搜索结果">清空</button>' +
                             '</div>' +
                             '<div class="music-results" id="music-results"></div>' +
                             '<div class="aplayer-holder" id="music-aplayer"></div>' +
                             '</div>';
 
-                        // 默认歌单
-                        fetch('./assets/music/playlist.json?v=' + Date.now())
-                            .then(function(r) { return r.ok ? r.json() : {}; })
-                            .catch(function() { return {}; })
-                            .then(function(data) {
-                                var list = Array.isArray(data) ? data : (data.audio || []);
-                                var favorites = (data && data.favorites) || [];
-                                // 优先用上次保存的播放列表，其次用 playlist.json 里的默认曲目
+                        // 默认歌单：优先周杰伦精选（jay.json），其次 playlist.json，最后沿用上次保存的
+                        fetch('./assets/music/jay.json?v=' + Date.now())
+                            .then(function(r) { return r.ok ? r.json() : null; })
+                            .catch(function() { return null; })
+                            .then(function(jay) { return jay && jay.tracks && jay.tracks.length ? jay : null; })
+                            .then(function(jay) {
+                                if (jay) return { jay: jay, favs: [] };
+                                // 退路：读 playlist.json 里的收藏
+                                return fetch('./assets/music/playlist.json?v=' + Date.now())
+                                    .then(function(r) { return r.ok ? r.json() : {}; })
+                                    .catch(function() { return {}; })
+                                    .then(function(data) { return { jay: null, favs: (data && data.favorites) || [] }; });
+                            })
+                            .then(function(ctx) {
                                 var saved = savedList();
-                                var audios = saved || list.map(function(item) {
-                                    return {
-                                        name: item.title || '未知曲目',
-                                        artist: item.artist || '',
-                                        url: item.url || item.src,
-                                        cover: item.cover || '',
-                                        theme: (item.theme || '#ebd0c2')
-                                    };
-                                });
+                                var audios;
+                                if (saved && saved.length) {
+                                    audios = saved;
+                                } else if (ctx.jay) {
+                                    audios = ctx.jay.tracks.map(function(t) {
+                                        return { name: t.name, artist: t.artist, url: t.url, cover: t.cover };
+                                    });
+                                } else {
+                                    audios = [{ name: '暂无曲目', artist: '', url: '', cover: '' }];
+                                }
                                 if (!audios.length) {
                                     audios = [{ name: '暂无曲目', artist: '', url: '', cover: '' }];
                                 }
-                                // 收藏曲目（歌名/歌手）实时解析后加入播放列表：多试几个版本，提高成功率
-                                window.__musicFavorites = favorites;
+                                window.__musicFavorites = ctx.favs;
                                 window.__musicResolveAdd = function(item) {
                                     var q = (item.title || '') + ' ' + (item.artist || '');
                                     var results = document.getElementById('music-results');
@@ -2917,7 +3031,7 @@
                                     preload: 'none',
                                     volume: 0.6,
                                     listFolded: false,
-                                    listMaxHeight: '240px',
+                                    listMaxHeight: '260px',
                                     audio: audios
                                 });
 
@@ -2940,25 +3054,47 @@
 
                         var input = document.getElementById('music-q');
                         var btn = document.getElementById('music-search-btn');
+                        var clearInput = document.getElementById('music-clear-input');
+
+                        function syncClearBtn() {
+                            clearInput.style.display = input.value ? 'block' : 'none';
+                        }
+                        input.addEventListener('input', syncClearBtn);
+                        syncClearBtn();
+                        clearInput.addEventListener('click', function() {
+                            input.value = '';
+                            syncClearBtn();
+                            clearResults();
+                            input.focus();
+                        });
+
                         function runSearch() {
                             var q = input.value.trim();
-                            if (!q) return;
+                            if (!q) { input.focus(); return; }
                             var results = document.getElementById('music-results');
                             results.innerHTML = '<div class="music-noresult">搜索中…</div>';
-                            search(q).then(renderResults);
+                            setResultsHead('', false);
+                            search(q).then(function(list) {
+                                renderResults(list);
+                                setResultsHead(list.length ? ('找到 ' + list.length + ' 个版本') : '', list.length > 0);
+                            });
                         }
                         btn.addEventListener('click', runSearch);
                         input.addEventListener('keydown', function(e) {
                             if (e.key === 'Enter') { e.preventDefault(); runSearch(); }
                         });
+                        document.querySelector('.music-results-clear').addEventListener('click', clearResults);
+
                         document.getElementById('music-fav-btn').addEventListener('click', function() {
                             var favs = window.__musicFavorites || [];
                             var results = document.getElementById('music-results');
                             if (!favs.length) {
                                 results.innerHTML = '<div class="music-noresult">收藏列表为空</div>';
+                                setResultsHead('', false);
                                 return;
                             }
                             results.innerHTML = '';
+                            setResultsHead('我的收藏 · 共 ' + favs.length + ' 首', true);
                             favs.slice(0, 100).forEach(function(item, i) {
                                 var row = document.createElement('div');
                                 row.className = 'music-result';
@@ -2987,10 +3123,6 @@
                                 row.appendChild(add);
                                 results.appendChild(row);
                             });
-                            var more = document.createElement('div');
-                            more.className = 'music-noresult';
-                            more.textContent = '显示前 100 首，共 ' + favs.length + ' 首（音源搜索不到时请用上方搜索）';
-                            results.appendChild(more);
                         });
                     }
 
