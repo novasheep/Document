@@ -119,6 +119,16 @@ Markdown 是一种轻量级的「标记语言」，用纯文本写内容，靠�
 | 小小勇敢 |  20  | 爬棵勇敢树 |
 | 小小小机智 |  22  | 看一本机智书 |
 
+多列、单元格里带行内代码也常用，样式会自动生效（细边框 + 斑马纹）：
+
+| 工具 | 特点 | 适用场景 | 性能表现 |
+| :--- | :--- | :--- | :--- |
+| PyMuPDF4LLM | PDF → Markdown，OCR + 表格识别 | 科研文献、技术手册 | 开源免费，GPU 加速 |
+| TextLoader | 基础文本文件加载 | 纯文本处理 | 轻量高效 |
+| DirectoryLoader | 批量目录文件处理 | 混合格式文档库 | 支持多格式扩展 |
+| Unstructured | 多格式文档解析 | `PDF`、`Word`、`HTML` | 统一接口，智能解析 |
+| LlamaParse | 深度 PDF 结构解析 | 法律合同、学术论文 | 解析精度高，商业 API |
+
 
 
 ## 3. 特殊语法
@@ -212,7 +222,9 @@ $$
 
 ### 3.3.1 流程图（Mermaid）
 
-用 `mermaid` 代码块画流程图，站点会自动渲染成图：
+用 `mermaid` 代码块画流程图，站点会自动渲染成图。
+
+**横向流程（最常用）**：
 
 ```mermaid
 flowchart LR
@@ -222,7 +234,43 @@ flowchart LR
     C --> E[线上可见]
 ```
 
-也支持时序图、类图等，详见 [Mermaid 文档](https://mermaid.js.org/)。
+**带样式的流程链**（方框里写中文、给节点配色，适合画架构图）：
+
+```mermaid
+flowchart LR
+    A[图数据库] --> B[文档构建] --> C[文档分块] --> D[向量化] --> E[Milvus 索引]
+    style A fill:#e8f2fd,stroke:#4a6fa5
+    style E fill:#e8f7ef,stroke:#42b883
+```
+
+**纵向 + 分支**：
+
+```mermaid
+flowchart TD
+    S[开始] --> Q{内容类型?}
+    Q -->|文章| M[docs/blog/年份/]
+    Q -->|独立页面| H[docs/showcase/]
+    Q -->|使用说明| G[docs/guide/]
+    M --> P[补一行 _sidebar.md]
+    H --> P
+    G --> P
+    P --> Z[提交并部署]
+```
+
+也支持时序图、类图、甘特图等：
+
+```mermaid
+sequenceDiagram
+    participant D as 你
+    participant G as GitHub
+    participant A as Actions
+    D->>G: git push origin main
+    G->>A: 触发 deploy.yml
+    A->>G: 上传 docs/ 产物
+    G-->>D: 站点更新完成
+```
+
+详见 [Mermaid 文档](https://mermaid.js.org/)。
 
 ### 3.4 TOC
 
