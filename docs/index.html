@@ -1988,8 +1988,9 @@
             right: 0;
             bottom: 58px;
             width: min(400px, calc(100vw - 32px));
-            /* mini 播放器：固定高度，内部各区块自己滚动，列表就不会被切掉 */
-            height: min(760px, calc(100vh - 110px));
+            /* mini 播放器：高度随内容自适应，最高不超过视口 */
+            height: auto;
+            max-height: min(720px, calc(100vh - 110px));
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -2222,26 +2223,6 @@
             align-items: center;
             gap: 6px;
         }
-        .music-lyric-btn {
-            border: 1px solid var(--border-soft);
-            background: transparent;
-            color: var(--text-muted);
-            font-size: 11px;
-            line-height: 1;
-            padding: 4px 7px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-family: inherit;
-        }
-        .music-lyric-btn:hover {
-            color: var(--theme-color);
-            border-color: var(--theme-color);
-        }
-        .music-lyric-btn.active {
-            background: var(--theme-color);
-            border-color: var(--theme-color);
-            color: #fff;
-        }
         /* 歌单视图：列表 / 卡片 切换 */
         .music-head-right {
             display: flex;
@@ -2349,33 +2330,54 @@
             font-size: 10.5px;
             color: var(--text-muted);
         }
-        /* 歌词面板 */
-        .music-lyric {
+        /* 音量条：自己做一个，稳定可拖（APlayer 自带的悬浮条容易被裁剪） */
+        .music-volume {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 2px;
+        }
+        .music-volume-icon {
+            width: 13px;
+            height: 13px;
+            flex: none;
+            color: var(--text-muted);
+        }
+        .music-volume input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
             flex: 1 1 auto;
-            min-height: 140px;
-            overflow-y: auto;
-            border: 1px solid var(--border-soft);
-            border-radius: 10px;
-            background: var(--placeholder-bg);
-            padding: 12px 14px;
-            text-align: center;
-            scroll-behavior: smooth;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--border-soft);
+            outline: none;
+            cursor: pointer;
         }
-        .music-lyric-line {
-            font-size: 12.5px;
-            line-height: 2;
+        .music-volume input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--theme-color);
+            border: 0;
+            cursor: pointer;
+        }
+        .music-volume input[type="range"]::-moz-range-thumb {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--theme-color);
+            border: 0;
+            cursor: pointer;
+        }
+        .music-volume-val {
+            flex: none;
+            width: 26px;
+            text-align: right;
+            font-size: 10.5px;
             color: var(--text-muted);
-            transition: color .2s ease;
-        }
-        .music-lyric-line.active {
-            color: var(--theme-color);
-            font-weight: 600;
-            font-size: 13.5px;
-        }
-        .music-lyric-empty {
-            color: var(--text-muted);
-            font-size: 12px;
-            padding: 30px 0;
+            font-variant-numeric: tabular-nums;
         }
         .music-vip-btn:hover {
             color: var(--theme-color);
@@ -2470,9 +2472,10 @@
             color: var(--text-muted);
         }
         .music-results {
-            /* 结果区占据剩余空间，内部滚动，不再被固定高度切掉 */
-            flex: 1 1 auto;
-            min-height: 96px;
+            /* 高度随内容走，最多占 34vh，超出自己滚动 */
+            flex: 0 1 auto;
+            min-height: 0;
+            max-height: 34vh;
             overflow-y: auto;
             margin-bottom: 0;
             border: 1px solid var(--border-soft);
@@ -5092,82 +5095,6 @@
                         }, Promise.resolve()).then(function() { return map; });
                     }
 
-                    // ---------- 歌词 ----------
-                    function parseLrc(text) {
-                        var out = [];
-                        String(text || '').split(/\r?\n/).forEach(function(line) {
-                            var m = /^\[(\d{1,2}):(\d{1,2})(?:[.:](\d{1,3}))?\]\s*(.*)$/.exec(line);
-                            if (!m) return;
-                            var sec = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-                            if (m[3]) sec += parseInt((m[3] + '00').slice(0, 3), 10) / 1000;
-                            var txt = (m[4] || '').trim();
-                            if (txt) out.push({ t: sec, text: txt });
-                        });
-                        return out.sort(function(a, b) { return a.t - b.t; });
-                    }
-
-                    var lyricLines = [];
-                    var lyricIndex = -1;
-
-                    function lyricBox() {
-                        return document.getElementById('music-lyric');
-                    }
-
-                    function loadLyric(id) {
-                        lyricLines = [];
-                        lyricIndex = -1;
-                        var box = lyricBox();
-                        if (!box) return;
-                        if (!id) {
-                            box.innerHTML = '<div class="music-lyric-empty">这首歌没有歌词</div>';
-                            return;
-                        }
-                        box.innerHTML = '<div class="music-lyric-empty">歌词加载中…</div>';
-                        var ck = cookieHeader();
-                        var u = NCM_API + '/lyric?id=' + encodeURIComponent(id) +
-                            (ck ? '&cookie=' + encodeURIComponent(ck) : '');
-                        fetch(u)
-                            .then(function(r) { return r.ok ? r.json() : null; })
-                            .then(function(j) {
-                                var lrc = j && j.lrc && j.lrc.lyric;
-                                var lines = parseLrc(lrc);
-                                if (!lines.length) {
-                                    box.innerHTML = '<div class="music-lyric-empty">这首歌没有歌词</div>';
-                                    return;
-                                }
-                                lyricLines = lines;
-                                box.innerHTML = lines.map(function(l, i) {
-                                    return '<div class="music-lyric-line" data-i="' + i + '">' + escapeHtml(l.text) + '</div>';
-                                }).join('');
-                                syncLyric();
-                            })
-                            .catch(function() {
-                                box.innerHTML = '<div class="music-lyric-empty">歌词加载失败</div>';
-                            });
-                    }
-
-                    function syncLyric() {
-                        if (!lyricLines.length || !ap || !ap.audio) return;
-                        var t = ap.audio.currentTime + 0.15;
-                        var idx = -1;
-                        for (var i = 0; i < lyricLines.length; i++) {
-                            if (lyricLines[i].t <= t) idx = i;
-                            else break;
-                        }
-                        if (idx === lyricIndex) return;
-                        lyricIndex = idx;
-                        var box = lyricBox();
-                        if (!box) return;
-                        var rows = box.querySelectorAll('.music-lyric-line');
-                        for (var k = 0; k < rows.length; k++) rows[k].classList.remove('active');
-                        var cur = rows[idx];
-                        if (cur) {
-                            cur.classList.add('active');
-                            var top = cur.offsetTop - box.clientHeight / 2 + cur.clientHeight / 2;
-                            box.scrollTop = Math.max(0, top);
-                        }
-                    }
-
                     function renderResults(list, more) {
                         var box = document.getElementById('music-results');
                         if (!box) return;
@@ -5326,7 +5253,6 @@
                             '<div class="music-panel-head">' +
                             '<span class="music-panel-title">音乐随心听</span>' +
                             '<span class="music-head-tools">' +
-                            '<button class="music-lyric-btn" id="music-lyric-btn" type="button" title="显示歌词">词</button>' +
                             '<button class="music-vip-btn" id="music-vip-btn" type="button" title="用你自己的网易云会员账号解锁原版歌曲">未登录</button>' +
                             '<button class="music-panel-close" id="music-close" type="button" aria-label="收起">×</button>' +
                             '</span>' +
@@ -5375,7 +5301,11 @@
                             '<button type="button" class="music-notice-close" id="music-notice-close" aria-label="关闭提示">×</button>' +
                             '</div>' +
                             '<div class="music-results" id="music-results"></div>' +
-                            '<div class="music-lyric" id="music-lyric" style="display:none;"></div>' +
+                            '<div class="music-volume">' +
+                            '<svg viewBox="0 0 16 16" fill="currentColor" class="music-volume-icon"><path d="M8.5 2.2v11.6L4.8 11H2.2V5h2.6zM11 5.3a3.4 3.4 0 0 1 0 5.4l-.8-.9a2.2 2.2 0 0 0 0-3.6z"/></svg>' +
+                            '<input type="range" id="music-volume-range" min="0" max="100" step="1" value="60" aria-label="音量">' +
+                            '<span class="music-volume-val" id="music-volume-val">60</span>' +
+                            '</div>' +
                             '<div class="aplayer-holder" id="music-aplayer"></div>' +
                             '<div class="music-empty" id="music-empty" style="display:none;">' +
                             '<span class="music-empty-text" id="music-empty-text">歌单已清空</span>' +
@@ -5471,16 +5401,12 @@
                                 ap.on('listadd', function() { setTimeout(decorateList, 30); saveList(); syncEmptyState(); });
                                 ap.on('listremove', function() { setTimeout(decorateList, 30); saveList(); syncEmptyState(); });
                                 ap.on('listclear', function() { saveList(); syncEmptyState(); });
-                                // 切歌时按需加载歌词
-                                ap.on('listswitch', function() {
-                                    var cur = ap.list.audios[ap.list.index];
-                                    loadLyric(cur && cur.id);
-                                });
+                                // 切歌时同步音量显示
+                                ap.on('listswitch', function() { syncVolumeUi(); });
                                 decorateList();
                                 setTimeout(decorateList, 200);
                                 syncEmptyState();
-                                // 歌词跟随播放进度
-                                if (ap.audio) ap.audio.addEventListener('timeupdate', syncLyric);
+                                syncVolumeUi();
                                 // 便于排查问题：控制台可以拿到播放器实例
                                 window.__musicPlayer = ap;
                             });
@@ -5489,37 +5415,46 @@
                             box.classList.toggle('open');
                         });
 
-                        // 歌词面板开关
-                        document.getElementById('music-lyric-btn').addEventListener('click', function() {
-                            var on = !this.classList.contains('active');
-                            this.classList.toggle('active', on);
-                            var lyr = document.getElementById('music-lyric');
-                            var results = document.getElementById('music-results');
-                            var acts = document.getElementById('music-list-actions');
-                            var noticeRow = document.getElementById('music-notice');
-                            if (lyr) lyr.style.display = on ? 'block' : 'none';
-                            // 歌词模式：结果区让位，把空间全给歌词
-                            if (results) results.style.display = on ? 'none' : '';
-                            if (acts) acts.style.display = on ? 'none' : (acts.dataset.want || 'none');
-                            if (noticeRow && on) noticeRow.style.display = 'none';
-                            var list = document.querySelector('#music-aplayer .aplayer-list');
-                            if (list) list.style.display = on ? 'none' : '';
-                            setResultsHead(lastHeadText, lastHeadClear);
-                            if (on) {
-                                var head0 = document.getElementById('music-results-head');
-                                if (head0) head0.style.display = 'none';
-                                var cur = ap && ap.list && ap.list.audios[ap.list.index];
-                                if (cur && cur.id) loadLyric(cur.id);
-                                else loadLyric(null);
-                                syncLyric();
-                            }
-                        });
+                        // 歌词面板开关（已移除）
                         document.getElementById('music-close').addEventListener('click', function() {
                             box.classList.remove('open');
                         });
                         document.getElementById('music-restore').addEventListener('click', restoreDefaultList);
                         var noticeClose = document.getElementById('music-notice-close');
                         if (noticeClose) noticeClose.addEventListener('click', hideNotice);
+
+                        // ---------- 音量（自己实现的滑条，稳定可拖） ----------
+                        function paintVolume(v) {
+                            var range = document.getElementById('music-volume-range');
+                            var val = document.getElementById('music-volume-val');
+                            if (range) {
+                                range.value = String(v);
+                                range.style.background = 'linear-gradient(to right, var(--theme-color) ' +
+                                    v + '%, var(--border-soft) ' + v + '%)';
+                            }
+                            if (val) val.textContent = String(v);
+                        }
+
+                        function syncVolumeUi() {
+                            var v = 60;
+                            if (ap && ap.audio && typeof ap.audio.volume === 'number') {
+                                v = Math.round(ap.audio.volume * 100);
+                            }
+                            paintVolume(v);
+                        }
+
+                        (function bindVolume() {
+                            var range = document.getElementById('music-volume-range');
+                            if (!range) return;
+                            function apply() {
+                                var v = Math.max(0, Math.min(100, parseInt(range.value, 10) || 0));
+                                if (ap) ap.volume(v / 100);
+                                paintVolume(v);
+                            }
+                            range.addEventListener('input', apply);
+                            range.addEventListener('change', apply);
+                            paintVolume(60);
+                        })();
 
                         var input = document.getElementById('music-q');
                         var btn = document.getElementById('music-search-btn');
