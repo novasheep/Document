@@ -2098,10 +2098,45 @@
         #music-fav-btn:hover {
             background: var(--theme-soft);
         }
-        /* 收藏面板打开时按钮实心，提示「再点一次收起」 */
-        #music-fav-btn.active {
+        #music-my-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-soft);
+        }
+        #music-my-btn:hover {
+            color: var(--theme-color);
+            border-color: var(--theme-color);
+            background: var(--theme-soft);
+        }
+        /* 收藏面板 / 歌单面板打开时按钮实心，提示「再点一次收起」 */
+        #music-fav-btn.active,
+        #music-my-btn.active {
             background: var(--theme-color);
             color: #fff;
+            border-color: var(--theme-color);
+        }
+        /* 搜索结果底部的「加载更多」 */
+        .music-load-more {
+            display: block;
+            width: 100%;
+            margin: 6px 0 2px;
+            padding: 8px 0;
+            border: 1px dashed var(--border-soft);
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .music-load-more:hover:not(:disabled) {
+            color: var(--theme-color);
+            border-color: var(--theme-color);
+            background: var(--theme-soft);
+        }
+        .music-load-more:disabled {
+            cursor: default;
+            opacity: .7;
         }
         /* 结果区标题栏：数量 + 清空 */
         .music-results-head {
@@ -4388,6 +4423,7 @@
                     var ap = null;
                     var searchTimer = null;
                     var favOpen = false;   // 收藏面板是否展开
+                    var myOpen = false;    // 我的歌单面板是否展开
 
                     // 播放列表落地到 localStorage：刷新/换页后仍然是上次那一份
                     function savedList() {
@@ -4597,10 +4633,16 @@
                         return box;
                     }
 
-                    // 搜索：网易云搜索 API（有 CORS），再取播放直链
-                    function search(q) {
+                    // 搜索：网易云搜索 API（有 CORS），再取播放直链。
+                    // 单次最多 100 条（接口上限），配合 offset 可以一直翻，尽量多拿。
+                    var SEARCH_PAGE = 100;
+
+                    function search(q, offset, limit) {
                         if (!q || !q.trim()) return Promise.resolve([]);
-                        return fetch(NCM_API + '/search?keywords=' + encodeURIComponent(q) + '&limit=20&type=1')
+                        var off = offset || 0;
+                        var lim = limit || SEARCH_PAGE;
+                        return fetch(NCM_API + '/search?keywords=' + encodeURIComponent(q) +
+                                '&limit=' + lim + '&offset=' + off + '&type=1')
                             .then(function(r) { return r.ok ? r.json() : { result: { songs: [] } }; })
                             .then(function(j) { return ((j.result && j.result.songs) || []).filter(function(t) { return t && t.id; }); })
                             .catch(function() { return []; });
@@ -4629,6 +4671,86 @@
                                 localStorage.removeItem(COOKIE_KEY);
                             }
                         } catch (e) {}
+                    }
+
+                    // ---------- 带登录态的网易云数据（账号 / 歌单 / 我喜欢的音乐） ----------
+                    // 说明：这些接口必须在请求里带 cookie（query 参数），所以完全在你本地浏览器完成，
+                    // 不经过任何服务器留存。
+                    var DEFAULT_UID = '5219755957'; // 兜底：没解析到账号时用它列公开歌单
+
+                    function ncmGet(path) {
+                        var ck = getCookie();
+                        var sep = path.indexOf('?') >= 0 ? '&' : '?';
+                        var url = NCM_API + path + (ck ? sep + 'cookie=' + encodeURIComponent(ck) : '');
+                        return fetch(url)
+                            .then(function(r) { return r.ok ? r.json() : null; })
+                            .catch(function() { return null; });
+                    }
+
+                    // 用 cookie 换到自己的账号信息（拿到 uid）
+                    function fetchAccount() {
+                        return ncmGet('/user/account').then(function(j) {
+                            var p = j && j.profile;
+                            if (p && p.userId) return p;
+                            return null;
+                        });
+                    }
+
+                    // 我的歌单（含「我喜欢的音乐」，需要 cookie；cookie 无效时只能拿到公开的）
+                    function fetchUserPlaylists(uid) {
+                        return ncmGet('/user/playlist?uid=' + encodeURIComponent(uid) + '&limit=1000')
+                            .then(function(j) {
+                                return (j && j.playlist) || [];
+                            });
+                    }
+
+                    // 我喜欢的音乐里的歌曲 id 列表
+                    function fetchLikedIds(uid) {
+                        return ncmGet('/likelist?uid=' + encodeURIComponent(uid)).then(function(j) {
+                            return (j && Array.isArray(j.ids)) ? j.ids : [];
+                        });
+                    }
+
+                    // 歌单详情里的全部歌曲 id（tracks 只给前几首，必须用 trackIds）
+                    function fetchPlaylistTrackIds(pid) {
+                        return ncmGet('/playlist/detail?id=' + encodeURIComponent(pid)).then(function(j) {
+                            var pl = j && j.playlist;
+                            if (!pl) return [];
+                            if (Array.isArray(pl.trackIds) && pl.trackIds.length) {
+                                return pl.trackIds.map(function(t) { return t.id; });
+                            }
+                            return (pl.tracks || []).map(function(t) { return t.id; });
+                        });
+                    }
+
+                    // 批量取歌曲详情（一次 200 首，分批请求）
+                    function fetchSongDetails(ids) {
+                        if (!ids || !ids.length) return Promise.resolve([]);
+                        var chunks = [];
+                        for (var i = 0; i < ids.length; i += 200) chunks.push(ids.slice(i, i + 200));
+                        return chunks.reduce(function(chain, chunk) {
+                            return chain.then(function(acc) {
+                                return ncmGet('/song/detail?ids=' + chunk.join(',')).then(function(j) {
+                                    var songs = (j && j.songs) || [];
+                                    return acc.concat(songs.map(normSong));
+                                });
+                            });
+                        }, Promise.resolve([]));
+                    }
+
+                    // 把各种接口返回的歌曲对象统一成 renderResults 用的结构
+                    function normSong(s) {
+                        if (!s) return null;
+                        var artists = s.ar || s.artists || [];
+                        if (!artists.length && s.album && s.album.artist) artists = [s.album.artist];
+                        var al = s.al || s.album || null;
+                        return {
+                            id: s.id,
+                            name: s.name || s.mainTitle || '未知曲目',
+                            artists: artists.map(function(a) { return { name: (a && a.name) || '' }; }),
+                            album: al ? { picUrl: al.picUrl || al.pic || '' } : null,
+                            dt: s.dt || s.duration || 0
+                        };
                     }
 
                     // 带 cookie 请求高音质直链；失败再退回普通接口
@@ -4749,13 +4871,14 @@
                         });
                     }
 
-                    function renderResults(list) {
+                    function renderResults(list, more) {
                         var box = document.getElementById('music-results');
                         if (!box) return;
                         if (!list.length) {
                             box.innerHTML = '<div class="music-noresult">没有找到歌曲，换个关键词试试</div>';
                             return;
                         }
+                        var keepTop = box.scrollTop;
                         box.innerHTML = '';
                         list.forEach(function(t) {
                             var row = document.createElement('div');
@@ -4845,6 +4968,16 @@
                             row.appendChild(play);
                             box.appendChild(row);
                         });
+                        // 底部「加载更多」
+                        if (more && more.onMore) {
+                            var moreBtn = document.createElement('button');
+                            moreBtn.type = 'button';
+                            moreBtn.className = 'music-load-more';
+                            moreBtn.textContent = more.label || '加载更多';
+                            moreBtn.addEventListener('click', more.onMore);
+                            box.appendChild(moreBtn);
+                        }
+                        box.scrollTop = keepTop;
                     }
 
                     // 渲染结果区标题栏：数量 + 清空
@@ -4862,8 +4995,11 @@
                         hideNotice();
                         setResultsHead('', false);
                         favOpen = false;
+                        myOpen = false;
                         var fav = document.getElementById('music-fav-btn');
                         if (fav) fav.classList.remove('active');
+                        var my = document.getElementById('music-my-btn');
+                        if (my) my.classList.remove('active');
                     }
 
                     function build() {
@@ -4902,6 +5038,7 @@
                             '</span>' +
                             '<button type="button" id="music-search-btn">搜索</button>' +
                             '<button type="button" id="music-fav-btn" title="我的收藏">收藏</button>' +
+                            '<button type="button" id="music-my-btn" title="我的网易云歌单（需填 MUSIC_U）">我的歌单</button>' +
                             '</div>' +
                             '<div class="music-results-head" id="music-results-head" style="display:none;">' +
                             '<span class="music-results-count"></span>' +
@@ -5039,19 +5176,65 @@
                             input.focus();
                         });
 
+                        // 搜索分页状态：一次 100 条，可以一直「加载更多」
+                        var searchState = { q: '', offset: 0, all: [], loading: false };
+
+                        function renderSearchResults() {
+                            var list = searchState.all;
+                            if (!list.length) return;
+                            renderResults(list, {
+                                label: '加载更多（已 ' + list.length + ' 条）',
+                                onMore: loadMore
+                            });
+                            setResultsHead('找到 ' + list.length + ' 个版本', true);
+                        }
+
+                        function loadMore() {
+                            if (searchState.loading || !searchState.q) return;
+                            searchState.loading = true;
+                            var btn = document.querySelector('.music-load-more');
+                            if (btn) { btn.disabled = true; btn.textContent = '加载中…'; }
+                            search(searchState.q, searchState.offset, SEARCH_PAGE).then(function(more) {
+                                searchState.loading = false;
+                                if (!more.length) {
+                                    var b2 = document.querySelector('.music-load-more');
+                                    if (b2) { b2.disabled = true; b2.textContent = '没有更多了'; }
+                                    return;
+                                }
+                                var seen = {};
+                                searchState.all.forEach(function(t) { seen[t.id] = 1; });
+                                var add = more.filter(function(t) { return !seen[t.id]; });
+                                searchState.offset += more.length;
+                                searchState.all = searchState.all.concat(add);
+                                renderSearchResults();
+                            });
+                        }
+
                         function runSearch() {
                             var q = input.value.trim();
                             if (!q) { input.focus(); return; }
-                            // 开始搜索时收起收藏面板的状态
+                            // 开始搜索时收起收藏 / 歌单面板的状态
                             favOpen = false;
+                            myOpen = false;
                             var favBtnEl = document.getElementById('music-fav-btn');
                             if (favBtnEl) favBtnEl.classList.remove('active');
+                            var myBtnEl = document.getElementById('music-my-btn');
+                            if (myBtnEl) myBtnEl.classList.remove('active');
+
                             var results = document.getElementById('music-results');
                             results.innerHTML = '<div class="music-noresult">搜索中…</div>';
                             setResultsHead('', false);
-                            search(q).then(function(list) {
-                                renderResults(list);
-                                setResultsHead(list.length ? ('找到 ' + list.length + ' 个版本') : '', list.length > 0);
+
+                            searchState = { q: q, offset: 0, all: [], loading: true };
+                            search(q, 0, SEARCH_PAGE).then(function(list) {
+                                searchState.loading = false;
+                                searchState.all = list.slice();
+                                searchState.offset = list.length;
+                                if (!list.length) {
+                                    results.innerHTML = '<div class="music-noresult">没有找到歌曲，换个关键词试试</div>';
+                                    return;
+                                }
+                                renderSearchResults();
                             });
                         }
                         btn.addEventListener('click', runSearch);
@@ -5117,25 +5300,18 @@
 
                         paintVipState();
 
-                        document.getElementById('music-fav-btn').addEventListener('click', function() {
-                            // 再点一次收起收藏面板（不论收藏是否为空都要能收起）
-                            if (favOpen) {
-                                clearResults();
-                                return;
-                            }
-                            favOpen = true;
-                            this.classList.add('active');
-
+                        // 静态收藏（仓库里的 playlist.json），没填 MUSIC_U 时的兜底
+                        function renderStaticFavorites() {
                             var favs = window.__musicFavorites || [];
                             var results = document.getElementById('music-results');
                             if (!favs.length) {
-                                results.innerHTML = '<div class="music-noresult">收藏列表为空</div>';
+                                results.innerHTML = '<div class="music-noresult">收藏列表为空（填 MUSIC_U 可读取账号里的「我喜欢的音乐」）</div>';
                                 setResultsHead('我的收藏 · 共 0 首', false);
                                 return;
                             }
                             results.innerHTML = '';
                             setResultsHead('我的收藏 · 共 ' + favs.length + ' 首', true);
-                            favs.slice(0, 100).forEach(function(item, i) {
+                            favs.slice(0, 300).forEach(function(item, i) {
                                 var row = document.createElement('div');
                                 row.className = 'music-result';
                                 var idx = document.createElement('span');
@@ -5163,6 +5339,155 @@
                                 row.appendChild(add);
                                 results.appendChild(row);
                             });
+                        }
+
+                        // 收藏：填了 MUSIC_U 就读账号里真正的「我喜欢的音乐」，否则用静态收藏
+                        function openFavorites() {
+                            favOpen = true;
+                            myOpen = false;
+                            var myBtnEl = document.getElementById('music-my-btn');
+                            if (myBtnEl) myBtnEl.classList.remove('active');
+                            var results = document.getElementById('music-results');
+
+                            if (!getCookie()) {
+                                renderStaticFavorites();
+                                return;
+                            }
+                            results.innerHTML = '<div class="music-noresult">正在读取「我喜欢的音乐」…</div>';
+                            setResultsHead('', false);
+
+                            fetchAccount().then(function(p) {
+                                var uid = (p && p.userId) || DEFAULT_UID;
+                                return fetchUserPlaylists(uid);
+                            }).then(function(pls) {
+                                if (!favOpen) return;
+                                pls = pls || [];
+                                var liked = pls.filter(function(x) { return x.specialType === 5; })[0] ||
+                                            pls.filter(function(x) { return /喜欢/.test(x.name || ''); })[0];
+                                if (!liked) {
+                                    renderStaticFavorites();
+                                    return;
+                                }
+                                loadMyPlaylist(liked);
+                            }).catch(function() {
+                                if (favOpen) renderStaticFavorites();
+                            });
+                        }
+
+                        document.getElementById('music-fav-btn').addEventListener('click', function() {
+                            // 再点一次收起收藏面板（不论收藏是否为空都要能收起）
+                            if (favOpen) {
+                                clearResults();
+                                return;
+                            }
+                            this.classList.add('active');
+                            openFavorites();
+                        });
+
+                        // ---------- 我的网易云歌单（含「我喜欢的音乐」） ----------
+                        // 填了 MUSIC_U 后，用你的账号读取歌单和收藏，点开就能直接播放。
+                        function renderPlaylistRows(pls) {
+                            var results = document.getElementById('music-results');
+                            results.innerHTML = '';
+                            pls.forEach(function(pl) {
+                                var row = document.createElement('div');
+                                row.className = 'music-result';
+
+                                var art = document.createElement('img');
+                                art.className = 'music-result-cover';
+                                art.alt = '';
+                                if (pl.coverImgUrl) {
+                                    art.src = String(pl.coverImgUrl).replace(/^http:\/\//i, 'https://') + '?param=80y80';
+                                    art.addEventListener('error', function() { art.style.visibility = 'hidden'; });
+                                } else {
+                                    art.style.visibility = 'hidden';
+                                }
+
+                                var meta = document.createElement('div');
+                                meta.className = 'music-result-meta';
+                                var name = document.createElement('div');
+                                name.className = 'music-result-title';
+                                name.textContent = pl.name || '未命名歌单';
+                                var sub = document.createElement('div');
+                                sub.className = 'music-result-artist';
+                                sub.textContent = (pl.trackCount || 0) + ' 首' +
+                                    (pl.specialType === 5 ? ' · 我喜欢的音乐' : '');
+                                meta.appendChild(name);
+                                meta.appendChild(sub);
+
+                                var open = document.createElement('button');
+                                open.className = 'music-result-add';
+                                open.type = 'button';
+                                open.textContent = '打开';
+                                open.addEventListener('click', function() {
+                                    loadMyPlaylist(pl);
+                                });
+
+                                row.appendChild(art);
+                                row.appendChild(meta);
+                                row.appendChild(open);
+                                results.appendChild(row);
+                            });
+                        }
+
+                        function loadMyPlaylist(pl) {
+                            var results = document.getElementById('music-results');
+                            results.innerHTML = '<div class="music-noresult">正在读取「' + escapeHtml(pl.name || '') + '」…</div>';
+                            fetchPlaylistTrackIds(pl.id).then(function(ids) {
+                                if (!ids.length) {
+                                    notice('这个歌单是空的');
+                                    results.innerHTML = '<div class="music-noresult">这个歌单是空的</div>';
+                                    return;
+                                }
+                                return fetchSongDetails(ids).then(function(songs) {
+                                    songs = songs.filter(Boolean);
+                                    if (!songs.length) {
+                                        results.innerHTML = '<div class="music-noresult">没读到歌曲，可能需要重新填 MUSIC_U</div>';
+                                        return;
+                                    }
+                                    renderResults(songs);
+                                    setResultsHead((pl.name || '歌单') + ' · 共 ' + songs.length + ' 首', true);
+                                });
+                            });
+                        }
+
+                        function openMyPlaylists() {
+                            myOpen = true;
+                            favOpen = false;
+                            var favBtnEl = document.getElementById('music-fav-btn');
+                            if (favBtnEl) favBtnEl.classList.remove('active');
+                            var myBtnEl = document.getElementById('music-my-btn');
+                            if (myBtnEl) myBtnEl.classList.add('active');
+
+                            var results = document.getElementById('music-results');
+                            results.innerHTML = '<div class="music-noresult">正在读取你的歌单…</div>';
+                            setResultsHead('', false);
+
+                            fetchAccount().then(function(profile) {
+                                var uid = (profile && profile.userId) || DEFAULT_UID;
+                                return fetchUserPlaylists(uid).then(function(list) {
+                                    return { uid: uid, list: list || [], logged: !!profile };
+                                });
+                            }).then(function(ctx) {
+                                if (!myOpen) return;
+                                if (!ctx.list.length) {
+                                    results.innerHTML = '<div class="music-noresult">没读到歌单：先在上面「会员」里填 MUSIC_U</div>';
+                                    return;
+                                }
+                                renderPlaylistRows(ctx.list);
+                                setResultsHead('我的歌单 · 共 ' + ctx.list.length + ' 个' +
+                                    (ctx.logged ? '' : '（未登录，仅公开）'), false);
+                            }).catch(function() {
+                                results.innerHTML = '<div class="music-noresult">读取歌单失败，请检查网络或 MUSIC_U</div>';
+                            });
+                        }
+
+                        document.getElementById('music-my-btn').addEventListener('click', function() {
+                            if (myOpen) {
+                                clearResults();
+                                return;
+                            }
+                            openMyPlaylists();
                         });
                     }
 
