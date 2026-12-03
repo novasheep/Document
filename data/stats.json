@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03 12:38:47",
-  "generated_at_iso": "2026-12-03T12:38:47.777986+08:00",
+  "generated_at": "2026-12-03 12:47:32",
+  "generated_at_iso": "2026-12-03T12:47:32.173426+08:00",
   "repo": {
     "name": "Document",
     "total_files": 63,
-    "total_bytes": 35507062,
+    "total_bytes": 35509855,
     "suffix_counts": {
       ".md": 26,
       ".mp3": 8,
@@ -20,9 +20,9 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 351758,
-      ".md": 93684,
-      ".json": 31435,
+      ".html": 354502,
+      ".md": 93697,
+      ".json": 31471,
       ".py": 30714,
       ".ps1": 8986,
       ".svg": 5652,
@@ -49,14 +49,14 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 262133,
+      "站点首页": 264877,
       "作品集": 97183,
       "自动化脚本": 41863,
       "仓库根目录": 39012,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 10931,
-      "数据与模型": 8819,
+      "统计面板": 10944,
+      "数据与模型": 8855,
       "博客": 5293,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -65,9 +65,9 @@
     },
     "image_count": 4,
     "image_bytes": 5652,
-    "code_lines": 11103,
+    "code_lines": 11149,
     "code_language_lines": {
-      "HTML": 8125,
+      "HTML": 8171,
       "JSON": 1582,
       "Python": 866,
       "PowerShell": 258,
@@ -78,13 +78,13 @@
   },
   "markdown": {
     "files": 26,
-    "words": 17458,
+    "words": 17462,
     "lines": 2512,
     "headings": 218,
     "code_blocks": 61,
     "images": 55,
     "links": 133,
-    "bytes": 93684
+    "bytes": 93697
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -104,7 +104,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1693,
+      "words": 1697,
       "lines": 142
     },
     "博客": {
@@ -144,14 +144,14 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 10931,
+      "bytes": 10944,
       "lines": 142,
-      "words": 1693,
+      "words": 1697,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
       "links": 23,
-      "last_modified": "2026-12-02"
+      "last_modified": "2026-12-03"
     },
     {
       "path": "docs/en/guide/deploy.md",
@@ -312,15 +312,15 @@
   ],
   "git": {
     "available": true,
-    "head": "06d4411",
+    "head": "c9e7c10",
     "branch": "main",
-    "total_commits": 59,
-    "first_commit_date": "2026-12-02",
-    "last_commit_date": "2026-12-02",
-    "last_commit_subject": "fix: 收藏按钮可收起(空列表也能收)、编辑开关移到退出右边、同步滚动改为胶囊开关",
+    "total_commits": 60,
+    "first_commit_date": "2026-12-03",
+    "last_commit_date": "2026-12-03",
+    "last_commit_subject": "feat: 填 MUSIC_U 后可读取我的歌单与我喜欢的音乐并直接播放；搜索单页 100 条 + 加载更多",
     "contributors": [
       {
-        "commits": 59,
+        "commits": 60,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -328,9 +328,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 43
+      "2026-12": 44
     },
     "recent_commits": [
+      {
+        "hash": "c9e7c10",
+        "date": "2026-12-03",
+        "subject": "feat: 填 MUSIC_U 后可读取我的歌单与我喜欢的音乐并直接播放；搜索单页 100 条 + 加载更多"
+      },
       {
         "hash": "06d4411",
         "date": "2026-12-02",
@@ -365,11 +370,6 @@
         "hash": "6660d69",
         "date": "2026-12-02",
         "subject": "feat: 编辑区放大、6px 细滚动条、中间分隔条可拖动调整左右宽度(记忆比例)"
-      },
-      {
-        "hash": "2cdff32",
-        "date": "2026-12-02",
-        "subject": "merge: 合并远程统计自动更新"
       }
     ],
     "tags": [],
