@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03 13:27:14",
-  "generated_at_iso": "2026-12-03T13:27:14.563207+08:00",
+  "generated_at": "2026-12-04 03:10:50",
+  "generated_at_iso": "2026-12-04T03:10:50.628910+08:00",
   "repo": {
     "name": "Document",
     "total_files": 63,
-    "total_bytes": 35539860,
+    "total_bytes": 35533790,
     "suffix_counts": {
       ".md": 26,
       ".mp3": 8,
@@ -20,15 +20,15 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 384314,
-      ".md": 93792,
-      ".json": 31569,
+      ".html": 378219,
+      ".md": 93340,
+      ".json": 31708,
       ".py": 30714,
-      ".ps1": 8986,
+      ".ps1": 9244,
       ".svg": 5652,
       ".js": 5182,
-      ".bat": 3220,
-      "(无扩展名)": 3164,
+      ".bat": 3321,
+      "(无扩展名)": 3143,
       ".yml": 346
     },
     "section_files": {
@@ -49,14 +49,14 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 294689,
+      "站点首页": 288594,
       "作品集": 97183,
-      "自动化脚本": 41863,
-      "仓库根目录": 39012,
+      "自动化脚本": 42121,
+      "仓库根目录": 39092,
       "使用指南": 20774,
-      "英文文档": 19664,
-      "统计面板": 11039,
-      "数据与模型": 8953,
+      "英文文档": 19124,
+      "统计面板": 11127,
+      "数据与模型": 9092,
       "博客": 5293,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -78,13 +78,13 @@
   },
   "markdown": {
     "files": 26,
-    "words": 17487,
+    "words": 17512,
     "lines": 2512,
     "headings": 218,
     "code_blocks": 61,
     "images": 55,
     "links": 133,
-    "bytes": 93792
+    "bytes": 93340
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -104,7 +104,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1722,
+      "words": 1747,
       "lines": 142
     },
     "博客": {
@@ -144,9 +144,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 11039,
+      "bytes": 11127,
       "lines": 142,
-      "words": 1722,
+      "words": 1747,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -156,7 +156,7 @@
     {
       "path": "docs/en/guide/deploy.md",
       "title": "第一节 部署",
-      "bytes": 6937,
+      "bytes": 6678,
       "lines": 259,
       "words": 1469,
       "headings": 25,
@@ -168,7 +168,7 @@
     {
       "path": "docs/en/guide/markdown.md",
       "title": "第二节 写作语法",
-      "bytes": 6927,
+      "bytes": 6668,
       "lines": 259,
       "words": 1469,
       "headings": 25,
@@ -312,15 +312,15 @@
   ],
   "git": {
     "available": true,
-    "head": "6a3ea48",
+    "head": "54f007b",
     "branch": "main",
-    "total_commits": 62,
+    "total_commits": 63,
     "first_commit_date": "2026-12-03",
     "last_commit_date": "2026-12-03",
-    "last_commit_subject": "feat: 音乐面板改 mini 播放器、歌单列表/卡片切换、返回歌单、替换播放列表、恢复默认、账号按钮显示网易云昵称、歌词同步",
+    "last_commit_subject": "feat: 移除歌词、音乐面板高度自适应去掉空白、新增可拖动音量滑条",
     "contributors": [
       {
-        "commits": 62,
+        "commits": 63,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -328,9 +328,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 46
+      "2026-12": 47
     },
     "recent_commits": [
+      {
+        "hash": "54f007b",
+        "date": "2026-12-03",
+        "subject": "feat: 移除歌词、音乐面板高度自适应去掉空白、新增可拖动音量滑条"
+      },
       {
         "hash": "6a3ea48",
         "date": "2026-12-03",
@@ -365,16 +370,10 @@
         "hash": "099db07",
         "date": "2026-12-02",
         "subject": "feat: 音乐提示移到数量下一行独占一行；歌单只剩一首也显示恢复默认歌单按钮"
-      },
-      {
-        "hash": "bcdecf6",
-        "date": "2026-12-02",
-        "subject": "feat: 音乐提示改为结果栏左侧单行覆盖式提示(带关闭)、编辑栏状态移到最右"
       }
     ],
     "tags": [],
     "remote_branches": [
-      "origin",
       "origin/dev",
       "origin/main"
     ]
