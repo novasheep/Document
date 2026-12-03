@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03 13:05:09",
-  "generated_at_iso": "2026-12-03T13:05:09.887857+08:00",
+  "generated_at": "2026-12-03 13:27:14",
+  "generated_at_iso": "2026-12-03T13:27:14.563207+08:00",
   "repo": {
     "name": "Document",
     "total_files": 63,
-    "total_bytes": 35537626,
+    "total_bytes": 35539860,
     "suffix_counts": {
       ".md": 26,
       ".mp3": 8,
@@ -20,9 +20,9 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 382111,
-      ".md": 93776,
-      ".json": 31554,
+      ".html": 384314,
+      ".md": 93792,
+      ".json": 31569,
       ".py": 30714,
       ".ps1": 8986,
       ".svg": 5652,
@@ -49,14 +49,14 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 292486,
+      "站点首页": 294689,
       "作品集": 97183,
       "自动化脚本": 41863,
       "仓库根目录": 39012,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 11023,
-      "数据与模型": 8938,
+      "统计面板": 11039,
+      "数据与模型": 8953,
       "博客": 5293,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -65,9 +65,9 @@
     },
     "image_count": 4,
     "image_bytes": 5652,
-    "code_lines": 11697,
+    "code_lines": 11633,
     "code_language_lines": {
-      "HTML": 8719,
+      "HTML": 8655,
       "JSON": 1582,
       "Python": 866,
       "PowerShell": 258,
@@ -78,13 +78,13 @@
   },
   "markdown": {
     "files": 26,
-    "words": 17484,
+    "words": 17487,
     "lines": 2512,
     "headings": 218,
     "code_blocks": 61,
     "images": 55,
     "links": 133,
-    "bytes": 93776
+    "bytes": 93792
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -104,7 +104,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1719,
+      "words": 1722,
       "lines": 142
     },
     "博客": {
@@ -144,9 +144,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 11023,
+      "bytes": 11039,
       "lines": 142,
-      "words": 1719,
+      "words": 1722,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -312,15 +312,15 @@
   ],
   "git": {
     "available": true,
-    "head": "23ee8a0",
+    "head": "6a3ea48",
     "branch": "main",
-    "total_commits": 61,
+    "total_commits": 62,
     "first_commit_date": "2026-12-03",
     "last_commit_date": "2026-12-03",
-    "last_commit_subject": "fix: MUSIC_U 统一补成 MUSIC_U=值 完整形式(裸值自动修复)，保存后立即校验并显示登录昵称",
+    "last_commit_subject": "feat: 音乐面板改 mini 播放器、歌单列表/卡片切换、返回歌单、替换播放列表、恢复默认、账号按钮显示网易云昵称、歌词同步",
     "contributors": [
       {
-        "commits": 61,
+        "commits": 62,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -328,9 +328,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 45
+      "2026-12": 46
     },
     "recent_commits": [
+      {
+        "hash": "6a3ea48",
+        "date": "2026-12-03",
+        "subject": "feat: 音乐面板改 mini 播放器、歌单列表/卡片切换、返回歌单、替换播放列表、恢复默认、账号按钮显示网易云昵称、歌词同步"
+      },
       {
         "hash": "23ee8a0",
         "date": "2026-12-03",
@@ -365,11 +370,6 @@
         "hash": "bcdecf6",
         "date": "2026-12-02",
         "subject": "feat: 音乐提示改为结果栏左侧单行覆盖式提示(带关闭)、编辑栏状态移到最右"
-      },
-      {
-        "hash": "8c3afaa",
-        "date": "2026-12-02",
-        "subject": "feat: 歌单可全部移除，空时显示「恢复默认歌单」文字按钮"
       }
     ],
     "tags": [],
