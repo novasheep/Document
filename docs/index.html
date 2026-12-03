@@ -4661,6 +4661,30 @@
                         } catch (e) { return ''; }
                     }
 
+                    // 网易云这些接口要求 cookie 参数是「MUSIC_U=值」的完整形式，
+                    // 只给裸值会被当成未登录。这里统一补齐前缀，兼容历史存下的裸值。
+                    function normalizeCookie(raw) {
+                        var v = String(raw || '').trim();
+                        if (!v) return '';
+                        // 允许整段粘贴：cookie: a=1; MUSIC_U=xxx; b=2
+                        v = v.replace(/^cookie\s*:\s*/i, '');
+                        var m = /MUSIC_U\s*=\s*([^;\s]+)/i.exec(v);
+                        if (m) return 'MUSIC_U=' + m[1];
+                        // 裸值：去掉可能带的引号和分号
+                        v = v.replace(/^["']|["']$/g, '').replace(/[;\s]+$/, '');
+                        return 'MUSIC_U=' + v;
+                    }
+
+                    // 请求里真正用的 cookie 参数
+                    function cookieHeader() {
+                        return normalizeCookie(getCookie());
+                    }
+
+                    // 是否已经填了 cookie（不代表一定有效）
+                    function hasCookie() {
+                        return !!normalizeCookie(getCookie());
+                    }
+
                     function setCookie(v, remember) {
                         try {
                             if (remember) {
@@ -4679,7 +4703,7 @@
                     var DEFAULT_UID = '5219755957'; // 兜底：没解析到账号时用它列公开歌单
 
                     function ncmGet(path) {
-                        var ck = getCookie();
+                        var ck = cookieHeader();
                         var sep = path.indexOf('?') >= 0 ? '&' : '?';
                         var url = NCM_API + path + (ck ? sep + 'cookie=' + encodeURIComponent(ck) : '');
                         return fetch(url)
@@ -4755,7 +4779,7 @@
 
                     // 带 cookie 请求高音质直链；失败再退回普通接口
                     function trackUrlWithCookie(id) {
-                        var ck = getCookie();
+                        var ck = cookieHeader();
                         if (!ck) return Promise.resolve('');
                         var levels = ['exhigh', 'standard'];
                         var i = 0;
@@ -5250,7 +5274,7 @@
                         var vipStatus = document.getElementById('music-vip-status');
 
                         function paintVipState() {
-                            var has = !!getCookie();
+                            var has = hasCookie();
                             vipBtn.classList.toggle('active', has);
                             vipBtn.title = has ? '已启用会员解锁（点击管理）' : '用你自己的网易云会员账号解锁原版歌曲';
                             if (has) {
@@ -5277,13 +5301,32 @@
                                 vipStatus.classList.add('err');
                                 return;
                             }
-                            // 允许直接粘贴整段 cookie，这里自动抽出 MUSIC_U
-                            var m = /MUSIC_U=([^;]+)/.exec(v);
-                            if (m) v = m[1].trim();
-                            setCookie(v, document.getElementById('music-vip-remember').checked);
+                            // 统一存成「MUSIC_U=值」——接口只认这个完整形式
+                            var normalized = normalizeCookie(v);
+                            if (!normalized || normalized === 'MUSIC_U=') {
+                                vipStatus.textContent = '没识别到有效的 MUSIC_U，请重新复制';
+                                vipStatus.classList.add('err');
+                                return;
+                            }
+                            setCookie(normalized, document.getElementById('music-vip-remember').checked);
                             paintVipState();
-                            vipStatus.textContent = '已保存，重新点「播放」就会用你的账号取源';
+
+                            // 存完立刻验一次，明确告诉你是「真登录」还是 cookie 失效
+                            vipStatus.textContent = '正在校验…';
                             vipStatus.classList.remove('err');
+                            fetchAccount().then(function(p) {
+                                if (p) {
+                                    vipStatus.textContent = '✅ 已登录：' + (p.nickname || p.userId) +
+                                        '，可直接听你的歌单和「我喜欢的音乐」';
+                                    vipStatus.classList.remove('err');
+                                    vipBtn.classList.add('active');
+                                } else {
+                                    vipStatus.textContent = '⚠️ cookie 无效或已过期：接口没认出账号，请重新从浏览器复制 MUSIC_U';
+                                    vipStatus.classList.add('err');
+                                }
+                            }).catch(function() {
+                                vipStatus.textContent = '已保存，但校验失败（网络问题），可直接点播放试试';
+                            });
                         });
 
                         document.getElementById('music-vip-clear').addEventListener('click', function() {
@@ -5349,7 +5392,7 @@
                             if (myBtnEl) myBtnEl.classList.remove('active');
                             var results = document.getElementById('music-results');
 
-                            if (!getCookie()) {
+                            if (!hasCookie()) {
                                 renderStaticFavorites();
                                 return;
                             }
@@ -5475,8 +5518,11 @@
                                     return;
                                 }
                                 renderPlaylistRows(ctx.list);
-                                setResultsHead('我的歌单 · 共 ' + ctx.list.length + ' 个' +
-                                    (ctx.logged ? '' : '（未登录，仅公开）'), false);
+                                var tag = '';
+                                if (!ctx.logged) {
+                                    tag = hasCookie() ? '（cookie 无效，仅公开）' : '（未填 MUSIC_U，仅公开）';
+                                }
+                                setResultsHead('我的歌单 · 共 ' + ctx.list.length + ' 个' + tag, false);
                             }).catch(function() {
                                 results.innerHTML = '<div class="music-noresult">读取歌单失败，请检查网络或 MUSIC_U</div>';
                             });
