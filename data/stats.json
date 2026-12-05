@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-05 08:23:28",
-  "generated_at_iso": "2026-12-05T08:23:28.790717+08:00",
+  "generated_at": "2026-12-06 07:37:50",
+  "generated_at_iso": "2026-12-06T07:37:50.562869+08:00",
   "repo": {
     "name": "Document",
     "total_files": 63,
-    "total_bytes": 35533666,
+    "total_bytes": 35533480,
     "suffix_counts": {
       ".md": 26,
       ".mp3": 8,
@@ -21,8 +21,8 @@
     "suffix_bytes": {
       ".mp3": 34972921,
       ".html": 378219,
-      ".md": 93319,
-      ".json": 31605,
+      ".md": 93252,
+      ".json": 31486,
       ".py": 30714,
       ".ps1": 9244,
       ".svg": 5652,
@@ -55,8 +55,8 @@
       "仓库根目录": 39092,
       "使用指南": 20774,
       "英文文档": 19124,
-      "统计面板": 11106,
-      "数据与模型": 8989,
+      "统计面板": 11039,
+      "数据与模型": 8870,
       "博客": 5293,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -78,13 +78,13 @@
   },
   "markdown": {
     "files": 26,
-    "words": 17507,
+    "words": 17484,
     "lines": 2512,
     "headings": 218,
     "code_blocks": 61,
     "images": 55,
     "links": 133,
-    "bytes": 93319
+    "bytes": 93252
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -104,7 +104,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 1742,
+      "words": 1719,
       "lines": 142
     },
     "博客": {
@@ -144,14 +144,14 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 11106,
+      "bytes": 11039,
       "lines": 142,
-      "words": 1742,
+      "words": 1719,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
       "links": 23,
-      "last_modified": "2026-12-03"
+      "last_modified": "2026-12-05"
     },
     {
       "path": "docs/en/guide/deploy.md",
@@ -312,15 +312,15 @@
   ],
   "git": {
     "available": true,
-    "head": "3f0945c",
+    "head": "5371f47",
     "branch": "main",
-    "total_commits": 64,
-    "first_commit_date": "2026-12-03",
-    "last_commit_date": "2026-12-03",
+    "total_commits": 65,
+    "first_commit_date": "2026-12-05",
+    "last_commit_date": "2026-12-05",
     "last_commit_subject": "chore(stats): 自动更新项目统计",
     "contributors": [
       {
-        "commits": 64,
+        "commits": 65,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -328,9 +328,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 48
+      "2026-12": 49
     },
     "recent_commits": [
+      {
+        "hash": "5371f47",
+        "date": "2026-12-05",
+        "subject": "chore(stats): 自动更新项目统计"
+      },
       {
         "hash": "3f0945c",
         "date": "2026-12-03",
@@ -365,11 +370,6 @@
         "hash": "f15fc4f",
         "date": "2026-12-02",
         "subject": "feat: 编辑按钮加胶囊开关(默认隐藏并记忆)，按钮尺寸对齐保存按钮"
-      },
-      {
-        "hash": "d9e0951",
-        "date": "2026-12-02",
-        "subject": "feat: 收藏按钮再点收起、全站细滚动条8px、编辑器左右滚动同步开关(默认开启)"
       }
     ],
     "tags": [],
