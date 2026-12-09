@@ -2468,7 +2468,98 @@
             background: var(--theme-soft);
         }
         .music-vip-pane {
+            margin-bottom: 10px;
+            padding: 12px;
             border: 1px solid var(--border-soft);
+            border-radius: 9px;
+            background: var(--placeholder-bg);
+        }
+        /* 扫码 / 粘贴 两个标签页 */
+        .vip-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .vip-tab {
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-family: inherit;
+            padding: 6px 10px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+        .vip-tab:hover {
+            color: var(--theme-color);
+        }
+        .vip-tab.active {
+            color: var(--theme-color);
+            border-bottom-color: var(--theme-color);
+            font-weight: 600;
+        }
+        /* 二维码 */
+        .vip-qr {
+            text-align: center;
+        }
+        .vip-qr-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 10px;
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            background: #fff;
+            overflow: hidden;
+        }
+        .vip-qr-box img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+        .vip-qr-placeholder {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            padding: 0 10px;
+            line-height: 1.6;
+        }
+        .vip-qr-box.expired img {
+            opacity: .25;
+            filter: grayscale(1);
+        }
+        .vip-qr-tip {
+            margin: 0 0 8px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+        .vip-qr-tip.ok {
+            color: var(--theme-color);
+        }
+        .vip-qr-tip.err {
+            color: #e05656;
+        }
+        .vip-qr-refresh {
+            border: 1px solid var(--border-soft);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 11.5px;
+            font-family: inherit;
+            padding: 4px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .vip-qr-refresh:hover {
+            color: var(--theme-color);
+            border-color: var(--theme-color);
+        }            border: 1px solid var(--border-soft);
             border-radius: 8px;
             padding: 10px 11px;
             margin-bottom: 10px;
@@ -2745,6 +2836,57 @@
             }
             .markdown-section h1 {
                 font-size: 25px;
+            }
+            /* 手机上右上角空间小：GitHub 角标是 80px 宽的三角形，
+               right 必须大于它，否则会被盖住点不到 */
+            .app-nav {
+                right: 88px;
+                top: 18px;
+            }
+            .app-nav ul {
+                gap: 5px;
+            }
+            #lang-selector {
+                height: 26px;
+                line-height: 24px;
+                font-size: 11.5px;
+                padding: 0 5px;
+                padding-right: 18px;
+                background-position: right 4px center !important;
+                background-size: 9px 5px !important;
+            }
+            #theme-toggle {
+                width: 26px;
+                height: 26px;
+            }
+            #theme-toggle svg {
+                width: 13px;
+                height: 13px;
+            }
+            /* 正文右上角那排（编辑开关 + 字数）也别顶到屏幕边缘 */
+            .markdown-section {
+                padding-top: 30px;
+            }
+        }
+        /* 更窄的屏幕：进一步压缩，但仍给角标留够位置 */
+        @media screen and (max-width: 480px) {
+            .app-nav {
+                right: 84px;
+                top: 15px;
+            }
+            #lang-selector {
+                height: 24px;
+                line-height: 22px;
+                font-size: 11px;
+                padding-right: 17px;
+            }
+            #theme-toggle {
+                width: 24px;
+                height: 24px;
+            }
+            #theme-toggle svg {
+                width: 12px;
+                height: 12px;
             }
         }
 
@@ -5359,6 +5501,20 @@
                             '</span>' +
                             '</div>' +
                             '<div class="music-vip-pane" id="music-vip-pane" style="display:none;">' +
+                            '<div class="vip-tabs">' +
+                            '<button type="button" class="vip-tab active" id="vip-tab-qr">扫码登录</button>' +
+                            '<button type="button" class="vip-tab" id="vip-tab-cookie">粘贴 Cookie</button>' +
+                            '</div>' +
+                            // 扫码登录
+                            '<div class="vip-qr" id="vip-qr-pane">' +
+                            '<div class="vip-qr-box" id="vip-qr-box">' +
+                            '<div class="vip-qr-placeholder">正在生成二维码…</div>' +
+                            '</div>' +
+                            '<p class="vip-qr-tip" id="vip-qr-tip">用手机网易云 App 扫码即可登录</p>' +
+                            '<button type="button" class="vip-qr-refresh" id="vip-qr-refresh">刷新二维码</button>' +
+                            '</div>' +
+                            // 粘贴 cookie
+                            '<div class="vip-cookie" id="vip-cookie-pane" style="display:none;">' +
                             '<p class="music-vip-tip">会员曲目（原版）没有公开音源，只能用<strong>你自己的</strong>网易云账号解锁。' +
                             '登录后在浏览器开发者工具里复制 <code>MUSIC_U</code> 这个 cookie 值填到下面即可，只存本机、不上传。</p>' +
                             '<div class="music-vip-row">' +
@@ -5367,6 +5523,7 @@
                             '<button type="button" id="music-vip-clear">清除</button>' +
                             '</div>' +
                             '<label class="music-vip-remember"><input type="checkbox" id="music-vip-remember"> 记住（存本地，下次自动带上）</label>' +
+                            '</div>' +
                             '<p class="music-vip-status" id="music-vip-status"></p>' +
                             '</div>' +
                             '<div class="music-search">' +
@@ -5698,9 +5855,144 @@
                             vipPane.style.display = open ? 'none' : 'block';
                             if (!open) {
                                 paintVipState();
-                                setTimeout(function() { vipInput.focus(); }, 60);
+                                // 默认停在扫码页，没登录就顺手生成一张二维码
+                                if (!myProfile) {
+                                    startQrLogin();
+                                } else {
+                                    setTimeout(function() { vipInput.focus(); }, 60);
+                                }
+                            } else {
+                                stopQrLogin();
                             }
                         });
+
+                        // ---------- 扫码登录 ----------
+                        // 网易云的 cookie 是 music.163.com 域下的，本站读不到（同源策略），
+                        // 所以「自动读浏览器已有登录态」在纯前端做不到。
+                        // 这里用官方扫码接口：手机 App 已登录的话扫一下即可，不用手动复制 cookie。
+                        var qrTimer = null;
+                        var qrKey = null;
+
+                        function qrBox() { return document.getElementById('vip-qr-box'); }
+                        function qrTip() { return document.getElementById('vip-qr-tip'); }
+
+                        function setQrTip(text, cls) {
+                            var t = qrTip();
+                            if (!t) return;
+                            t.textContent = text;
+                            t.className = 'vip-qr-tip' + (cls ? ' ' + cls : '');
+                        }
+
+                        function stopQrLogin() {
+                            if (qrTimer) {
+                                clearInterval(qrTimer);
+                                qrTimer = null;
+                            }
+                            qrKey = null;
+                        }
+
+                        function startQrLogin() {
+                            stopQrLogin();
+                            var box = qrBox();
+                            if (!box) return;
+                            box.classList.remove('expired');
+                            box.innerHTML = '<div class="vip-qr-placeholder">正在生成二维码…</div>';
+                            setQrTip('用手机网易云 App 扫码即可登录');
+
+                            fetch(NCM_API + '/login/qr/key?t=' + Date.now())
+                                .then(function(r) { return r.ok ? r.json() : null; })
+                                .then(function(j) {
+                                    var key = j && j.data && j.data.unikey;
+                                    if (!key) throw new Error('没拿到二维码 key');
+                                    qrKey = key;
+                                    return fetch(NCM_API + '/login/qr/create?key=' +
+                                        encodeURIComponent(key) + '&qrimg=true&t=' + Date.now());
+                                })
+                                .then(function(r) { return r.ok ? r.json() : null; })
+                                .then(function(j) {
+                                    var img = j && j.data && j.data.qrimg;
+                                    if (!img) throw new Error('没拿到二维码图片');
+                                    box.innerHTML = '<img alt="网易云登录二维码" src="' + img + '">';
+                                    setQrTip('用手机网易云 App 扫码即可登录');
+                                    pollQr(qrKey);
+                                })
+                                .catch(function(e) {
+                                    box.innerHTML = '<div class="vip-qr-placeholder">二维码生成失败<br>可以改用「粘贴 Cookie」</div>';
+                                    setQrTip('生成失败：' + (e.message || e), 'err');
+                                });
+                        }
+
+                        function pollQr(key) {
+                            // 只清定时器，不要清 qrKey（否则刚拿到的 key 会被抹掉）
+                            if (qrTimer) {
+                                clearInterval(qrTimer);
+                                qrTimer = null;
+                            }
+                            qrKey = key;
+                            var attempts = 0;
+                            qrTimer = setInterval(function() {
+                                if (!qrKey) return;
+                                if (++attempts > 100) {  // 约 3 分钟
+                                    stopQrLogin();
+                                    var box = qrBox();
+                                    if (box) box.classList.add('expired');
+                                    setQrTip('二维码已过期，点「刷新二维码」重试', 'err');
+                                    return;
+                                }
+                                fetch(NCM_API + '/login/qr/check?key=' + encodeURIComponent(qrKey) +
+                                        '&t=' + Date.now())
+                                    .then(function(r) { return r.ok ? r.json() : null; })
+                                    .then(function(j) {
+                                        if (!j) return;
+                                        var code = j.code;
+                                        if (code === 800) {
+                                            stopQrLogin();
+                                            var b = qrBox();
+                                            if (b) b.classList.add('expired');
+                                            setQrTip('二维码已过期，点「刷新二维码」重试', 'err');
+                                        } else if (code === 801) {
+                                            setQrTip('等待扫码…');
+                                        } else if (code === 802) {
+                                            setQrTip('已扫码，请在手机上确认登录');
+                                        } else if (code === 803) {
+                                            stopQrLogin();
+                                            var ck = normalizeCookie(j.cookie || '');
+                                            if (!ck || ck === 'MUSIC_U=') {
+                                                setQrTip('登录成功但没拿到 cookie，请改用粘贴方式', 'err');
+                                                return;
+                                            }
+                                            setCookie(ck, true);
+                                            setQrTip('✅ 登录成功', 'ok');
+                                            vipStatus.textContent = '已登录，可直接听你的歌单和「我喜欢的音乐」';
+                                            vipStatus.classList.remove('err');
+                                            lastPlaylistList = [];
+                                            refreshAccount();
+                                            setTimeout(function() {
+                                                vipPane.style.display = 'none';
+                                            }, 1200);
+                                        }
+                                    })
+                                    .catch(function() {});
+                            }, 2000);
+                        }
+
+                        // 标签页切换
+                        document.getElementById('vip-tab-qr').addEventListener('click', function() {
+                            this.classList.add('active');
+                            document.getElementById('vip-tab-cookie').classList.remove('active');
+                            document.getElementById('vip-qr-pane').style.display = 'block';
+                            document.getElementById('vip-cookie-pane').style.display = 'none';
+                            if (!qrKey) startQrLogin();
+                        });
+                        document.getElementById('vip-tab-cookie').addEventListener('click', function() {
+                            this.classList.add('active');
+                            document.getElementById('vip-tab-qr').classList.remove('active');
+                            document.getElementById('vip-qr-pane').style.display = 'none';
+                            document.getElementById('vip-cookie-pane').style.display = 'block';
+                            stopQrLogin();
+                            setTimeout(function() { vipInput.focus(); }, 60);
+                        });
+                        document.getElementById('vip-qr-refresh').addEventListener('click', startQrLogin);
 
                         document.getElementById('music-vip-save').addEventListener('click', function() {
                             var v = (vipInput.value || '').trim();
