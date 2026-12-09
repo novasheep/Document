@@ -2,6 +2,7 @@
 - [项目统计](stats/README.md)
 - 博客
     - [博客索引](blog/README.md)
+    - [标签](blog/tags.md)
     - [归档](blog/2026/README.md)
 - 作品集
     - 所有作品

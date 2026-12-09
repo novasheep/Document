@@ -38,6 +38,9 @@ jobs:
       - name: 生成统计
         run: python code/analyze_docs.py
 
+      - name: 生成标签页
+        run: python code/build_tags.py
+
       - name: 提交统计结果
         id: commit
         uses: stefanzweifel/git-auto-commit-action@v5
@@ -45,7 +48,7 @@ jobs:
           commit_message: "chore(stats): 自动更新项目统计"
           commit_user_name: "github-actions[bot]"
           commit_user_email: "41898282+github-actions[bot]@users.noreply.github.com"
-          file_pattern: "docs/stats/README.md data/stats.json"
+          file_pattern: "docs/stats/README.md docs/blog/tags.md data/stats.json data/stats-history.json"
 
       - name: 触发站点重新部署
         if: steps.commit.outputs.changes_detected == 'true'
