@@ -4,15 +4,15 @@
 
 <div class="showcase-grid">
   <a class="showcase-card" href="showcase/new-year-countdown.html" target="_blank" rel="noopener">
-    <span class="showcase-thumb"><img data-thumb="new-year-countdown" alt="2026 新年倒计时" loading="lazy"></span>
-    <strong>2026 新年倒计时</strong>
-    <span>翻牌样式，数字一秒一秒往下走，末尾会飘彩带。</span>
+    <span class="showcase-thumb"><img data-thumb="new-year-countdown" alt="农历新年倒计时" loading="lazy"></span>
+    <strong>农历新年倒计时</strong>
+    <span>翻牌样式，倒计时到下一个春节。每年自动更新，不用改代码。</span>
     <em>打开 ↗</em>
   </a>
   <a class="showcase-card" href="showcase/new-year-2026.html" target="_blank" rel="noopener">
-    <span class="showcase-thumb"><img data-thumb="new-year-2026" alt="2026 盛世繁花" loading="lazy"></span>
-    <strong>2026 盛世繁花</strong>
-    <span>倒计时归零那一刻，屏幕上飘起一行祝福。</span>
+    <span class="showcase-thumb"><img data-thumb="new-year-2026" alt="阳历新年倒计时" loading="lazy"></span>
+    <strong>阳历新年倒计时</strong>
+    <span>倒计时到下一个元旦。零点烟花绽放，屏幕上飘起祝福。</span>
     <em>打开 ↗</em>
   </a>
   <a class="showcase-card" href="showcase/nanjing-trip-2026.html" target="_blank" rel="noopener">
@@ -29,12 +29,27 @@
   </a>
 </div>
 
+## 两个倒计时怎么算
+
+| 页面 | 节点 | 规则 |
+| :--- | :--- | :--- |
+| 农历新年倒计时 | 每年**春节**（正月初一）00:00 | 与阳历一致，只是日期不同 |
+| 阳历新年倒计时 | 每年**元旦**（1 月 1 日）00:00 | — |
+
+两者共用同一套规则：
+
+- **还没到节点** → 倒计时到当年节点
+- **正处于节点当天** → 全天展示烟花动画与祝福，不再显示倒计时
+- **过了节点当天** → 自动切换为下一年的节点
+
+年份、生肖、祝福语、烟花形状都跟着自动变，不需要每年改代码。春节日期查表（2025–2040），超出范围时按 2 月 4 日近似。
+
 ## 每个页面用了什么
 
 | 页面 | 文件 | 主要技术 |
 | :--- | :--- | :--- |
-| 2026 新年倒计时 | `new-year-countdown.html` | CSS 3D 翻转、Canvas 粒子 |
-| 2026 盛世繁花 | `new-year-2026.html` | 渐变文字、定时器驱动的状态切换 |
+| 农历新年倒计时 | `new-year-countdown.html` | CSS 3D 翻转、Canvas 粒子、春节日期表 |
+| 阳历新年倒计时 | `new-year-2026.html` | 渐变文字、定时器驱动的状态切换 |
 | 南京浪漫之旅 2026 | `nanjing-trip-2026.html` | 纯 CSS 图表、响应式卡片 |
 | 浏览器路由栈实验室 | `browser-routing-lab.html` | DOM 状态机、栈的可视化 |
 

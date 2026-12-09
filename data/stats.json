@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09 20:50:03",
-  "generated_at_iso": "2026-12-09T20:50:03.171529+08:00",
+  "generated_at": "2026-12-09 21:17:21",
+  "generated_at_iso": "2026-12-09T21:17:21.203738+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35760722,
+    "total_bytes": 35779532,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 402155,
+      ".html": 419717,
       ".jpg": 161501,
-      ".md": 111738,
+      ".md": 113060,
       ".py": 50798,
-      ".json": 34784,
+      ".json": 34710,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -51,15 +51,15 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 312559,
-      "作品集": 259724,
+      "站点首页": 321708,
+      "作品集": 269504,
       "自动化脚本": 61947,
       "仓库根目录": 39287,
       "使用指南": 20774,
       "英文文档": 19664,
       "统计面板": 19169,
-      "博客": 14040,
-      "数据与模型": 12168,
+      "博客": 13995,
+      "数据与模型": 12094,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
       "logo.svg": 767,
@@ -67,9 +67,9 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 12942,
+    "code_lines": 13377,
     "code_language_lines": {
-      "HTML": 9182,
+      "HTML": 9617,
       "JSON": 1732,
       "Python": 1490,
       "PowerShell": 258,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 29,
-    "words": 21297,
-    "lines": 2750,
-    "headings": 245,
+    "words": 21604,
+    "lines": 2775,
+    "headings": 246,
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 111738
+    "bytes": 113060
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -116,13 +116,13 @@
     },
     "站点首页": {
       "files": 3,
-      "words": 1024,
-      "lines": 131
+      "words": 1139,
+      "lines": 141
     },
     "作品集": {
       "files": 1,
-      "words": 604,
-      "lines": 61
+      "words": 796,
+      "lines": 76
     },
     "工作流配置": {
       "files": 3,
@@ -189,7 +189,7 @@
       "code_blocks": 1,
       "images": 0,
       "links": 0,
-      "last_modified": ""
+      "last_modified": "2026-12-09"
     },
     {
       "path": "docs/blog/2026/site-refactor.md",
@@ -216,6 +216,18 @@
       "last_modified": "2026-12-02"
     },
     {
+      "path": "docs/showcase/README.md",
+      "title": "作品集",
+      "bytes": 3774,
+      "lines": 76,
+      "words": 796,
+      "headings": 6,
+      "code_blocks": 1,
+      "images": 4,
+      "links": 0,
+      "last_modified": "2026-12-09"
+    },
+    {
       "path": "docs/guide/deploy.md",
       "title": "第四节 部署与 Actions",
       "bytes": 4053,
@@ -238,18 +250,6 @@
       "images": 0,
       "links": 1,
       "last_modified": "2026-12-01"
-    },
-    {
-      "path": "docs/showcase/README.md",
-      "title": "作品集",
-      "bytes": 3037,
-      "lines": 61,
-      "words": 604,
-      "headings": 5,
-      "code_blocks": 1,
-      "images": 4,
-      "links": 0,
-      "last_modified": "2026-12-09"
     },
     {
       "path": "docs/guide/structure.md",
@@ -290,7 +290,7 @@
     {
       "path": "docs/blog/tags.md",
       "title": "标签",
-      "bytes": 1971,
+      "bytes": 1926,
       "lines": 45,
       "words": 376,
       "headings": 6,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "efe0b45",
+    "head": "bfd2e36",
     "branch": "main",
-    "total_commits": 74,
+    "total_commits": 75,
     "first_commit_date": "2026-12-09",
     "last_commit_date": "2026-12-09",
-    "last_commit_subject": "feat: 趋势图改为带坐标轴/网格/刻度的完整折线图；移动端编辑工具换行排布并缩小角标，修复开关被遮挡误触仓库链接",
+    "last_commit_subject": "feat: 封面按钮触发静默 Star(有 token 才触发、无提示)；新增项目介绍长文与小红书推文",
     "contributors": [
       {
-        "commits": 74,
+        "commits": 75,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 58
+      "2026-12": 59
     },
     "recent_commits": [
+      {
+        "hash": "bfd2e36",
+        "date": "2026-12-09",
+        "subject": "feat: 封面按钮触发静默 Star(有 token 才触发、无提示)；新增项目介绍长文与小红书推文"
+      },
       {
         "hash": "efe0b45",
         "date": "2026-12-09",
@@ -366,11 +371,6 @@
       {
         "hash": "2f1a037",
         "date": "2026-12-08",
-        "subject": "chore(stats): 自动更新项目统计"
-      },
-      {
-        "hash": "786c2a0",
-        "date": "2026-12-06",
         "subject": "chore(stats): 自动更新项目统计"
       }
     ],
@@ -444,15 +444,15 @@
     },
     {
       "date": "2026-12-09",
-      "generated_at": "2026-12-09 20:50:03",
+      "generated_at": "2026-12-09 21:17:21",
       "md_files": 29,
-      "md_words": 21297,
-      "md_lines": 2750,
-      "md_bytes": 111738,
-      "code_lines": 12942,
-      "total_bytes": 35760722,
+      "md_words": 21604,
+      "md_lines": 2775,
+      "md_bytes": 113060,
+      "code_lines": 13377,
+      "total_bytes": 35779532,
       "total_files": 73,
-      "commits": 74
+      "commits": 75
     }
   ]
 }
