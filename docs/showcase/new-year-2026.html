@@ -167,8 +167,118 @@
     let width, height, rockets = [], particles = [], shapeParticles = [];
     let isCelebration = false, audioStarted = false;
 
-    const targetDate = new Date('2026/01/01 00:00:00').getTime();
-    const blessingList = ["2026新年快乐！", "愿所有人", "在新的一年里", "天天开心",  "健康美满", "马年大吉！"];
+        // ============================================================
+        // 动态年份逻辑
+        //   阳历：每年 1 月 1 日 00:00
+        //   农历：每年春节（正月初一）00:00
+        // 规则：
+        //   - 未到当年节点 → 倒计时到当年节点
+        //   - 正处于节点当天 → 全天展示最终动画与祝福
+        //   - 过了节点当天 → 倒计时到下一年节点
+        // ============================================================
+
+        // 农历春节（正月初一）日期表。春节日期由农历决定，无简单公式，
+        // 这里直接列出未来若干年，避免引入庞大的农历算法库。
+        const SPRING_FESTIVAL = {
+            2025: [1, 29],
+            2026: [2, 17],
+            2027: [2, 6],
+            2028: [1, 26],
+            2029: [2, 13],
+            2030: [2, 3],
+            2031: [1, 23],
+            2032: [2, 11],
+            2033: [1, 31],
+            2034: [2, 19],
+            2035: [2, 8],
+            2036: [1, 28],
+            2037: [2, 15],
+            2038: [2, 4],
+            2039: [1, 24],
+            2040: [2, 12]
+        };
+
+        // 各年生肖，用于祝福语与形状
+        const ZODIAC = {
+            2025: '蛇', 2026: '马', 2027: '羊', 2028: '猴', 2029: '鸡', 2030: '狗',
+            2031: '猪', 2032: '鼠', 2033: '牛', 2034: '虎', 2035: '兔', 2036: '龙',
+            2037: '蛇', 2038: '马', 2039: '羊', 2040: '猴'
+        };
+
+        const ZODIAC_EMOJI = {
+            '鼠': '🐭', '牛': '🐮', '虎': '🐯', '兔': '🐰', '龙': '🐲', '蛇': '🐍',
+            '马': '🐴', '羊': '🐑', '猴': '🐵', '鸡': '🐔', '狗': '🐶', '猪': '🐷'
+        };
+
+        // LUNAR = true 表示这是农历（春节）页面
+        const LUNAR = false;
+
+        // 返回指定年份的节点时间（毫秒）
+        function festivalOf(year) {
+            if (LUNAR) {
+                const d = SPRING_FESTIVAL[year];
+                if (!d) {
+                    // 超出表格范围时退回农历正月初一的近似值（2 月 4 日左右）
+                    return new Date(year, 1, 4, 0, 0, 0).getTime();
+                }
+                return new Date(year, d[0] - 1, d[1], 0, 0, 0).getTime();
+            }
+            return new Date(year, 0, 1, 0, 0, 0).getTime();
+        }
+
+        // 节点当天的结束时刻（次日 00:00）
+        function dayEndOf(ts) {
+            const d = new Date(ts);
+            return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 0, 0, 0).getTime();
+        }
+
+        // 计算当前应该处于哪个阶段
+        function resolveTarget() {
+            const now = Date.now();
+            const thisYear = new Date().getFullYear();
+
+            // 先判断「今天是不是节点当天」——这一步必须优先，
+            // 否则从今年+1 开始找时会先命中「还没到」而直接跳到下一年。
+            for (let y = thisYear - 1; y <= thisYear + 1; y++) {
+                const t = festivalOf(y);
+                const end = dayEndOf(t);
+                if (now >= t && now < end) {
+                    return { year: y, target: t, celebrating: true };
+                }
+            }
+
+            // 不在任何节点当天：找最近的未来节点
+            for (let y = thisYear; y <= thisYear + 2; y++) {
+                const t = festivalOf(y);
+                if (now < t) {
+                    return { year: y, target: t, celebrating: false };
+                }
+            }
+
+            // 理论上不会走到这里
+            return { year: thisYear + 1, target: festivalOf(thisYear + 1), celebrating: false };
+        }
+
+        const RESOLVED = resolveTarget();
+        const targetYear = RESOLVED.year;
+        const targetDate = RESOLVED.target;
+        const isFestivalDay = RESOLVED.celebrating;
+        const zodiac = ZODIAC[targetYear] || '';
+        const zodiacEmoji = ZODIAC_EMOJI[zodiac] || '🎉';
+
+        // 页面标题与顶部文案跟随年份
+        const pageLabel = LUNAR ? '农历新年' : '新年';
+        document.title = targetYear + ' ' + pageLabel + '倒计时 · 盛世繁花';
+
+        // 祝福语按年份动态生成
+        const blessingList = [
+            targetYear + '新年快乐！',
+            '愿所有人',
+            '在新的一年里',
+            '天天开心',
+            '健康美满',
+            zodiac ? (zodiac + '年大吉！') : '万事如意！'
+        ];
     let blessingIdx = 0;
 
     function resize() {
@@ -267,7 +377,8 @@
         let size = Math.min(width, height) * 0.7;
         octx.font = `900 ${size}px serif`;
 
-        let char = type === 'horse' ? "🐴" : (type === 'sheep' ? "🐴🐑" : "2026");
+        let char = type === 'horse' ? zodiacEmoji
+            : (type === 'sheep' ? (zodiacEmoji + '🎊') : String(targetYear));
         if (type === '2026') octx.font = `bold ${size / 2}px Arial`;
 
         octx.fillText(char, width / 2, height / 2);
@@ -375,6 +486,11 @@
         }
 
         requestAnimationFrame(render);
+    }
+
+    // 如果今天正好是节点当天，直接进入庆祝（全天展示动画与祝福）
+    if (isFestivalDay) {
+        setTimeout(startNewYear, 800);
     }
 
     render();

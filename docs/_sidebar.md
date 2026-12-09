@@ -6,8 +6,8 @@
     - [归档](blog/2026/README.md)
 - 作品集
     - 所有作品
-        - [2026 新年倒计时](showcase/new-year-countdown.html ':ignore')
-        - [2026 盛世繁花跨年倒计时](showcase/new-year-2026.html ':ignore')
+        - [农历新年倒计时](showcase/new-year-countdown.html ':ignore')
+        - [阳历新年倒计时](showcase/new-year-2026.html ':ignore')
         - [南京浪漫之旅 2026](showcase/nanjing-trip-2026.html ':ignore')
         - [浏览器路由栈实验室](showcase/browser-routing-lab.html ':ignore')
 - 使用指南
