@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09 20:07:59",
-  "generated_at_iso": "2026-12-09T20:07:59.598854+08:00",
+  "generated_at": "2026-12-09 20:21:49",
+  "generated_at_iso": "2026-12-09T20:21:49.613362+08:00",
   "repo": {
     "name": "Document",
     "total_files": 72,
-    "total_bytes": 35742788,
+    "total_bytes": 35752306,
     "suffix_counts": {
       ".md": 28,
       ".mp3": 8,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 397478,
+      ".html": 399248,
       ".jpg": 161501,
-      ".md": 101647,
-      ".py": 48067,
-      ".json": 34349,
+      ".md": 106479,
+      ".py": 50798,
+      ".json": 34534,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -51,14 +51,14 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 307882,
+      "站点首页": 309652,
       "作品集": 259724,
-      "自动化脚本": 59216,
+      "自动化脚本": 61947,
       "仓库根目录": 39287,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 14006,
-      "数据与模型": 11733,
+      "统计面板": 18838,
+      "数据与模型": 11918,
       "博客": 9112,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -67,11 +67,11 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 12737,
+    "code_lines": 12890,
     "code_language_lines": {
-      "HTML": 9072,
+      "HTML": 9130,
       "JSON": 1732,
-      "Python": 1395,
+      "Python": 1490,
       "PowerShell": 258,
       "JavaScript": 146,
       "Batch": 126,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 28,
-    "words": 19062,
+    "words": 19947,
     "lines": 2665,
     "headings": 237,
     "code_blocks": 64,
     "images": 59,
     "links": 147,
-    "bytes": 101647
+    "bytes": 106479
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -106,7 +106,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 2210,
+      "words": 3095,
       "lines": 180
     },
     "博客": {
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 14006,
+      "bytes": 18838,
       "lines": 180,
-      "words": 2210,
+      "words": 3095,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "45ee074",
+    "head": "ae18cbe",
     "branch": "main",
-    "total_commits": 72,
+    "total_commits": 73,
     "first_commit_date": "2026-12-09",
     "last_commit_date": "2026-12-09",
-    "last_commit_subject": "feat: 网易云扫码登录(免手动复制cookie)、移动端右上角控件避让角标",
+    "last_commit_subject": "fix: 二维码生成加 3 次重试，接口不可用时给出明确提示而非 Failed to fetch",
     "contributors": [
       {
-        "commits": 72,
+        "commits": 73,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 56
+      "2026-12": 57
     },
     "recent_commits": [
+      {
+        "hash": "ae18cbe",
+        "date": "2026-12-09",
+        "subject": "fix: 二维码生成加 3 次重试，接口不可用时给出明确提示而非 Failed to fetch"
+      },
       {
         "hash": "45ee074",
         "date": "2026-12-09",
@@ -365,11 +370,6 @@
       },
       {
         "hash": "1ef6304",
-        "date": "2026-12-05",
-        "subject": "chore(stats): 自动更新项目统计"
-      },
-      {
-        "hash": "5371f47",
         "date": "2026-12-05",
         "subject": "chore(stats): 自动更新项目统计"
       }
@@ -444,15 +444,15 @@
     },
     {
       "date": "2026-12-09",
-      "generated_at": "2026-12-09 20:07:59",
+      "generated_at": "2026-12-09 20:21:49",
       "md_files": 28,
-      "md_words": 19062,
+      "md_words": 19947,
       "md_lines": 2665,
-      "md_bytes": 101647,
-      "code_lines": 12737,
-      "total_bytes": 35742788,
+      "md_bytes": 106479,
+      "code_lines": 12890,
+      "total_bytes": 35752306,
       "total_files": 72,
-      "commits": 72
+      "commits": 73
     }
   ]
 }
