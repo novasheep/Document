@@ -61,14 +61,14 @@
   },
   {
     "date": "2026-12-09",
-    "generated_at": "2026-12-09 20:21:49",
-    "md_files": 28,
-    "md_words": 19947,
-    "md_lines": 2665,
-    "md_bytes": 106479,
-    "code_lines": 12890,
-    "total_bytes": 35752306,
-    "total_files": 72,
-    "commits": 73
+    "generated_at": "2026-12-09 20:50:03",
+    "md_files": 29,
+    "md_words": 21297,
+    "md_lines": 2750,
+    "md_bytes": 111738,
+    "code_lines": 12942,
+    "total_bytes": 35760722,
+    "total_files": 73,
+    "commits": 74
   }
 ]

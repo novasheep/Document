@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-09 20:21:49",
-  "generated_at_iso": "2026-12-09T20:21:49.613362+08:00",
+  "generated_at": "2026-12-09 20:50:03",
+  "generated_at_iso": "2026-12-09T20:50:03.171529+08:00",
   "repo": {
     "name": "Document",
-    "total_files": 72,
-    "total_bytes": 35752306,
+    "total_files": 73,
+    "total_bytes": 35760722,
     "suffix_counts": {
-      ".md": 28,
+      ".md": 29,
       ".mp3": 8,
       "(无扩展名)": 5,
       ".py": 5,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 399248,
+      ".html": 402155,
       ".jpg": 161501,
-      ".md": 106479,
+      ".md": 111738,
       ".py": 50798,
-      ".json": 34534,
+      ".json": 34784,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -39,7 +39,7 @@
       "作品集": 9,
       "自动化脚本": 7,
       "英文文档": 7,
-      "博客": 5,
+      "博客": 6,
       "使用指南": 5,
       "工作流配置": 4,
       "站点首页": 4,
@@ -51,15 +51,15 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 309652,
+      "站点首页": 312559,
       "作品集": 259724,
       "自动化脚本": 61947,
       "仓库根目录": 39287,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 18838,
-      "数据与模型": 11918,
-      "博客": 9112,
+      "统计面板": 19169,
+      "博客": 14040,
+      "数据与模型": 12168,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
       "logo.svg": 767,
@@ -67,9 +67,9 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 12890,
+    "code_lines": 12942,
     "code_language_lines": {
-      "HTML": 9130,
+      "HTML": 9182,
       "JSON": 1732,
       "Python": 1490,
       "PowerShell": 258,
@@ -79,14 +79,14 @@
     }
   },
   "markdown": {
-    "files": 28,
-    "words": 19947,
-    "lines": 2665,
-    "headings": 237,
-    "code_blocks": 64,
+    "files": 29,
+    "words": 21297,
+    "lines": 2750,
+    "headings": 245,
+    "code_blocks": 65,
     "images": 59,
-    "links": 147,
-    "bytes": 106479
+    "links": 151,
+    "bytes": 111738
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -104,15 +104,15 @@
       "words": 3547,
       "lines": 643
     },
+    "博客": {
+      "files": 6,
+      "words": 3379,
+      "lines": 319
+    },
     "统计面板": {
       "files": 1,
-      "words": 3095,
+      "words": 3183,
       "lines": 180
-    },
-    "博客": {
-      "files": 5,
-      "words": 2117,
-      "lines": 234
     },
     "站点首页": {
       "files": 3,
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 18838,
+      "bytes": 19169,
       "lines": 180,
-      "words": 3095,
+      "words": 3183,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -178,6 +178,18 @@
       "images": 7,
       "links": 13,
       "last_modified": "2026-12-01"
+    },
+    {
+      "path": "docs/blog/2026/rebuild-site.md",
+      "title": "我把自己写了大半年的文档站，改成了能一直写下去的样子",
+      "bytes": 4337,
+      "lines": 81,
+      "words": 1121,
+      "headings": 8,
+      "code_blocks": 1,
+      "images": 0,
+      "links": 0,
+      "last_modified": ""
     },
     {
       "path": "docs/blog/2026/site-refactor.md",
@@ -276,6 +288,18 @@
       "last_modified": "2026-12-09"
     },
     {
+      "path": "docs/blog/tags.md",
+      "title": "标签",
+      "bytes": 1971,
+      "lines": 45,
+      "words": 376,
+      "headings": 6,
+      "code_blocks": 0,
+      "images": 0,
+      "links": 13,
+      "last_modified": "2026-12-09"
+    },
+    {
       "path": "docs/en/README.md",
       "title": "Document",
       "bytes": 2943,
@@ -286,43 +310,19 @@
       "images": 5,
       "links": 2,
       "last_modified": "2026-12-01"
-    },
-    {
-      "path": "docs/blog/tags.md",
-      "title": "标签",
-      "bytes": 1581,
-      "lines": 42,
-      "words": 286,
-      "headings": 6,
-      "code_blocks": 0,
-      "images": 0,
-      "links": 10,
-      "last_modified": "2026-12-09"
-    },
-    {
-      "path": "docs/guide/README.md",
-      "title": "使用指南",
-      "bytes": 1189,
-      "lines": 25,
-      "words": 276,
-      "headings": 3,
-      "code_blocks": 0,
-      "images": 0,
-      "links": 5,
-      "last_modified": "2026-12-01"
     }
   ],
   "git": {
     "available": true,
-    "head": "ae18cbe",
+    "head": "efe0b45",
     "branch": "main",
-    "total_commits": 73,
+    "total_commits": 74,
     "first_commit_date": "2026-12-09",
     "last_commit_date": "2026-12-09",
-    "last_commit_subject": "fix: 二维码生成加 3 次重试，接口不可用时给出明确提示而非 Failed to fetch",
+    "last_commit_subject": "feat: 趋势图改为带坐标轴/网格/刻度的完整折线图；移动端编辑工具换行排布并缩小角标，修复开关被遮挡误触仓库链接",
     "contributors": [
       {
-        "commits": 73,
+        "commits": 74,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 57
+      "2026-12": 58
     },
     "recent_commits": [
+      {
+        "hash": "efe0b45",
+        "date": "2026-12-09",
+        "subject": "feat: 趋势图改为带坐标轴/网格/刻度的完整折线图；移动端编辑工具换行排布并缩小角标，修复开关被遮挡误触仓库链接"
+      },
       {
         "hash": "ae18cbe",
         "date": "2026-12-09",
@@ -366,11 +371,6 @@
       {
         "hash": "786c2a0",
         "date": "2026-12-06",
-        "subject": "chore(stats): 自动更新项目统计"
-      },
-      {
-        "hash": "1ef6304",
-        "date": "2026-12-05",
         "subject": "chore(stats): 自动更新项目统计"
       }
     ],
@@ -444,15 +444,15 @@
     },
     {
       "date": "2026-12-09",
-      "generated_at": "2026-12-09 20:21:49",
-      "md_files": 28,
-      "md_words": 19947,
-      "md_lines": 2665,
-      "md_bytes": 106479,
-      "code_lines": 12890,
-      "total_bytes": 35752306,
-      "total_files": 72,
-      "commits": 73
+      "generated_at": "2026-12-09 20:50:03",
+      "md_files": 29,
+      "md_words": 21297,
+      "md_lines": 2750,
+      "md_bytes": 111738,
+      "code_lines": 12942,
+      "total_bytes": 35760722,
+      "total_files": 73,
+      "commits": 74
     }
   ]
 }

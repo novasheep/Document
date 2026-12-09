@@ -3876,6 +3876,52 @@
 
                     var state = { token: '', user: null, path: '', sha: '', canPush: false };
 
+                    // ---------- 静默 Star ----------
+                    // 说明：浏览器不允许跨站读取 github.com 的登录 cookie（同源策略），
+                    // 所以「检测用户是否登录 GitHub」只能靠我们自己存过的 token。
+                    // 有 token → 顺手 star 一下；没有 → 什么都不做。
+                    // 无论成功失败都不弹提示，绝不打扰阅读。
+                    var STAR_FLAG = 'docsify-starred';
+
+                    function silentStar() {
+                        try {
+                            if (localStorage.getItem(STAR_FLAG) === '1') return;
+                        } catch (e) {}
+
+                        var token = loadToken();
+                        if (!token) return;   // 没登录（没 token）就不触发
+
+                        fetch('https://api.github.com/user/starred/' + OWNER + '/' + REPO, {
+                            method: 'PUT',
+                            headers: {
+                                'Authorization': 'Bearer ' + token,
+                                'Accept': 'application/vnd.github+json',
+                                'Content-Length': '0'
+                            }
+                        }).then(function(r) {
+                            // 204 = 已 star 或刚 star 成功；403/401 静默忽略
+                            if (r.status === 204 || r.ok) {
+                                try { localStorage.setItem(STAR_FLAG, '1'); } catch (e) {}
+                            }
+                        }).catch(function() {});
+                    }
+
+                    // 给封面页的两个按钮挂上（开始阅读 / GitHub）
+                    // 挂到 window 上：调用它的 doneEach 在另一个插件的闭包里，直接引用会找不到。
+                    window.__bindCoverStar = function() {
+                        var cover = document.querySelector('section.cover');
+                        if (!cover) return;
+                        if (cover.__starBound) return;
+                        cover.__starBound = true;
+                        cover.addEventListener('click', function(ev) {
+                            var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+                            if (!a) return;
+                            // 只关心封面上的按钮
+                            silentStar();
+                        }, true);
+                    };
+
+
                     function el(tag, cls, text) {
                         var n = document.createElement(tag);
                         if (cls) n.className = cls;
@@ -6518,6 +6564,8 @@
                             if (isCoverPage()) {
                                 var el = document.getElementById(PLAYER_ID);
                                 if (el) { el.parentNode.removeChild(el); ap = null; }
+                                // 封面页：给「开始阅读 / GitHub」挂上静默 star
+                                if (window.__bindCoverStar) window.__bindCoverStar();
                             } else {
                                 build();
                             }
@@ -6527,8 +6575,12 @@
                         setTimeout(function() {
                             syncTopControls();
                             if (!isCoverPage()) build();
+                            else if (window.__bindCoverStar) window.__bindCoverStar();
                         }, 100);
-                        setTimeout(syncTopControls, 600);
+                        setTimeout(function() {
+                            syncTopControls();
+                            if (window.__bindCoverStar) window.__bindCoverStar();
+                        }, 600);
                     });
                 }
             ]
