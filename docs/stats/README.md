@@ -1,14 +1,14 @@
 # 项目统计
 
-> 数据由 `code/analyze_docs.py` 自动生成于 **2026-12-08 13:55:19**（UTC+8）。 本地运行 `scripts/stats.bat` 或推送后由 GitHub Actions 自动刷新。
+> 数据由 `code/analyze_docs.py` 自动生成于 **2026-12-09 11:04:39**（UTC+8）。 本地运行 `scripts/stats.bat` 或推送后由 GitHub Actions 自动刷新。
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:18px 0;">
-<div class="stat-card"><div class="stat-card-title">Markdown 文档</div><div class="stat-card-value" style="color:#42b883;">26</div><div class="stat-card-hint">17,446 字</div></div>
-<div class="stat-card"><div class="stat-card-title">站点正文</div><div class="stat-card-value" style="color:#42b883;">11,830</div><div class="stat-card-hint">15 篇页面</div></div>
+<div class="stat-card"><div class="stat-card-title">Markdown 文档</div><div class="stat-card-value" style="color:#42b883;">26</div><div class="stat-card-hint">17,422 字</div></div>
+<div class="stat-card"><div class="stat-card-title">站点正文</div><div class="stat-card-value" style="color:#42b883;">11,806</div><div class="stat-card-hint">15 篇页面</div></div>
 <div class="stat-card"><div class="stat-card-title">代码行数</div><div class="stat-card-value" style="color:#42b883;">11,632</div><div class="stat-card-hint">code / scripts / 工作流</div></div>
 <div class="stat-card"><div class="stat-card-title">图片资源</div><div class="stat-card-value" style="color:#e6a23c;">4</div><div class="stat-card-hint">5.5 KB</div></div>
 <div class="stat-card"><div class="stat-card-title">仓库体积</div><div class="stat-card-value" style="color:#6c8ebf;">33.9 MB</div><div class="stat-card-hint">63 个文件</div></div>
-<div class="stat-card"><div class="stat-card-title">提交次数</div><div class="stat-card-value" style="color:#b06cbf;">67</div><div class="stat-card-hint">最近 2026-12-06</div></div>
+<div class="stat-card"><div class="stat-card-title">提交次数</div><div class="stat-card-value" style="color:#b06cbf;">68</div><div class="stat-card-hint">最近 2026-12-08</div></div>
 </div>
 
 ## 文档规模
@@ -18,13 +18,13 @@
 | 指标 | 数值 |
 | :--- | ---: |
 | Markdown 文件 | 26 |
-| 总字数（中英文混合） | 17,446 |
+| 总字数（中英文混合） | 17,422 |
 | 总行数 | 2,512 |
 | 标题数量 | 218 |
 | 代码块 | 61 |
 | 图片引用 | 55 |
 | 链接数量 | 133 |
-| 文档体积 | 91.0 KB |
+| 文档体积 | 90.9 KB |
 
 </div>
 
@@ -37,7 +37,7 @@
 | 仓库根目录 | 4 | 4,892 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:100.0%;background:#42b883;border-radius:999px;"></span></span> |
 | 使用指南 | 5 | 4,271 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:87.3%;background:#42b883;border-radius:999px;"></span></span> |
 | 英文文档 | 6 | 3,547 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:72.5%;background:#42b883;border-radius:999px;"></span></span> |
-| 统计面板 | 1 | 1,681 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:34.4%;background:#42b883;border-radius:999px;"></span></span> |
+| 统计面板 | 1 | 1,657 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:33.9%;background:#42b883;border-radius:999px;"></span></span> |
 | 博客 | 3 | 1,245 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:25.4%;background:#42b883;border-radius:999px;"></span></span> |
 | 站点首页 | 3 | 1,019 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:20.8%;background:#42b883;border-radius:999px;"></span></span> |
 | 工作流配置 | 3 | 397 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:8.1%;background:#42b883;border-radius:999px;"></span></span> |
@@ -51,7 +51,7 @@
 
 | 类型 | 文件数 | 体积 | 占比 |
 | :--- | ---: | ---: | :--- |
-| `.md` | 26 | 91.0 KB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:100.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
+| `.md` | 26 | 90.9 KB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:100.0%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | `.mp3` | 8 | 33.4 MB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:30.8%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | 无扩展名 | 5 | 3.1 KB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:19.2%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | `.html` | 5 | 369.4 KB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:19.2%;background:#6c8ebf;border-radius:999px;"></span></span> |
@@ -72,7 +72,7 @@
 | # | 文档 | 字数 | 行数 | 最近更新 |
 | ---: | :---: | ---: | ---: | :---: |
 | 1 | [第二节 写作语法](/guide/markdown.md) | 2,066 | 339 | 2026-12-02 |
-| 2 | [项目统计](/stats/README.md) | 1,681 | 142 | 2026-12-06 |
+| 2 | [项目统计](/stats/README.md) | 1,657 | 142 | 2026-12-08 |
 | 3 | [第一节 部署](/en/guide/deploy.md) | 1,469 | 259 | 2026-12-01 |
 | 4 | [第二节 写作语法](/en/guide/markdown.md) | 1,469 | 259 | 2026-12-01 |
 | 5 | [把这个模板改成了自己的博客](/blog/2026/site-refactor.md) | 819 | 80 | 2026-12-01 |
@@ -95,8 +95,8 @@
 
 | 月份 | 提交数 | 占比 |
 | :--- | ---: | :--- |
-| 2025-12 | 16 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:31.4%;background:#e6a23c;border-radius:999px;"></span></span> |
-| 2026-12 | 51 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:100.0%;background:#e6a23c;border-radius:999px;"></span></span> |
+| 2025-12 | 16 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:30.8%;background:#e6a23c;border-radius:999px;"></span></span> |
+| 2026-12 | 52 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:100.0%;background:#e6a23c;border-radius:999px;"></span></span> |
 
 </div>
 
@@ -106,7 +106,7 @@
 
 | 贡献者 | 提交数 |
 | :--- | ---: |
-| novasheep | 67 |
+| novasheep | 68 |
 
 </div>
 
@@ -114,6 +114,7 @@
 
 | 提交 | 日期 | 说明 |
 | :---: | :---: | :--- |
+| [`2f1a037`](https://github.com/novasheep/Document/commit/2f1a037) | 2026-12-08 | chore(stats): 自动更新项目统计 |
 | [`786c2a0`](https://github.com/novasheep/Document/commit/786c2a0) | 2026-12-06 | chore(stats): 自动更新项目统计 |
 | [`1ef6304`](https://github.com/novasheep/Document/commit/1ef6304) | 2026-12-05 | chore(stats): 自动更新项目统计 |
 | [`5371f47`](https://github.com/novasheep/Document/commit/5371f47) | 2026-12-05 | chore(stats): 自动更新项目统计 |
@@ -121,7 +122,6 @@
 | [`54f007b`](https://github.com/novasheep/Document/commit/54f007b) | 2026-12-03 | feat: 移除歌词、音乐面板高度自适应去掉空白、新增可拖动音量滑条 |
 | [`6a3ea48`](https://github.com/novasheep/Document/commit/6a3ea48) | 2026-12-03 | feat: 音乐面板改 mini 播放器、歌单列表/卡片切换、返回歌单、替换播放列表、恢复默认、账号按钮显示网易云昵称、歌词同步 |
 | [`23ee8a0`](https://github.com/novasheep/Document/commit/23ee8a0) | 2026-12-03 | fix: MUSIC_U 统一补成 MUSIC_U=值 完整形式(裸值自动修复)，保存后立即校验并显示登录昵称 |
-| [`c9e7c10`](https://github.com/novasheep/Document/commit/c9e7c10) | 2026-12-03 | feat: 填 MUSIC_U 后可读取我的歌单与我喜欢的音乐并直接播放；搜索单页 100 条 + 加载更多 |
 
 ## 仓库状态
 
@@ -130,8 +130,8 @@
 | 项目 | 值 |
 | :---: | :---: |
 | 当前分支 | `main` |
-| 最新提交 | `786c2a0` |
-| 首次提交 | 2026-12-06 |
+| 最新提交 | `2f1a037` |
+| 首次提交 | 2026-12-08 |
 | 远程分支 | `origin/dev`, `origin/main` |
 | 标签 | — |
 
