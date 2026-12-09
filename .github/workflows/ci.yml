@@ -32,9 +32,24 @@ jobs:
         run: |
           python -m py_compile code/analyze_docs.py
           python -m py_compile code/check_links.py
+          python -m py_compile code/build_tags.py
+          python -m py_compile code/backfill_history.py
 
       - name: 统计脚本自检
         run: python code/analyze_docs.py --check
+
+      - name: 标签脚本自检
+        run: python code/build_tags.py --check
+
+      - name: 标签页是否与文章同步
+        run: |
+          python code/build_tags.py
+          if ! git diff --quiet -- docs/blog/tags.md; then
+            echo "::error file=docs/blog/tags.md::标签页已过期，请本地运行 python code/build_tags.py 后提交"
+            git --no-pager diff -- docs/blog/tags.md | head -40
+            exit 1
+          fi
+          echo "标签页已同步"
 
       - name: 站内链接检查
         run: python code/check_links.py --all

@@ -27,6 +27,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = REPO_ROOT / "docs"
 OUT_MARKDOWN = DOCS_DIR / "stats" / "README.md"
 OUT_JSON = REPO_ROOT / "data" / "stats.json"
+HISTORY_JSON = REPO_ROOT / "data" / "stats-history.json"
+# 历史快照最多保留多少条（按天去重，一年足够看趋势）
+HISTORY_LIMIT = 400
 
 # 统计时跳过的目录（相对仓库根目录的任意层级）
 SKIP_DIRS = {
@@ -319,6 +322,49 @@ def collect_git_stats() -> dict:
     }
 
 
+def load_history() -> list[dict]:
+    """读取历史快照；文件不存在或损坏时返回空列表。"""
+    if not HISTORY_JSON.exists():
+        return []
+    try:
+        data = json.loads(HISTORY_JSON.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return []
+    if not isinstance(data, list):
+        return []
+    return [item for item in data if isinstance(item, dict) and item.get("date")]
+
+
+def append_history(payload: dict) -> list[dict]:
+    """把本次统计追加到历史快照里，同一天只保留最后一条。"""
+    history = load_history()
+    record = {
+        "date": payload["generated_at"][:10],
+        "generated_at": payload["generated_at"],
+        "md_files": payload["markdown"]["files"],
+        "md_words": payload["markdown"]["words"],
+        "md_lines": payload["markdown"]["lines"],
+        "md_bytes": payload["markdown"]["bytes"],
+        "code_lines": payload["repo"]["code_lines"],
+        "total_bytes": payload["repo"]["total_bytes"],
+        "total_files": payload["repo"]["total_files"],
+        "commits": payload["git"].get("total_commits", 0) if payload["git"].get("available") else 0,
+    }
+
+    # 同一天覆盖，避免一天跑多次产生重复点
+    history = [item for item in history if item.get("date") != record["date"]]
+    history.append(record)
+    history.sort(key=lambda item: item.get("date", ""))
+    history = history[-HISTORY_LIMIT:]
+
+    HISTORY_JSON.parent.mkdir(parents=True, exist_ok=True)
+    HISTORY_JSON.write_text(
+        json.dumps(history, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return history
+
+
 def build_payload() -> dict:
     """汇总所有统计数据。"""
     files = iter_repo_files()
@@ -403,6 +449,140 @@ def card(title: str, value: str, hint: str = "", color: str = "#42b883") -> str:
         f'<div class="stat-card-value" style="color:{color};">{value}</div>'
         f'{hint_html}</div>'
     )
+
+
+def sparkline_svg(values: list[float], width: int = 720, height: int = 160, color: str = "#42b883") -> str:
+    """把一串数值画成内联 SVG 折线图（带渐变填充与首尾标注）。
+
+    不引入任何前端库：docsify 只渲染 Markdown，直接塞 SVG 最稳。
+    """
+    if len(values) < 2:
+        return ""
+
+    vmin = min(values)
+    vmax = max(values)
+    span = (vmax - vmin) or 1
+    pad_x = 8
+    pad_y = 18
+    inner_w = width - pad_x * 2
+    inner_h = height - pad_y * 2
+
+    points: list[tuple[float, float]] = []
+    for index, value in enumerate(values):
+        x = pad_x + inner_w * index / (len(values) - 1)
+        y = pad_y + inner_h * (1 - (value - vmin) / span)
+        points.append((x, y))
+
+    line_d = " ".join(
+        f'{"M" if i == 0 else "L"}{x:.1f},{y:.1f}' for i, (x, y) in enumerate(points)
+    )
+    area_d = (
+        f"M{points[0][0]:.1f},{height - pad_y:.1f} "
+        + " ".join(f"L{x:.1f},{y:.1f}" for x, y in points)
+        + f" L{points[-1][0]:.1f},{height - pad_y:.1f} Z"
+    )
+
+    last_x, last_y = points[-1]
+    first_x, first_y = points[0]
+
+    return (
+        f'<svg class="spark" viewBox="0 0 {width} {height}" preserveAspectRatio="none" '
+        f'role="img" aria-label="历史趋势">'
+        f"<defs><linearGradient id=\"sparkFill\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">"
+        f'<stop offset="0%" stop-color="{color}" stop-opacity="0.28"/>'
+        f'<stop offset="100%" stop-color="{color}" stop-opacity="0"/>'
+        f"</linearGradient></defs>"
+        f'<path d="{area_d}" fill="url(#sparkFill)"/>'
+        f'<path d="{line_d}" fill="none" stroke="{color}" stroke-width="2" '
+        f'stroke-linejoin="round" stroke-linecap="round"/>'
+        f'<circle cx="{first_x:.1f}" cy="{first_y:.1f}" r="3" fill="{color}" opacity="0.55"/>'
+        f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="4" fill="{color}"/>'
+        f"</svg>"
+    )
+
+
+def render_history(history: list[dict]) -> list[str]:
+    """渲染「历史趋势」小节。"""
+    lines: list[str] = []
+    add = lines.append
+
+    add("## 历史趋势")
+    add("")
+
+    if len(history) < 2:
+        add(
+            "> 目前只有一次记录。每运行一次统计脚本就会存一条快照，"
+            "积累两天以上这里就会出现趋势图。"
+        )
+        add("")
+        return lines
+
+    dates = [item["date"] for item in history]
+    words = [float(item.get("md_words", 0)) for item in history]
+    files = [float(item.get("md_files", 0)) for item in history]
+    commits = [float(item.get("commits", 0)) for item in history]
+
+    first, last = history[0], history[-1]
+    word_delta = last.get("md_words", 0) - first.get("md_words", 0)
+    file_delta = last.get("md_files", 0) - first.get("md_files", 0)
+    sign = "+" if word_delta >= 0 else ""
+
+    add(
+        f"> 共 {len(history)} 条快照，从 **{first['date']}** 到 **{last['date']}**。"
+        f" 字数 {sign}{human_number(word_delta)}，文档 {file_delta:+d} 篇。"
+    )
+    add("")
+
+    add("### 字数变化")
+    add("")
+    add(sparkline_svg(words))
+    add("")
+    add(
+        f'<p class="spark-meta">{dates[0]} · {human_number(int(words[0]))} 字'
+        f' → {dates[-1]} · {human_number(int(words[-1]))} 字</p>'
+    )
+    add("")
+
+    add("### 文档数量变化")
+    add("")
+    add(sparkline_svg(files, color="#6c8ebf"))
+    add("")
+    add(
+        f'<p class="spark-meta">{dates[0]} · {int(files[0])} 篇'
+        f' → {dates[-1]} · {int(files[-1])} 篇</p>'
+    )
+    add("")
+
+    if any(commits):
+        add("### 提交次数变化")
+        add("")
+        add(sparkline_svg(commits, color="#e6a23c"))
+        add("")
+        add(
+            f'<p class="spark-meta">{dates[0]} · {int(commits[0])} 次'
+            f' → {dates[-1]} · {int(commits[-1])} 次</p>'
+        )
+        add("")
+
+    add("### 快照明细")
+    add("")
+    add('<div class="center-table">')
+    add("")
+    add("| 日期 | 文档 | 字数 | 行数 | 代码行 | 提交 |")
+    add("| :--- | ---: | ---: | ---: | ---: | ---: |")
+    for item in reversed(history[-12:]):
+        add(
+            f'| {item["date"]} | {item.get("md_files", 0)} | '
+            f'{human_number(item.get("md_words", 0))} | '
+            f'{human_number(item.get("md_lines", 0))} | '
+            f'{human_number(item.get("code_lines", 0))} | '
+            f'{item.get("commits", 0)} |'
+        )
+    add("")
+    add("</div>")
+    add("")
+
+    return lines
 
 
 def render_markdown(payload: dict) -> str:
@@ -563,6 +743,9 @@ def render_markdown(payload: dict) -> str:
         add("</div>")
         add("")
 
+    # 历史趋势（放在 git 区块之后、结尾说明之前）
+    lines.extend(render_history(payload.get("history") or []))
+
     add("---")
     add("")
     add(
@@ -582,6 +765,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     payload = build_payload()
+    # 历史趋势要参与渲染，所以先读出已有快照；
+    # 只有真正写文件的模式才会追加今天这一条，--check / --stdout 不污染历史。
+    payload["history"] = load_history()
     markdown = render_markdown(payload)
 
     if args.stdout:
@@ -600,6 +786,10 @@ def main(argv: list[str] | None = None) -> int:
             )
         return 0
 
+    # 追加历史快照，再用带新快照的数据重新渲染一次
+    payload["history"] = append_history(payload)
+    markdown = render_markdown(payload)
+
     OUT_MARKDOWN.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     write_utf8(OUT_MARKDOWN, markdown)
@@ -614,6 +804,7 @@ def main(argv: list[str] | None = None) -> int:
             f"{payload['markdown']['words']} 字、"
             f"仓库体积 {human_size(payload['repo']['total_bytes'])}"
         )
+        print(f"历史快照 {len(payload['history'])} 条")
     return 0
 
 
