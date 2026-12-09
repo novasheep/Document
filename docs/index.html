@@ -3338,6 +3338,27 @@
 
                     hook.doneEach(function () {
                         try {
+                            // 作品集缩略图：docsify 会按当前路由重写相对路径，
+                            // 这里用站点根拼绝对路径，避免拼成 showcase/showcase/...
+                            var imgs = document.querySelectorAll('.markdown-section img[data-thumb]');
+                            for (var ti = 0; ti < imgs.length; ti++) {
+                                var img = imgs[ti];
+                                if (img.getAttribute('src')) continue;
+                                var key = img.getAttribute('data-thumb');
+                                if (!key) continue;
+                                img.src = new URL(
+                                    'showcase/thumbs/' + key + '.jpg',
+                                    document.baseURI
+                                ).href;
+                                img.addEventListener('error', function () {
+                                    this.style.visibility = 'hidden';
+                                });
+                            }
+                        } catch (e) {}
+                    });
+
+                    hook.doneEach(function () {
+                        try {
                             // 重新绑定点击事件，拦截脚注链接，平滑滚动到同页目标
                             var prev = window.__footnoteContainer;
                             var prevHandler = window.__footnoteHandler;
