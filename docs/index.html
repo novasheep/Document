@@ -5899,16 +5899,34 @@
                             box.innerHTML = '<div class="vip-qr-placeholder">正在生成二维码…</div>';
                             setQrTip('用手机网易云 App 扫码即可登录');
 
-                            fetch(NCM_API + '/login/qr/key?t=' + Date.now())
-                                .then(function(r) { return r.ok ? r.json() : null; })
-                                .then(function(j) {
-                                    var key = j && j.data && j.data.unikey;
-                                    if (!key) throw new Error('没拿到二维码 key');
-                                    qrKey = key;
+                            // 带重试：这个公共接口偶尔会整站不可用（fetch 直接 reject），
+                            // 重试几次能覆盖掉大部分瞬时故障。
+                            function getKey(attempt) {
+                                return fetch(NCM_API + '/login/qr/key?t=' + Date.now() + '-' + attempt)
+                                    .then(function(r) {
+                                        if (!r.ok) throw new Error('HTTP ' + r.status);
+                                        return r.json();
+                                    })
+                                    .then(function(j) {
+                                        var k = j && j.data && j.data.unikey;
+                                        if (!k) throw new Error('没拿到 key');
+                                        return k;
+                                    })
+                                    .catch(function(e) {
+                                        if (attempt >= 2) throw e;
+                                        setQrTip('接口不稳定，正在重试（' + (attempt + 1) + '/3）…');
+                                        return new Promise(function(ok) { setTimeout(ok, 900); })
+                                            .then(function() { return getKey(attempt + 1); });
+                                    });
+                            }
+
+                            getKey(0)
+                                .then(function(k) {
+                                    qrKey = k;
                                     return fetch(NCM_API + '/login/qr/create?key=' +
-                                        encodeURIComponent(key) + '&qrimg=true&t=' + Date.now());
+                                        encodeURIComponent(k) + '&qrimg=true&t=' + Date.now())
+                                        .then(function(r) { return r.ok ? r.json() : null; });
                                 })
-                                .then(function(r) { return r.ok ? r.json() : null; })
                                 .then(function(j) {
                                     var img = j && j.data && j.data.qrimg;
                                     if (!img) throw new Error('没拿到二维码图片');
@@ -5917,8 +5935,14 @@
                                     pollQr(qrKey);
                                 })
                                 .catch(function(e) {
-                                    box.innerHTML = '<div class="vip-qr-placeholder">二维码生成失败<br>可以改用「粘贴 Cookie」</div>';
-                                    setQrTip('生成失败：' + (e.message || e), 'err');
+                                    var msg = String(e && e.message || e);
+                                    var isNet = /fetch|network|HTTP|Failed/i.test(msg);
+                                    box.innerHTML = '<div class="vip-qr-placeholder">' +
+                                        (isNet ? '接口暂时连不上<br>稍后点「刷新二维码」重试'
+                                               : '二维码生成失败<br>可以改用「粘贴 Cookie」') +
+                                        '</div>';
+                                    setQrTip(isNet ? '网络/接口异常，可稍后重试或改用粘贴 Cookie'
+                                                   : '生成失败：' + msg, 'err');
                                 });
                         }
 
