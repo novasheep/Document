@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -451,54 +452,148 @@ def card(title: str, value: str, hint: str = "", color: str = "#42b883") -> str:
     )
 
 
-def sparkline_svg(values: list[float], width: int = 720, height: int = 160, color: str = "#42b883") -> str:
-    """把一串数值画成内联 SVG 折线图（带渐变填充与首尾标注）。
+def nice_ticks(vmin: float, vmax: float, count: int = 5) -> list[float]:
+    """算出好看的刻度值（1/2/5 × 10^n 步长），像图表库那样。"""
+    if vmax <= vmin:
+        vmax = vmin + 1
+    raw = (vmax - vmin) / max(1, count - 1)
+    magnitude = 10 ** math.floor(math.log10(raw)) if raw > 0 else 1
+    for mult in (1, 2, 2.5, 5, 10):
+        step = magnitude * mult
+        if step >= raw:
+            break
+    start = math.floor(vmin / step) * step
+    end = math.ceil(vmax / step) * step
+    ticks = []
+    value = start
+    # 防止浮点误差导致死循环
+    for _ in range(64):
+        if value > end + step * 0.5:
+            break
+        ticks.append(round(value, 6))
+        value += step
+    return ticks
 
-    不引入任何前端库：docsify 只渲染 Markdown，直接塞 SVG 最稳。
+
+def fmt_tick(value: float) -> str:
+    """刻度标签：大数字用「1.2k / 3.4万」这种短写法。"""
+    if value >= 10000:
+        return f"{value / 10000:.1f}万".replace(".0万", "万")
+    if value >= 1000:
+        return f"{value / 1000:.1f}k".replace(".0k", "k")
+    return str(int(value)) if float(value).is_integer() else f"{value:g}"
+
+
+def chart_svg(
+    points: list[tuple[str, float]],
+    color: str = "#42b883",
+    width: int = 760,
+    height: int = 260,
+    unit: str = "",
+) -> str:
+    """画一张带坐标轴、网格线、刻度标签的折线图（纯内联 SVG，零依赖）。
+
+    points: [(日期标签, 数值), ...]
     """
-    if len(values) < 2:
+    if len(points) < 2:
         return ""
 
-    vmin = min(values)
-    vmax = max(values)
-    span = (vmax - vmin) or 1
-    pad_x = 8
-    pad_y = 18
-    inner_w = width - pad_x * 2
-    inner_h = height - pad_y * 2
+    values = [v for _, v in points]
+    labels = [d for d, _ in points]
+    ticks = nice_ticks(min(values), max(values))
+    if len(ticks) < 2:
+        ticks = [min(values), max(values)]
 
-    points: list[tuple[float, float]] = []
-    for index, value in enumerate(values):
-        x = pad_x + inner_w * index / (len(values) - 1)
-        y = pad_y + inner_h * (1 - (value - vmin) / span)
-        points.append((x, y))
+    y_min, y_max = ticks[0], ticks[-1]
+    y_span = (y_max - y_min) or 1
+
+    # 左侧留给 Y 轴标签，底部留给 X 轴标签
+    pad_left = 52
+    pad_right = 16
+    pad_top = 14
+    pad_bottom = 34
+    inner_w = width - pad_left - pad_right
+    inner_h = height - pad_top - pad_bottom
+
+    def px(i: int) -> float:
+        return pad_left + inner_w * i / (len(points) - 1)
+
+    def py(v: float) -> float:
+        return pad_top + inner_h * (1 - (v - y_min) / y_span)
+
+    coords = [(px(i), py(v)) for i, (_, v) in enumerate(points)]
 
     line_d = " ".join(
-        f'{"M" if i == 0 else "L"}{x:.1f},{y:.1f}' for i, (x, y) in enumerate(points)
+        f'{"M" if i == 0 else "L"}{x:.1f},{y:.1f}' for i, (x, y) in enumerate(coords)
     )
+    base_y = pad_top + inner_h
     area_d = (
-        f"M{points[0][0]:.1f},{height - pad_y:.1f} "
-        + " ".join(f"L{x:.1f},{y:.1f}" for x, y in points)
-        + f" L{points[-1][0]:.1f},{height - pad_y:.1f} Z"
+        f"M{coords[0][0]:.1f},{base_y:.1f} "
+        + " ".join(f"L{x:.1f},{y:.1f}" for x, y in coords)
+        + f" L{coords[-1][0]:.1f},{base_y:.1f} Z"
     )
 
-    last_x, last_y = points[-1]
-    first_x, first_y = points[0]
-
-    return (
-        f'<svg class="spark" viewBox="0 0 {width} {height}" preserveAspectRatio="none" '
-        f'role="img" aria-label="历史趋势">'
-        f"<defs><linearGradient id=\"sparkFill\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">"
-        f'<stop offset="0%" stop-color="{color}" stop-opacity="0.28"/>'
+    parts: list[str] = []
+    parts.append(
+        f'<svg class="chart" viewBox="0 0 {width} {height}" '
+        f'role="img" aria-label="历史趋势折线图">'
+    )
+    parts.append(
+        '<defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{color}" stop-opacity="0.22"/>'
         f'<stop offset="100%" stop-color="{color}" stop-opacity="0"/>'
-        f"</linearGradient></defs>"
-        f'<path d="{area_d}" fill="url(#sparkFill)"/>'
-        f'<path d="{line_d}" fill="none" stroke="{color}" stroke-width="2" '
-        f'stroke-linejoin="round" stroke-linecap="round"/>'
-        f'<circle cx="{first_x:.1f}" cy="{first_y:.1f}" r="3" fill="{color}" opacity="0.55"/>'
-        f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="4" fill="{color}"/>'
-        f"</svg>"
+        "</linearGradient></defs>"
     )
+
+    # 横向网格线 + Y 轴刻度
+    for tick in ticks:
+        y = py(tick)
+        parts.append(
+            f'<line class="chart-grid" x1="{pad_left}" y1="{y:.1f}" '
+            f'x2="{width - pad_right}" y2="{y:.1f}"/>'
+        )
+        parts.append(
+            f'<text class="chart-axis" x="{pad_left - 10}" y="{y + 4:.1f}" '
+            f'text-anchor="end">{fmt_tick(tick)}</text>'
+        )
+
+    # 面积 + 折线
+    parts.append(f'<path d="{area_d}" fill="url(#chartFill)"/>')
+    parts.append(
+        f'<path d="{line_d}" fill="none" stroke="{color}" stroke-width="2.2" '
+        f'stroke-linejoin="round" stroke-linecap="round"/>'
+    )
+
+    # 数据点
+    for x, y in coords:
+        parts.append(
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="#fff" '
+            f'stroke="{color}" stroke-width="2"/>'
+        )
+
+    # X 轴标签：点多时只标首、中、尾，避免挤成一团
+    n = len(labels)
+    if n <= 6:
+        show = list(range(n))
+    else:
+        show = [0, n // 2, n - 1]
+    for i in show:
+        x = px(i)
+        anchor = "start" if i == 0 else ("end" if i == n - 1 else "middle")
+        parts.append(
+            f'<text class="chart-axis" x="{x:.1f}" y="{base_y + 20:.1f}" '
+            f'text-anchor="{anchor}">{labels[i]}</text>'
+        )
+
+    # 末端数值标注
+    last_x, last_y = coords[-1]
+    parts.append(
+        f'<text class="chart-value" x="{last_x - 6:.1f}" y="{last_y - 10:.1f}" '
+        f'text-anchor="end">{fmt_tick(values[-1])}{unit}</text>'
+    )
+
+    parts.append("</svg>")
+    return "".join(parts)
 
 
 def render_history(history: list[dict]) -> list[str]:
@@ -535,20 +630,20 @@ def render_history(history: list[dict]) -> list[str]:
 
     add("### 字数变化")
     add("")
-    add(sparkline_svg(words))
+    add(chart_svg(list(zip(dates, words)), color="#42b883", unit=" 字"))
     add("")
     add(
-        f'<p class="spark-meta">{dates[0]} · {human_number(int(words[0]))} 字'
+        f'<p class="chart-meta">{dates[0]} · {human_number(int(words[0]))} 字'
         f' → {dates[-1]} · {human_number(int(words[-1]))} 字</p>'
     )
     add("")
 
     add("### 文档数量变化")
     add("")
-    add(sparkline_svg(files, color="#6c8ebf"))
+    add(chart_svg(list(zip(dates, files)), color="#6c8ebf", unit=" 篇"))
     add("")
     add(
-        f'<p class="spark-meta">{dates[0]} · {int(files[0])} 篇'
+        f'<p class="chart-meta">{dates[0]} · {int(files[0])} 篇'
         f' → {dates[-1]} · {int(files[-1])} 篇</p>'
     )
     add("")
@@ -556,10 +651,10 @@ def render_history(history: list[dict]) -> list[str]:
     if any(commits):
         add("### 提交次数变化")
         add("")
-        add(sparkline_svg(commits, color="#e6a23c"))
+        add(chart_svg(list(zip(dates, commits)), color="#e6a23c", unit=" 次"))
         add("")
         add(
-            f'<p class="spark-meta">{dates[0]} · {int(commits[0])} 次'
+            f'<p class="chart-meta">{dates[0]} · {int(commits[0])} 次'
             f' → {dates[-1]} · {int(commits[-1])} 次</p>'
         )
         add("")
