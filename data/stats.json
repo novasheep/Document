@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09 18:20:45",
-  "generated_at_iso": "2026-12-09T18:20:45.903775+08:00",
+  "generated_at": "2026-12-09 18:48:46",
+  "generated_at_iso": "2026-12-09T18:48:46.372340+08:00",
   "repo": {
     "name": "Document",
     "total_files": 72,
-    "total_bytes": 35727102,
+    "total_bytes": 35727402,
     "suffix_counts": {
       ".md": 28,
       ".mp3": 8,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 380850,
+      ".html": 382044,
       ".jpg": 161501,
-      ".md": 102110,
+      ".md": 101681,
       ".py": 48067,
-      ".json": 34828,
+      ".json": 34363,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -51,14 +51,14 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 291254,
-      "作品集": 259740,
+      "站点首页": 292448,
+      "作品集": 259724,
       "自动化脚本": 59216,
       "仓库根目录": 39287,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 14495,
-      "数据与模型": 12212,
+      "统计面板": 14082,
+      "数据与模型": 11747,
       "博客": 9070,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -67,9 +67,9 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 12400,
+    "code_lines": 12421,
     "code_language_lines": {
-      "HTML": 8735,
+      "HTML": 8756,
       "JSON": 1732,
       "Python": 1395,
       "PowerShell": 258,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 28,
-    "words": 19227,
+    "words": 19089,
     "lines": 2665,
     "headings": 237,
     "code_blocks": 64,
     "images": 59,
     "links": 147,
-    "bytes": 102110
+    "bytes": 101681
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -106,7 +106,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 2367,
+      "words": 2237,
       "lines": 180
     },
     "博客": {
@@ -121,7 +121,7 @@
     },
     "作品集": {
       "files": 1,
-      "words": 612,
+      "words": 604,
       "lines": 61
     },
     "工作流配置": {
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 14495,
+      "bytes": 14082,
       "lines": 180,
-      "words": 2367,
+      "words": 2237,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -189,7 +189,7 @@
       "code_blocks": 3,
       "images": 0,
       "links": 1,
-      "last_modified": "2026-12-01"
+      "last_modified": "2026-12-09"
     },
     {
       "path": "docs/README.md",
@@ -230,14 +230,14 @@
     {
       "path": "docs/showcase/README.md",
       "title": "作品集",
-      "bytes": 3053,
+      "bytes": 3037,
       "lines": 61,
-      "words": 612,
+      "words": 604,
       "headings": 5,
       "code_blocks": 1,
       "images": 4,
       "links": 0,
-      "last_modified": "2026-12-01"
+      "last_modified": "2026-12-09"
     },
     {
       "path": "docs/guide/structure.md",
@@ -261,7 +261,7 @@
       "code_blocks": 1,
       "images": 0,
       "links": 0,
-      "last_modified": ""
+      "last_modified": "2026-12-09"
     },
     {
       "path": "docs/blog/README.md",
@@ -273,7 +273,7 @@
       "code_blocks": 3,
       "images": 0,
       "links": 4,
-      "last_modified": "2026-12-01"
+      "last_modified": "2026-12-09"
     },
     {
       "path": "docs/en/README.md",
@@ -297,7 +297,7 @@
       "code_blocks": 0,
       "images": 0,
       "links": 10,
-      "last_modified": ""
+      "last_modified": "2026-12-09"
     },
     {
       "path": "docs/guide/README.md",
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "d892cea",
-    "branch": "HEAD",
-    "total_commits": 69,
+    "head": "ff658f3",
+    "branch": "main",
+    "total_commits": 70,
     "first_commit_date": "2026-12-09",
     "last_commit_date": "2026-12-09",
-    "last_commit_subject": "chore(stats): 自动更新项目统计",
+    "last_commit_subject": "feat: 作品集缩略图预览、文章标签归类、统计历史趋势",
     "contributors": [
       {
-        "commits": 69,
+        "commits": 70,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 53
+      "2026-12": 54
     },
     "recent_commits": [
+      {
+        "hash": "ff658f3",
+        "date": "2026-12-09",
+        "subject": "feat: 作品集缩略图预览、文章标签归类、统计历史趋势"
+      },
       {
         "hash": "d892cea",
         "date": "2026-12-09",
@@ -367,11 +372,6 @@
         "hash": "54f007b",
         "date": "2026-12-03",
         "subject": "feat: 移除歌词、音乐面板高度自适应去掉空白、新增可拖动音量滑条"
-      },
-      {
-        "hash": "6a3ea48",
-        "date": "2026-12-03",
-        "subject": "feat: 音乐面板改 mini 播放器、歌单列表/卡片切换、返回歌单、替换播放列表、恢复默认、账号按钮显示网易云昵称、歌词同步"
       }
     ],
     "tags": [],
@@ -444,15 +444,15 @@
     },
     {
       "date": "2026-12-09",
-      "generated_at": "2026-12-09 18:20:45",
+      "generated_at": "2026-12-09 18:48:46",
       "md_files": 28,
-      "md_words": 19227,
+      "md_words": 19089,
       "md_lines": 2665,
-      "md_bytes": 102110,
-      "code_lines": 12400,
-      "total_bytes": 35727102,
+      "md_bytes": 101681,
+      "code_lines": 12421,
+      "total_bytes": 35727402,
       "total_files": 72,
-      "commits": 69
+      "commits": 70
     }
   ]
 }

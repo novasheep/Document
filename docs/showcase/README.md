@@ -4,25 +4,25 @@
 
 <div class="showcase-grid">
   <a class="showcase-card" href="showcase/new-year-countdown.html" target="_blank" rel="noopener">
-    <span class="showcase-thumb"><img src="thumbs/new-year-countdown.jpg" alt="2026 新年倒计时" loading="lazy"></span>
+    <span class="showcase-thumb"><img data-thumb="new-year-countdown" alt="2026 新年倒计时" loading="lazy"></span>
     <strong>2026 新年倒计时</strong>
     <span>翻牌样式，数字一秒一秒往下走，末尾会飘彩带。</span>
     <em>打开 ↗</em>
   </a>
   <a class="showcase-card" href="showcase/new-year-2026.html" target="_blank" rel="noopener">
-    <span class="showcase-thumb"><img src="thumbs/new-year-2026.jpg" alt="2026 盛世繁花" loading="lazy"></span>
+    <span class="showcase-thumb"><img data-thumb="new-year-2026" alt="2026 盛世繁花" loading="lazy"></span>
     <strong>2026 盛世繁花</strong>
     <span>倒计时归零那一刻，屏幕上飘起一行祝福。</span>
     <em>打开 ↗</em>
   </a>
   <a class="showcase-card" href="showcase/nanjing-trip-2026.html" target="_blank" rel="noopener">
-    <span class="showcase-thumb"><img src="thumbs/nanjing-trip-2026.jpg" alt="南京浪漫之旅 2026" loading="lazy"></span>
+    <span class="showcase-thumb"><img data-thumb="nanjing-trip-2026" alt="南京浪漫之旅 2026" loading="lazy"></span>
     <strong>南京浪漫之旅 2026</strong>
     <span>把一次旅行的花期、行程和预算摊在一页上看。</span>
     <em>打开 ↗</em>
   </a>
   <a class="showcase-card" href="showcase/browser-routing-lab.html" target="_blank" rel="noopener">
-    <span class="showcase-thumb"><img src="thumbs/browser-routing-lab.jpg" alt="浏览器路由栈实验室" loading="lazy"></span>
+    <span class="showcase-thumb"><img data-thumb="browser-routing-lab" alt="浏览器路由栈实验室" loading="lazy"></span>
     <strong>浏览器路由栈实验室</strong>
     <span>点来点去，看前进后退到底是怎么存栈的。</span>
     <em>打开 ↗</em>
