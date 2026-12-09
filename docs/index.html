@@ -3998,14 +3998,37 @@
                         return String(n);
                     }
 
-                    // 拉当前 star 数（公开接口，不需要 token）
+                    // 拉当前 star 数。优先用 shields.io（无认证、不限流），
+                    // 失败再退回 GitHub API（未认证时经常 403）。
                     function fetchStarCount() {
-                        return fetch('https://api.github.com/repos/' + OWNER + '/' + REPO)
+                        return fetch('https://img.shields.io/github/stars/' + OWNER + '/' + REPO + '.json')
                             .then(function(r) { return r.ok ? r.json() : null; })
                             .then(function(j) {
-                                return (j && typeof j.stargazers_count === 'number') ? j.stargazers_count : null;
+                                var v = j && j.value;
+                                if (typeof v === 'string') {
+                                    // shields 返回 "1.2k" 这种缩写
+                                    var m = /^([\d.]+)\s*([kKmM]?)$/.exec(v.trim());
+                                    if (m) {
+                                        var n = parseFloat(m[1]);
+                                        var unit = m[2].toLowerCase();
+                                        if (unit === 'k') n *= 1000;
+                                        if (unit === 'm') n *= 1000000;
+                                        return Math.round(n);
+                                    }
+                                }
+                                return null;
                             })
-                            .catch(function() { return null; });
+                            .catch(function() { return null; })
+                            .then(function(n) {
+                                if (n !== null) return n;
+                                // 退路：GitHub API
+                                return fetch('https://api.github.com/repos/' + OWNER + '/' + REPO)
+                                    .then(function(r) { return r.ok ? r.json() : null; })
+                                    .then(function(j) {
+                                        return (j && typeof j.stargazers_count === 'number') ? j.stargazers_count : null;
+                                    })
+                                    .catch(function() { return null; });
+                            });
                     }
 
                     // 用 token 查是否已 star（需要认证）
@@ -4033,7 +4056,15 @@
                             var txt = btn.querySelector('.gh-star-text');
                             if (txt) txt.textContent = starred ? 'Starred' : 'Star';
                         }
-                        if (cnt && starCount !== null) cnt.textContent = fmtCount(starCount);
+                        if (cnt) {
+                            // 拿不到星数（接口限流/离线）时直接隐藏，别显示一个「—」
+                            if (starCount === null) {
+                                cnt.style.display = 'none';
+                            } else {
+                                cnt.style.display = '';
+                                cnt.textContent = fmtCount(starCount);
+                            }
+                        }
                     }
 
                     function initStarBtn() {

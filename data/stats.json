@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09 21:17:21",
-  "generated_at_iso": "2026-12-09T21:17:21.203738+08:00",
+  "generated_at": "2026-12-09 21:30:51",
+  "generated_at_iso": "2026-12-09T21:30:51.772939+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35779532,
+    "total_bytes": 35781536,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 419717,
+      ".html": 421554,
       ".jpg": 161501,
-      ".md": 113060,
+      ".md": 113187,
       ".py": 50798,
-      ".json": 34710,
+      ".json": 34750,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -51,15 +51,15 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 321708,
+      "站点首页": 323545,
       "作品集": 269504,
       "自动化脚本": 61947,
       "仓库根目录": 39287,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 19169,
-      "博客": 13995,
-      "数据与模型": 12094,
+      "统计面板": 19251,
+      "博客": 14040,
+      "数据与模型": 12134,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
       "logo.svg": 767,
@@ -67,9 +67,9 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 13377,
+    "code_lines": 13408,
     "code_language_lines": {
-      "HTML": 9617,
+      "HTML": 9648,
       "JSON": 1732,
       "Python": 1490,
       "PowerShell": 258,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 29,
-    "words": 21604,
+    "words": 21627,
     "lines": 2775,
     "headings": 246,
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 113060
+    "bytes": 113187
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -111,7 +111,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3183,
+      "words": 3206,
       "lines": 180
     },
     "站点首页": {
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 19169,
+      "bytes": 19251,
       "lines": 180,
-      "words": 3183,
+      "words": 3206,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -290,7 +290,7 @@
     {
       "path": "docs/blog/tags.md",
       "title": "标签",
-      "bytes": 1926,
+      "bytes": 1971,
       "lines": 45,
       "words": 376,
       "headings": 6,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "bfd2e36",
+    "head": "bd6a58f",
     "branch": "main",
-    "total_commits": 75,
+    "total_commits": 76,
     "first_commit_date": "2026-12-09",
     "last_commit_date": "2026-12-09",
-    "last_commit_subject": "feat: 封面按钮触发静默 Star(有 token 才触发、无提示)；新增项目介绍长文与小红书推文",
+    "last_commit_subject": "feat: 封面 Star 按钮仿 GitHub 样式(显示星数/已star态)；两个倒计时改为按年自动滚动，阳历元旦+农历春节，节点当天全天庆祝",
     "contributors": [
       {
-        "commits": 75,
+        "commits": 76,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 59
+      "2026-12": 60
     },
     "recent_commits": [
+      {
+        "hash": "bd6a58f",
+        "date": "2026-12-09",
+        "subject": "feat: 封面 Star 按钮仿 GitHub 样式(显示星数/已star态)；两个倒计时改为按年自动滚动，阳历元旦+农历春节，节点当天全天庆祝"
+      },
       {
         "hash": "bfd2e36",
         "date": "2026-12-09",
@@ -366,11 +371,6 @@
       {
         "hash": "d892cea",
         "date": "2026-12-09",
-        "subject": "chore(stats): 自动更新项目统计"
-      },
-      {
-        "hash": "2f1a037",
-        "date": "2026-12-08",
         "subject": "chore(stats): 自动更新项目统计"
       }
     ],
@@ -444,15 +444,15 @@
     },
     {
       "date": "2026-12-09",
-      "generated_at": "2026-12-09 21:17:21",
+      "generated_at": "2026-12-09 21:30:51",
       "md_files": 29,
-      "md_words": 21604,
+      "md_words": 21627,
       "md_lines": 2775,
-      "md_bytes": 113060,
-      "code_lines": 13377,
-      "total_bytes": 35779532,
+      "md_bytes": 113187,
+      "code_lines": 13408,
+      "total_bytes": 35781536,
       "total_files": 73,
-      "commits": 75
+      "commits": 76
     }
   ]
 }
