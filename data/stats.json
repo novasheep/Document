@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-11 01:14:40",
-  "generated_at_iso": "2026-12-11T01:14:40.294166+08:00",
+  "generated_at": "2026-12-11 02:21:08",
+  "generated_at_iso": "2026-12-11T02:21:08.749077+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35821926,
+    "total_bytes": 35822988,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 460783,
+      ".html": 461979,
       ".jpg": 161501,
-      ".md": 112854,
+      ".md": 112818,
       ".py": 50946,
-      ".json": 36096,
+      ".json": 35998,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -51,15 +51,15 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 362134,
+      "站点首页": 363330,
       "作品集": 269504,
       "自动化脚本": 62095,
       "仓库根目录": 39287,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 19603,
+      "统计面板": 19567,
       "博客": 13995,
-      "数据与模型": 13480,
+      "数据与模型": 13382,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
       "logo.svg": 767,
@@ -67,9 +67,9 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 14189,
+    "code_lines": 14204,
     "code_language_lines": {
-      "HTML": 10379,
+      "HTML": 10394,
       "JSON": 1780,
       "Python": 1492,
       "PowerShell": 258,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 29,
-    "words": 21653,
+    "words": 21637,
     "lines": 2767,
     "headings": 246,
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 112854
+    "bytes": 112818
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -111,7 +111,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3349,
+      "words": 3333,
       "lines": 182
     },
     "站点首页": {
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 19603,
+      "bytes": 19567,
       "lines": 182,
-      "words": 3349,
+      "words": 3333,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "6591c3c",
+    "head": "c308b2e",
     "branch": "main",
-    "total_commits": 88,
+    "total_commits": 89,
     "first_commit_date": "2026-12-11",
     "last_commit_date": "2026-12-11",
-    "last_commit_subject": "fix: build_tags.py 用 LF 换行写入，修复 CI 因 CRLF 差异误判标签页过期",
+    "last_commit_subject": "feat: 面板改为列表区高度拖拽+设置面板(可配显示项/开关拖拽)；扫码登录加5xx重试与803严格验证；修复build_tags换行符",
     "contributors": [
       {
-        "commits": 88,
+        "commits": 89,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 72
+      "2026-12": 73
     },
     "recent_commits": [
+      {
+        "hash": "c308b2e",
+        "date": "2026-12-11",
+        "subject": "feat: 面板改为列表区高度拖拽+设置面板(可配显示项/开关拖拽)；扫码登录加5xx重试与803严格验证；修复build_tags换行符"
+      },
       {
         "hash": "6591c3c",
         "date": "2026-12-11",
@@ -367,11 +372,6 @@
         "hash": "e9d5b12",
         "date": "2026-12-10",
         "subject": "fix: 音乐面板改为统一视图状态机(修复搜索/收藏/我的歌单互相切换失效)、登录后自动刷新当前视图"
-      },
-      {
-        "hash": "30502d5",
-        "date": "2026-12-10",
-        "subject": "feat: 搜索支持单曲/歌单切换、歌单可一键替换播放列表、滚动加载更多、登录面板精简文案并把清除改为退出登录"
       }
     ],
     "tags": [],
@@ -468,15 +468,15 @@
     },
     {
       "date": "2026-12-11",
-      "generated_at": "2026-12-11 01:14:40",
+      "generated_at": "2026-12-11 02:21:08",
       "md_files": 29,
-      "md_words": 21653,
+      "md_words": 21637,
       "md_lines": 2767,
-      "md_bytes": 112854,
-      "code_lines": 14189,
-      "total_bytes": 35821926,
+      "md_bytes": 112818,
+      "code_lines": 14204,
+      "total_bytes": 35822988,
       "total_files": 73,
-      "commits": 88
+      "commits": 89
     }
   ]
 }
