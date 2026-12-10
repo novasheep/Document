@@ -187,7 +187,9 @@ def main() -> int:
         print(f"标签检查通过：{len(articles)} 篇文章、{tag_count} 个标签。")
         return 0
 
-    OUT_MD.write_text(markdown, encoding="utf-8")
+    # 用 LF 换行写入，保证 Windows 与 Linux（CI）输出一致，避免 git diff 误判
+    with OUT_MD.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(markdown)
     print(f"已生成 {OUT_MD.relative_to(REPO_ROOT)}：{len(articles)} 篇文章、{tag_count} 个标签。")
     return 0
 
