@@ -6438,6 +6438,10 @@
                                 });
                         }
 
+                        // 扫码会话 cookie：每次 check 都返回新的 NMTID，
+                        // 如果不回传，服务端会当成新会话，扫码状态永远停在 801。
+                        var qrCookie = '';
+
                         function pollQr(key) {
                             // 只清定时器，不要清 qrKey（否则刚拿到的 key 会被抹掉）
                             if (qrTimer) {
@@ -6448,36 +6452,46 @@
                             var attempts = 0;
                             qrTimer = setInterval(function() {
                                 if (!qrKey) return;
-                                if (++attempts > 100) {  // 约 3 分钟
+                                if (++attempts > 150) {  // 约 5 分钟
                                     stopQrLogin();
                                     var box = qrBox();
                                     if (box) box.classList.add('expired');
-                                    setQrTip('二维码已过期，点「刷新二维码」重试', 'err');
+                                    setQrTip('二维码已过期，点「刷新」重试', 'err');
                                     return;
                                 }
-                                fetch(NCM_API + '/login/qr/check?key=' + encodeURIComponent(qrKey) +
-                                        '&t=' + Date.now())
+                                var url = NCM_API + '/login/qr/check?key=' + encodeURIComponent(qrKey) +
+                                    '&t=' + Date.now();
+                                // 带上会话 cookie，服务端才认得出这是同一次扫码
+                                if (qrCookie) url += '&cookie=' + encodeURIComponent(qrCookie);
+                                fetch(url)
                                     .then(function(r) { return r.ok ? r.json() : null; })
                                     .then(function(j) {
                                         if (!j) return;
+                                        // 记住服务端下发的会话 cookie（NMTID），后续请求带上
+                                        if (j.cookie) {
+                                            var m = /NMTID=[^;]+/.exec(String(j.cookie));
+                                            if (m) qrCookie = m[0];
+                                        }
                                         var code = j.code;
                                         if (code === 800) {
                                             stopQrLogin();
                                             var b = qrBox();
                                             if (b) b.classList.add('expired');
-                                            setQrTip('二维码已过期，点「刷新二维码」重试', 'err');
+                                            setQrTip('二维码已过期，点「刷新」重试', 'err');
                                         } else if (code === 801) {
                                             setQrTip('等待扫码…');
                                         } else if (code === 802) {
                                             setQrTip('已扫码，请在手机上确认登录');
                                         } else if (code === 803) {
                                             stopQrLogin();
+                                            // 803 的 cookie 里才有 MUSIC_U，必须从整串里提取
                                             var ck = normalizeCookie(j.cookie || '');
                                             if (!ck || ck === 'MUSIC_U=') {
-                                                setQrTip('登录成功但没拿到 cookie，请改用粘贴方式', 'err');
+                                                setQrTip('登录成功但没拿到 MUSIC_U，请改用 Cookie 方式', 'err');
                                                 return;
                                             }
                                             setCookie(ck, true);
+                                            qrCookie = '';
                                             setQrTip('✅ 登录成功', 'ok');
                                             vipStatus.textContent = '已登录，可直接听你的歌单和「我喜欢的音乐」';
                                             vipStatus.classList.remove('err');
