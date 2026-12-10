@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-10 20:20:13",
-  "generated_at_iso": "2026-12-10T20:20:13.537664+08:00",
+  "generated_at": "2026-12-10 20:43:58",
+  "generated_at_iso": "2026-12-10T20:43:58.983194+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35771792,
+    "total_bytes": 35790007,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 411878,
+      ".html": 430255,
       ".jpg": 161501,
-      ".md": 112385,
+      ".md": 112329,
       ".py": 50798,
-      ".json": 35484,
+      ".json": 35378,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -51,15 +51,15 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 313229,
+      "站点首页": 331606,
       "作品集": 269504,
       "自动化脚本": 61947,
       "仓库根目录": 39287,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 19089,
+      "统计面板": 19033,
       "博客": 14040,
-      "数据与模型": 12868,
+      "数据与模型": 12762,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
       "logo.svg": 767,
@@ -67,9 +67,9 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 13216,
+    "code_lines": 13599,
     "code_language_lines": {
-      "HTML": 9432,
+      "HTML": 9815,
       "JSON": 1756,
       "Python": 1490,
       "PowerShell": 258,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 29,
-    "words": 21532,
+    "words": 21518,
     "lines": 2766,
     "headings": 246,
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 112385
+    "bytes": 112329
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -111,7 +111,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3228,
+      "words": 3214,
       "lines": 181
     },
     "站点首页": {
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 19089,
+      "bytes": 19033,
       "lines": 181,
-      "words": 3228,
+      "words": 3214,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "995bc1a",
-    "branch": "HEAD",
-    "total_commits": 79,
+    "head": "339a8a5",
+    "branch": "main",
+    "total_commits": 80,
     "first_commit_date": "2026-12-10",
     "last_commit_date": "2026-12-10",
-    "last_commit_subject": "chore(stats): 自动更新项目统计",
+    "last_commit_subject": "fix: 登录面板打开时搜索结果区被压成 0 高(面板改整体可滚+结果区设最小高度+登录面板限高)",
     "contributors": [
       {
-        "commits": 79,
+        "commits": 80,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 63
+      "2026-12": 64
     },
     "recent_commits": [
+      {
+        "hash": "339a8a5",
+        "date": "2026-12-10",
+        "subject": "fix: 登录面板打开时搜索结果区被压成 0 高(面板改整体可滚+结果区设最小高度+登录面板限高)"
+      },
       {
         "hash": "995bc1a",
         "date": "2026-12-10",
@@ -367,11 +372,6 @@
         "hash": "ae18cbe",
         "date": "2026-12-09",
         "subject": "fix: 二维码生成加 3 次重试，接口不可用时给出明确提示而非 Failed to fetch"
-      },
-      {
-        "hash": "45ee074",
-        "date": "2026-12-09",
-        "subject": "feat: 网易云扫码登录(免手动复制cookie)、移动端右上角控件避让角标"
       }
     ],
     "tags": [],
@@ -456,15 +456,15 @@
     },
     {
       "date": "2026-12-10",
-      "generated_at": "2026-12-10 20:20:13",
+      "generated_at": "2026-12-10 20:43:58",
       "md_files": 29,
-      "md_words": 21532,
+      "md_words": 21518,
       "md_lines": 2766,
-      "md_bytes": 112385,
-      "code_lines": 13216,
-      "total_bytes": 35771792,
+      "md_bytes": 112329,
+      "code_lines": 13599,
+      "total_bytes": 35790007,
       "total_files": 73,
-      "commits": 79
+      "commits": 80
     }
   ]
 }
