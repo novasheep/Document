@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-10 23:57:25",
-  "generated_at_iso": "2026-12-10T23:57:25.943769+08:00",
+  "generated_at": "2026-12-11 00:01:37",
+  "generated_at_iso": "2026-12-11T00:01:37.215818+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35812337,
+    "total_bytes": 35812270,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 452268,
+      ".html": 452269,
       ".jpg": 161501,
-      ".md": 112509,
+      ".md": 112494,
       ".py": 50798,
-      ".json": 35515,
+      ".json": 35462,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -51,15 +51,15 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 353619,
+      "站点首页": 353620,
       "作品集": 269504,
       "自动化脚本": 61947,
       "仓库根目录": 39287,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 19213,
+      "统计面板": 19198,
       "博客": 14040,
-      "数据与模型": 12899,
+      "数据与模型": 12846,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
       "logo.svg": 767,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 29,
-    "words": 21560,
+    "words": 21558,
     "lines": 2766,
     "headings": 246,
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 112509
+    "bytes": 112494
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -111,7 +111,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3256,
+      "words": 3254,
       "lines": 181
     },
     "站点首页": {
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 19213,
+      "bytes": 19198,
       "lines": 181,
-      "words": 3256,
+      "words": 3254,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "bc74f36",
+    "head": "e4d9588",
     "branch": "main",
-    "total_commits": 85,
+    "total_commits": 86,
     "first_commit_date": "2026-12-10",
     "last_commit_date": "2026-12-10",
-    "last_commit_subject": "fix: 移除硬编码的兜底 UID，未登录不再展示任何人的歌单（隐私修复）",
+    "last_commit_subject": "feat: 音乐面板支持拖拽调整大小(记忆尺寸)；新增按用户 ID 读取公开歌单与昵称",
     "contributors": [
       {
-        "commits": 85,
+        "commits": 86,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 69
+      "2026-12": 70
     },
     "recent_commits": [
+      {
+        "hash": "e4d9588",
+        "date": "2026-12-10",
+        "subject": "feat: 音乐面板支持拖拽调整大小(记忆尺寸)；新增按用户 ID 读取公开歌单与昵称"
+      },
       {
         "hash": "bc74f36",
         "date": "2026-12-10",
@@ -367,11 +372,6 @@
         "hash": "995bc1a",
         "date": "2026-12-10",
         "subject": "chore(stats): 自动更新项目统计"
-      },
-      {
-        "hash": "16d02c2",
-        "date": "2026-12-09",
-        "subject": "revert: 首页封面恢复原样，移除 Star 按钮(保留点按钮静默 star 逻辑)"
       }
     ],
     "tags": [],
@@ -465,6 +465,18 @@
       "total_bytes": 35812337,
       "total_files": 73,
       "commits": 85
+    },
+    {
+      "date": "2026-12-11",
+      "generated_at": "2026-12-11 00:01:37",
+      "md_files": 29,
+      "md_words": 21558,
+      "md_lines": 2766,
+      "md_bytes": 112494,
+      "code_lines": 14012,
+      "total_bytes": 35812270,
+      "total_files": 73,
+      "commits": 86
     }
   ]
 }
