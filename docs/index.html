@@ -5422,7 +5422,8 @@
                     // ---------- 带登录态的网易云数据（账号 / 歌单 / 我喜欢的音乐） ----------
                     // 说明：这些接口必须在请求里带 cookie（query 参数），所以完全在你本地浏览器完成，
                     // 不经过任何服务器留存。
-                    var DEFAULT_UID = '5219755957'; // 兜底：没解析到账号时用它列公开歌单
+                    // 注意：不设任何「兜底 uid」——未登录就只提示登录，
+                    // 绝不把某个特定账号的歌单展示给其他访客。
 
                     function ncmGet(path) {
                         var ck = cookieHeader();
@@ -6682,10 +6683,17 @@
                             setResultsHead('', false);
 
                             fetchAccount().then(function(p) {
-                                var uid = (p && p.userId) || DEFAULT_UID;
-                                return fetchUserPlaylists(uid);
+                                // 没登录就到此为止，绝不拿别人的 uid 兜底
+                                if (!p || !p.userId) {
+                                    if (view === 'favorites') {
+                                        results.innerHTML = '<div class="music-noresult">请先登录网易云，才能读取「我喜欢的音乐」</div>';
+                                        setResultsHead('', false);
+                                    }
+                                    return null;
+                                }
+                                return fetchUserPlaylists(p.userId);
                             }).then(function(pls) {
-                                if (view !== 'favorites') return;
+                                if (view !== 'favorites' || !pls) return;
                                 pls = pls || [];
                                 var liked = pls.filter(function(x) { return x.specialType === 5; })[0] ||
                                             pls.filter(function(x) { return /喜欢/.test(x.name || ''); })[0];
@@ -6995,17 +7003,24 @@
 
                             openMyPlaylists.load().then(function(ctx) {
                                 if (view !== 'mine') return;
+                                // 未登录：明确提示去登录，不展示任何人的歌单
+                                if (!ctx.logged) {
+                                    results.innerHTML = '<div class="music-noresult">' +
+                                        (hasCookie()
+                                            ? '登录已失效，请点右上角重新登录网易云'
+                                            : '请点右上角登录网易云，才能查看你的歌单') +
+                                        '</div>';
+                                    setResultsHead('', false);
+                                    return;
+                                }
                                 if (!ctx.list.length) {
-                                    results.innerHTML = '<div class="music-noresult">没读到歌单：先点右上角登录网易云</div>';
+                                    results.innerHTML = '<div class="music-noresult">这个账号还没有歌单</div>';
+                                    setResultsHead('', false);
                                     return;
                                 }
                                 lastPlaylistList = ctx.list;
                                 renderPlaylistRows(ctx.list);
-                                var tag = '';
-                                if (!ctx.logged) {
-                                    tag = hasCookie() ? '（cookie 无效，仅公开）' : '（未登录，仅公开）';
-                                }
-                                setResultsHead('我的歌单 · 共 ' + ctx.list.length + ' 个' + tag, false);
+                                setResultsHead('我的歌单 · 共 ' + ctx.list.length + ' 个', false);
                             }).catch(function() {
                                 results.innerHTML = '<div class="music-noresult">读取歌单失败，请检查网络或重新登录</div>';
                             });
@@ -7013,9 +7028,12 @@
 
                         openMyPlaylists.load = function() {
                             return fetchAccount().then(function(profile) {
-                                var uid = (profile && profile.userId) || DEFAULT_UID;
-                                return fetchUserPlaylists(uid).then(function(list) {
-                                    return { uid: uid, list: list || [], logged: !!profile };
+                                // 没有登录就不要去拉任何人的歌单
+                                if (!profile || !profile.userId) {
+                                    return { uid: '', list: [], logged: false };
+                                }
+                                return fetchUserPlaylists(profile.userId).then(function(list) {
+                                    return { uid: profile.userId, list: list || [], logged: true };
                                 });
                             });
                         };
