@@ -2102,7 +2102,17 @@
             transform: translateY(8px) scale(.97);
             pointer-events: none;
             transition: opacity .18s ease, transform .18s ease;
-            overflow: hidden;
+            /* 内容超高时整块可滚，避免把结果区压成 0 高 */
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+        }
+        .music-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+        .music-panel::-webkit-scrollbar-thumb {
+            background: var(--border-soft);
+            border-radius: 3px;
         }
         .music-wrap.open .music-panel {
             opacity: 1;
@@ -2492,6 +2502,10 @@
             border: 1px solid var(--border-soft);
             border-radius: 9px;
             background: var(--placeholder-bg);
+            /* 面板本身限高，避免把下方结果区挤没 */
+            flex: 0 0 auto;
+            max-height: 300px;
+            overflow-y: auto;
         }
         /* 扫码 / 粘贴 两个标签页 */
         .vip-tabs {
@@ -2662,9 +2676,10 @@
             color: var(--text-muted);
         }
         .music-results {
-            /* 高度随内容走，最多占 34vh，超出自己滚动 */
-            flex: 0 1 auto;
-            min-height: 0;
+            /* 高度随内容走，最多占 34vh，超出自己滚动；
+               min-height 保证不会被上方的登录面板挤成 0 */
+            flex: 0 0 auto;
+            min-height: 120px;
             max-height: 34vh;
             overflow-y: auto;
             margin-bottom: 0;
