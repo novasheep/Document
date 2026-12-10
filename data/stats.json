@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-10 23:26:35",
-  "generated_at_iso": "2026-12-10T23:26:35.064478+08:00",
+  "generated_at": "2026-12-10 23:57:25",
+  "generated_at_iso": "2026-12-10T23:57:25.943769+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35797732,
+    "total_bytes": 35812337,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 437609,
+      ".html": 452268,
       ".jpg": 161501,
-      ".md": 112540,
+      ".md": 112509,
       ".py": 50798,
-      ".json": 35538,
+      ".json": 35515,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -51,15 +51,15 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 338960,
+      "站点首页": 353619,
       "作品集": 269504,
       "自动化脚本": 61947,
       "仓库根目录": 39287,
       "使用指南": 20774,
       "英文文档": 19664,
-      "统计面板": 19244,
+      "统计面板": 19213,
       "博客": 14040,
-      "数据与模型": 12922,
+      "数据与模型": 12899,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
       "logo.svg": 767,
@@ -67,9 +67,9 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 13726,
+    "code_lines": 14012,
     "code_language_lines": {
-      "HTML": 9942,
+      "HTML": 10228,
       "JSON": 1756,
       "Python": 1490,
       "PowerShell": 258,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 29,
-    "words": 21570,
+    "words": 21560,
     "lines": 2766,
     "headings": 246,
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 112540
+    "bytes": 112509
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -111,7 +111,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3266,
+      "words": 3256,
       "lines": 181
     },
     "站点首页": {
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 19244,
+      "bytes": 19213,
       "lines": 181,
-      "words": 3266,
+      "words": 3256,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "c00f16a",
+    "head": "bc74f36",
     "branch": "main",
-    "total_commits": 84,
+    "total_commits": 85,
     "first_commit_date": "2026-12-10",
     "last_commit_date": "2026-12-10",
-    "last_commit_subject": "fix: 扫码轮询函数作用域错误导致 check 从未发出；cookie 改为从响应体提取(浏览器读不到 Set-Cookie 头)",
+    "last_commit_subject": "fix: 移除硬编码的兜底 UID，未登录不再展示任何人的歌单（隐私修复）",
     "contributors": [
       {
-        "commits": 84,
+        "commits": 85,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 68
+      "2026-12": 69
     },
     "recent_commits": [
+      {
+        "hash": "bc74f36",
+        "date": "2026-12-10",
+        "subject": "fix: 移除硬编码的兜底 UID，未登录不再展示任何人的歌单（隐私修复）"
+      },
       {
         "hash": "c00f16a",
         "date": "2026-12-10",
@@ -367,11 +372,6 @@
         "hash": "16d02c2",
         "date": "2026-12-09",
         "subject": "revert: 首页封面恢复原样，移除 Star 按钮(保留点按钮静默 star 逻辑)"
-      },
-      {
-        "hash": "209be9f",
-        "date": "2026-12-09",
-        "subject": "fix: Star 数改用 shields.io 获取(不受 GitHub API 限流影响)，取不到时隐藏而非显示横杠"
       }
     ],
     "tags": [],
@@ -456,15 +456,15 @@
     },
     {
       "date": "2026-12-10",
-      "generated_at": "2026-12-10 23:26:35",
+      "generated_at": "2026-12-10 23:57:25",
       "md_files": 29,
-      "md_words": 21570,
+      "md_words": 21560,
       "md_lines": 2766,
-      "md_bytes": 112540,
-      "code_lines": 13726,
-      "total_bytes": 35797732,
+      "md_bytes": 112509,
+      "code_lines": 14012,
+      "total_bytes": 35812337,
       "total_files": 73,
-      "commits": 84
+      "commits": 85
     }
   ]
 }
