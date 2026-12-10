@@ -2087,14 +2087,12 @@
             right: 0;
             bottom: 58px;
             width: min(400px, calc(100vw - 32px));
-            /* mini 播放器：默认随内容自适应，可拖拽调整 */
+            /* mini 播放器：随内容自适应，高度由列表区拖拽条调整 */
             height: auto;
             max-height: min(720px, calc(100vh - 110px));
-            min-width: 300px;
-            min-height: 320px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
             background: var(--bg);
             border: 1px solid var(--border-soft);
             border-radius: 16px;
@@ -2104,49 +2102,106 @@
             transform: translateY(8px) scale(.97);
             pointer-events: none;
             transition: opacity .18s ease, transform .18s ease;
-            /* 内容超高时整块可滚，避免把结果区压成 0 高 */
-            overflow-y: auto;
-            overflow-x: hidden;
-            scrollbar-width: thin;
+            overflow: hidden;
         }
-        /* 手动调整过尺寸后：锁定宽高，内部各区块自己滚动 */
-        .music-panel.resized {
-            height: auto;
-            max-height: none;
-        }
-        /* 左下角拖拽手柄 */
-        .music-resize-handle {
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 18px;
-            height: 18px;
-            cursor: nesw-resize;
+        /* 列表区下方的横向拖拽条：上下拖动调整列表高度 */
+        .music-resize-bar {
+            flex: none;
+            height: 10px;
+            margin: -4px 0 -4px;
+            cursor: ns-resize;
+            position: relative;
             z-index: 5;
-            opacity: 0;
-            transition: opacity .15s ease;
+            border-radius: 5px;
+            transition: background .15s ease;
         }
-        .music-panel:hover .music-resize-handle,
-        .music-resize-handle.dragging {
-            opacity: 1;
-        }
-        .music-resize-handle::before {
+        .music-resize-bar::after {
             content: '';
             position: absolute;
-            left: 5px;
-            bottom: 5px;
-            width: 8px;
-            height: 8px;
-            border-left: 2px solid var(--text-muted);
-            border-bottom: 2px solid var(--text-muted);
-            border-bottom-left-radius: 3px;
-            opacity: .55;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 34px;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--text-muted);
+            opacity: .35;
+        }
+        .music-resize-bar:hover,
+        .music-resize-bar.dragging {
+            background: var(--theme-soft);
+        }
+        .music-resize-bar:hover::after,
+        .music-resize-bar.dragging::after {
+            opacity: .7;
+            background: var(--theme-color);
+        }
+        .music-resize-bar.disabled {
+            cursor: default;
+            pointer-events: none;
+        }
+        .music-resize-bar.disabled::after {
+            display: none;
         }
         /* 拖动时禁止选中 */
         body.music-resizing,
         body.music-resizing * {
             user-select: none !important;
-            cursor: nesw-resize !important;
+            cursor: ns-resize !important;
+        }
+        /* 设置按钮 */
+        .music-settings-btn {
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: color .15s ease, background .15s ease;
+        }
+        .music-settings-btn:hover {
+            color: var(--theme-color);
+            background: var(--hover-bg);
+        }
+        .music-settings-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+        /* 设置面板 */
+        .music-settings {
+            flex: none;
+            padding: 10px 12px;
+            border: 1px solid var(--border-soft);
+            border-radius: 9px;
+            background: var(--placeholder-bg);
+            margin-bottom: 2px;
+        }
+        .music-settings-head {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            letter-spacing: .03em;
+        }
+        .music-setting-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            color: var(--text-body);
+            padding: 4px 0;
+            cursor: pointer;
+            user-select: none;
+        }
+        .music-setting-item input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            accent-color: var(--theme-color);
+            cursor: pointer;
         }
         .music-panel::-webkit-scrollbar {
             width: 6px;
@@ -2890,8 +2945,7 @@
             color: var(--text-muted);
         }
         .music-results {
-            /* 高度随内容走，最多占 34vh，超出自己滚动；
-               min-height 保证不会被上方的登录面板挤成 0 */
+            /* 默认随内容走，最多占 34vh；用户拖动后可设固定高度 */
             flex: 0 0 auto;
             min-height: 120px;
             max-height: 34vh;
@@ -5864,10 +5918,12 @@
                             '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M13 2.2v8.1a2.3 2.3 0 1 1-1.4-2.1V4.4L6.6 5.6v6.4a2.3 2.3 0 1 1-1.4-2.1V4.2L13 2.2z"/></svg>' +
                             '</div>' +
                             '<div class="music-panel" id="music-panel">' +
-                            '<div class="music-resize-handle" id="music-resize" title="拖动调整面板大小"></div>' +
                             '<div class="music-panel-head">' +
                             '<span class="music-panel-title">音乐随心听</span>' +
                             '<span class="music-head-tools">' +
+                            '<button class="music-settings-btn" id="music-settings-btn" type="button" title="设置" aria-label="设置">' +
+                            '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 5.5A2.5 2.5 0 1 0 8 10.5 2.5 2.5 0 0 0 8 5.5Zm6.3 1.9a6.9 6.9 0 0 0-.07-.9l1.5-1.17a.5.5 0 0 0 .1-.65l-1.4-2.42a.5.5 0 0 0-.6-.2l-1.77.72a6.9 6.9 0 0 0-1.5-.9L10.2.7a.5.5 0 0 0-.5-.4H7.3a.5.5 0 0 0-.5.4l-.33 1.98a6.9 6.9 0 0 0-1.5.9l-1.77-.72a.5.5 0 0 0-.6.2L1.2 4.78a.5.5 0 0 0 .1.65l1.5 1.17a6.9 6.9 0 0 0-.07.9 6.9 6.9 0 0 0 .07.9L1.3 9.57a.5.5 0 0 0-.1.65l1.4 2.42a.5.5 0 0 0 .6.2l1.77-.72c.46.36.96.66 1.5.9l.33 1.98a.5.5 0 0 0 .5.4h2.4a.5.5 0 0 0 .5-.4l.33-1.98c.54-.24 1.04-.54 1.5-.9l1.77.72a.5.5 0 0 0 .6-.2l1.4-2.42a.5.5 0 0 0-.1-.65l-1.5-1.17c.05-.3.07-.6.07-.9Z"/></svg>' +
+                            '</button>' +
                             '<button class="music-vip-btn" id="music-vip-btn" type="button" title="用你自己的网易云会员账号解锁原版歌曲">未登录</button>' +
                             '<button class="music-panel-close" id="music-close" type="button" aria-label="收起">×</button>' +
                             '</span>' +
@@ -5945,7 +6001,16 @@
                             '<span class="music-notice-text" id="music-notice-text"></span>' +
                             '<button type="button" class="music-notice-close" id="music-notice-close" aria-label="关闭提示">×</button>' +
                             '</div>' +
+                            // 设置面板
+                            '<div class="music-settings" id="music-settings" style="display:none;">' +
+                            '<div class="music-settings-head">设置</div>' +
+                            '<label class="music-setting-item"><input type="checkbox" id="set-show-search" checked> 显示搜索框</label>' +
+                            '<label class="music-setting-item"><input type="checkbox" id="set-show-tabs" checked> 显示单曲/歌单切换</label>' +
+                            '<label class="music-setting-item"><input type="checkbox" id="set-show-volume" checked> 显示音量条</label>' +
+                            '<label class="music-setting-item"><input type="checkbox" id="set-show-resize" checked> 允许拖动调整列表高度</label>' +
+                            '</div>' +
                             '<div class="music-results" id="music-results"></div>' +
+                            '<div class="music-resize-bar" id="music-resize" title="拖动调整列表高度"></div>' +
                             '<div class="music-volume">' +
                             '<svg viewBox="0 0 16 16" fill="currentColor" class="music-volume-icon"><path d="M8.5 2.2v11.6L4.8 11H2.2V5h2.6zM11 5.3a3.4 3.4 0 0 1 0 5.4l-.8-.9a2.2 2.2 0 0 0 0-3.6z"/></svg>' +
                             '<input type="range" id="music-volume-range" min="0" max="100" step="1" value="60" aria-label="音量">' +
@@ -6101,45 +6166,82 @@
                             paintVolume(60);
                         })();
 
-                        // ---------- 面板拖拽调整大小 ----------
-                        // 拖动左下角手柄：向左拖动变宽，向上拖动变高。
-                        // 尺寸记在 localStorage，下次打开保持。
-                        (function bindPanelResize() {
-                            var panel = document.getElementById('music-panel');
+                        // ---------- 列表区高度拖拽 + 设置面板 ----------
+                        // 拖动列表下方的横条：上下拖动调整列表高度（不是整个面板）。
+                        // 高度记在 localStorage，下次打开保持。
+                        var SETTINGS_KEY = 'docsify-music-settings';
+
+                        function getSettings() {
+                            try {
+                                return JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null') || {};
+                            } catch (e) { return {}; }
+                        }
+                        function saveSettings(s) {
+                            try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch (e) {}
+                        }
+
+                        // 应用设置：显示/隐藏各区块，是否允许拖拽
+                        function applySettings() {
+                            var s = getSettings();
+                            var showSearch = s.showSearch !== false;
+                            var showTabs = s.showTabs !== false;
+                            var showVolume = s.showVolume !== false;
+                            var allowResize = s.allowResize !== false;
+
+                            var searchEl = document.querySelector('.music-search');
+                            var tabsEl = document.querySelector('.music-search-tabs');
+                            var volumeEl = document.querySelector('.music-volume');
+                            var resizeEl = document.getElementById('music-resize');
+
+                            if (searchEl) searchEl.style.display = showSearch ? 'flex' : 'none';
+                            if (tabsEl) tabsEl.style.display = showTabs ? 'flex' : 'none';
+                            if (volumeEl) volumeEl.style.display = showVolume ? 'flex' : 'none';
+                            if (resizeEl) resizeEl.classList.toggle('disabled', !allowResize);
+
+                            // 同步复选框状态
+                            var cb = {
+                                search: document.getElementById('set-show-search'),
+                                tabs: document.getElementById('set-show-tabs'),
+                                volume: document.getElementById('set-show-volume'),
+                                resize: document.getElementById('set-show-resize')
+                            };
+                            if (cb.search) cb.search.checked = showSearch;
+                            if (cb.tabs) cb.tabs.checked = showTabs;
+                            if (cb.volume) cb.volume.checked = showVolume;
+                            if (cb.resize) cb.resize.checked = allowResize;
+                        }
+
+                        (function bindListResize() {
+                            var results = document.getElementById('music-results');
                             var handle = document.getElementById('music-resize');
-                            if (!panel || !handle) return;
+                            if (!results || !handle) return;
 
-                            var SIZE_KEY = 'docsify-music-panel-size';
+                            var SIZE_KEY = 'docsify-music-list-height';
 
-                            function applySize(w, h) {
-                                panel.style.width = w + 'px';
-                                panel.style.height = h + 'px';
-                                panel.style.maxHeight = 'none';
-                                panel.classList.add('resized');
+                            function applyHeight(h) {
+                                results.style.height = h + 'px';
+                                results.style.maxHeight = 'none';
+                                results.style.flex = '0 0 auto';
                             }
 
-                            // 恢复上次尺寸
+                            // 恢复上次高度
                             try {
-                                var saved = JSON.parse(localStorage.getItem(SIZE_KEY) || 'null');
-                                if (saved && saved.w > 0 && saved.h > 0) {
-                                    applySize(saved.w, saved.h);
-                                }
+                                var savedH = parseInt(localStorage.getItem(SIZE_KEY), 10);
+                                if (savedH > 0) applyHeight(savedH);
                             } catch (e) {}
 
-                            var dragging = false, startX = 0, startY = 0, startW = 0, startH = 0;
+                            var dragging = false, startY = 0, startH = 0;
 
                             function onDown(ev) {
+                                if (handle.classList.contains('disabled')) return;
                                 ev.preventDefault();
                                 ev.stopPropagation();
                                 dragging = true;
                                 handle.classList.add('dragging');
                                 document.body.classList.add('music-resizing');
 
-                                var rect = panel.getBoundingClientRect();
-                                startW = rect.width;
-                                startH = rect.height;
+                                startH = results.getBoundingClientRect().height;
                                 var pt = ev.touches ? ev.touches[0] : ev;
-                                startX = pt.clientX;
                                 startY = pt.clientY;
 
                                 document.addEventListener('mousemove', onMove);
@@ -6152,19 +6254,11 @@
                                 if (!dragging) return;
                                 ev.preventDefault();
                                 var pt = ev.touches ? ev.touches[0] : ev;
-                                // 手柄在左下角：往左拖 = 变宽，往上拖 = 变高
-                                var dx = startX - pt.clientX;
+                                // 往上拖（clientY 减小，dy 为负）= 变高；往下拖 = 变矮
                                 var dy = startY - pt.clientY;
-
-                                var maxW = Math.min(window.innerWidth - 24, 720);
-                                var maxH = window.innerHeight - 100;
-                                var w = Math.max(300, Math.min(maxW, startW + dx));
-                                var h = Math.max(320, Math.min(maxH, startH + dy));
-
-                                panel.style.width = w + 'px';
-                                panel.style.height = h + 'px';
-                                panel.style.maxHeight = 'none';
-                                panel.classList.add('resized');
+                                var maxH = window.innerHeight - 160;
+                                var h = Math.max(120, Math.min(maxH, startH + dy));
+                                applyHeight(h);
                             }
 
                             function onUp() {
@@ -6178,24 +6272,64 @@
                                 document.removeEventListener('touchend', onUp);
 
                                 try {
-                                    localStorage.setItem(SIZE_KEY, JSON.stringify({
-                                        w: Math.round(panel.getBoundingClientRect().width),
-                                        h: Math.round(panel.getBoundingClientRect().height)
-                                    }));
+                                    localStorage.setItem(SIZE_KEY, String(Math.round(results.getBoundingClientRect().height)));
                                 } catch (e) {}
                             }
 
                             handle.addEventListener('mousedown', onDown);
                             handle.addEventListener('touchstart', onDown, { passive: false });
 
-                            // 双击手柄恢复默认尺寸
+                            // 双击恢复默认（清除固定高度）
                             handle.addEventListener('dblclick', function() {
-                                panel.classList.remove('resized');
-                                panel.style.width = '';
-                                panel.style.height = '';
-                                panel.style.maxHeight = '';
+                                if (handle.classList.contains('disabled')) return;
+                                results.style.height = '';
+                                results.style.maxHeight = '';
                                 try { localStorage.removeItem(SIZE_KEY); } catch (e) {}
                             });
+                        })();
+
+                        // ---------- 设置按钮与面板 ----------
+                        (function bindSettings() {
+                            var btn = document.getElementById('music-settings-btn');
+                            var panel = document.getElementById('music-settings');
+                            if (!btn || !panel) return;
+
+                            function toggle(show) {
+                                panel.style.display = show ? 'block' : 'none';
+                            }
+
+                            btn.addEventListener('click', function(ev) {
+                                ev.stopPropagation();
+                                var open = panel.style.display !== 'none';
+                                toggle(!open);
+                            });
+
+                            // 点击面板外关闭
+                            document.addEventListener('click', function(ev) {
+                                if (panel.style.display === 'none') return;
+                                if (!panel.contains(ev.target) && ev.target !== btn && !btn.contains(ev.target)) {
+                                    toggle(false);
+                                }
+                            });
+
+                            // 各开关
+                            function bindCheck(id, key) {
+                                var cb = document.getElementById(id);
+                                if (!cb) return;
+                                cb.addEventListener('change', function() {
+                                    var s = getSettings();
+                                    s[key] = cb.checked;
+                                    saveSettings(s);
+                                    applySettings();
+                                });
+                            }
+                            bindCheck('set-show-search', 'showSearch');
+                            bindCheck('set-show-tabs', 'showTabs');
+                            bindCheck('set-show-volume', 'showVolume');
+                            bindCheck('set-show-resize', 'allowResize');
+
+                            // 初始应用
+                            applySettings();
                         })();
 
                         var input = document.getElementById('music-q');
@@ -6593,18 +6727,30 @@
                             return j;
                         }
 
-                        // 带会话 cookie 的请求，返回解析好的 JSON（已捕获会话）
-                        function qrJson(path) {
+                        // 带会话 cookie 的请求，返回解析好的 JSON（已捕获会话）。
+                        // 遇到 5xx/网络错误时用同一 key 重试一次（750ms 后），
+                        // 而不是立刻让用户重扫二维码。
+                        function qrJson(path, retry) {
                             var url = ncmNoCache(path);
                             if (qrCookie) {
                                 url += '&cookie=' + encodeURIComponent(qrCookie);
                             }
                             return fetch(url, { credentials: 'include' })
                                 .then(function(r) {
-                                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                                    if (r.status >= 500) throw { retryable: true, status: r.status };
+                                    if (!r.ok) throw { retryable: false, status: r.status };
                                     return r.json();
                                 })
-                                .then(captureSessionCookie);
+                                .then(captureSessionCookie)
+                                .catch(function(e) {
+                                    var retryable = !!(e && (e.retryable || e instanceof TypeError));
+                                    if (retryable && !retry) {
+                                        // 网络抖动 / 5xx：750ms 后重试一次
+                                        return new Promise(function(ok) { setTimeout(ok, 750); })
+                                            .then(function() { return qrJson(path, true); });
+                                    }
+                                    throw e;
+                                });
                         }
 
                         function startQrLogin() {
@@ -6691,33 +6837,38 @@
                                             setQrTip('已扫码，请在手机上确认登录');
                                         } else if (code === 803) {
                                             stopQrLogin();
-                                            // 803 的 cookie 里才有 MUSIC_U，必须从整串里提取
+                                            // 严格判定：必须有 MUSIC_U 才算成功
                                             var ck = normalizeCookie(j.cookie || '');
-                                            if (!ck || ck === 'MUSIC_U=') {
-                                                setQrTip('登录成功但没拿到 MUSIC_U，请改用 Cookie 方式', 'err');
+                                            if (!ck || ck === 'MUSIC_U=' || !/MUSIC_U=/.test(ck)) {
+                                                setQrTip('登录成功但没拿到有效凭证，请改用 Cookie 方式', 'err');
                                                 return;
                                             }
                                             setCookie(ck, true);
                                             qrCookie = '';
-                                            setQrTip('✅ 登录成功', 'ok');
-                                            vipStatus.textContent = '已登录，可直接听你的歌单和「我喜欢的音乐」';
-                                            vipStatus.classList.remove('err');
-                                            // 清掉所有依赖账号的缓存
+                                            setQrTip('已授权，正在验证登录状态…');
+                                            // 清掉依赖账号的缓存
                                             lastPlaylistList = [];
                                             currentPlaylist = null;
                                             currentSongs = [];
+                                            // 用 /user/account 验证登录是否真正生效，通过才提示成功
                                             refreshAccount().then(function(p) {
-                                                // 登录后立刻把当前视图刷成新账号的内容
-                                                if (view === 'mine') {
-                                                    openMyPlaylists();
-                                                } else if (view === 'favorites') {
-                                                    openFavorites();
+                                                if (p) {
+                                                    setQrTip('✅ 登录成功', 'ok');
+                                                    vipStatus.textContent = '已登录：' + (p.nickname || p.userId);
+                                                    vipStatus.classList.remove('err');
+                                                    // 刷新当前视图
+                                                    if (view === 'mine') openMyPlaylists();
+                                                    else if (view === 'favorites') openFavorites();
+                                                    notice('已登录：' + (p.nickname || '网易云账号'));
+                                                } else {
+                                                    setQrTip('凭证无效，请重新扫码或改用 Cookie', 'err');
+                                                    vipStatus.textContent = '登录凭证无效，请重试';
+                                                    vipStatus.classList.add('err');
                                                 }
-                                                if (p) notice('已登录：' + (p.nickname || '网易云账号'));
+                                                setTimeout(function() {
+                                                    vipPane.style.display = 'none';
+                                                }, 1200);
                                             });
-                                            setTimeout(function() {
-                                                vipPane.style.display = 'none';
-                                            }, 1200);
                                         }
                                     })
                                     .catch(function() {});
