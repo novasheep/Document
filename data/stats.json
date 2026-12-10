@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09 21:43:58",
-  "generated_at_iso": "2026-12-09T21:43:58.228616+08:00",
+  "generated_at": "2026-12-10 15:15:59",
+  "generated_at_iso": "2026-12-10T15:15:59.025629+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35770927,
+    "total_bytes": 35770732,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -23,14 +23,14 @@
       ".mp3": 34972921,
       ".html": 411285,
       ".jpg": 161501,
-      ".md": 112672,
+      ".md": 112157,
       ".py": 50798,
-      ".json": 34925,
-      ".ps1": 8986,
+      ".json": 34940,
+      ".ps1": 9244,
       ".svg": 5652,
       ".js": 5182,
-      ".bat": 3495,
-      "(无扩展名)": 3164,
+      ".bat": 3563,
+      "(无扩展名)": 3143,
       ".yml": 346
     },
     "section_files": {
@@ -53,13 +53,13 @@
       "静态资源": 34995537,
       "站点首页": 312636,
       "作品集": 269504,
-      "自动化脚本": 61947,
-      "仓库根目录": 39287,
+      "自动化脚本": 62205,
+      "仓库根目录": 39334,
       "使用指南": 20774,
-      "英文文档": 19664,
-      "统计面板": 19376,
-      "博客": 14040,
-      "数据与模型": 12309,
+      "统计面板": 19446,
+      "英文文档": 19124,
+      "博客": 13995,
+      "数据与模型": 12324,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
       "logo.svg": 767,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 29,
-    "words": 21546,
+    "words": 21565,
     "lines": 2765,
     "headings": 246,
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 112672
+    "bytes": 112157
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -111,7 +111,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3242,
+      "words": 3261,
       "lines": 180
     },
     "站点首页": {
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 19376,
+      "bytes": 19446,
       "lines": 180,
-      "words": 3242,
+      "words": 3261,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -158,7 +158,7 @@
     {
       "path": "docs/en/guide/deploy.md",
       "title": "第一节 部署",
-      "bytes": 6937,
+      "bytes": 6678,
       "lines": 259,
       "words": 1469,
       "headings": 25,
@@ -170,7 +170,7 @@
     {
       "path": "docs/en/guide/markdown.md",
       "title": "第二节 写作语法",
-      "bytes": 6927,
+      "bytes": 6668,
       "lines": 259,
       "words": 1469,
       "headings": 25,
@@ -290,7 +290,7 @@
     {
       "path": "docs/blog/tags.md",
       "title": "标签",
-      "bytes": 1971,
+      "bytes": 1926,
       "lines": 45,
       "words": 376,
       "headings": 6,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "209be9f",
+    "head": "16d02c2",
     "branch": "main",
-    "total_commits": 77,
+    "total_commits": 78,
     "first_commit_date": "2026-12-09",
     "last_commit_date": "2026-12-09",
-    "last_commit_subject": "fix: Star 数改用 shields.io 获取(不受 GitHub API 限流影响)，取不到时隐藏而非显示横杠",
+    "last_commit_subject": "revert: 首页封面恢复原样，移除 Star 按钮(保留点按钮静默 star 逻辑)",
     "contributors": [
       {
-        "commits": 77,
+        "commits": 78,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 61
+      "2026-12": 62
     },
     "recent_commits": [
+      {
+        "hash": "16d02c2",
+        "date": "2026-12-09",
+        "subject": "revert: 首页封面恢复原样，移除 Star 按钮(保留点按钮静默 star 逻辑)"
+      },
       {
         "hash": "209be9f",
         "date": "2026-12-09",
@@ -367,16 +372,10 @@
         "hash": "ba4ee1f",
         "date": "2026-12-09",
         "subject": "fix: 作品集缩略图改用 data-thumb + 站点根解析，避免 docsify 重写相对路径"
-      },
-      {
-        "hash": "ff658f3",
-        "date": "2026-12-09",
-        "subject": "feat: 作品集缩略图预览、文章标签归类、统计历史趋势"
       }
     ],
     "tags": [],
     "remote_branches": [
-      "origin",
       "origin/dev",
       "origin/main"
     ]
@@ -453,6 +452,18 @@
       "total_bytes": 35770927,
       "total_files": 73,
       "commits": 77
+    },
+    {
+      "date": "2026-12-10",
+      "generated_at": "2026-12-10 15:15:59",
+      "md_files": 29,
+      "md_words": 21565,
+      "md_lines": 2765,
+      "md_bytes": 112157,
+      "code_lines": 13177,
+      "total_bytes": 35770732,
+      "total_files": 73,
+      "commits": 78
     }
   ]
 }
