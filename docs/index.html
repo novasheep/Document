@@ -6383,8 +6383,50 @@
                             qrKey = null;
                         }
 
+                        // ---------- 扫码登录的公共工具（必须放在外层，
+                        //            因为 pollQr 也要用，不能只在 startQrLogin 里定义）----------
+                        var qrCookie = '';   // 服务端下发的 NMTID 会话
+                        var qrNonce = 0;
+
+                        // 这个公共接口有服务端缓存：相同 URL 两分钟内只请求一次网易，
+                        // 会导致多个用户拿到同一个 key，扫码状态互相覆盖，永远读不到 803。
+                        function ncmNoCache(path) {
+                            qrNonce += 1;
+                            var sep = path.indexOf('?') >= 0 ? '&' : '?';
+                            return NCM_API + path + sep +
+                                'timestamp=' + Date.now() + '-' + qrNonce + '-' +
+                                Math.random().toString(36).slice(2, 8);
+                        }
+
+                        // 从响应体里捕获 NMTID 会话 cookie。
+                        // 注意：浏览器的 fetch 读不到 Set-Cookie 响应头（forbidden header），
+                        // 但网易云这个接口会把 cookie 放在 JSON 体的 cookie 字段里，
+                        // 所以必须从 body 里提取，不能依赖 res.headers。
+                        function captureSessionCookie(j) {
+                            if (!j) return j;
+                            var raw = String(j.cookie || '');
+                            var m = /NMTID=[^;]+/.exec(raw);
+                            if (m) qrCookie = m[0];
+                            return j;
+                        }
+
+                        // 带会话 cookie 的请求，返回解析好的 JSON（已捕获会话）
+                        function qrJson(path) {
+                            var url = ncmNoCache(path);
+                            if (qrCookie) {
+                                url += '&cookie=' + encodeURIComponent(qrCookie);
+                            }
+                            return fetch(url, { credentials: 'include' })
+                                .then(function(r) {
+                                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                                    return r.json();
+                                })
+                                .then(captureSessionCookie);
+                        }
+
                         function startQrLogin() {
                             stopQrLogin();
+                            qrCookie = '';   // 每次重新生成二维码都开一个新会话
                             var box = qrBox();
                             if (!box) return;
                             box.classList.remove('expired');
@@ -6394,11 +6436,7 @@
                             // 带重试：这个公共接口偶尔会整站不可用（fetch 直接 reject），
                             // 重试几次能覆盖掉大部分瞬时故障。
                             function getKey(attempt) {
-                                return fetch(NCM_API + '/login/qr/key?t=' + Date.now() + '-' + attempt)
-                                    .then(function(r) {
-                                        if (!r.ok) throw new Error('HTTP ' + r.status);
-                                        return r.json();
-                                    })
+                                return qrJson('/login/qr/key')
                                     .then(function(j) {
                                         var k = j && j.data && j.data.unikey;
                                         if (!k) throw new Error('没拿到 key');
@@ -6415,9 +6453,8 @@
                             getKey(0)
                                 .then(function(k) {
                                     qrKey = k;
-                                    return fetch(NCM_API + '/login/qr/create?key=' +
-                                        encodeURIComponent(k) + '&qrimg=true&t=' + Date.now())
-                                        .then(function(r) { return r.ok ? r.json() : null; });
+                                    return qrJson('/login/qr/create?key=' +
+                                        encodeURIComponent(k) + '&qrimg=true');
                                 })
                                 .then(function(j) {
                                     var img = j && j.data && j.data.qrimg;
@@ -6438,10 +6475,6 @@
                                 });
                         }
 
-                        // 扫码会话 cookie：每次 check 都返回新的 NMTID，
-                        // 如果不回传，服务端会当成新会话，扫码状态永远停在 801。
-                        var qrCookie = '';
-
                         function pollQr(key) {
                             // 只清定时器，不要清 qrKey（否则刚拿到的 key 会被抹掉）
                             if (qrTimer) {
@@ -6459,19 +6492,10 @@
                                     setQrTip('二维码已过期，点「刷新」重试', 'err');
                                     return;
                                 }
-                                var url = NCM_API + '/login/qr/check?key=' + encodeURIComponent(qrKey) +
-                                    '&t=' + Date.now();
-                                // 带上会话 cookie，服务端才认得出这是同一次扫码
-                                if (qrCookie) url += '&cookie=' + encodeURIComponent(qrCookie);
-                                fetch(url)
-                                    .then(function(r) { return r.ok ? r.json() : null; })
+                                qrJson('/login/qr/check?key=' + encodeURIComponent(qrKey))
                                     .then(function(j) {
                                         if (!j) return;
-                                        // 记住服务端下发的会话 cookie（NMTID），后续请求带上
-                                        if (j.cookie) {
-                                            var m = /NMTID=[^;]+/.exec(String(j.cookie));
-                                            if (m) qrCookie = m[0];
-                                        }
+                                        // 会话 cookie 已由 qrJson 自动捕获
                                         var code = j.code;
                                         if (code === 800) {
                                             stopQrLogin();
