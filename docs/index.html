@@ -6006,6 +6006,7 @@
                             '<div class="music-settings-head">设置</div>' +
                             '<label class="music-setting-item"><input type="checkbox" id="set-show-search" checked> 显示搜索框</label>' +
                             '<label class="music-setting-item"><input type="checkbox" id="set-show-tabs" checked> 显示单曲/歌单切换</label>' +
+                            '<label class="music-setting-item"><input type="checkbox" id="set-show-results" checked> 显示搜索结果列表</label>' +
                             '<label class="music-setting-item"><input type="checkbox" id="set-show-volume" checked> 显示音量条</label>' +
                             '<label class="music-setting-item"><input type="checkbox" id="set-show-resize" checked> 允许拖动调整列表高度</label>' +
                             '</div>' +
@@ -6185,11 +6186,14 @@
                             var s = getSettings();
                             var showSearch = s.showSearch !== false;
                             var showTabs = s.showTabs !== false;
+                            var showResults = s.showResults !== false;
                             var showVolume = s.showVolume !== false;
                             var allowResize = s.allowResize !== false;
 
                             var searchEl = document.querySelector('.music-search');
                             var tabsEl = document.querySelector('.music-search-tabs');
+                            var resultsEl = document.getElementById('music-results');
+                            var resultsHeadEl = document.getElementById('music-results-head');
                             var volumeEl = document.querySelector('.music-volume');
                             var resizeEl = document.getElementById('music-resize');
 
@@ -6198,15 +6202,25 @@
                             if (volumeEl) volumeEl.style.display = showVolume ? 'flex' : 'none';
                             if (resizeEl) resizeEl.classList.toggle('disabled', !allowResize);
 
+                            // 搜索结果列表（含标题栏）：隐藏时连拖拽条一起隐藏
+                            if (resultsEl) resultsEl.style.display = showResults ? '' : 'none';
+                            if (resultsHeadEl && showResults === false) resultsHeadEl.style.display = 'none';
+                            if (resizeEl) {
+                                // 列表隐藏时拖拽条也没意义
+                                resizeEl.style.display = showResults ? '' : 'none';
+                            }
+
                             // 同步复选框状态
                             var cb = {
                                 search: document.getElementById('set-show-search'),
                                 tabs: document.getElementById('set-show-tabs'),
+                                results: document.getElementById('set-show-results'),
                                 volume: document.getElementById('set-show-volume'),
                                 resize: document.getElementById('set-show-resize')
                             };
                             if (cb.search) cb.search.checked = showSearch;
                             if (cb.tabs) cb.tabs.checked = showTabs;
+                            if (cb.results) cb.results.checked = showResults;
                             if (cb.volume) cb.volume.checked = showVolume;
                             if (cb.resize) cb.resize.checked = allowResize;
                         }
@@ -6254,8 +6268,8 @@
                                 if (!dragging) return;
                                 ev.preventDefault();
                                 var pt = ev.touches ? ev.touches[0] : ev;
-                                // 往上拖（clientY 减小，dy 为负）= 变高；往下拖 = 变矮
-                                var dy = startY - pt.clientY;
+                                // 向上拉（clientY 减小，dy 为负）= 缩小高度；向下拉 = 展开变大
+                                var dy = pt.clientY - startY;
                                 var maxH = window.innerHeight - 160;
                                 var h = Math.max(120, Math.min(maxH, startH + dy));
                                 applyHeight(h);
@@ -6325,6 +6339,7 @@
                             }
                             bindCheck('set-show-search', 'showSearch');
                             bindCheck('set-show-tabs', 'showTabs');
+                            bindCheck('set-show-results', 'showResults');
                             bindCheck('set-show-volume', 'showVolume');
                             bindCheck('set-show-resize', 'allowResize');
 
