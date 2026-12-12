@@ -3300,8 +3300,7 @@
         #music-results:empty + #music-resize { display: none !important; }
         #music-vip-pane { padding: 0; margin: 0; border: 0; background: var(--bg); }
         #vip-qr-pane { text-align: center; padding: 12px 0 2px; }
-        #vip-qr-pane strong { font-size: 15px; color: var(--text-main); }
-        .qr-guide { max-width: 30em; margin: 6px auto 14px; line-height: 1.6; }
+        .qr-guide { margin: 0; line-height: 1.6; }
         .qr-guide, .song-time, #music-results .music-result-artist {
             font-size: 12px;
             color: var(--blockquote-text);
@@ -3329,7 +3328,6 @@
         }
         .official-login-links a:first-child { background: #167957; color: white; }
         .official-login-links a:hover { filter: brightness(.93); }
-        #vip-qr-pane .qr-guide:last-child { margin-bottom: 0; }
         #music-panel { gap: 8px; }
         #music-results {
             max-height: min(380px, 43dvh, max(135px, calc(100dvh - 500px)));
@@ -6135,19 +6133,16 @@
                             '<button type="button" class="vip-tab" id="vip-tab-cookie">Cookie</button>' +
                             '</div>' +
                             '<div id="vip-qr-pane">' +
-                            '<strong>网易云音乐官方登录</strong>' +
-                            '<p class="qr-guide">在官网用微信或网易云音乐 App 扫码。已登录可直接打开「我的音乐」。</p>' +
                             '<div class="official-login-links">' +
                             '<a id="official-login" href="https://music.163.com/login" target="_blank" rel="noopener noreferrer"><span id="official-login-label">去官网扫码</span>' +
                             '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>' +
                             '<a href="https://music.163.com/#/my/" target="_blank" rel="noopener noreferrer">我的音乐 ↗</a>' +
                             '</div>' +
-                            '<p class="qr-guide">官网账号请在「我的音乐」中点头像退出后再扫码。官网登录仅在官网生效，本站可用新用户 ID 读取公开歌单。</p>' +
+                            '<p class="qr-guide">扫码登录仅在网易云官网生效。</p>' +
                             '</div>' +
                             // 用用户 ID 读取公开歌单（不需要登录，看不到私密歌单和会员曲目）
                             '<div class="vip-uid" id="vip-uid-pane" style="display:none;">' +
-                            '<p class="music-vip-tip">填入网易云用户 ID，可查看该用户的<strong>公开歌单</strong>。' +
-                            '验证成功后将切换本站账号。</p>' +
+                            '<p class="music-vip-tip">查看用户的公开歌单。</p>' +
                             '<div class="music-vip-row">' +
                             '<input type="text" id="vip-uid-input" placeholder="网易云个人主页链接或用户 ID" aria-label="网易云个人主页链接或用户 ID" autocomplete="off">' +
                             '<button type="button" id="vip-uid-save">使用 ID</button>' +
@@ -6156,7 +6151,7 @@
                             '</div>' +
                             // 粘贴 cookie
                             '<div class="vip-cookie" id="vip-cookie-pane" style="display:none;">' +
-                            '<p class="music-vip-tip">此选项会将 <code>MUSIC_U</code> 登录凭证发送至公共代理 ncm-api.vercel.app。官网扫码无需填写此项。</p>' +
+                            '<p class="music-vip-tip">Cookie 由第三方服务验证。</p>' +
                             '<div class="music-vip-row">' +
                             '<input type="password" id="music-vip-cookie" placeholder="MUSIC_U=..." autocomplete="off">' +
                             '<button type="button" id="music-vip-save">验证登录</button>' +
