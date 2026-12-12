@@ -1,14 +1,14 @@
 # 项目统计
 
-> 数据由 `code/analyze_docs.py` 自动生成于 **2026-12-13 01:53:03**（UTC+8）。 本地运行 `scripts/stats.bat` 或推送后由 GitHub Actions 自动刷新。
+> 数据由 `code/analyze_docs.py` 自动生成于 **2026-12-13 01:54:28**（UTC+8）。 本地运行 `scripts/stats.bat` 或推送后由 GitHub Actions 自动刷新。
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:18px 0;">
 <div class="stat-card"><div class="stat-card-title">Markdown 文档</div><div class="stat-card-value" style="color:#42b883;">29</div><div class="stat-card-hint">21,658 字</div></div>
 <div class="stat-card"><div class="stat-card-title">站点正文</div><div class="stat-card-value" style="color:#42b883;">15,405</div><div class="stat-card-hint">15 篇页面</div></div>
-<div class="stat-card"><div class="stat-card-title">代码行数</div><div class="stat-card-value" style="color:#42b883;">14,294</div><div class="stat-card-hint">code / scripts / 工作流</div></div>
+<div class="stat-card"><div class="stat-card-title">代码行数</div><div class="stat-card-value" style="color:#42b883;">14,296</div><div class="stat-card-hint">code / scripts / 工作流</div></div>
 <div class="stat-card"><div class="stat-card-title">图片资源</div><div class="stat-card-value" style="color:#e6a23c;">8</div><div class="stat-card-hint">163.2 KB</div></div>
 <div class="stat-card"><div class="stat-card-title">仓库体积</div><div class="stat-card-value" style="color:#6c8ebf;">34.2 MB</div><div class="stat-card-hint">73 个文件</div></div>
-<div class="stat-card"><div class="stat-card-title">提交次数</div><div class="stat-card-value" style="color:#b06cbf;">145</div><div class="stat-card-hint">最近 2026-12-13</div></div>
+<div class="stat-card"><div class="stat-card-title">提交次数</div><div class="stat-card-value" style="color:#b06cbf;">148</div><div class="stat-card-hint">最近 2026-12-13</div></div>
 </div>
 
 ## 文档规模
@@ -56,7 +56,7 @@
 | 无扩展名 | 5 | 3.1 KB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:17.2%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | `.py` | 5 | 49.8 KB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:17.2%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | `.json` | 5 | 36.1 KB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:17.2%;background:#6c8ebf;border-radius:999px;"></span></span> |
-| `.html` | 5 | 453.8 KB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:17.2%;background:#6c8ebf;border-radius:999px;"></span></span> |
+| `.html` | 5 | 454.5 KB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:17.2%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | `.svg` | 4 | 5.5 KB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:13.8%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | `.jpg` | 4 | 157.7 KB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:13.8%;background:#6c8ebf;border-radius:999px;"></span></span> |
 | `.bat` | 4 | 3.4 KB | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:13.8%;background:#6c8ebf;border-radius:999px;"></span></span> |
@@ -96,8 +96,8 @@
 
 | 月份 | 提交数 | 占比 |
 | :--- | ---: | :--- |
-| 2025-12 | 16 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:12.4%;background:#e6a23c;border-radius:999px;"></span></span> |
-| 2026-12 | 129 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:100.0%;background:#e6a23c;border-radius:999px;"></span></span> |
+| 2025-12 | 16 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:12.1%;background:#e6a23c;border-radius:999px;"></span></span> |
+| 2026-12 | 132 | <span class="stat-bar" style="display:inline-block;width:100%;border-radius:999px;overflow:hidden;height:10px;vertical-align:middle;"><span style="display:block;height:10px;width:100.0%;background:#e6a23c;border-radius:999px;"></span></span> |
 
 </div>
 
@@ -107,7 +107,7 @@
 
 | 贡献者 | 提交数 |
 | :--- | ---: |
-| novasheep | 145 |
+| novasheep | 148 |
 
 </div>
 
@@ -115,14 +115,14 @@
 
 | 提交 | 日期 | 说明 |
 | :---: | :---: | :--- |
+| [`cc4189d`](https://github.com/novasheep/Document/commit/cc4189d) | 2026-12-13 | feat: 用默认人像和网易云用户头像替换播放器账号文字 |
+| [`ca53721`](https://github.com/novasheep/Document/commit/ca53721) | 2026-12-13 | merge: 精简音乐账号面板说明 |
+| [`a67fe5a`](https://github.com/novasheep/Document/commit/a67fe5a) | 2026-12-13 | chore(stats): 同步播放器文案更新统计 |
 | [`b6e4c39`](https://github.com/novasheep/Document/commit/b6e4c39) | 2026-12-13 | fix: 精简播放器扫码、用户 ID 和 Cookie 页签文案 |
 | [`3c47101`](https://github.com/novasheep/Document/commit/3c47101) | 2026-12-13 | merge: 播放器操作与账号管理 |
 | [`80f4374`](https://github.com/novasheep/Document/commit/80f4374) | 2026-12-13 | chore(stats): 更新播放交互与账号管理统计 |
 | [`5b2f8db`](https://github.com/novasheep/Document/commit/5b2f8db) | 2026-12-13 | feat: 重做歌曲行、播放控制与队列交互，支持账号切换及退出 |
 | [`e77a7ba`](https://github.com/novasheep/Document/commit/e77a7ba) | 2026-12-13 | merge: 网易云官方扫码入口 |
-| [`4f2b921`](https://github.com/novasheep/Document/commit/4f2b921) | 2026-12-13 | chore(stats): 更新官方扫码入口改版统计 |
-| [`c947fbb`](https://github.com/novasheep/Document/commit/c947fbb) | 2026-12-13 | feat: 网易云扫码改用官网登录页，保留公共代理并支持主页链接读取公开歌单 |
-| [`22350a4`](https://github.com/novasheep/Document/commit/22350a4) | 2026-12-13 | merge: 网易云 Web 扫码和状态跟踪 |
 
 ## 仓库状态
 
@@ -130,10 +130,10 @@
 
 | 项目 | 值 |
 | :---: | :---: |
-| 当前分支 | `fix/music-login-copy` |
-| 最新提交 | `b6e4c39` |
+| 当前分支 | `feat/music-avatar` |
+| 最新提交 | `cc4189d` |
 | 首次提交 | 2026-12-13 |
-| 远程分支 | `origin`, `origin/dev`, `origin/feat/music-player-sync`, `origin/feat/official-music`, `origin/fix/music-account-switch`, `origin/fix/music-login-copy`, `origin/fix/music-qr-results`, `origin/fix/netease-app-login`, `origin/fix/web-qr-session`, `origin/main` |
+| 远程分支 | `origin`, `origin/dev`, `origin/feat/music-avatar`, `origin/feat/music-player-sync`, `origin/feat/official-music`, `origin/fix/music-account-switch`, `origin/fix/music-login-copy`, `origin/fix/music-qr-results`, `origin/fix/netease-app-login`, `origin/fix/web-qr-session`, `origin/main` |
 | 标签 | — |
 
 </div>
@@ -156,9 +156,9 @@
 
 ### 提交次数变化
 
-<svg class="chart" viewBox="0 0 760 260" role="img" aria-label="历史趋势折线图"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e6a23c" stop-opacity="0.22"/><stop offset="100%" stop-color="#e6a23c" stop-opacity="0"/></linearGradient></defs><line class="chart-grid" x1="52" y1="226.0" x2="744" y2="226.0"/><text class="chart-axis" x="42" y="230.0" text-anchor="end">0</text><line class="chart-grid" x1="52" y1="155.3" x2="744" y2="155.3"/><text class="chart-axis" x="42" y="159.3" text-anchor="end">50</text><line class="chart-grid" x1="52" y1="84.7" x2="744" y2="84.7"/><text class="chart-axis" x="42" y="88.7" text-anchor="end">100</text><line class="chart-grid" x1="52" y1="14.0" x2="744" y2="14.0"/><text class="chart-axis" x="42" y="18.0" text-anchor="end">150</text><path d="M52.0,226.0 L52.0,204.8 L128.9,203.4 L205.8,187.8 L282.7,142.6 L359.6,137.0 L436.4,117.2 L513.3,105.9 L590.2,98.8 L667.1,97.4 L744.0,21.1 L744.0,226.0 Z" fill="url(#chartFill)"/><path d="M52.0,204.8 L128.9,203.4 L205.8,187.8 L282.7,142.6 L359.6,137.0 L436.4,117.2 L513.3,105.9 L590.2,98.8 L667.1,97.4 L744.0,21.1" fill="none" stroke="#e6a23c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="52.0" cy="204.8" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="128.9" cy="203.4" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="205.8" cy="187.8" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="282.7" cy="142.6" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="359.6" cy="137.0" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="436.4" cy="117.2" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="513.3" cy="105.9" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="590.2" cy="98.8" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="667.1" cy="97.4" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="744.0" cy="21.1" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><text class="chart-axis" x="52.0" y="246.0" text-anchor="start">2025-12-13</text><text class="chart-axis" x="436.4" y="246.0" text-anchor="middle">2026-12-09</text><text class="chart-axis" x="744.0" y="246.0" text-anchor="end">2026-12-13</text><text class="chart-value" x="738.0" y="11.1" text-anchor="end">145 次</text></svg>
+<svg class="chart" viewBox="0 0 760 260" role="img" aria-label="历史趋势折线图"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e6a23c" stop-opacity="0.22"/><stop offset="100%" stop-color="#e6a23c" stop-opacity="0"/></linearGradient></defs><line class="chart-grid" x1="52" y1="226.0" x2="744" y2="226.0"/><text class="chart-axis" x="42" y="230.0" text-anchor="end">0</text><line class="chart-grid" x1="52" y1="155.3" x2="744" y2="155.3"/><text class="chart-axis" x="42" y="159.3" text-anchor="end">50</text><line class="chart-grid" x1="52" y1="84.7" x2="744" y2="84.7"/><text class="chart-axis" x="42" y="88.7" text-anchor="end">100</text><line class="chart-grid" x1="52" y1="14.0" x2="744" y2="14.0"/><text class="chart-axis" x="42" y="18.0" text-anchor="end">150</text><path d="M52.0,226.0 L52.0,204.8 L128.9,203.4 L205.8,187.8 L282.7,142.6 L359.6,137.0 L436.4,117.2 L513.3,105.9 L590.2,98.8 L667.1,97.4 L744.0,16.8 L744.0,226.0 Z" fill="url(#chartFill)"/><path d="M52.0,204.8 L128.9,203.4 L205.8,187.8 L282.7,142.6 L359.6,137.0 L436.4,117.2 L513.3,105.9 L590.2,98.8 L667.1,97.4 L744.0,16.8" fill="none" stroke="#e6a23c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="52.0" cy="204.8" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="128.9" cy="203.4" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="205.8" cy="187.8" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="282.7" cy="142.6" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="359.6" cy="137.0" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="436.4" cy="117.2" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="513.3" cy="105.9" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="590.2" cy="98.8" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="667.1" cy="97.4" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><circle cx="744.0" cy="16.8" r="3.5" fill="#fff" stroke="#e6a23c" stroke-width="2"/><text class="chart-axis" x="52.0" y="246.0" text-anchor="start">2025-12-13</text><text class="chart-axis" x="436.4" y="246.0" text-anchor="middle">2026-12-09</text><text class="chart-axis" x="744.0" y="246.0" text-anchor="end">2026-12-13</text><text class="chart-value" x="738.0" y="6.8" text-anchor="end">148 次</text></svg>
 
-<p class="chart-meta">2025-12-13 · 15 次 → 2026-12-13 · 145 次</p>
+<p class="chart-meta">2025-12-13 · 15 次 → 2026-12-13 · 148 次</p>
 
 ### 快照明细
 
@@ -166,7 +166,7 @@
 
 | 日期 | 文档 | 字数 | 行数 | 代码行 | 提交 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| 2026-12-13 | 29 | 21,658 | 2,769 | 14,294 | 145 |
+| 2026-12-13 | 29 | 21,658 | 2,769 | 14,296 | 148 |
 | 2026-12-12 | 29 | 21,625 | 2,767 | 14,203 | 91 |
 | 2026-12-11 | 29 | 21,636 | 2,767 | 14,204 | 90 |
 | 2026-12-10 | 29 | 21,560 | 2,766 | 14,012 | 85 |
