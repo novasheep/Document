@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-11 16:45:46",
-  "generated_at_iso": "2026-12-11T16:45:46.542818+08:00",
+  "generated_at": "2026-12-12 17:00:02",
+  "generated_at_iso": "2026-12-12T17:00:02.367615+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35822829,
+    "total_bytes": 35822678,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -23,9 +23,9 @@
       ".mp3": 34972921,
       ".html": 461979,
       ".jpg": 161501,
-      ".md": 112282,
+      ".md": 112238,
       ".py": 50946,
-      ".json": 36070,
+      ".json": 35963,
       ".ps1": 9244,
       ".svg": 5652,
       ".js": 5182,
@@ -56,10 +56,10 @@
       "自动化脚本": 62353,
       "仓库根目录": 39334,
       "使用指南": 20774,
-      "统计面板": 19571,
+      "统计面板": 19527,
       "英文文档": 19124,
       "博客": 13995,
-      "数据与模型": 13454,
+      "数据与模型": 13347,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
       "logo.svg": 767,
@@ -67,10 +67,10 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 14204,
+    "code_lines": 14203,
     "code_language_lines": {
       "HTML": 10394,
-      "JSON": 1780,
+      "JSON": 1779,
       "Python": 1492,
       "PowerShell": 258,
       "JavaScript": 146,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 29,
-    "words": 21636,
+    "words": 21625,
     "lines": 2767,
     "headings": 246,
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 112282
+    "bytes": 112238
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -111,7 +111,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3332,
+      "words": 3321,
       "lines": 182
     },
     "站点首页": {
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 19571,
+      "bytes": 19527,
       "lines": 182,
-      "words": 3332,
+      "words": 3321,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "39f85b9",
+    "head": "e870e62",
     "branch": "main",
-    "total_commits": 90,
+    "total_commits": 91,
     "first_commit_date": "2026-12-11",
     "last_commit_date": "2026-12-11",
-    "last_commit_subject": "fix: 列表拖拽方向改为上拉缩小下拉展开；设置面板新增搜索结果显隐开关",
+    "last_commit_subject": "chore(stats): 自动更新项目统计",
     "contributors": [
       {
-        "commits": 90,
+        "commits": 91,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 74
+      "2026-12": 75
     },
     "recent_commits": [
+      {
+        "hash": "e870e62",
+        "date": "2026-12-11",
+        "subject": "chore(stats): 自动更新项目统计"
+      },
       {
         "hash": "39f85b9",
         "date": "2026-12-11",
@@ -367,11 +372,6 @@
         "hash": "c00f16a",
         "date": "2026-12-10",
         "subject": "fix: 扫码轮询函数作用域错误导致 check 从未发出；cookie 改为从响应体提取(浏览器读不到 Set-Cookie 头)"
-      },
-      {
-        "hash": "00ae148",
-        "date": "2026-12-10",
-        "subject": "fix: 扫码登录轮询必须回传 NMTID 会话 cookie，否则服务端每次当新会话、状态永远停在等待扫码"
       }
     ],
     "tags": [],
@@ -476,6 +476,18 @@
       "total_bytes": 35822829,
       "total_files": 73,
       "commits": 90
+    },
+    {
+      "date": "2026-12-12",
+      "generated_at": "2026-12-12 17:00:02",
+      "md_files": 29,
+      "md_words": 21625,
+      "md_lines": 2767,
+      "md_bytes": 112238,
+      "code_lines": 14203,
+      "total_bytes": 35822678,
+      "total_files": 73,
+      "commits": 91
     }
   ]
 }
