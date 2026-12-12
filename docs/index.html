@@ -2799,6 +2799,7 @@
             line-height: 1.65;
             color: var(--text-muted);
         }
+        .music-vip-tip a { color: var(--text-main); text-decoration: underline; text-underline-offset: 2px; }
         .music-vip-tip strong {
             color: var(--text-body);
         }
@@ -6128,18 +6129,20 @@
                             '</div>' +
                             // 用用户 ID 读取公开歌单（不需要登录，看不到私密歌单和会员曲目）
                             '<div class="vip-uid" id="vip-uid-pane" style="display:none;">' +
-                            '<p class="music-vip-tip">查看用户的公开歌单。</p>' +
+                            '<p class="music-vip-tip" id="vip-uid-help">在<a href="https://music.163.com/" target="_blank" rel="noopener noreferrer">网易云音乐官网</a>点击头像，进入个人主页。' +
+                            '复制地址栏中的完整链接，或只复制 <code>id=</code> 后的数字，粘贴到下方并按回车查看公开歌单。</p>' +
                             '<div class="music-vip-row">' +
-                            '<input type="text" id="vip-uid-input" placeholder="网易云个人主页链接或用户 ID" aria-label="网易云个人主页链接或用户 ID" autocomplete="off">' +
+                            '<input type="text" id="vip-uid-input" aria-describedby="vip-uid-help" placeholder="网易云个人主页链接或用户 ID" aria-label="网易云个人主页链接或用户 ID" autocomplete="off">' +
                             '<button type="button" id="vip-uid-save">使用 ID</button>' +
                             '</div>' +
                             '<p class="vip-uid-hint" id="vip-uid-hint"></p>' +
                             '</div>' +
                             // 粘贴 cookie
                             '<div class="vip-cookie" id="vip-cookie-pane" style="display:none;">' +
-                            '<p class="music-vip-tip">Cookie 由第三方服务验证。</p>' +
+                            '<p class="music-vip-tip" id="vip-cookie-help">已有网易云登录凭证？此处仅接受 <code>MUSIC_U</code>，格式为 <code>MUSIC_U=…</code>。' +
+                            '按回车后由第三方服务验证。查看公开歌单只需填写用户 ID。</p>' +
                             '<div class="music-vip-row">' +
-                            '<input type="password" id="music-vip-cookie" placeholder="MUSIC_U=..." autocomplete="off">' +
+                            '<input type="password" id="music-vip-cookie" aria-label="网易云登录凭证" aria-describedby="vip-cookie-help" placeholder="MUSIC_U=..." autocomplete="off">' +
                             '<button type="button" id="music-vip-save">验证登录</button>' +
                             '</div>' +
                             '<label class="music-vip-remember"><input type="checkbox" id="music-vip-remember"> 记住</label>' +
