@@ -6946,13 +6946,13 @@
                             try {
                                 var key = (await request('key')).data.unikey;
                                 if (!key) throw Error();
-                                var qr = (await request('create?key=' + encodeURIComponent(key) + '&qrimg=true')).data;
-                                var target = new URL(qr.qrurl);
-                                if (target.origin !== 'https://music.163.com' || target.searchParams.get('codekey') !== key) {
-                                    throw Error('二维码与登录会话不匹配');
-                                }
-                                var image = qr.qrimg;
-                                if (!image || !image.startsWith('data:image/')) throw Error();
+                                // 旧代理只生成 PC 码。按 Web 登录格式在本机编码同一把 key。
+                                var target = new URL('https://music.163.com/login');
+                                target.searchParams.set('codekey', key);
+                                var device = 'unknown-' + Math.floor(Math.random() * 1000000);
+                                target.searchParams.set('chainId', 'v1_' + device + '_web_login_' + Date.now());
+                                var image = await window.QRCode.toDataURL(target.href, { width: 344, margin: 3 });
+                                if (session.signal.aborted) return;
                                 var img = new Image();
                                 img.alt = '网易云登录二维码';
                                 img.src = image;
@@ -6960,13 +6960,14 @@
                             } catch (error) {
                                 if (session.signal.aborted) return;
                                 box.textContent = '生成失败';
-                                fail('暂时无法生成二维码，请刷新重试');
+                                fail(window.QRCode ? '暂时无法生成二维码，请刷新重试' : '二维码组件加载失败，请重新加载页面');
                                 return;
                             }
 
                             var deadline = Date.now() + 300000;
                             var busy = false;
                             var scanned = false;
+                            var transitions = [];
                             async function poll() {
                                 if (busy || session.signal.aborted) return;
                                 if (!box.isConnected) return stopQrLogin();
@@ -6979,7 +6980,12 @@
                                     var code = Number(data.code || result.code);
                                     if (!pendingCredential) {
                                         var time = new Date().toLocaleTimeString('zh-CN', { hour12: false });
-                                        progress.textContent = '网易云返回 ' + (code || '未知状态') + ' · ' + time;
+                                        var state = code || '未知状态';
+                                        if (transitions[transitions.length - 1] !== state) {
+                                            transitions.push(state);
+                                            if (transitions.length > 6) transitions.shift();
+                                        }
+                                        progress.textContent = 'Web · 网易云返回 ' + transitions.join(' → ') + ' · ' + time;
                                     }
                                     if (code === 803) {
                                         if (!pendingCredential) {
@@ -7015,7 +7021,8 @@
                                     if (code !== 801 && code !== 802) throw Error();
                                     failures = 0;
                                     if (code === 802) scanned = true;
-                                    if (scanned) setQrTip('已扫码，等待网易云确认授权');
+                                    if (scanned && code === 801) setQrTip('扫码后接口重新返回等待状态，正在继续查询');
+                                    else if (scanned) setQrTip('已扫码，等待网易云确认授权');
                                     else if (deadline - Date.now() < 270000) setQrTip('网易云仍未报告扫码。如果手机已确认，请刷新二维码再试。');
                                     else setQrTip('等待扫码 · 登录后在此浏览器记住账号');
                                 } catch (error) {
@@ -7723,6 +7730,8 @@
     </script>
     <!-- docsify 核心：先加载，让全局 marked 就绪 -->
     <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.js"
+            integrity="sha384-VT1EeewTCEXgndcPMQ0PzV+uVFYjxFIjmAA7s5gcMX9t4Dt5TD+OVQIn7NJWIXn7" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script>
     <!-- KaTeX + mhchem（化学公式 \ce 扩展）：由页面内的自定义插件调用，不依赖 docsify-katex -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
