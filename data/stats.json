@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-13 01:54:28",
-  "generated_at_iso": "2026-12-13T01:54:28.422179+08:00",
+  "generated_at": "2026-12-13 01:58:03",
+  "generated_at_iso": "2026-12-13T01:58:03.954677+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35827724,
+    "total_bytes": 35828421,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 465421,
+      ".html": 466129,
       ".jpg": 161501,
-      ".md": 113171,
+      ".md": 113157,
       ".py": 50946,
-      ".json": 36939,
+      ".json": 36942,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -51,14 +51,14 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 366801,
+      "站点首页": 367509,
       "作品集": 269504,
       "自动化脚本": 62095,
       "仓库根目录": 39287,
       "使用指南": 20774,
-      "统计面板": 19891,
+      "统计面板": 19877,
       "英文文档": 19664,
-      "数据与模型": 14323,
+      "数据与模型": 14326,
       "博客": 13995,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -67,10 +67,10 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 14296,
+    "code_lines": 14300,
     "code_language_lines": {
-      "HTML": 10431,
-      "JSON": 1835,
+      "HTML": 10434,
+      "JSON": 1836,
       "Python": 1492,
       "PowerShell": 258,
       "JavaScript": 146,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 29,
-    "words": 21658,
+    "words": 21650,
     "lines": 2769,
     "headings": 246,
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 113171
+    "bytes": 113157
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -111,7 +111,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3345,
+      "words": 3337,
       "lines": 184
     },
     "站点首页": {
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 19891,
+      "bytes": 19877,
       "lines": 184,
-      "words": 3345,
+      "words": 3337,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "cc4189d",
-    "branch": "feat/music-avatar",
-    "total_commits": 148,
+    "head": "5be2b76",
+    "branch": "docs/music-input-help",
+    "total_commits": 151,
     "first_commit_date": "2026-12-13",
     "last_commit_date": "2026-12-13",
-    "last_commit_subject": "feat: 用默认人像和网易云用户头像替换播放器账号文字",
+    "last_commit_subject": "docs: 补充网易云主页链接、用户 ID 和 Cookie 输入说明",
     "contributors": [
       {
-        "commits": 148,
+        "commits": 151,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,24 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 132
+      "2026-12": 135
     },
     "recent_commits": [
+      {
+        "hash": "5be2b76",
+        "date": "2026-12-13",
+        "subject": "docs: 补充网易云主页链接、用户 ID 和 Cookie 输入说明"
+      },
+      {
+        "hash": "b971cb7",
+        "date": "2026-12-13",
+        "subject": "merge: 播放器账号头像"
+      },
+      {
+        "hash": "0ad9785",
+        "date": "2026-12-13",
+        "subject": "chore(stats): 同步头像更新统计"
+      },
       {
         "hash": "cc4189d",
         "date": "2026-12-13",
@@ -357,27 +372,13 @@
         "hash": "3c47101",
         "date": "2026-12-13",
         "subject": "merge: 播放器操作与账号管理"
-      },
-      {
-        "hash": "80f4374",
-        "date": "2026-12-13",
-        "subject": "chore(stats): 更新播放交互与账号管理统计"
-      },
-      {
-        "hash": "5b2f8db",
-        "date": "2026-12-13",
-        "subject": "feat: 重做歌曲行、播放控制与队列交互，支持账号切换及退出"
-      },
-      {
-        "hash": "e77a7ba",
-        "date": "2026-12-13",
-        "subject": "merge: 网易云官方扫码入口"
       }
     ],
     "tags": [],
     "remote_branches": [
       "origin",
       "origin/dev",
+      "origin/docs/music-input-help",
       "origin/feat/music-avatar",
       "origin/feat/music-player-sync",
       "origin/feat/official-music",
@@ -500,15 +501,15 @@
     },
     {
       "date": "2026-12-13",
-      "generated_at": "2026-12-13 01:54:28",
+      "generated_at": "2026-12-13 01:58:03",
       "md_files": 29,
-      "md_words": 21658,
+      "md_words": 21650,
       "md_lines": 2769,
-      "md_bytes": 113171,
-      "code_lines": 14296,
-      "total_bytes": 35827724,
+      "md_bytes": 113157,
+      "code_lines": 14300,
+      "total_bytes": 35828421,
       "total_files": 73,
-      "commits": 148
+      "commits": 151
     }
   ]
 }
