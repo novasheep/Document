@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-13 01:06:05",
-  "generated_at_iso": "2026-12-13T01:06:05.630286+08:00",
+  "generated_at": "2026-12-13 01:23:43",
+  "generated_at_iso": "2026-12-13T01:23:43.419485+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35832153,
+    "total_bytes": 35833323,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 470328,
+      ".html": 471271,
       ".jpg": 161501,
-      ".md": 112938,
+      ".md": 113050,
       ".py": 50946,
-      ".json": 36694,
+      ".json": 36809,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -51,14 +51,14 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 371708,
+      "站点首页": 372651,
       "作品集": 269504,
       "自动化脚本": 62095,
       "仓库根目录": 39287,
       "使用指南": 20774,
+      "统计面板": 19770,
       "英文文档": 19664,
-      "统计面板": 19658,
-      "数据与模型": 14078,
+      "数据与模型": 14193,
       "博客": 13995,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -67,10 +67,10 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 14409,
+    "code_lines": 14419,
     "code_language_lines": {
-      "HTML": 10549,
-      "JSON": 1830,
+      "HTML": 10558,
+      "JSON": 1831,
       "Python": 1492,
       "PowerShell": 258,
       "JavaScript": 146,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 29,
-    "words": 21620,
+    "words": 21650,
     "lines": 2769,
     "headings": 246,
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 112938
+    "bytes": 113050
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -111,7 +111,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3307,
+      "words": 3337,
       "lines": 184
     },
     "站点首页": {
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 19658,
+      "bytes": 19770,
       "lines": 184,
-      "words": 3307,
+      "words": 3337,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "28c7634",
-    "branch": "fix/netease-app-login",
-    "total_commits": 133,
+    "head": "8956393",
+    "branch": "fix/web-qr-session",
+    "total_commits": 136,
     "first_commit_date": "2026-12-13",
     "last_commit_date": "2026-12-13",
-    "last_commit_subject": "fix: 按需生成二维码，校验扫码会话并用 POST 查询授权进度",
+    "last_commit_subject": "fix: 本地生成包含 chainId 的 Web 扫码链接并显示授权状态变化",
     "contributors": [
       {
-        "commits": 133,
+        "commits": 136,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,24 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 117
+      "2026-12": 120
     },
     "recent_commits": [
+      {
+        "hash": "8956393",
+        "date": "2026-12-13",
+        "subject": "fix: 本地生成包含 chainId 的 Web 扫码链接并显示授权状态变化"
+      },
+      {
+        "hash": "ba17cc8",
+        "date": "2026-12-13",
+        "subject": "merge: 集成网易云扫码会话修复"
+      },
+      {
+        "hash": "e1df56e",
+        "date": "2026-12-13",
+        "subject": "chore(stats): 更新扫码会话修复后的统计"
+      },
       {
         "hash": "28c7634",
         "date": "2026-12-13",
@@ -357,21 +372,6 @@
         "hash": "153be8e",
         "date": "2026-12-13",
         "subject": "merge: 集成播放器、扫码登录和统计页更新"
-      },
-      {
-        "hash": "00cbe32",
-        "date": "2026-12-13",
-        "subject": "chore(stats): 更新播放器改版后的项目统计"
-      },
-      {
-        "hash": "33e91b6",
-        "date": "2026-12-13",
-        "subject": "merge: 同步远端统计更新"
-      },
-      {
-        "hash": "0f809a1",
-        "date": "2026-12-13",
-        "subject": "优化音乐播放器界面、网易云扫码登录同步与首页文案"
       }
     ],
     "tags": [],
@@ -381,6 +381,7 @@
       "origin/feat/music-player-sync",
       "origin/fix/music-qr-results",
       "origin/fix/netease-app-login",
+      "origin/fix/web-qr-session",
       "origin/main"
     ]
   },
@@ -495,15 +496,15 @@
     },
     {
       "date": "2026-12-13",
-      "generated_at": "2026-12-13 01:06:05",
+      "generated_at": "2026-12-13 01:23:43",
       "md_files": 29,
-      "md_words": 21620,
+      "md_words": 21650,
       "md_lines": 2769,
-      "md_bytes": 112938,
-      "code_lines": 14409,
-      "total_bytes": 35832153,
+      "md_bytes": 113050,
+      "code_lines": 14419,
+      "total_bytes": 35833323,
       "total_files": 73,
-      "commits": 133
+      "commits": 136
     }
   ]
 }
