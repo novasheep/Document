@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-11 02:21:08",
-  "generated_at_iso": "2026-12-11T02:21:08.749077+08:00",
+  "generated_at": "2026-12-13 00:12:26",
+  "generated_at_iso": "2026-12-13T00:12:26.080874+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35822988,
+    "total_bytes": 35823894,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 461979,
+      ".html": 462240,
       ".jpg": 161501,
-      ".md": 112818,
+      ".md": 113096,
       ".py": 50946,
-      ".json": 35998,
+      ".json": 36365,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -51,15 +51,15 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 363330,
+      "站点首页": 363620,
       "作品集": 269504,
       "自动化脚本": 62095,
       "仓库根目录": 39287,
       "使用指南": 20774,
+      "统计面板": 19816,
       "英文文档": 19664,
-      "统计面板": 19567,
       "博客": 13995,
-      "数据与模型": 13382,
+      "数据与模型": 13749,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
       "logo.svg": 767,
@@ -67,10 +67,10 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 14204,
+    "code_lines": 14257,
     "code_language_lines": {
-      "HTML": 10394,
-      "JSON": 1780,
+      "HTML": 10424,
+      "JSON": 1803,
       "Python": 1492,
       "PowerShell": 258,
       "JavaScript": 146,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 29,
-    "words": 21637,
-    "lines": 2767,
+    "words": 21689,
+    "lines": 2768,
     "headings": 246,
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 112818
+    "bytes": 113096
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -111,12 +111,12 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3333,
-      "lines": 182
+      "words": 3376,
+      "lines": 183
     },
     "站点首页": {
       "files": 3,
-      "words": 1022,
+      "words": 1031,
       "lines": 131
     },
     "作品集": {
@@ -134,14 +134,14 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 19567,
-      "lines": 182,
-      "words": 3333,
+      "bytes": 19816,
+      "lines": 183,
+      "words": 3376,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
       "links": 23,
-      "last_modified": "2026-12-11"
+      "last_modified": "2026-12-12"
     },
     {
       "path": "docs/guide/markdown.md",
@@ -206,14 +206,14 @@
     {
       "path": "docs/README.md",
       "title": "README",
-      "bytes": 4452,
+      "bytes": 4481,
       "lines": 94,
-      "words": 814,
+      "words": 823,
       "headings": 3,
       "code_blocks": 1,
       "images": 5,
       "links": 2,
-      "last_modified": "2026-12-02"
+      "last_modified": "2026-12-13"
     },
     {
       "path": "docs/showcase/README.md",
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "c308b2e",
-    "branch": "main",
-    "total_commits": 89,
-    "first_commit_date": "2026-12-11",
-    "last_commit_date": "2026-12-11",
-    "last_commit_subject": "feat: 面板改为列表区高度拖拽+设置面板(可配显示项/开关拖拽)；扫码登录加5xx重试与803严格验证；修复build_tags换行符",
+    "head": "33e91b6",
+    "branch": "feat/music-player-sync",
+    "total_commits": 94,
+    "first_commit_date": "2026-12-13",
+    "last_commit_date": "2026-12-13",
+    "last_commit_subject": "merge: 同步远端统计更新",
     "contributors": [
       {
-        "commits": 89,
+        "commits": 94,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,34 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 73
+      "2026-12": 78
     },
     "recent_commits": [
+      {
+        "hash": "33e91b6",
+        "date": "2026-12-13",
+        "subject": "merge: 同步远端统计更新"
+      },
+      {
+        "hash": "0f809a1",
+        "date": "2026-12-13",
+        "subject": "优化音乐播放器界面、网易云扫码登录同步与首页文案"
+      },
+      {
+        "hash": "28387d1",
+        "date": "2026-12-12",
+        "subject": "chore(stats): 自动更新项目统计"
+      },
+      {
+        "hash": "e870e62",
+        "date": "2026-12-11",
+        "subject": "chore(stats): 自动更新项目统计"
+      },
+      {
+        "hash": "39f85b9",
+        "date": "2026-12-11",
+        "subject": "fix: 列表拖拽方向改为上拉缩小下拉展开；设置面板新增搜索结果显隐开关"
+      },
       {
         "hash": "c308b2e",
         "date": "2026-12-11",
@@ -347,37 +372,13 @@
         "hash": "3ae2a7c",
         "date": "2026-12-11",
         "subject": "fix: 移除输入框占位符里残留的真实 UID"
-      },
-      {
-        "hash": "e4d9588",
-        "date": "2026-12-10",
-        "subject": "feat: 音乐面板支持拖拽调整大小(记忆尺寸)；新增按用户 ID 读取公开歌单与昵称"
-      },
-      {
-        "hash": "bc74f36",
-        "date": "2026-12-10",
-        "subject": "fix: 移除硬编码的兜底 UID，未登录不再展示任何人的歌单（隐私修复）"
-      },
-      {
-        "hash": "c00f16a",
-        "date": "2026-12-10",
-        "subject": "fix: 扫码轮询函数作用域错误导致 check 从未发出；cookie 改为从响应体提取(浏览器读不到 Set-Cookie 头)"
-      },
-      {
-        "hash": "00ae148",
-        "date": "2026-12-10",
-        "subject": "fix: 扫码登录轮询必须回传 NMTID 会话 cookie，否则服务端每次当新会话、状态永远停在等待扫码"
-      },
-      {
-        "hash": "e9d5b12",
-        "date": "2026-12-10",
-        "subject": "fix: 音乐面板改为统一视图状态机(修复搜索/收藏/我的歌单互相切换失效)、登录后自动刷新当前视图"
       }
     ],
     "tags": [],
     "remote_branches": [
       "origin",
       "origin/dev",
+      "origin/feat/music-player-sync",
       "origin/main"
     ]
   },
@@ -468,15 +469,39 @@
     },
     {
       "date": "2026-12-11",
-      "generated_at": "2026-12-11 02:21:08",
+      "generated_at": "2026-12-11 16:45:46",
       "md_files": 29,
-      "md_words": 21637,
+      "md_words": 21636,
       "md_lines": 2767,
-      "md_bytes": 112818,
+      "md_bytes": 112282,
       "code_lines": 14204,
-      "total_bytes": 35822988,
+      "total_bytes": 35822829,
       "total_files": 73,
-      "commits": 89
+      "commits": 90
+    },
+    {
+      "date": "2026-12-12",
+      "generated_at": "2026-12-12 17:00:02",
+      "md_files": 29,
+      "md_words": 21625,
+      "md_lines": 2767,
+      "md_bytes": 112238,
+      "code_lines": 14203,
+      "total_bytes": 35822678,
+      "total_files": 73,
+      "commits": 91
+    },
+    {
+      "date": "2026-12-13",
+      "generated_at": "2026-12-13 00:12:26",
+      "md_files": 29,
+      "md_words": 21689,
+      "md_lines": 2768,
+      "md_bytes": 113096,
+      "code_lines": 14257,
+      "total_bytes": 35823894,
+      "total_files": 73,
+      "commits": 94
     }
   ]
 }
