@@ -3271,6 +3271,99 @@
             background: var(--bg) !important;
             color: #ffffff !important;
         }
+        /* 播放器与站点共用主题色，矮屏允许整个面板滚动。 */
+        #music-panel {
+            box-sizing: border-box;
+            width: min(408px, calc(100vw - 36px));
+            max-width: none;
+            max-height: min(740px, calc(100dvh - 100px));
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            padding: 0 16px 16px;
+            gap: 12px;
+            border-radius: 20px;
+            box-shadow: 0 18px 56px #10182821, 0 3px 10px #1018280a;
+        }
+        #music-panel > * { flex-shrink: 0; }
+        #music-panel .music-panel-head {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--bg);
+            padding: 12px 0 10px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .music-panel-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .music-panel-title svg { width: 22px; color: var(--theme-color); }
+        #music-toggle {
+            background: #167957;
+            color: white;
+            padding: 0;
+            border: none;
+            box-shadow: 0 5px 18px #16795740;
+            cursor: pointer;
+        }
+        #music-toggle svg { width: 23px; height: 23px; fill: none; }
+        #music-panel .music-head-tools { gap: 4px; }
+        #music-panel .music-head-tools button {
+            min-width: 32px;
+            height: 34px;
+            color: var(--text-body);
+            border-radius: 10px;
+        }
+        #music-panel #music-vip-btn {
+            max-width: min(132px, 30vw);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            background: var(--theme-soft);
+            padding: 0 10px;
+            font-weight: 600;
+        }
+        #music-panel button:hover { filter: brightness(.94); }
+        .music-wrap :focus-visible { outline: 2px solid var(--theme-color); outline-offset: 2px; }
+        #music-panel .music-search-tabs button,
+        #music-panel .vip-tabs button { min-height: 32px; padding: 4px 8px; }
+        #music-panel .mst-link { border: none; color: var(--text-body); }
+        #music-panel .mst-btn.active, #music-panel .mst-link.active {
+            background: var(--theme-soft);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+        #music-panel #music-search-btn { background: #167957; border-radius: 10px; }
+        #music-panel #music-q { border-radius: 10px; background: var(--code-bg); }
+        #music-panel #vip-qr-box {
+            width: 172px;
+            height: 172px;
+            color: #475569;
+            background: white;
+            border-radius: 14px;
+        }
+        #vip-qr-box img { width: 100%; height: 100%; object-fit: contain; }
+        #music-panel .vip-qr-tip:not(.err) { color: var(--text-body); }
+        #music-panel #vip-qr-refresh { min-height: 32px; color: var(--text-body); }
+        #music-aplayer.aplayer { margin: 0; border-radius: 14px; box-shadow: none; border: 1px solid var(--border-soft); }
+        #music-aplayer .aplayer-body { background: var(--theme-soft); }
+        #music-aplayer .aplayer-pic {
+            background-color: #167957 !important;
+            background-image: repeating-radial-gradient(circle, #102c31 0 2px, #274847 3px 4px);
+        }
+        #music-aplayer .aplayer-list li { height: 38px; line-height: 38px; }
+        #music-aplayer .aplayer-list li.aplayer-list-light { background: var(--theme-soft); font-weight: 600; }
+        @media (max-width: 480px) {
+            #site-music-player { right: 12px; bottom: 12px; }
+            #music-panel { width: calc(100vw - 24px); padding: 0 10px 12px; }
+            #music-panel .music-search-tabs { flex-wrap: wrap; }
+            #music-panel #music-q { font-size: 16px; }
+        }
     </style>
 </head>
 
@@ -5221,9 +5314,7 @@
                     // 从授权页跳回来的授权码：直接进入页内编辑
                     setTimeout(consumePendingCode, 600);
                 },
-                // ---------- 音乐播放器（APlayer + Audius 搜索） ----------
-                // 用 APlayer 官方 UI（封面 / 曲名 / 进度 / 播放列表），
-                // 曲目来自 assets/music/playlist.json；支持通过 Audius 公开 API 搜歌加入。
+                // 本地播放队列与网易云搜索、账号和歌单
                 function(hook) {
                     var PLAYER_ID = 'site-music-player';
                     var NCM_API = 'https://ncm-api.vercel.app';
@@ -5532,27 +5623,29 @@
                     }
 
                     // ---------- 带登录态的网易云数据（账号 / 歌单 / 我喜欢的音乐） ----------
-                    // 说明：这些接口必须在请求里带 cookie（query 参数），所以完全在你本地浏览器完成，
-                    // 不经过任何服务器留存。
+                    // 说明：这些接口必须在请求里带 cookie（query 参数），由配置的网易云 API 代理处理。
                     // 注意：不设任何「兜底 uid」——未登录就只提示登录，
                     // 绝不把某个特定账号的歌单展示给其他访客。
 
-                    function ncmGet(path) {
-                        var ck = cookieHeader();
+                    function ncmGet(path, credential) {
+                        var ck = credential || cookieHeader();
                         var sep = path.indexOf('?') >= 0 ? '&' : '?';
                         var url = NCM_API + path + (ck ? sep + 'cookie=' + encodeURIComponent(ck) : '');
-                        return fetch(url)
+                        return fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(12000) })
                             .then(function(r) { return r.ok ? r.json() : null; })
                             .catch(function() { return null; });
                     }
 
                     // 用 cookie 换到自己的账号信息（拿到 uid）
-                    function fetchAccount() {
-                        return ncmGet('/user/account').then(function(j) {
-                            var p = j && j.profile;
-                            if (p && p.userId) return p;
-                            return null;
-                        });
+                    async function fetchAccount(credential) {
+                        var saved = credential || cookieHeader();
+                        if (!saved) return null;
+                        for (var path of ['/user/account', '/login/status']) {
+                            var result = await ncmGet(path + '?timestamp=' + Date.now(), saved);
+                            var data = result && (result.data || result);
+                            if (data && data.profile && data.profile.userId) return data.profile;
+                        }
+                        return null;
                     }
 
                     // 我的歌单（含「我喜欢的音乐」，需要 cookie；cookie 无效时只能拿到公开的）
@@ -5914,18 +6007,18 @@
                         var box = wrap();
                         box.__bound = true;
                         box.innerHTML = '' +
-                            '<div class="music-toggle" id="music-toggle" title="音乐随心听">' +
-                            '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M13 2.2v8.1a2.3 2.3 0 1 1-1.4-2.1V4.4L6.6 5.6v6.4a2.3 2.3 0 1 1-1.4-2.1V4.2L13 2.2z"/></svg>' +
-                            '</div>' +
-                            '<div class="music-panel" id="music-panel">' +
+                            '<button type="button" class="music-toggle" id="music-toggle" aria-label="音乐播放器" aria-expanded="false" aria-controls="music-panel">' +
+                            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4"/></svg>' +
+                            '</button>' +
+                            '<div class="music-panel" id="music-panel" role="region" aria-label="音乐播放器" inert>' +
                             '<div class="music-panel-head">' +
-                            '<span class="music-panel-title">音乐随心听</span>' +
+                            '<span class="music-panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 7-7m7 7a7 7 0 0 1-7 7"/></svg>随心听</span>' +
                             '<span class="music-head-tools">' +
                             '<button class="music-settings-btn" id="music-settings-btn" type="button" title="设置" aria-label="设置">' +
-                            '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 5.5A2.5 2.5 0 1 0 8 10.5 2.5 2.5 0 0 0 8 5.5Zm6.3 1.9a6.9 6.9 0 0 0-.07-.9l1.5-1.17a.5.5 0 0 0 .1-.65l-1.4-2.42a.5.5 0 0 0-.6-.2l-1.77.72a6.9 6.9 0 0 0-1.5-.9L10.2.7a.5.5 0 0 0-.5-.4H7.3a.5.5 0 0 0-.5.4l-.33 1.98a6.9 6.9 0 0 0-1.5.9l-1.77-.72a.5.5 0 0 0-.6.2L1.2 4.78a.5.5 0 0 0 .1.65l1.5 1.17a6.9 6.9 0 0 0-.07.9 6.9 6.9 0 0 0 .07.9L1.3 9.57a.5.5 0 0 0-.1.65l1.4 2.42a.5.5 0 0 0 .6.2l1.77-.72c.46.36.96.66 1.5.9l.33 1.98a.5.5 0 0 0 .5.4h2.4a.5.5 0 0 0 .5-.4l.33-1.98c.54-.24 1.04-.54 1.5-.9l1.77.72a.5.5 0 0 0 .6-.2l1.4-2.42a.5.5 0 0 0-.1-.65l-1.5-1.17c.05-.3.07-.6.07-.9Z"/></svg>' +
+                            '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></svg>' +
                             '</button>' +
                             '<button class="music-vip-btn" id="music-vip-btn" type="button" title="用你自己的网易云会员账号解锁原版歌曲">未登录</button>' +
-                            '<button class="music-panel-close" id="music-close" type="button" aria-label="收起">×</button>' +
+                            '<button class="music-panel-close" id="music-close" type="button" aria-label="收起"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>' +
                             '</span>' +
                             '</div>' +
                             '<div class="music-vip-pane" id="music-vip-pane" style="display:none;">' +
@@ -5940,8 +6033,8 @@
                             '<div class="vip-qr-box" id="vip-qr-box">' +
                             '<div class="vip-qr-placeholder">正在生成二维码…</div>' +
                             '</div>' +
-                            '<p class="vip-qr-tip" id="vip-qr-tip">手机网易云 App 扫码登录</p>' +
-                            '<button type="button" class="vip-qr-refresh" id="vip-qr-refresh">刷新</button>' +
+                            '<p class="vip-qr-tip" id="vip-qr-tip" role="status">手机网易云 App 扫码登录</p>' +
+                            '<button type="button" class="vip-qr-refresh" id="vip-qr-refresh">刷新二维码</button>' +
                             '</div>' +
                             // 用用户 ID 读取公开歌单（不需要登录，看不到私密歌单和会员曲目）
                             '<div class="vip-uid" id="vip-uid-pane" style="display:none;">' +
@@ -5955,7 +6048,7 @@
                             '</div>' +
                             // 粘贴 cookie
                             '<div class="vip-cookie" id="vip-cookie-pane" style="display:none;">' +
-                            '<p class="music-vip-tip">粘贴 <code>MUSIC_U</code> 解锁会员曲目，只存本机。</p>' +
+                            '<p class="music-vip-tip">粘贴 <code>MUSIC_U</code> 解锁会员曲目，请求会将凭证发送到 ncm-api.vercel.app。</p>' +
                             '<div class="music-vip-row">' +
                             '<input type="password" id="music-vip-cookie" placeholder="MUSIC_U=..." autocomplete="off">' +
                             '<button type="button" id="music-vip-save">保存</button>' +
@@ -5966,7 +6059,7 @@
                             '</div>' +
                             '<div class="music-search">' +
                             '<span class="music-search-input-wrap">' +
-                            '<input type="text" id="music-q" placeholder="搜歌曲 / 歌单" autocomplete="off">' +
+                            '<input type="text" id="music-q" aria-label="搜索歌曲或歌单" placeholder="搜索歌曲、歌手或歌单" autocomplete="off">' +
                             '<button type="button" id="music-clear-input" title="清空输入" aria-label="清空输入">×</button>' +
                             '</span>' +
                             '<button type="button" id="music-search-btn">搜索</button>' +
@@ -6098,7 +6191,7 @@
                                 ap = new APlayer({
                                     container: document.getElementById('music-aplayer'),
                                     fixed: false,
-                                    theme: '#ebd0c2',
+                                    theme: '#23845f',
                                     loop: 'all',
                                     order: 'list',
                                     preload: 'none',
@@ -6122,13 +6215,23 @@
                                 window.__musicPlayer = ap;
                             });
 
-                        document.getElementById('music-toggle').addEventListener('click', function() {
-                            box.classList.toggle('open');
+                        var toggle = document.getElementById('music-toggle');
+                        var panel = document.getElementById('music-panel');
+                        function showPlayer(open) {
+                            box.classList.toggle('open', open);
+                            toggle.setAttribute('aria-expanded', String(open));
+                            panel.inert = !open;
+                            if (open) vipBtn.focus({ preventScroll: true });
+                            else toggle.focus();
+                        }
+                        toggle.addEventListener('click', function() {
+                            showPlayer(panel.inert);
                         });
-
-                        // 歌词面板开关（已移除）
                         document.getElementById('music-close').addEventListener('click', function() {
-                            box.classList.remove('open');
+                            showPlayer(false);
+                        });
+                        box.addEventListener('keydown', function(event) {
+                            if (event.key === 'Escape') showPlayer(false);
                         });
                         document.getElementById('music-restore').addEventListener('click', restoreDefaultList);
                         var noticeClose = document.getElementById('music-notice-close');
@@ -6633,40 +6736,36 @@
                         function paintAccountLabel() {
                             var btn = document.getElementById('music-vip-btn');
                             if (!btn) return;
+                            btn.classList.toggle('active', !!myProfile);
+                            document.getElementById('music-vip-clear').hidden = !myProfile && !hasCookie();
                             if (myProfile && (myProfile.nickname || myProfile.userId)) {
-                                btn.textContent = myProfile.nickname || String(myProfile.userId);
-                                btn.title = '已登录：' + (myProfile.nickname || '') + '（点击管理 MUSIC_U）';
+                                btn.textContent = (myProfile.readonly ? '公开 · ' : '') + (myProfile.nickname || String(myProfile.userId));
+                                btn.title = myProfile.readonly ? '正在浏览公开歌单' : '管理网易云账号';
                             } else if (hasCookie()) {
-                                btn.textContent = '校验中…';
-                                btn.title = '已填 MUSIC_U，正在校验';
+                                btn.textContent = '重新登录';
+                                btn.title = '点击重新验证网易云账号';
                             } else {
-                                btn.textContent = '未登录';
+                                btn.textContent = '登录网易云';
                                 btn.title = '用你自己的网易云会员账号解锁原版歌曲';
                             }
                         }
 
-                        function refreshAccount() {
-                            if (!hasCookie()) {
-                                myProfile = null;
-                                paintAccountLabel();
-                                return Promise.resolve(null);
-                            }
-                            return fetchAccount().then(function(p) {
-                                myProfile = p || null;
-                                paintAccountLabel();
-                                return myProfile;
-                            }).catch(function() {
-                                myProfile = null;
-                                paintAccountLabel();
-                                return null;
-                            });
+                        var accountVersion = 0;
+                        async function refreshAccount() {
+                            var version = ++accountVersion;
+                            var saved = cookieHeader();
+                            var profile = saved ? await fetchAccount() : null;
+                            if (version !== accountVersion || saved !== cookieHeader()) return null;
+                            myProfile = profile;
+                            paintAccountLabel();
+                            return profile;
                         }
 
                         function paintVipState() {
                             var has = hasCookie();
                             vipBtn.classList.toggle('active', has);
                             paintAccountLabel();
-                            if (has) {
+                            if (has && myProfile && !myProfile.readonly) {
                                 vipInput.value = '';
                                 vipInput.placeholder = '已保存，重新粘贴可覆盖';
                                 vipStatus.textContent = '已启用：搜索播放会优先使用你的账号音源';
@@ -6679,12 +6778,7 @@
                             vipPane.style.display = open ? 'none' : 'block';
                             if (!open) {
                                 paintVipState();
-                                // 默认停在扫码页，没登录就顺手生成一张二维码
-                                if (!myProfile) {
-                                    startQrLogin();
-                                } else {
-                                    setTimeout(function() { vipInput.focus(); }, 60);
-                                }
+                                switchVipTab(myProfile ? 'cookie' : 'qr');
                             } else {
                                 stopQrLogin();
                             }
@@ -6695,7 +6789,7 @@
                         // 所以「自动读浏览器已有登录态」在纯前端做不到。
                         // 这里用官方扫码接口：手机 App 已登录的话扫一下即可，不用手动复制 cookie。
                         var qrTimer = null;
-                        var qrKey = null;
+                        var qrSession = null;
 
                         function qrBox() { return document.getElementById('vip-qr-box'); }
                         function qrTip() { return document.getElementById('vip-qr-tip'); }
@@ -6707,187 +6801,117 @@
                             t.className = 'vip-qr-tip' + (cls ? ' ' + cls : '');
                         }
 
+
                         function stopQrLogin() {
-                            if (qrTimer) {
-                                clearInterval(qrTimer);
-                                qrTimer = null;
-                            }
-                            qrKey = null;
+                            clearTimeout(qrTimer);
+                            if (qrSession) qrSession.abort();
+                            qrSession = null;
                         }
 
-                        // ---------- 扫码登录的公共工具（必须放在外层，
-                        //            因为 pollQr 也要用，不能只在 startQrLogin 里定义）----------
-                        var qrCookie = '';   // 服务端下发的 NMTID 会话
-                        var qrNonce = 0;
-
-                        // 这个公共接口有服务端缓存：相同 URL 两分钟内只请求一次网易，
-                        // 会导致多个用户拿到同一个 key，扫码状态互相覆盖，永远读不到 803。
-                        function ncmNoCache(path) {
-                            qrNonce += 1;
-                            var sep = path.indexOf('?') >= 0 ? '&' : '?';
-                            return NCM_API + path + sep +
-                                'timestamp=' + Date.now() + '-' + qrNonce + '-' +
-                                Math.random().toString(36).slice(2, 8);
-                        }
-
-                        // 从响应体里捕获 NMTID 会话 cookie。
-                        // 注意：浏览器的 fetch 读不到 Set-Cookie 响应头（forbidden header），
-                        // 但网易云这个接口会把 cookie 放在 JSON 体的 cookie 字段里，
-                        // 所以必须从 body 里提取，不能依赖 res.headers。
-                        function captureSessionCookie(j) {
-                            if (!j) return j;
-                            var raw = String(j.cookie || '');
-                            var m = /NMTID=[^;]+/.exec(raw);
-                            if (m) qrCookie = m[0];
-                            return j;
-                        }
-
-                        // 带会话 cookie 的请求，返回解析好的 JSON（已捕获会话）。
-                        // 遇到 5xx/网络错误时用同一 key 重试一次（750ms 后），
-                        // 而不是立刻让用户重扫二维码。
-                        function qrJson(path, retry) {
-                            var url = ncmNoCache(path);
-                            if (qrCookie) {
-                                url += '&cookie=' + encodeURIComponent(qrCookie);
-                            }
-                            return fetch(url, { credentials: 'include' })
-                                .then(function(r) {
-                                    if (r.status >= 500) throw { retryable: true, status: r.status };
-                                    if (!r.ok) throw { retryable: false, status: r.status };
-                                    return r.json();
-                                })
-                                .then(captureSessionCookie)
-                                .catch(function(e) {
-                                    var retryable = !!(e && (e.retryable || e instanceof TypeError));
-                                    if (retryable && !retry) {
-                                        // 网络抖动 / 5xx：750ms 后重试一次
-                                        return new Promise(function(ok) { setTimeout(ok, 750); })
-                                            .then(function() { return qrJson(path, true); });
-                                    }
-                                    throw e;
-                                });
-                        }
-
-                        function startQrLogin() {
+                        async function startQrLogin() {
                             stopQrLogin();
-                            qrCookie = '';   // 每次重新生成二维码都开一个新会话
+                            var session = new AbortController();
+                            qrSession = session;
                             var box = qrBox();
-                            if (!box) return;
+                            var cookie = '';
+                            var failures = 0;
+                            vipStatus.textContent = '';
                             box.classList.remove('expired');
                             box.innerHTML = '<div class="vip-qr-placeholder">正在生成二维码…</div>';
-                            setQrTip('用手机网易云 App 扫码即可登录');
+                            setQrTip('打开网易云音乐 App，使用扫一扫');
 
-                            // 带重试：这个公共接口偶尔会整站不可用（fetch 直接 reject），
-                            // 重试几次能覆盖掉大部分瞬时故障。
-                            function getKey(attempt) {
-                                return qrJson('/login/qr/key')
-                                    .then(function(j) {
-                                        var k = j && j.data && j.data.unikey;
-                                        if (!k) throw new Error('没拿到 key');
-                                        return k;
-                                    })
-                                    .catch(function(e) {
-                                        if (attempt >= 2) throw e;
-                                        setQrTip('接口不稳定，正在重试（' + (attempt + 1) + '/3）…');
-                                        return new Promise(function(ok) { setTimeout(ok, 900); })
-                                            .then(function() { return getKey(attempt + 1); });
-                                    });
-                            }
-
-                            getKey(0)
-                                .then(function(k) {
-                                    qrKey = k;
-                                    return qrJson('/login/qr/create?key=' +
-                                        encodeURIComponent(k) + '&qrimg=true');
-                                })
-                                .then(function(j) {
-                                    var img = j && j.data && j.data.qrimg;
-                                    if (!img) throw new Error('没拿到二维码图片');
-                                    box.innerHTML = '<img alt="网易云登录二维码" src="' + img + '">';
-                                    setQrTip('用手机网易云 App 扫码即可登录');
-                                    pollQr(qrKey);
-                                })
-                                .catch(function(e) {
-                                    var msg = String(e && e.message || e);
-                                    var isNet = /fetch|network|HTTP|Failed/i.test(msg);
-                                    box.innerHTML = '<div class="vip-qr-placeholder">' +
-                                        (isNet ? '接口暂时连不上<br>稍后点「刷新二维码」重试'
-                                               : '二维码生成失败<br>可以改用「粘贴 Cookie」') +
-                                        '</div>';
-                                    setQrTip(isNet ? '网络/接口异常，可稍后重试或改用粘贴 Cookie'
-                                                   : '生成失败：' + msg, 'err');
+                            async function request(path) {
+                                var url = new URL(NCM_API + '/login/qr/' + path);
+                                url.searchParams.set('timestamp', Date.now() + '-' + Math.random().toString(36).slice(2));
+                                if (cookie) url.searchParams.set('cookie', cookie);
+                                var response = await fetch(url, {
+                                    cache: 'no-store',
+                                    credentials: 'include',
+                                    signal: AbortSignal.any([session.signal, AbortSignal.timeout(10000)])
                                 });
-                        }
-
-                        function pollQr(key) {
-                            // 只清定时器，不要清 qrKey（否则刚拿到的 key 会被抹掉）
-                            if (qrTimer) {
-                                clearInterval(qrTimer);
-                                qrTimer = null;
+                                if (!response.ok) throw Error('HTTP ' + response.status);
+                                var json = await response.json();
+                                session.signal.throwIfAborted();
+                                var match = /NMTID=[^;, ]+/.exec(json.cookie || '');
+                                if (match) cookie = match[0];
+                                return json;
                             }
-                            qrKey = key;
-                            var attempts = 0;
-                            qrTimer = setInterval(function() {
-                                if (!qrKey) return;
-                                if (++attempts > 150) {  // 约 5 分钟
-                                    stopQrLogin();
-                                    var box = qrBox();
-                                    if (box) box.classList.add('expired');
-                                    setQrTip('二维码已过期，点「刷新」重试', 'err');
-                                    return;
+
+                            function fail(message) {
+                                stopQrLogin();
+                                box.classList.add('expired');
+                                setQrTip(message, 'err');
+                            }
+
+                            try {
+                                var key = (await request('key')).data.unikey;
+                                if (!key) throw Error();
+                                var image = (await request('create?key=' + encodeURIComponent(key) + '&qrimg=true')).data.qrimg;
+                                if (!image || !image.startsWith('data:image/')) throw Error();
+                                var img = new Image();
+                                img.alt = '网易云登录二维码';
+                                img.src = image;
+                                box.replaceChildren(img);
+                            } catch (error) {
+                                if (session.signal.aborted) return;
+                                box.textContent = '生成失败';
+                                fail('暂时无法生成二维码，请刷新重试');
+                                return;
+                            }
+
+                            var deadline = Date.now() + 300000;
+                            var busy = false;
+                            async function poll() {
+                                if (busy || session.signal.aborted) return;
+                                if (!box.isConnected) return stopQrLogin();
+                                clearTimeout(qrTimer);
+                                busy = true;
+                                try {
+                                    var result = await request('check?key=' + encodeURIComponent(key));
+                                    var data = result.data || result;
+                                    var code = Number(data.code || result.code);
+                                    if (code === 803) {
+                                        var token = /(?:^|[;, ]+)MUSIC_U=([^;, ]+)/.exec(result.cookie || data.cookie || '');
+                                        if (!token) return fail('已授权，但接口未返回登录凭证，请重新扫码');
+                                        box.textContent = '手机已授权';
+                                        setQrTip('正在同步账号…');
+                                        var credential = 'MUSIC_U=' + token[1];
+                                        var profile = await fetchAccount(credential);
+                                        if (session.signal.aborted) return;
+                                        if (!profile) return fail('账号验证失败，请检查网络后重新扫码');
+                                        setCookie(credential, true);
+                                        if (cookieHeader() !== credential) return fail('浏览器未能保存登录状态，请允许网站存储');
+                                        stopQrLogin();
+                                        accountVersion++;
+                                        myProfile = profile;
+                                        paintVipState();
+                                        lastPlaylistList = [];
+                                        currentPlaylist = null;
+                                        currentSongs = [];
+                                        if (view === 'mine') openMyPlaylists();
+                                        else if (view === 'favorites') openFavorites();
+                                        vipPane.style.display = 'none';
+                                        if (!panel.inert) vipBtn.focus();
+                                        notice('已登录：' + (profile.nickname || profile.userId));
+                                        return;
+                                    }
+                                    if (code === 800 || Date.now() > deadline) return fail('二维码已过期，请刷新');
+                                    if (code !== 801 && code !== 802) throw Error();
+                                    failures = 0;
+                                    setQrTip(code === 802 ? '已扫码，请在手机上确认登录' : '网易云音乐 App 扫码 · 登录后在此浏览器记住账号');
+                                } catch (error) {
+                                    if (session.signal.aborted) return;
+                                    if (++failures >= 5) return fail('连接中断，请刷新二维码');
+                                    setQrTip('连接不稳定，正在重试…');
+                                } finally {
+                                    busy = false;
                                 }
-                                qrJson('/login/qr/check?key=' + encodeURIComponent(qrKey))
-                                    .then(function(j) {
-                                        if (!j) return;
-                                        // 会话 cookie 已由 qrJson 自动捕获
-                                        var code = j.code;
-                                        if (code === 800) {
-                                            stopQrLogin();
-                                            var b = qrBox();
-                                            if (b) b.classList.add('expired');
-                                            setQrTip('二维码已过期，点「刷新」重试', 'err');
-                                        } else if (code === 801) {
-                                            setQrTip('等待扫码…');
-                                        } else if (code === 802) {
-                                            setQrTip('已扫码，请在手机上确认登录');
-                                        } else if (code === 803) {
-                                            stopQrLogin();
-                                            // 严格判定：必须有 MUSIC_U 才算成功
-                                            var ck = normalizeCookie(j.cookie || '');
-                                            if (!ck || ck === 'MUSIC_U=' || !/MUSIC_U=/.test(ck)) {
-                                                setQrTip('登录成功但没拿到有效凭证，请改用 Cookie 方式', 'err');
-                                                return;
-                                            }
-                                            setCookie(ck, true);
-                                            qrCookie = '';
-                                            setQrTip('已授权，正在验证登录状态…');
-                                            // 清掉依赖账号的缓存
-                                            lastPlaylistList = [];
-                                            currentPlaylist = null;
-                                            currentSongs = [];
-                                            // 用 /user/account 验证登录是否真正生效，通过才提示成功
-                                            refreshAccount().then(function(p) {
-                                                if (p) {
-                                                    setQrTip('✅ 登录成功', 'ok');
-                                                    vipStatus.textContent = '已登录：' + (p.nickname || p.userId);
-                                                    vipStatus.classList.remove('err');
-                                                    // 刷新当前视图
-                                                    if (view === 'mine') openMyPlaylists();
-                                                    else if (view === 'favorites') openFavorites();
-                                                    notice('已登录：' + (p.nickname || '网易云账号'));
-                                                } else {
-                                                    setQrTip('凭证无效，请重新扫码或改用 Cookie', 'err');
-                                                    vipStatus.textContent = '登录凭证无效，请重试';
-                                                    vipStatus.classList.add('err');
-                                                }
-                                                setTimeout(function() {
-                                                    vipPane.style.display = 'none';
-                                                }, 1200);
-                                            });
-                                        }
-                                    })
-                                    .catch(function() {});
-                            }, 2000);
+                                qrTimer = setTimeout(poll, 1800);
+                            }
+                            document.addEventListener('visibilitychange', function() {
+                                if (!document.hidden) poll();
+                            }, { signal: session.signal });
+                            poll();
                         }
 
                         // 标签页切换（三个页签互斥）
@@ -6901,7 +6925,7 @@
                                 if (t) t.classList.toggle('active', k === which);
                             });
                             if (which === 'qr') {
-                                if (!qrKey) startQrLogin();
+                                if (!qrSession) startQrLogin();
                             } else {
                                 stopQrLogin();
                             }
@@ -6934,6 +6958,7 @@
                                 return false;
                             }
                             // 用一个「只读身份」覆盖当前视图：能看到公开歌单，但没有登录态
+                            accountVersion++;
                             myProfile = {
                                 userId: profile.userId,
                                 nickname: profile.nickname,
@@ -7021,9 +7046,8 @@
                             // 存完立刻验一次，明确告诉你是「真登录」还是 cookie 失效
                             vipStatus.textContent = '正在校验…';
                             vipStatus.classList.remove('err');
-                            fetchAccount().then(function(p) {
-                                myProfile = p || null;
-                                paintAccountLabel();
+                            refreshAccount().then(function(p) {
+                                if (cookieHeader() !== normalized) return;
                                 if (p) {
                                     vipStatus.textContent = '✅ 已登录：' + (p.nickname || p.userId);
                                     vipStatus.classList.remove('err');
@@ -7058,15 +7082,21 @@
                             vipInput.value = '';
                             vipInput.placeholder = 'MUSIC_U=...';
                             vipBtn.classList.remove('active');
+                            stopQrLogin();
+                            accountVersion++;
+                            vipPane.style.display = 'none';
                             vipStatus.textContent = '已退出登录';
                             vipStatus.classList.remove('err');
                             myProfile = null;
                             lastPlaylistList = [];
                             paintAccountLabel();
+                            if (view === 'mine') openMyPlaylists();
+                            if (view === 'favorites') openFavorites();
                             notice('已退出登录');
                         });
 
                         paintVipState();
+                        if (hasCookie()) vipBtn.textContent = '校验中…';
                         // 打开面板时如果已经有 cookie，就校验一次并显示昵称
                         refreshAccount();
 

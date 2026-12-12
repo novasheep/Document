@@ -14,10 +14,10 @@
 </div>
 
 <div class="home-hero">
-  <p>这里放一些平时写的东西：做过的事、踩过的坑、还没想明白的问题。没有固定主题，也不打算追热点。</p>
+  <p>我在这里记录写代码时遇到的问题，也把一些想法做成能直接上手的小网页。点右下角的音波图标，可以边听歌边读。</p>
 </div>
 
-## 站内有什么
+## 从这里开始
 
 <div class="showcase-grid">
   <a class="showcase-card" href="#/blog/">
@@ -27,12 +27,12 @@
   </a>
   <a class="showcase-card" href="#/showcase/">
     <strong>作品集</strong>
-    <span>几个自己写的小页面，大多是一时兴起做的。</span>
+    <span>试试翻牌倒计时，或动手探索浏览器的路由栈。</span>
     <em>看看效果 →</em>
   </a>
   <a class="showcase-card" href="#/guide/structure">
     <strong>使用指南</strong>
-    <span>这个站怎么组织的，以及如何自己搭一个。</span>
+    <span>从目录结构到 GitHub Pages 部署，跟着搭一个自己的文档站。</span>
     <em>读一下 →</em>
   </a>
   <a class="showcase-card" href="#/stats/">
@@ -42,7 +42,7 @@
   </a>
 </div>
 
-## 最近做的几个页面
+## 精选作品
 
 <div class="showcase-grid">
   <a class="showcase-card" href="showcase/new-year-countdown.html" target="_blank" rel="noopener">
