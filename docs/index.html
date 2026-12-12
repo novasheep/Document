@@ -3371,8 +3371,9 @@
         #vip-qr-tip.err { color: #c54141; }
         .qr-actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
         .qr-actions button { min-height: 36px; padding: 0 12px; font: inherit; font-size: 12px; border-radius: 9px; cursor: pointer; }
-        #vip-qr-check { background: #167957; border: 0; color: white; }
-        #vip-qr-check:disabled { opacity: .65; cursor: wait; }
+        #music-panel #vip-qr-refresh.primary { background: #167957; color: white; }
+        #vip-qr-box[hidden] { display: none; }
+        .qr-progress { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--blockquote-text); }
         #music-panel { gap: 8px; }
         #music-results {
             max-height: min(380px, 43dvh);
@@ -6097,13 +6098,11 @@
                             // 扫码登录
                             '<div class="vip-qr" id="vip-qr-pane">' +
                             '<strong>用网易云音乐 App 扫一扫</strong>' +
-                            '<p class="qr-guide">微信绑定账号请先在网易云音乐中登录，再用该 App 扫码并确认。</p>' +
-                            '<div class="vip-qr-box" id="vip-qr-box">' +
-                            '<div class="vip-qr-placeholder">正在生成二维码…</div>' +
-                            '</div>' +
-                            '<p class="vip-qr-tip" id="vip-qr-tip" role="status">手机网易云 App 扫码登录</p>' +
-                            '<div class="qr-actions"><button type="button" id="vip-qr-check" disabled>已确认，检查登录</button>' +
-                            '<button type="button" class="vip-qr-refresh" id="vip-qr-refresh">刷新二维码</button></div>' +
+                            '<p class="qr-guide">请在手机上确认登录。网页会自动同步，无需点击检查。</p>' +
+                            '<div class="vip-qr-box" id="vip-qr-box" hidden></div>' +
+                            '<p class="vip-qr-tip" id="vip-qr-tip" role="status"></p>' +
+                            '<div class="qr-progress" id="vip-qr-progress"></div>' +
+                            '<div class="qr-actions"><button type="button" class="vip-qr-refresh primary" id="vip-qr-refresh">生成登录二维码</button></div>' +
                             '</div>' +
                             // 用用户 ID 读取公开歌单（不需要登录，看不到私密歌单和会员曲目）
                             '<div class="vip-uid" id="vip-uid-pane" style="display:none;">' +
@@ -6871,14 +6870,15 @@
                         // 这里用官方扫码接口：手机 App 已登录的话扫一下即可，不用手动复制 cookie。
                         var qrTimer = null;
                         var qrSession = null;
-                        var checkLogin = document.getElementById('vip-qr-check');
+                        var qrRefresh = document.getElementById('vip-qr-refresh');
+                        var progress = document.getElementById('vip-qr-progress');
 
                         function qrBox() { return document.getElementById('vip-qr-box'); }
                         function qrTip() { return document.getElementById('vip-qr-tip'); }
 
                         function setQrTip(text, cls) {
                             var t = qrTip();
-                            if (!t) return;
+                            if (!t || (t.textContent === text && !cls)) return;
                             t.textContent = text;
                             t.className = 'vip-qr-tip' + (cls ? ' ' + cls : '');
                         }
@@ -6886,7 +6886,6 @@
 
                         function stopQrLogin() {
                             clearTimeout(qrTimer);
-                            checkLogin.disabled = true;
                             if (qrSession) qrSession.abort();
                             qrSession = null;
                         }
@@ -6896,27 +6895,37 @@
                             var session = new AbortController();
                             qrSession = session;
                             var box = qrBox();
-                            var cookie = '';
+                            var sessionCookie = '';
                             var noCookie = false;
                             var pendingCredential = '';
                             var failures = 0;
                             vipStatus.textContent = '';
+                            box.hidden = false;
+                            progress.textContent = '';
+                            qrRefresh.classList.remove('primary');
+                            qrRefresh.textContent = '刷新二维码';
                             box.classList.remove('expired');
                             box.innerHTML = '<div class="vip-qr-placeholder">正在生成二维码…</div>';
                             setQrTip('打开网易云音乐 App，使用扫一扫');
 
                             async function request(path) {
                                 var url = new URL(NCM_API + '/login/qr/' + path);
-                                url.searchParams.set('timestamp', Date.now() + '-' + Math.random().toString(36).slice(2));
-                                if (noCookie) url.searchParams.set('noCookie', 'true');
-                                else if (cookie) url.searchParams.set('cookie', cookie);
+                                // 用请求体传递轮询参数，避免代理复用旧的 GET 响应。
+                                var checking = path.startsWith('check?');
+                                var body = checking ? new URLSearchParams(url.search) : null;
+                                if (checking) url.search = '';
+                                url.searchParams.set('timestamp', String(Date.now()));
+                                if (checking && noCookie) body.set('noCookie', 'true');
+                                else if (checking && sessionCookie) body.set('cookie', sessionCookie);
                                 var response = await fetch(url, {
+                                    method: checking ? 'POST' : 'GET',
+                                    body: body,
                                     cache: 'no-store',
-                                    credentials: noCookie ? 'omit' : 'include',
+                                    credentials: 'omit',
                                     signal: AbortSignal.any([session.signal, AbortSignal.timeout(10000)])
                                 });
                                 var json = response.ok ? await response.json() : null;
-                                if (!noCookie && path.startsWith('check?') &&
+                                if (!noCookie && checking &&
                                     (response.status === 502 || Number(json && json.code) === 502)) {
                                     noCookie = true;
                                     return request(path);
@@ -6924,7 +6933,7 @@
                                 if (!json) throw Error('HTTP ' + response.status);
                                 session.signal.throwIfAborted();
                                 var match = /NMTID=[^;, ]+/.exec(json.cookie || '');
-                                if (match) cookie = match[0];
+                                if (match && !sessionCookie) sessionCookie = match[0];
                                 return json;
                             }
 
@@ -6937,7 +6946,12 @@
                             try {
                                 var key = (await request('key')).data.unikey;
                                 if (!key) throw Error();
-                                var image = (await request('create?key=' + encodeURIComponent(key) + '&qrimg=true')).data.qrimg;
+                                var qr = (await request('create?key=' + encodeURIComponent(key) + '&qrimg=true')).data;
+                                var target = new URL(qr.qrurl);
+                                if (target.origin !== 'https://music.163.com' || target.searchParams.get('codekey') !== key) {
+                                    throw Error('二维码与登录会话不匹配');
+                                }
+                                var image = qr.qrimg;
                                 if (!image || !image.startsWith('data:image/')) throw Error();
                                 var img = new Image();
                                 img.alt = '网易云登录二维码';
@@ -6952,27 +6966,26 @@
 
                             var deadline = Date.now() + 300000;
                             var busy = false;
-                            var checkedManually = false;
-                            async function poll(manual) {
+                            var scanned = false;
+                            async function poll() {
                                 if (busy || session.signal.aborted) return;
                                 if (!box.isConnected) return stopQrLogin();
                                 clearTimeout(qrTimer);
                                 busy = true;
-                                checkLogin.disabled = true;
-                                if (manual) {
-                                    checkedManually = true;
-                                    setQrTip('正在向网易云查询授权状态…');
-                                }
                                 try {
                                     var result = pendingCredential ? { code: 803 } :
                                         await request('check?key=' + encodeURIComponent(key));
                                     var data = result.data || result;
                                     var code = Number(data.code || result.code);
+                                    if (!pendingCredential) {
+                                        var time = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+                                        progress.textContent = '网易云返回 ' + (code || '未知状态') + ' · ' + time;
+                                    }
                                     if (code === 803) {
                                         if (!pendingCredential) {
                                             var cookies = [result.cookie, data.cookie].join(';');
                                             var token = /(?:^|[;,\s]+)MUSIC_U=([^;,\s]+)/.exec(cookies);
-                                            if (!token) return fail('已授权，但网易云接口未返回登录凭证，请刷新二维码');
+                                            if (!token) return fail('已授权，但接口未返回登录凭证，请刷新二维码');
                                             pendingCredential = 'MUSIC_U=' + token[1];
                                             failures = 0;
                                         }
@@ -7001,8 +7014,10 @@
                                     if (code === 800 || Date.now() > deadline) return fail('二维码已过期，请刷新');
                                     if (code !== 801 && code !== 802) throw Error();
                                     failures = 0;
-                                    if (code === 802) setQrTip('已扫码，请在网易云音乐中确认登录');
-                                    else setQrTip(checkedManually ? '网易云仍在等待扫码，请用网易云音乐 App 重新扫描' : '等待扫码 · 登录后在此浏览器记住账号');
+                                    if (code === 802) scanned = true;
+                                    if (scanned) setQrTip('已扫码，等待网易云确认授权');
+                                    else if (deadline - Date.now() < 270000) setQrTip('网易云仍未报告扫码。如果手机已确认，请刷新二维码再试。');
+                                    else setQrTip('等待扫码 · 登录后在此浏览器记住账号');
                                 } catch (error) {
                                     if (session.signal.aborted) return;
                                     if (++failures >= 4) return fail(pendingCredential ?
@@ -7010,13 +7025,9 @@
                                     setQrTip(pendingCredential ? '已授权，正在重试账号验证…' : '连接不稳定，正在重试…');
                                 } finally {
                                     busy = false;
-                                    if (!session.signal.aborted) checkLogin.disabled = false;
                                 }
                                 qrTimer = setTimeout(poll, 1800);
                             }
-                            checkLogin.addEventListener('click', function() {
-                                poll(true);
-                            }, { signal: session.signal });
                             document.addEventListener('visibilitychange', function() {
                                 if (!document.hidden) poll();
                             }, { signal: session.signal });
@@ -7034,7 +7045,14 @@
                                 if (t) t.classList.toggle('active', k === which);
                             });
                             if (which === 'qr') {
-                                if (!qrSession) startQrLogin();
+                                if (!qrSession) {
+                                    qrBox().hidden = true;
+                                    qrRefresh.classList.add('primary');
+                                    qrRefresh.textContent = '生成登录二维码';
+                                    progress.textContent = '';
+                                    vipStatus.textContent = '';
+                                    setQrTip('登录请求由 ncm-api.vercel.app 处理');
+                                }
                             } else {
                                 stopQrLogin();
                             }
@@ -7052,7 +7070,7 @@
                             switchVipTab('cookie');
                             setTimeout(function() { vipInput.focus(); }, 60);
                         });
-                        document.getElementById('vip-qr-refresh').addEventListener('click', startQrLogin);
+                        qrRefresh.addEventListener('click', startQrLogin);
 
                         // ---------- 用用户 ID 读取公开歌单 ----------
                         var UID_KEY = 'docsify-ncm-uid';
