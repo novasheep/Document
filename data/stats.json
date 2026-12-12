@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-13 01:46:50",
-  "generated_at_iso": "2026-12-13T01:46:50.526743+08:00",
+  "generated_at": "2026-12-13 01:53:03",
+  "generated_at_iso": "2026-12-13T01:53:03.290485+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35827607,
+    "total_bytes": 35826941,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -21,11 +21,11 @@
     },
     "suffix_bytes": {
       ".mp3": 34972921,
-      ".html": 465374,
+      ".html": 464659,
       ".jpg": 161501,
-      ".md": 113122,
+      ".md": 113154,
       ".py": 50946,
-      ".json": 36918,
+      ".json": 36935,
       ".ps1": 8986,
       ".svg": 5652,
       ".js": 5182,
@@ -51,14 +51,14 @@
     },
     "section_bytes": {
       "静态资源": 34995537,
-      "站点首页": 366754,
+      "站点首页": 366039,
       "作品集": 269504,
       "自动化脚本": 62095,
       "仓库根目录": 39287,
       "使用指南": 20774,
-      "统计面板": 19842,
+      "统计面板": 19874,
       "英文文档": 19664,
-      "数据与模型": 14302,
+      "数据与模型": 14319,
       "博客": 13995,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -67,10 +67,10 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 14298,
+    "code_lines": 14294,
     "code_language_lines": {
-      "HTML": 10435,
-      "JSON": 1833,
+      "HTML": 10430,
+      "JSON": 1834,
       "Python": 1492,
       "PowerShell": 258,
       "JavaScript": 146,
@@ -86,7 +86,7 @@
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 113122
+    "bytes": 113154
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -134,7 +134,7 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 19842,
+      "bytes": 19874,
       "lines": 184,
       "words": 3345,
       "headings": 14,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "5b2f8db",
-    "branch": "fix/music-account-switch",
-    "total_commits": 142,
+    "head": "b6e4c39",
+    "branch": "fix/music-login-copy",
+    "total_commits": 145,
     "first_commit_date": "2026-12-13",
     "last_commit_date": "2026-12-13",
-    "last_commit_subject": "feat: 重做歌曲行、播放控制与队列交互，支持账号切换及退出",
+    "last_commit_subject": "fix: 精简播放器扫码、用户 ID 和 Cookie 页签文案",
     "contributors": [
       {
-        "commits": 142,
+        "commits": 145,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,24 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 126
+      "2026-12": 129
     },
     "recent_commits": [
+      {
+        "hash": "b6e4c39",
+        "date": "2026-12-13",
+        "subject": "fix: 精简播放器扫码、用户 ID 和 Cookie 页签文案"
+      },
+      {
+        "hash": "3c47101",
+        "date": "2026-12-13",
+        "subject": "merge: 播放器操作与账号管理"
+      },
+      {
+        "hash": "80f4374",
+        "date": "2026-12-13",
+        "subject": "chore(stats): 更新播放交互与账号管理统计"
+      },
       {
         "hash": "5b2f8db",
         "date": "2026-12-13",
@@ -357,21 +372,6 @@
         "hash": "22350a4",
         "date": "2026-12-13",
         "subject": "merge: 网易云 Web 扫码和状态跟踪"
-      },
-      {
-        "hash": "4b5a4b6",
-        "date": "2026-12-13",
-        "subject": "chore(stats): 更新 Web 扫码改动统计"
-      },
-      {
-        "hash": "8956393",
-        "date": "2026-12-13",
-        "subject": "fix: 本地生成包含 chainId 的 Web 扫码链接并显示授权状态变化"
-      },
-      {
-        "hash": "ba17cc8",
-        "date": "2026-12-13",
-        "subject": "merge: 集成网易云扫码会话修复"
       }
     ],
     "tags": [],
@@ -381,6 +381,7 @@
       "origin/feat/music-player-sync",
       "origin/feat/official-music",
       "origin/fix/music-account-switch",
+      "origin/fix/music-login-copy",
       "origin/fix/music-qr-results",
       "origin/fix/netease-app-login",
       "origin/fix/web-qr-session",
@@ -498,15 +499,15 @@
     },
     {
       "date": "2026-12-13",
-      "generated_at": "2026-12-13 01:46:50",
+      "generated_at": "2026-12-13 01:53:03",
       "md_files": 29,
       "md_words": 21658,
       "md_lines": 2769,
-      "md_bytes": 113122,
-      "code_lines": 14298,
-      "total_bytes": 35827607,
+      "md_bytes": 113154,
+      "code_lines": 14294,
+      "total_bytes": 35826941,
       "total_files": 73,
-      "commits": 142
+      "commits": 145
     }
   ]
 }
