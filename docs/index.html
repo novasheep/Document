@@ -2407,21 +2407,6 @@
             color: #e05656;
             background: var(--hover-bg);
         }
-        /* ---------- 会员解锁（填自己的网易云 cookie） ---------- */
-        .music-vip-btn {
-            border: 0;
-            background: transparent;
-            color: var(--text-muted);
-            font-size: 11.5px;
-            padding: 3px 7px;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: color .15s ease, background .15s ease;
-            max-width: 110px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
         /* 头部工具区 */
         .music-head-tools {
             display: flex;
@@ -2583,14 +2568,6 @@
             font-size: 10.5px;
             color: var(--text-muted);
             font-variant-numeric: tabular-nums;
-        }
-        .music-vip-btn:hover {
-            color: var(--theme-color);
-            background: var(--hover-bg);
-        }
-        .music-vip-btn.active {
-            color: var(--theme-color);
-            background: var(--theme-soft);
         }
         .music-vip-pane {
             margin-bottom: 10px;
@@ -3260,14 +3237,21 @@
             border-radius: 10px;
         }
         #music-panel #music-vip-btn {
-            max-width: min(132px, 30vw);
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 34px;
+            padding: 0;
+            margin: 0 4px;
+            border-radius: 50%;
+            border: 1px solid var(--border-soft);
             overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            background: var(--theme-soft);
-            padding: 0 10px;
-            font-weight: 600;
+            background: var(--code-bg);
+            color: var(--blockquote-text);
+            cursor: pointer;
         }
+        #music-vip-btn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        #music-panel #music-vip-btn:is(:hover, [aria-expanded="true"]) { border-color: var(--theme-color); }
         #music-panel button:hover { filter: brightness(.94); }
         .music-wrap :focus-visible { outline: 2px solid var(--theme-color); outline-offset: 2px; }
         #music-panel .music-search-tabs button,
@@ -6118,7 +6102,9 @@
                             '<button class="music-settings-btn" id="music-settings-btn" type="button" title="设置" aria-label="设置">' +
                             '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></svg>' +
                             '</button>' +
-                            '<button class="music-vip-btn" id="music-vip-btn" type="button" title="官网扫码与本站歌单设置">网易云音乐</button>' +
+                            '<button class="music-vip-btn" id="music-vip-btn" type="button" aria-label="网易云音乐账号" aria-controls="music-vip-pane" aria-expanded="false">' +
+                            '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
+                            '<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.8 6 0 0 1 15 0"/></svg></button>' +
                             '<button class="music-panel-close" id="music-close" type="button" aria-label="收起"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>' +
                             '</span>' +
                             '</div>' +
@@ -6893,9 +6879,19 @@
                             var active = !!(cookie || uid);
                             var name = myProfile && (myProfile.nickname || String(myProfile.userId));
                             accountCard.hidden = !active;
-                            vipBtn.classList.toggle('active', active);
-                            vipBtn.textContent = name || (uid ? 'ID ' + uid : cookie ? '账号设置' : '网易云音乐');
-                            vipBtn.title = active ? '切换或退出本站账号' : '官网扫码与本站歌单设置';
+                            vipBtn.title = name ? name + ' · 管理账号' : active ? '管理本站账号' : '网易云音乐账号';
+                            vipBtn.setAttribute('aria-label', vipBtn.title);
+                            var avatar = vipBtn.querySelector('img');
+                            var src = String(myProfile && myProfile.avatarUrl || '').replace(/^http:/i, 'https:');
+                            if (avatar && avatar.getAttribute('src') !== src) avatar.remove();
+                            if (/^https:\/\//i.test(src) && !vipBtn.querySelector('img')) {
+                                var photo = new Image();
+                                photo.alt = '';
+                                photo.referrerPolicy = 'no-referrer';
+                                photo.onerror = function() { photo.remove(); };
+                                photo.src = src;
+                                vipBtn.appendChild(photo);
+                            }
                             document.getElementById('music-account-name').textContent = name || (uid ? '用户 ' + uid : '已保存的账号');
                             document.getElementById('music-account-source').textContent = uid ? '公开歌单 · ID ' + uid :
                                 myProfile ? 'Cookie 登录 · ID ' + myProfile.userId : 'Cookie · 尚未验证';
@@ -6957,9 +6953,14 @@
                             paintVipState();
                         }
 
+                        function showAccount(show) {
+                            vipPane.hidden = !show;
+                            vipBtn.setAttribute('aria-expanded', String(show));
+                        }
+
                         vipBtn.addEventListener('click', function() {
                             var open = !vipPane.hidden;
-                            vipPane.hidden = open;
+                            showAccount(!open);
                             validation++;
                             vipInput.value = '';
                             if (!open) {
@@ -7031,7 +7032,7 @@
                                     return;
                                 }
                                 if (!changeAccount(profile)) return;
-                                vipPane.hidden = true;
+                                showAccount(false);
                                 openMyPlaylists();
                                 notice('已切换到公开歌单 · ' + profile.nickname);
                             });
@@ -7064,7 +7065,7 @@
                                 return;
                             }
                             if (!changeAccount(profile, credential)) return;
-                            vipPane.hidden = true;
+                            showAccount(false);
                             openMyPlaylists();
                             notice('已登录 · ' + (profile.nickname || profile.userId));
                         }
@@ -7077,7 +7078,7 @@
                         document.getElementById('music-vip-clear').addEventListener('click', function() {
                             if (!confirm('退出本站账号并清除保存的用户 ID 和 Cookie？官网账号由网易云单独管理。')) return;
                             if (!changeAccount(null)) return;
-                            vipPane.hidden = true;
+                            showAccount(false);
                             vipBtn.focus();
                             notice('已退出本站账号');
                         });
