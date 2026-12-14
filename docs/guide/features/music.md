@@ -37,6 +37,23 @@ then whether the host is under `music.163.com`, pulls the ID from `?id=` or from
 the hash, and finally classifies by whether the path mentions
 `playlist` / `song` / `album`. Anything else is treated as a keyword.
 
+## The ID field in the account panel also accepts playlist links
+
+The field under **Account → User ID** (`用户 ID / 个人主页链接 / 歌单链接`) works
+two ways:
+
+| Input | Result |
+| :--- | :--- |
+| User ID (digits, e.g. `123456789`) | Lists that user's public playlists |
+| Profile link (`…/user/home?id=123`) | Same |
+| Playlist link (`…/playlist?id=123`, with or without `#`) | **Opens that playlist directly** |
+| Song link (`…/song?id=123`) | Jumps to that track |
+
+The distinction: only inputs starting with `http(s)://` are treated as
+playlist/song links. **A bare number in this field is still read as a user ID**,
+preserving the field's original meaning so a user ID is never mistaken for a
+song ID.
+
 ## Account login: three cookie formats
 
 The Cookie tab accepts all of these and normalises them to `MUSIC_U=…`:

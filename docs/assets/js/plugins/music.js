@@ -822,10 +822,10 @@
                                 '</div>' +
                                 // 用用户 ID 读取公开歌单（不需要登录，看不到私密歌单和会员曲目）
                                 '<div class="vip-uid" id="vip-uid-pane" style="display:none;">' +
-                                '<p class="music-vip-tip" id="vip-uid-help">在<a href="https://music.163.com/" target="_blank" rel="noopener noreferrer">网易云音乐官网</a>点击头像，进入个人主页。' +
-                                '复制地址栏中的完整链接，或只复制 <code>id=</code> 后的数字，粘贴到下方并按回车查看公开歌单。</p>' +
+                                '<p class="music-vip-tip" id="vip-uid-help">两种用法：① 填用户 ID 或<a href="https://music.163.com/" target="_blank" rel="noopener noreferrer">个人主页</a>链接，列出该用户的公开歌单；' +
+                                '② 直接粘贴歌单链接（形如 <code>…/playlist?id=数字</code>）或纯数字歌单 ID，直接打开这个歌单。</p>' +
                                 '<div class="music-vip-row">' +
-                                '<input type="text" id="vip-uid-input" aria-describedby="vip-uid-help" placeholder="网易云个人主页链接或用户 ID" aria-label="网易云个人主页链接或用户 ID" autocomplete="off">' +
+                                '<input type="text" id="vip-uid-input" aria-describedby="vip-uid-help" placeholder="用户 ID / 个人主页链接 / 歌单链接" aria-label="用户 ID、个人主页链接或歌单链接" autocomplete="off">' +
                                 '<button type="button" id="vip-uid-save">使用 ID</button>' +
                                 '</div>' +
                                 '<p class="vip-uid-hint" id="vip-uid-hint"></p>' +
@@ -1825,6 +1825,32 @@
 
                             function loadUid(raw) {
                                 var uid = String(raw || '').trim();
+
+                                // 先识别「歌单 / 歌曲链接」：用户常常把歌单链接直接贴到
+                                // 这个输入框里，此时意图是「打开这个歌单」，不是
+                                // 「按用户 ID 看歌单」。
+                                //
+                                // 注意：只对带 http(s) 的链接做这个判断。纯数字在
+                                // 这个框里仍按「用户 ID」处理——这是本框原本的语义，
+                                // 否则用户填用户 ID 会被当成歌曲 ID。
+                                if (/^https?:\/\//i.test(uid)) {
+                                    var ref = parseNcmRef(uid);
+                                    if (ref && ref.kind === 'playlist') {
+                                        uidHint.className = 'vip-uid-hint';
+                                        uidHint.textContent = '';
+                                        showAccount(false);
+                                        openPlaylistById(ref.id);
+                                        return;
+                                    }
+                                    if (ref && ref.kind === 'song') {
+                                        uidHint.className = 'vip-uid-hint';
+                                        uidHint.textContent = '';
+                                        showAccount(false);
+                                        openSongById(ref.id);
+                                        return;
+                                    }
+                                }
+
                                 if (/^https?:\/\//i.test(uid)) {
                                     try {
                                         var profileUrl = new URL(uid);
@@ -1842,7 +1868,7 @@
                                 var attempt = ++validation;
                                 uidHint.className = 'vip-uid-hint err';
                                 if (!/^\d{3,}$/.test(uid)) {
-                                    uidHint.textContent = '请输入数字 ID 或网易云个人主页链接';
+                                    uidHint.textContent = '请输入数字 ID、个人主页链接，或歌单链接';
                                     return;
                                 }
                                 uidHint.textContent = '正在验证用户…';
