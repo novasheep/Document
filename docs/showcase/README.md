@@ -1,33 +1,37 @@
 # Portfolio
 
-This section holds pages that **must run on their own**: interactive demos,
-small tools, visualisations. Each is a self-contained HTML file, and docsify does
-not parse them, so you can use `<style>`, `<script>` and external resources
-freely without worrying about clashing with the site theme.
+Pages that **must run on their own**: interactive demos, small tools,
+visualisations. Each is a self-contained HTML file, and docsify does not parse
+them, so you can use `<style>`, `<script>` and external resources freely without
+clashing with the site theme.
 
 ## Available pages
 
 <div class="showcase-grid">
-  <a class="showcase-card" href="showcase/new-year-countdown.html" target="_blank" rel="noopener">
-    <span class="showcase-thumb"><img data-thumb="new-year-countdown" alt="Lunar New Year countdown" loading="lazy"></span>
-    <strong>Lunar New Year countdown</strong>
-    <span>Flip-card style, counting down to the next Spring Festival. Rolls over automatically every year.</span>
-    <em>Open ↗</em>
-  </a>
   <a class="showcase-card" href="showcase/browser-routing-lab.html" target="_blank" rel="noopener">
     <span class="showcase-thumb"><img data-thumb="browser-routing-lab" alt="Browser routing lab" loading="lazy"></span>
     <strong>Browser routing lab</strong>
     <span>Click around to see how the browser actually stacks forward and back navigation.</span>
     <em>Open ↗</em>
   </a>
+  <a class="showcase-card" href="showcase/new-year-countdown.html" target="_blank" rel="noopener">
+    <span class="showcase-thumb"><img data-thumb="new-year-countdown" alt="Lunar New Year countdown" loading="lazy"></span>
+    <strong>Lunar New Year countdown</strong>
+    <span>Flip-card style, counting down to the next Spring Festival. Rolls over automatically every year.</span>
+    <em>Open ↗</em>
+  </a>
 </div>
+
+> These two demo pages are written in Chinese. They illustrate what a
+> self-contained page can do; the surrounding chrome is English. Delete them
+> when you build your own portfolio.
 
 ## What each one uses
 
 | Page | File | Main techniques |
 | :--- | :--- | :--- |
-| Lunar New Year countdown | `new-year-countdown.html` | CSS 3D flip, Canvas particles, Spring Festival date table |
 | Browser routing lab | `browser-routing-lab.html` | DOM state machine, stack visualisation |
+| Lunar New Year countdown | `new-year-countdown.html` | CSS 3D flip, Canvas particles, festival date table |
 
 ## Adding your own
 
@@ -39,6 +43,9 @@ freely without worrying about clashing with the site theme.
 ```markdown
 - [My demo](showcase/my-demo.html ':ignore')
 ```
+
+If you maintain both languages, put the translated page under `docs/zh/showcase/`
+with the same filename, and link each sidebar to its own copy.
 
 ## Thumbnails
 
@@ -54,5 +61,4 @@ One caveat: pages that start black and only show content once an animation runs
 need a second or two before the screenshot, or you capture an empty frame.
 
 The markup uses a `data-thumb` attribute rather than `src`; a small script
-expands it into `thumbs/<name>.jpg`. That means replacing an image needs no HTML
-edit.
+expands it into `thumbs/<name>.jpg`. Replacing an image needs no HTML edit.
