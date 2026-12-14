@@ -115,17 +115,40 @@
                         }
 
                         // 歌单只剩 0~1 首时：显示「恢复默认歌单」文字按钮
-                        //   0 首 → 藏起播放器，提示「歌单已清空」
+                        //   0 首 → 藏起播放器，提示「暂无歌曲」
                         //   1 首 → 播放器保留，提示「列表只剩一首」
+                        //
+                        // 注意：没有本地歌单时初始化会塞一个 { name:'暂无曲目', url:'' }
+                        // 的占位曲目，它的 length 是 1，但并不是真歌。所以这里按
+                        // 「有效曲目数」（url 非空）判断，否则空列表会被误报成
+                        // 「列表只剩一首」。
+                        function realTrackCount() {
+                            if (!ap || !ap.list || !ap.list.audios) return 0;
+                            return ap.list.audios.filter(function (t) {
+                                return t && String(t.url || '').trim() !== '';
+                            }).length;
+                        }
+
                         function syncEmptyState() {
                             var bar = document.getElementById('music-empty');
                             var holder = document.getElementById('music-aplayer');
                             var label = document.getElementById('music-empty-text');
-                            var n = ap && ap.list && ap.list.audios ? ap.list.audios.length : 0;
+                            var restore = document.getElementById('music-restore');
+                            var n = realTrackCount();
 
                             if (bar) bar.style.display = n <= 1 ? 'flex' : 'none';
                             if (holder) holder.style.display = n === 0 ? 'none' : '';
-                            if (label) label.textContent = n === 0 ? '歌单已清空' : '列表只剩一首';
+                            if (label) {
+                                label.textContent = n === 0 ? '暂无歌曲' : '列表只剩一首';
+                            }
+                            // 没有有效歌曲时，「恢复默认歌单」没有东西可恢复
+                            // （默认列表本身也是空的），藏起来免得点了没反应。
+                            if (restore) {
+                                var hasDefaults = (window.__musicDefaults || []).some(function (t) {
+                                    return t && String(t.url || '').trim() !== '';
+                                });
+                                restore.style.display = (n === 0 && !hasDefaults) ? 'none' : '';
+                            }
                         }
 
                         // 恢复默认歌单：用启动时拿到的本地曲目重建列表
