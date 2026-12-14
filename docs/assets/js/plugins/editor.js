@@ -780,6 +780,37 @@
                                 section.insertBefore(wrap, section.firstChild);
 
                                 // ---------- 实时预览：把 Markdown 渲染成 HTML ----------
+                                // 预览里的相对图片路径必须按「当前页面所在目录」修正，
+                                // 否则 ../logo.svg 这类写法在预览容器里会解析错，显示裂图。
+                                function fixPreviewImages() {
+                                    var hash = decodeURIComponent(window.location.hash || '');
+                                    var dir = '';
+                                    if (hash && hash !== '#/' && hash !== '#') {
+                                        dir = hash.replace(/^#\//, '').replace(/(\?.*|#.*)/g, '');
+                                        if (dir && dir.charAt(dir.length - 1) !== '/') {
+                                            dir = dir.replace(/[^\/]*$/, '');
+                                        }
+                                    }
+                                    // pathname 可能是 /index.html 或 /Document/，统一成目录，
+                                    // 否则会拼出 /index.htmlzh/... 这种坏路径
+                                    var root = window.location.pathname || '/';
+                                    if (root.charAt(root.length - 1) !== '/') {
+                                        root = root.replace(/\/[^\/]*$/, '/');
+                                    }
+                                    var base = window.location.origin + root + dir;
+                                    var imgs = preview.querySelectorAll('img');
+                                    Array.prototype.forEach.call(imgs, function(img) {
+                                        var src = img.getAttribute('src');
+                                        if (!src) return;
+                                        // 绝对地址与站内绝对路径保持原样
+                                        if (/^(https?:)?\/\//i.test(src) || src.charAt(0) === '/' ||
+                                            src.indexOf('data:') === 0) return;
+                                        try {
+                                            img.setAttribute('src', new URL(src, base).pathname);
+                                        } catch (e) { }
+                                    });
+                                }
+
                                 function renderPreview() {
                                     var text = area.value;
                                     if (!text.trim()) {
@@ -801,6 +832,8 @@
                                                     return '<p>' + t.replace(/\n/g, '<br>') + '</p>';
                                                 }).join('');
                                         }
+                                        // 渲染完修正图片相对路径
+                                        fixPreviewImages();
                                     } catch (e) {
                                         preview.innerHTML = '<div class="ie-preview-empty">预览渲染失败：' + escapeHtml(e.message) + '</div>';
                                     }

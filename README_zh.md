@@ -278,14 +278,6 @@ node scripts/build_music.js             # 本地歌单（需 Node）
 
 提交信息遵循 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/)。完整规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-## 许可证
-
-整个仓库 —— 框架代码、配置、脚本、工作流以及随模板附带的示例内容 —— 统一以 [MIT License](LICENSE) 授权。可自由商用、修改和再分发。
-
-`archive/personal` 分支中的个人内容属于原作者，早于本模板，不在上述授权范围内。
-
-第三方资源（docsify、APlayer、KaTeX、Mermaid、giscus 等）从 CDN 加载，遵循各自许可证（均为 MIT）。
-
 ## 贡献
 
 欢迎提 Issue 与 PR：
@@ -304,6 +296,18 @@ node scripts/build_music.js             # 本地歌单（需 Node）
 - 📋 **v2.0** — 现代化：Docsify v5 迁移、主题系统、可视化配置生成器
 
 详细计划见 [CHANGELOG.md](CHANGELOG.md)。
+
+## Star 趋势
+
+[![Star History Chart](https://api.star-history.com/svg?repos=novasheep/Document&type=Date)](https://star-history.com/#novasheep/Document&Date)
+
+## 许可证
+
+整个仓库 —— 框架代码、配置、脚本、工作流以及随模板附带的示例内容 —— 统一以 [MIT License](LICENSE) 授权。可自由商用、修改和再分发。
+
+`archive/personal` 分支中的个人内容属于原作者，早于本模板，不在上述授权范围内。
+
+第三方资源（docsify、APlayer、KaTeX、Mermaid、giscus 等）从 CDN 加载，遵循各自许可证（均为 MIT）。
 
 <div align="center">
   <p>如果这个模板帮到了你，欢迎点一个 ⭐️</p>

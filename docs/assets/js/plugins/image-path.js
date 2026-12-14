@@ -24,11 +24,21 @@
                             return path;
                         }
 
+                        // 站点根目录：pathname 可能是 /Document/（Pages 子路径），
+                        // 也可能是 /index.html（直接访问入口），必须统一成以 / 结尾的目录，
+                        // 否则拼出来会变成 /index.htmlzh/... 这种坏路径。
+                        function siteRoot() {
+                            var path = window.location.pathname || '/';
+                            if (!path.endsWith('/')) {
+                                path = path.replace(/\/[^\/]*$/, '/');
+                            }
+                            return path;
+                        }
+
                         hook.doneEach(function() {
                             try {
                                 var routeDir = getRouteDir();
-                                // location.pathname 例如: /Document/
-                                var base = window.location.origin + window.location.pathname + routeDir;
+                                var base = window.location.origin + siteRoot() + routeDir;
                                 var selector = '.markdown-section img:not([data-origin])';
                                 var imgs = document.querySelectorAll(selector);
                                 imgs.forEach(function(img) {

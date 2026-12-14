@@ -283,14 +283,6 @@ node scripts/build_music.js             # local playlist (needs Node)
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/). Full conventions in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## License
-
-Everything in this repository — framework, configuration, scripts, workflows and sample content — is released under the [MIT License](LICENSE). Use it commercially, modify it, redistribute it.
-
-Third-party libraries loaded from CDNs keep their own licences (all MIT).
-
-Personal material on the `archive/personal` branch predates the template and is outside this grant.
-
 ## Contributing
 
 Issues and pull requests are welcome:
@@ -309,6 +301,18 @@ For security issues, please follow [SECURITY.md](SECURITY.md) instead of opening
 - 📋 **v2.0** — Modernisation: docsify v5, theme system, visual config generator
 
 Details in [CHANGELOG.md](CHANGELOG.md).
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=novasheep/Document&type=Date)](https://star-history.com/#novasheep/Document&Date)
+
+## License
+
+Everything in this repository — framework, configuration, scripts, workflows and sample content — is released under the [MIT License](LICENSE). Use it commercially, modify it, redistribute it.
+
+Third-party libraries loaded from CDNs keep their own licences (all MIT).
+
+Personal material on the `archive/personal` branch predates the template and is outside this grant.
 
 <div align="center">
   <p>If this template helps you, a ⭐️ is always welcome.</p>
