@@ -53,8 +53,9 @@ window.DOCUMENT_FEATURES = {
     tags: true,
     archive: true,
 
-    // 页脚
-    footer: true,
+    // 页脚：默认关闭。想显示版权行，
+    // 这里改 true，并在 site.config.js 的 footer 段填 enabled: true 与 text
+    footer: false,
 
     // ========== 实验性 ==========
     // RSS 订阅（需要生成 feed.xml）
