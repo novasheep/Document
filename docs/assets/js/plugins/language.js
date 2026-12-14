@@ -3,6 +3,15 @@
  * ============================================================
  *  功能开关：features.config.js 里的 `i18n`
  *  由 core/bootstrap.js 统一注册，关闭时本文件不会被加载。
+ *
+ *  职责：
+ *   1. 语言来源按优先级决定：URL 前缀 > 用户手动选择 > 环境自动判断
+ *   2. 环境自动判断依据：浏览器语言、时区、语言偏好列表
+ *   3. 渲染语言切换器，切换时跳到另一种语言的对应页面
+ *
+ *  目录约定（见 config/site.config.js 的 i18n 段）：
+ *   英文（默认语言）→ docs/            → 访问路径 /
+ *   中文           → docs/zh/          → 访问路径 /zh/
  * ============================================================ */
 
 (function () {
@@ -13,112 +22,257 @@
         return;
     }
 
-    Document.register('language', 'i18n',                     function(hook, vm) {
-                        hook.mounted(function() {
-                            // 幂等：如果已经注入过就跳过（mounted 可能被多次触发）
-                            if (document.getElementById('lang-selector')) return;
+    Document.register('language', 'i18n', function (hook, vm) {
+        var D = Document;
+        var cfg = (D.config.i18n) || {};
 
-                            // 关键：不能挂在 main 里——封面页时 docsify 会给 main 加
-                            // hidden（display:none），控件会跟着消失。统一挂到 body。
-                            var nav = document.querySelector('body > .app-nav');
-                            if (!nav) {
-                                // 如果已有 .app-nav 但不在 body 下（docsify 放在 main 里），先摘掉
-                                var stray = document.querySelector('.app-nav');
-                                if (stray && stray.parentElement !== document.body) stray.parentElement.removeChild(stray);
-                                nav = document.createElement('nav');
-                                nav.className = 'app-nav';
-                                document.body.appendChild(nav);
-                            }
+        // 默认语言（英文）与镜像语言（中文）
+        var DEFAULT_LANG = cfg.defaultLanguage || 'en';
+        var ZH_PREFIX = (cfg.localePrefixes && cfg.localePrefixes.zh) || 'zh';
+        var STORE_KEY = 'document-lang';
+        var AUTO_DETECT = cfg.autoDetect !== false;
 
-                            var langSwitcher = document.createElement('ul');
-                            langSwitcher.className = 'app-nav-list';
-                            langSwitcher.innerHTML = `
-                                <li>
-                                    <select id="lang-selector">
-                                        <option value="">中文</option>
-                                        <option value="en">English</option>
-                                    </select>
-                                </li>
-                                <li>
-                                    <button id="theme-toggle" type="button" aria-label="切换明暗模式"></button>
-                                </li>
-                            `;
-                            nav.innerHTML = '';
-                            nav.appendChild(langSwitcher);
+        // 检测规则来自配置，方便用户改
+        var DETECT = cfg.detect || {};
+        var ZH_LANGS = DETECT.chineseLanguages ||
+            ['zh', 'zh-cn', 'zh-tw', 'zh-hk', 'zh-sg'];
+        var ZH_TZ = DETECT.chineseTimezones || [
+            'Asia/Shanghai', 'Asia/Chongqing', 'Asia/Harbin', 'Asia/Urumqi',
+            'Asia/Hong_Kong', 'Asia/Macau', 'Asia/Taipei', 'Asia/Singapore'
+        ];
 
-                            // ---------- 全局明暗模式 ----------
-                            var THEME_KEY = 'docsify-theme';
-                            var SUN_ICON = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="4"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4"/></svg>';
-                            var MOON_ICON = '<svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path d="M12.5 2.5a7.5 7.5 0 1 0 5 13 8.5 8.5 0 0 1-5-13z"/></svg>';
+        // 语言显示名
+        var LABELS = {
+            en: cfg.labels && cfg.labels.en ? cfg.labels.en : 'English',
+            zh: cfg.labels && cfg.labels.zh ? cfg.labels.zh : '中文'
+        };
+        var HTML_LANG = { en: 'en', zh: 'zh-CN' };
 
-                            var themeBtn = document.getElementById('theme-toggle');
+        // ---------- 当前路径解析 ----------
+        // docsify 用 hash 路由，路径形如 #/guide/structure
+        function currentPath() {
+            var hash = window.location.hash || '';
+            var path = hash.replace(/^#/, '');
+            if (!path) path = '/';
+            path = path.split('?')[0];
+            if (path.charAt(0) !== '/') path = '/' + path;
+            return path;
+        }
 
-                            function applyTheme(dark) {
-                                document.body.classList.toggle('theme-dark', dark);
-                                document.documentElement.classList.toggle('dark-scheme', dark);
-                                themeBtn.innerHTML = dark ? SUN_ICON : MOON_ICON;
-                                themeBtn.setAttribute('aria-label', dark ? '切换到白天模式' : '切换到黑夜模式');
-                                try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
-                                // 同步 giscus 主题
-                                var frame = document.querySelector('iframe.giscus-frame');
-                                if (frame && frame.contentWindow) {
-                                    frame.contentWindow.postMessage(
-                                        { giscus: { setConfig: { theme: dark ? 'dark' : 'light' } } },
-                                        'https://giscus.app'
-                                    );
-                                }
-                            }
+        // 当前语言：看路径有没有 /zh 前缀
+        function langOf(path) {
+            if (!path) path = currentPath();
+            return new RegExp('^/' + ZH_PREFIX + '(/|$)').test(path) ? 'zh' : 'en';
+        }
 
-                            // 初始：默认白天模式；上次选过深色则恢复
-                            var saved = 'light';
-                            try { saved = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
-                            applyTheme(saved === 'dark');
+        // 去掉语言前缀，得到「与语言无关的资源路径」
+        function stripLang(path) {
+            if (!path) path = currentPath();
+            return path.replace(new RegExp('^/' + ZH_PREFIX + '(?=/|$)'), '') || '/';
+        }
 
-                            themeBtn.addEventListener('click', function() {
-                                applyTheme(!document.body.classList.contains('theme-dark'));
-                            });
+        // 把与语言无关的路径还原成某语言下的访问路径
+        function localizedPath(path, lang) {
+            var bare = stripLang(path);
+            if (bare === '/' ) {
+                return lang === 'zh' ? '/' + ZH_PREFIX + '/' : '/';
+            }
+            return lang === 'zh' ? '/' + ZH_PREFIX + bare : bare;
+        }
 
-                            // 监听语言切换
-                            var selector = document.getElementById('lang-selector');
-                            selector.addEventListener('change', function(e) {
-                                var lang = e.target.value;
-                                var currentPath = location.hash.replace('#/', '');
+        // ---------- 环境自动判断 ----------
+        // 依据优先级：浏览器语言偏好 > 时区
+        // 全部为本地判断，不请求任何外部服务，不上报 IP
+        function detectByEnvironment() {
+            if (!AUTO_DETECT) return DEFAULT_LANG;
 
-                                if (lang === '') {
-                                    // 切换到中文
-                                    if (currentPath.startsWith('en/')) {
-                                        location.hash = '#/' + currentPath.replace('en/', '');
-                                    } else {
-                                        location.hash = '#/';
-                                    }
-                                } else {
-                                    // 切换到英文
-                                    if (currentPath === '' || currentPath === '/') {
-                                        location.hash = '#/en/';
-                                    } else if (currentPath.startsWith('en/')) {
-                                        // 已经在英文页面
-                                        return;
-                                    } else {
-                                        location.hash = '#/en/' + currentPath;
-                                    }
-                                }
-                            });
+            // 1) 浏览器语言偏好列表，比如 ['zh-CN', 'zh', 'en-US']
+            var langs = [];
+            try {
+                if (navigator.languages && navigator.languages.length) {
+                    langs = Array.prototype.slice.call(navigator.languages);
+                } else if (navigator.language) {
+                    langs = [navigator.language];
+                }
+            } catch (e) { }
 
-                            // 根据当前路径设置选择器状态
-                            function updateSelector() {
-                                var currentPath = location.hash.replace('#/', '');
-                                if (currentPath.startsWith('en/')) {
-                                    selector.value = 'en';
-                                } else {
-                                    selector.value = '';
-                                }
-                            }
+            for (var i = 0; i < langs.length; i++) {
+                var code = String(langs[i] || '').toLowerCase();
+                for (var j = 0; j < ZH_LANGS.length; j++) {
+                    if (code.indexOf(String(ZH_LANGS[j]).toLowerCase()) === 0) return 'zh';
+                }
+                if (code.indexOf('en') === 0) return 'en';
+            }
 
-                            updateSelector();
+            // 2) 时区兜底：中文使用区
+            try {
+                var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+                for (var k = 0; k < ZH_TZ.length; k++) {
+                    if (tz.toLowerCase() === String(ZH_TZ[k]).toLowerCase()) return 'zh';
+                }
+            } catch (e) { }
 
-                            // 监听路由变化
-                            window.addEventListener('hashchange', updateSelector);
-                        });
-                    });
+            return DEFAULT_LANG;
+        }
+
+        // ---------- 语言状态 ----------
+        function savedLang() {
+            try {
+                var v = localStorage.getItem(STORE_KEY);
+                if (v === 'zh' || v === 'en') return v;
+            } catch (e) { }
+            return null;
+        }
+
+        function saveLang(lang) {
+            if (cfg.rememberChoice === false) return;
+            try { localStorage.setItem(STORE_KEY, lang); } catch (e) { }
+        }
+
+        // 解析「该用哪种语言」：URL 前缀最优先，其次用户选择，最后环境
+        function resolveLang() {
+            var path = currentPath();
+            // 路径里明确带了语言前缀 → 以路径为准
+            if (new RegExp('^/' + ZH_PREFIX + '(/|$)').test(path)) return 'zh';
+            // 英文的显式前缀：/en/
+            if (/^\/en(\/|$)/.test(path)) return 'en';
+
+            var saved = savedLang();
+            if (saved) return saved;
+
+            return detectByEnvironment();
+        }
+
+        // ---------- 首屏重定向 ----------
+        // 如果环境/记忆判断为中文，但当前停在英文默认页，自动跳到中文镜像。
+        // 只在「首次进入站点根路径」时跳，避免打断用户阅读。
+        var redirected = false;
+
+        function maybeRedirect() {
+            if (redirected) return;
+            var path = currentPath();
+            // 只在根路径做自动重定向，其它页面尊重用户当前所在地
+            if (path !== '/' && path !== '/README' && path !== '/README.md') return;
+
+            var target = resolveLang();
+            if (target === 'zh') {
+                redirected = true;
+                window.location.replace(
+                    window.location.pathname + window.location.search + '#' + localizedPath('/', 'zh')
+                );
+            }
+        }
+
+        // ---------- 注入切换器 ----------
+        function buildSwitcher() {
+            // 幂等：mounted 可能多次触发
+            if (document.getElementById('lang-selector')) return false;
+
+            // 不能挂在 main 里：封面页时 docsify 会给 main 加 display:none，
+            // 控件会跟着消失。统一挂到 body。
+            var nav = document.querySelector('body > .app-nav');
+            if (!nav) {
+                var stray = document.querySelector('.app-nav');
+                if (stray && stray.parentElement !== document.body) {
+                    stray.parentElement.removeChild(stray);
+                }
+                nav = document.createElement('nav');
+                nav.className = 'app-nav';
+                document.body.appendChild(nav);
+            }
+
+            var wrap = document.createElement('ul');
+            wrap.className = 'app-nav-list';
+
+            // 语言切换：用按钮而不是 select，移动端更好点
+            var li = document.createElement('li');
+            li.className = 'lang-switch';
+            li.innerHTML =
+                '<button id="lang-selector" type="button" aria-label="Switch language">' +
+                '<span class="lang-current"></span>' +
+                '<svg viewBox="0 0 20 20" width="12" height="12" fill="none" ' +
+                'stroke="currentColor" stroke-width="1.8" stroke-linecap="round">' +
+                '<path d="M4 7l6 6 6-6"/></svg>' +
+                '</button>' +
+                '<ul class="lang-menu" role="menu">' +
+                '<li><button type="button" data-lang="en">' + LABELS.en + '</button></li>' +
+                '<li><button type="button" data-lang="zh">' + LABELS.zh + '</button></li>' +
+                '</ul>';
+            wrap.appendChild(li);
+
+            // 只清掉语言切换器，保留 theme 插件可能已插入的按钮
+            var existing = nav.querySelector('.lang-switch');
+            if (existing) existing.parentElement.removeChild(existing);
+
+            var list = nav.querySelector('.app-nav-list');
+            if (list) {
+                list.appendChild(li);
+            } else {
+                nav.appendChild(wrap);
+            }
+
+            var btn = li.querySelector('#lang-selector');
+            var menu = li.querySelector('.lang-menu');
+            var currentLabel = li.querySelector('.lang-current');
+            function syncLabel() {
+                var lang = langOf();
+                currentLabel.textContent = LABELS[lang];
+                document.documentElement.setAttribute('lang', HTML_LANG[lang] || 'en');
+            }
+            syncLabel();
+
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                li.classList.toggle('open');
+            });
+
+            // 点菜单项：切换语言
+            menu.addEventListener('click', function (e) {
+                var target = e.target.closest ? e.target.closest('[data-lang]') : null;
+                if (!target) return;
+                e.preventDefault();
+
+                var lang = target.getAttribute('data-lang');
+                saveLang(lang);
+                li.classList.remove('open');
+
+                var dest = localizedPath(currentPath(), lang);
+                window.location.hash = '#' + dest;
+                syncLabel();
+            });
+
+            // 点外面关闭菜单
+            document.addEventListener('click', function (e) {
+                if (!li.contains(e.target)) li.classList.remove('open');
+            });
+
+            return true;
+        }
+
+        // ---------- 生命周期 ----------
+        hook.mounted(function () {
+            maybeRedirect();
+            buildSwitcher();
+        });
+
+        hook.doneEach(function () {
+            // 路由切换后同步按钮上的语言名与 <html lang>
+            var current = document.querySelector('.lang-current');
+            if (current) {
+                var lang = langOf();
+                current.textContent = LABELS[lang];
+                document.documentElement.setAttribute('lang', HTML_LANG[lang] || 'en');
+            }
+        });
+
+        // 暴露给其它插件/调试使用
+        D.i18n = {
+            current: function () { return langOf(); },
+            detect: detectByEnvironment,
+            localizedPath: localizedPath,
+            stripLang: stripLang
+        };
+    });
 
 })();

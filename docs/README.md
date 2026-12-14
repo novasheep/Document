@@ -3,7 +3,7 @@
 </div>
 
 <div align="center">
-  <p><em>写下来，才算是真的想清楚了。</em></p>
+  <p><em>Write it down, and only then do you really understand it.</em></p>
 </div>
 
 <div class="badge-row">
@@ -14,81 +14,141 @@
 </div>
 
 <div class="home-hero">
-  <p>我在这里记录写代码时遇到的问题，也把一些想法做成能直接上手的小网页。点右下角的音波图标，可以边听歌边读。</p>
+  <p>A blog template that renders Markdown in the browser and publishes on push. No bundler, no framework, no Node required — write a file, commit it, and the site is live about a minute later.</p>
 </div>
 
-## 从这里开始
+## Start here
 
 <div class="showcase-grid">
-  <a class="showcase-card" href="#/blog/">
-    <strong>博客</strong>
-    <span>技术笔记和一些生活记录，按年份归在一起。</span>
-    <em>翻一翻 →</em>
-  </a>
-  <a class="showcase-card" href="#/showcase/">
-    <strong>作品集</strong>
-    <span>试试翻牌倒计时，或动手探索浏览器的路由栈。</span>
-    <em>看看效果 →</em>
+  <a class="showcase-card" href="#/guide/getting-started">
+    <strong>Get started</strong>
+    <span>From creating a repo to publishing your first post, in five steps.</span>
+    <em>Follow along →</em>
   </a>
   <a class="showcase-card" href="#/guide/structure">
-    <strong>使用指南</strong>
-    <span>从目录结构到 GitHub Pages 部署，跟着搭一个自己的文档站。</span>
-    <em>读一下 →</em>
+    <strong>Structure</strong>
+    <span>Where each kind of content belongs. One question decides it.</span>
+    <em>Take a look →</em>
   </a>
-  <a class="showcase-card" href="#/stats/">
-    <strong>统计</strong>
-    <span>写了多少字、改了多少次，都由脚本自动算。</span>
-    <em>看数据 →</em>
+  <a class="showcase-card" href="#/guide/features/">
+    <strong>Features</strong>
+    <span>Comments, music, the editor, statistics — each one explained.</span>
+    <em>Configure →</em>
   </a>
-</div>
-
-## 精选作品
-
-<div class="showcase-grid">
-  <a class="showcase-card" href="showcase/new-year-countdown.html" target="_blank" rel="noopener">
-    <strong>2026 新年倒计时</strong>
-    <span>翻牌样式，数字一秒一秒往下走，末尾有彩带。</span>
-    <em>打开 ↗</em>
-  </a>
-  <a class="showcase-card" href="showcase/new-year-2026.html" target="_blank" rel="noopener">
-    <strong>2026 盛世繁花</strong>
-    <span>倒计时结束的那一刻，屏幕上会飘起一行祝福。</span>
-    <em>打开 ↗</em>
-  </a>
-  <a class="showcase-card" href="showcase/nanjing-trip-2026.html" target="_blank" rel="noopener">
-    <strong>南京浪漫之旅 2026</strong>
-    <span>把一次旅行的花期、行程和预算摊在一页上看。</span>
-    <em>打开 ↗</em>
-  </a>
-  <a class="showcase-card" href="showcase/browser-routing-lab.html" target="_blank" rel="noopener">
-    <strong>浏览器路由栈实验室</strong>
-    <span>点来点去，看看前进后退到底是怎么存栈的。</span>
-    <em>打开 ↗</em>
+  <a class="showcase-card" href="#/blog/">
+    <strong>Blog</strong>
+    <span>All posts live here. The sample ones can be deleted.</span>
+    <em>Browse →</em>
   </a>
 </div>
 
-## 这个站怎么跑起来的
+## What is included
 
-整个站就是一个 `docs` 目录，里面全是 Markdown。浏览器打开时由 docsify 现场解析，没有打包、没有编译，改完文件推上去就能看。
+| Capability | Default | Notes |
+| :--- | :--- | :--- |
+| Markdown rendering | On | Parsed in the browser, zero build |
+| Full-text search | On | Local index, no backend |
+| Light / dark theme | On | Follows the system, manual toggle |
+| Collapsible sidebar | On | Remembers which groups are open |
+| Math | On | KaTeX, including chemistry |
+| Diagrams | On | Mermaid |
+| Code blocks | On | Language label, copy, collapse |
+| Table enhancement | On | Numbers right-aligned, `^` merges rows |
+| Statistics | On | Python script, scheduled by Actions |
+| Tags and archive | On | Generated from post metadata |
+| giscus comments | Off | Needs your own Discussions |
+| Music player | Off | Needs audio sources and an API |
+| In-page editor | Off | Needs GitHub OAuth or a token |
 
-发布走 GitHub Actions：`main` 分支一有变动，就把 `docs` 目录传到 GitHub Pages。我在本地写了个 `sync.bat`，双击一下完成提交和推送，剩下的交给流水线。
+The three that are off each require credentials or content of your own. Turn
+them on in `docs/config/features.config.js` once configured. Each has a setup
+guide under [Features](guide/features/).
 
-想自己搭一个的话，可以看 [文档结构](/guide/structure.md)；分支和提交的规矩写在仓库根的 [CONTRIBUTING.md](https://github.com/novasheep/Document/blob/main/CONTRIBUTING.md)。
+## Three design rules
 
-```bash
+**One — content is separate from framework.** Your posts live in `docs/blog/`,
+framework code in `docs/assets/`, configuration in `docs/config/`. Upgrading the
+template never overwrites your writing.
+
+**Two — configure, do not patch.** Site name, repository, accent colour and all
+feature switches live in three files under `docs/config/`. You should not need to
+touch `assets/js/core/`.
+
+**Three — a disabled feature costs nothing.** Turn it off and its scripts and
+third-party dependencies are never loaded, and no request is made.
+
+## Layout
+
+```text
 Document
-├─ docs/               站点本体，Pages 直接发布这个目录
-│  ├─ README.md        你现在看到的首页
-│  ├─ _sidebar.md      左边那棵目录树
-│  ├─ blog/            文章，按年份分文件夹
-│  ├─ showcase/        独立页面，每个都是单文件 HTML
-│  ├─ guide/           关于本站的说明
-│  └─ stats/           统计数据，脚本生成
-├─ code/               Python 脚本
-├─ data/               统计结果
-└─ scripts/            同步脚本
+├─ docs/                     Published by GitHub Pages
+│  ├─ index.html             Entry point, ~80 lines
+│  ├─ config/                Configuration centre — you mostly edit here
+│  │  ├─ site.config.js      Name, repo, theme, i18n
+│  │  ├─ features.config.js  21 feature switches
+│  │  └─ services.config.js  Comment / OAuth / music credentials
+│  ├─ assets/
+│  │  ├─ css/                9 stylesheets by concern
+│  │  └─ js/
+│  │     ├─ core/            Bootstrap and config assembly
+│  │     └─ plugins/         11 independent plugins
+│  ├─ guide/                 Guides (this section)
+│  ├─ blog/                  Posts
+│  ├─ showcase/              Self-contained HTML pages
+│  ├─ stats/                 Generated statistics
+│  └─ zh/                    Chinese mirror, same structure
+├─ code/                     Python tooling
+├─ scripts/                  Sync and build scripts
+├─ oauth/                    Optional OAuth token exchange
+└─ .github/workflows/        Deploy / CI / stats
 ```
 
+## Languages
+
+This site ships in two languages:
+
+- **English** — `/` (the default)
+- **中文** — `/zh/`
+
+The button in the top-right corner switches between them, keeping you on the same
+page. On a first visit the site picks a language automatically using the
+browser's language preferences and, failing that, the time zone. That check
+happens entirely in your browser: no IP lookup, no external request.
+
+You can turn the automatic behaviour off in `site.config.js`:
+
+```javascript
+i18n: {
+    autoDetect: false,
+    defaultLanguage: 'en',
+}
+```
+
+## Run locally
+
+```bash
+git clone <your-repo-url>
+cd Document
+python -m http.server 3000 --directory docs
+```
+
+Open <http://localhost:3000>. On Windows, double-click `preview.bat`.
+
+> Serve over HTTP. Opening `docs/index.html` from disk fails because `file://`
+> blocks the requests the sidebar and search need.
+
+## Publish
+
+Pushing to `main` triggers GitHub Actions, which deploys `docs/` to Pages:
+
+```bash
+git add -A
+git commit -m "feat(blog): add a post"
+git push origin main
+```
+
+On Windows, `sync.bat` combines the commit, pull and push into one step.
+
 <div align="center">
-  <p>如果这里的东西恰好帮到你，欢迎去仓库点个 ⭐️！</p>
+  <p>If this template helps you, a ⭐️ is always welcome.</p>
 </div>

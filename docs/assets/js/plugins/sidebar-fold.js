@@ -13,8 +13,12 @@
         return;
     }
 
-    Document.register('sidebar-fold', 'sidebarFold',                     function(hook) {
-                        var STORE_KEY = 'docsify-nav-fold-v2';
+    Document.register('sidebar-fold', 'sidebarFold', function (hook) {
+        // 侧边栏折叠受 site.config.js 的 navigation.collapsibleGroups 控制
+        var NAV_CFG = Document.config.navigation || {};
+        if (NAV_CFG.collapsibleGroups === false) return;
+
+        var STORE_KEY = 'docsify-nav-fold-v2';
                         var watchedNav = null;
                         var observer = null;
 

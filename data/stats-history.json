@@ -121,14 +121,14 @@
   },
   {
     "date": "2026-12-14",
-    "generated_at": "2026-12-14 15:17:53",
-    "md_files": 29,
-    "md_words": 21658,
-    "md_lines": 2769,
-    "md_bytes": 112714,
-    "code_lines": 14300,
-    "total_bytes": 35828200,
-    "total_files": 73,
-    "commits": 154
+    "generated_at": "2026-12-14 17:33:34",
+    "md_files": 31,
+    "md_words": 22657,
+    "md_lines": 3390,
+    "md_bytes": 129685,
+    "code_lines": 21790,
+    "total_bytes": 1246950,
+    "total_files": 95,
+    "commits": 156
   }
 ]

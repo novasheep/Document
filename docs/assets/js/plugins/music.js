@@ -895,9 +895,13 @@
                             addControl('play', '播放', function() { ap.toggle(); });
                             addControl('next', '下一首', function() { ap.skipForward(); });
 
-                            // 默认歌单：本地歌曲（local.json）。把 mp3 放进
-                            // docs/assets/music/songs/ 后运行 scripts/music.bat 就会自动重新生成。
-                            fetch('./assets/music/local.json?v=' + Date.now())
+                            // 默认歌单：本地歌曲。路径来自 config/services.config.js
+                            // 的 music.localPlaylist，默认 assets/music/local.json。
+                            // 把 mp3 放进 docs/assets/music/songs/ 后运行 music.bat 会重新生成。
+                            var MUSIC_CFG = (Document.services && Document.services.music) || {};
+                            var LOCAL_PLAYLIST = MUSIC_CFG.localPlaylist || './assets/music/local.json';
+
+                            fetch(LOCAL_PLAYLIST + '?v=' + Date.now())
                                 .then(function(r) { return r.ok ? r.json() : null; })
                                 .catch(function() { return null; })
                                 .then(function(local) { return local && local.tracks && local.tracks.length ? local : null; })

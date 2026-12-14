@@ -51,6 +51,9 @@
     <!-- 2. 核心引导：合并配置、注入主题变量 -->
     <script src="assets/js/core/bootstrap.js"></script>
 
+    <!-- 2b. OAuth 回调：必须尽早执行，处理 ?code= 并跳回原路由 -->
+    <script src="assets/js/core/oauth-callback.js"></script>
+
     <!-- 3. 样式（按职责拆分，顺序有意义：先基础再覆盖） -->
     <link rel="stylesheet" href="assets/css/00-base.css">
     <link rel="stylesheet" href="assets/css/10-layout.css">

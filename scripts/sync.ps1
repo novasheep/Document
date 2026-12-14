@@ -31,6 +31,30 @@ try {
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoRoot
 
+# --------------------------------------------------------------------------- #
+# 从 docs/config/site.config.js 读取站点信息，避免在脚本里重复硬编码仓库地址
+# --------------------------------------------------------------------------- #
+$SiteConfigPath = Join-Path $RepoRoot 'docs/config/site.config.js'
+$SiteOwner = ''
+$SiteRepo = ''
+$SiteUrl = ''
+
+if (Test-Path $SiteConfigPath) {
+    try {
+        $configText = Get-Content -Path $SiteConfigPath -Raw -Encoding UTF8
+        if ($configText -match "owner:\s*'([^']*)'") { $SiteOwner = $Matches[1] }
+        if ($configText -match "name:\s*'([^']*)'") { $SiteRepo = $Matches[1] }
+        if ($configText -match "baseUrl:\s*'([^']*)'") { $SiteUrl = $Matches[1] }
+    } catch {
+        # 配置读取失败不阻塞同步，后面会回退到默认提示
+    }
+}
+
+# 没有显式配置站点地址时，按 GitHub Pages 项目站的规则推出来
+if (-not $SiteUrl -and $SiteOwner -and $SiteRepo) {
+    $SiteUrl = "https://$($SiteOwner.ToLower()).github.io/$SiteRepo/"
+}
+
 function Write-Step {
     param([string]$Text)
     Write-Host "==> $Text" -ForegroundColor Cyan
@@ -84,7 +108,11 @@ function Exit-With {
     Write-Host ''
     if ($Code -eq 0) {
         Write-Host '完成。GitHub Actions 约 1-2 分钟后完成部署：' -ForegroundColor Green
-        Write-Host '  https://novasheep.github.io/Document/' -ForegroundColor Green
+        if ($SiteUrl) {
+            Write-Host "  $SiteUrl" -ForegroundColor Green
+        } else {
+            Write-Host '  （在 docs/config/site.config.js 里填好 owner / name 后，这里会显示站点地址）' -ForegroundColor DarkGray
+        }
     } else {
         Write-Host '未完成，请根据上面的提示处理后重试。' -ForegroundColor Yellow
     }
@@ -122,7 +150,7 @@ Write-Ok "当前分支：$branch"
 
 $remotes = @(Invoke-Git @('remote'))
 if ($remotes -notcontains $Remote) {
-    Exit-With 1 "未找到远程 '$Remote'，请先执行：git remote add $Remote git@github.com:novasheep/Document.git"
+    Exit-With 1 "未找到远程 '$Remote'，请先执行：git remote add $Remote git@github.com:$SiteOwner/$SiteRepo.git"
 }
 
 $upstream = ''

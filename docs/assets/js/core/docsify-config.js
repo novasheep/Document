@@ -56,6 +56,11 @@
             ]
         },
         {
+            feature: 'music',
+            css: ['https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css'],
+            js: ['https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js']
+        },
+        {
             feature: 'math',
             css: ['https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css'],
             js: [
@@ -70,7 +75,9 @@
     var PLUGIN_FILES = [
         { feature: null, file: 'image-path.js' },        // 相对路径修正，始终需要
         { feature: null, file: 'footnote.js' },          // 脚注增强
+        { feature: null, file: 'feature-guards.js' },    // 落实 statistics/portfolio/tags/footer 等开关
         { feature: null, file: 'sidebar-fold.js' },      // 内部读 navigation.collapsibleGroups
+        { feature: 'darkMode', file: 'theme.js' },       // 深色模式切换按钮
         { feature: 'tableEnhance', file: 'table-enhance.js' },
         { feature: 'math', file: 'math.js' },
         { feature: 'codeEnhance', file: 'code-enhance.js' },
@@ -119,9 +126,12 @@
     }
 
     // ---------- 5. 搜索路径 ----------
+    // 双语：英文在根，中文在 /zh/
     var searchPaths = [
-        '/', '/blog/', '/blog/2026/', '/showcase/',
-        '/guide/', '/guide/features/', '/en/', '/en/guide/'
+        '/', '/blog/', '/blog/demo/', '/showcase/',
+        '/guide/', '/guide/features/',
+        '/zh/', '/zh/blog/', '/zh/blog/demo/', '/zh/showcase/',
+        '/zh/guide/', '/zh/guide/features/'
     ];
 
     // ---------- 6. 组装 $docsify ----------
@@ -136,10 +146,12 @@
         subMaxLevel: 0,
         relativePath: false,
         homepage: 'README.md',
+        // 双语侧边栏：英文用根目录的 _sidebar.md，中文用 docs/zh/_sidebar.md
+        // docsify 默认会为每个目录找它自己的 _sidebar.md，这里显式兜底
         alias: {
-            '/en/_sidebar.md': '/en/_sidebar.md',
-            '/en/.*/_sidebar.md': '/en/_sidebar.md',
-            '/.*/_sidebar.md': '/_sidebar.md'
+            '/zh/_sidebar.md': '/zh/_sidebar.md',
+            '/zh/(.*)/_sidebar.md': '/zh/_sidebar.md',
+            '/(.*)/_sidebar.md': '/_sidebar.md'
         },
         // 此时插件已全部注册完毕（document.write 是同步执行的）
         plugins: D.activePlugins().map(function (item) { return item.factory; })
@@ -147,8 +159,8 @@
 
     if (feat.pagination && nav.pagination !== false) {
         docsifyConfig.pagination = {
-            previousText: { '/en/': 'Previous', '/': '上一章节' },
-            nextText: { '/en/': 'Next', '/': '下一章节' }
+            previousText: { '/zh/': '上一章节', '/': 'Previous' },
+            nextText: { '/zh/': '下一章节', '/': 'Next' }
         };
     }
 
@@ -156,8 +168,8 @@
         docsifyConfig.search = {
             maxAge: 86400000,
             paths: searchPaths,
-            placeholder: { '/en/': 'Search', '/': '搜索' },
-            noData: { '/en/': 'No Results', '/': '找不到结果' },
+            placeholder: { '/zh/': '搜索', '/': 'Search' },
+            noData: { '/zh/': '找不到结果', '/': 'No Results' },
             depth: 6
         };
     }

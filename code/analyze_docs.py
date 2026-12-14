@@ -890,9 +890,18 @@ def main(argv: list[str] | None = None) -> int:
     write_utf8(OUT_MARKDOWN, markdown)
     write_utf8(OUT_JSON, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
 
+    # 双语站点：统计页同时写一份到 docs/zh/stats/，供中文镜像使用。
+    # 中文侧边栏指向 /zh/stats/README.md，没有这份文件就是死链。
+    zh_markdown_path = DOCS_DIR / "zh" / "stats" / "README.md"
+    if (DOCS_DIR / "zh").is_dir():
+        zh_markdown_path.parent.mkdir(parents=True, exist_ok=True)
+        write_utf8(zh_markdown_path, markdown)
+
     if not args.quiet:
         print(f"已写入 {OUT_MARKDOWN.relative_to(REPO_ROOT).as_posix()}")
         print(f"已写入 {OUT_JSON.relative_to(REPO_ROOT).as_posix()}")
+        if zh_markdown_path.is_file():
+            print(f"已写入 {zh_markdown_path.relative_to(REPO_ROOT).as_posix()}")
         print(
             f"共 {payload['repo']['total_files']} 个文件、"
             f"{payload['markdown']['files']} 篇 Markdown、"

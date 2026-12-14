@@ -1,76 +1,58 @@
-# 作品集
+# Portfolio
 
-这几个页面都是独立跑的，每个就一个 HTML 文件，点开就能用。
+This section holds pages that **must run on their own**: interactive demos,
+small tools, visualisations. Each is a self-contained HTML file, and docsify does
+not parse them, so you can use `<style>`, `<script>` and external resources
+freely without worrying about clashing with the site theme.
+
+## Available pages
 
 <div class="showcase-grid">
   <a class="showcase-card" href="showcase/new-year-countdown.html" target="_blank" rel="noopener">
-    <span class="showcase-thumb"><img data-thumb="new-year-countdown" alt="农历新年倒计时" loading="lazy"></span>
-    <strong>农历新年倒计时</strong>
-    <span>翻牌样式，倒计时到下一个春节。每年自动更新，不用改代码。</span>
-    <em>打开 ↗</em>
-  </a>
-  <a class="showcase-card" href="showcase/new-year-2026.html" target="_blank" rel="noopener">
-    <span class="showcase-thumb"><img data-thumb="new-year-2026" alt="阳历新年倒计时" loading="lazy"></span>
-    <strong>阳历新年倒计时</strong>
-    <span>倒计时到下一个元旦。零点烟花绽放，屏幕上飘起祝福。</span>
-    <em>打开 ↗</em>
-  </a>
-  <a class="showcase-card" href="showcase/nanjing-trip-2026.html" target="_blank" rel="noopener">
-    <span class="showcase-thumb"><img data-thumb="nanjing-trip-2026" alt="南京浪漫之旅 2026" loading="lazy"></span>
-    <strong>南京浪漫之旅 2026</strong>
-    <span>把一次旅行的花期、行程和预算摊在一页上看。</span>
-    <em>打开 ↗</em>
+    <span class="showcase-thumb"><img data-thumb="new-year-countdown" alt="Lunar New Year countdown" loading="lazy"></span>
+    <strong>Lunar New Year countdown</strong>
+    <span>Flip-card style, counting down to the next Spring Festival. Rolls over automatically every year.</span>
+    <em>Open ↗</em>
   </a>
   <a class="showcase-card" href="showcase/browser-routing-lab.html" target="_blank" rel="noopener">
-    <span class="showcase-thumb"><img data-thumb="browser-routing-lab" alt="浏览器路由栈实验室" loading="lazy"></span>
-    <strong>浏览器路由栈实验室</strong>
-    <span>点来点去，看前进后退到底是怎么存栈的。</span>
-    <em>打开 ↗</em>
+    <span class="showcase-thumb"><img data-thumb="browser-routing-lab" alt="Browser routing lab" loading="lazy"></span>
+    <strong>Browser routing lab</strong>
+    <span>Click around to see how the browser actually stacks forward and back navigation.</span>
+    <em>Open ↗</em>
   </a>
 </div>
 
-## 两个倒计时怎么算
+## What each one uses
 
-| 页面 | 节点 | 规则 |
+| Page | File | Main techniques |
 | :--- | :--- | :--- |
-| 农历新年倒计时 | 每年**春节**（正月初一）00:00 | 与阳历一致，只是日期不同 |
-| 阳历新年倒计时 | 每年**元旦**（1 月 1 日）00:00 | — |
+| Lunar New Year countdown | `new-year-countdown.html` | CSS 3D flip, Canvas particles, Spring Festival date table |
+| Browser routing lab | `browser-routing-lab.html` | DOM state machine, stack visualisation |
 
-两者共用同一套规则：
+## Adding your own
 
-- **还没到节点** → 倒计时到当年节点
-- **正处于节点当天** → 全天展示烟花动画与祝福，不再显示倒计时
-- **过了节点当天** → 自动切换为下一年的节点
+1. Drop the HTML file into `docs/showcase/`, named in lowercase English with hyphens;
+2. The file needs `<title>` and `<meta name="viewport" content="width=device-width, initial-scale=1">`;
+3. Add an entry to `docs/_sidebar.md` with `':ignore'` so docsify leaves it alone;
+4. Add a card to the grid above.
 
-年份、生肖、祝福语、烟花形状都跟着自动变，不需要每年改代码。春节日期查表（2025–2040），超出范围时按 2 月 4 日近似。
+```markdown
+- [My demo](showcase/my-demo.html ':ignore')
+```
 
-## 每个页面用了什么
+## Thumbnails
 
-| 页面 | 文件 | 主要技术 |
-| :--- | :--- | :--- |
-| 农历新年倒计时 | `new-year-countdown.html` | CSS 3D 翻转、Canvas 粒子、春节日期表 |
-| 阳历新年倒计时 | `new-year-2026.html` | 渐变文字、定时器驱动的状态切换 |
-| 南京浪漫之旅 2026 | `nanjing-trip-2026.html` | 纯 CSS 图表、响应式卡片 |
-| 浏览器路由栈实验室 | `browser-routing-lab.html` | DOM 状态机、栈的可视化 |
-
-## 想加一个
-
-1. 把 HTML 扔进 `docs/showcase/`，文件名用英文小写加短横线；
-2. 页面 `<head>` 里记得写 `<title>` 和 `viewport`；
-3. 去 `docs/_sidebar.md` 加一行，末尾带上 `':ignore'`；
-4. 在上面那排卡片里补一个。
-
-因为它们是独立文档，不会被 docsify 解析，所以 `<style>`、`<script>`、外链资源随便用，不用担心跟主题打架。
-
-## 缩略图怎么来
-
-四个页面的预览图是用无头 Chrome 批量截的，统一 1000×700、jpeg 质量 78，放在 `docs/showcase/thumbs/` 下，四张加起来不到 160KB。
-
-加新页面后想补图，起一个本地静态服务再截就行：
+Preview images live in `docs/showcase/thumbs/`, uniformly 1000×700 at JPEG
+quality 78. To capture one for a new page:
 
 ```bash
 python -m http.server 3320 --directory docs
-# 然后用任意无头浏览器打开 http://127.0.0.1:3320/showcase/<文件名>.html 截图
+# then open http://127.0.0.1:3320/showcase/<file>.html in a headless browser
 ```
 
-截图时注意：像倒计时那种一上来是全黑、动画跑起来才有内容的页面，要等一两秒再截，否则只能截到空屏。
+One caveat: pages that start black and only show content once an animation runs
+need a second or two before the screenshot, or you capture an empty frame.
+
+The markup uses a `data-thumb` attribute rather than `src`; a small script
+expands it into `thumbs/<name>.jpg`. That means replacing an image needs no HTML
+edit.

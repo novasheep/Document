@@ -190,15 +190,30 @@
     }
 
     // ---------- 插件注册表 ----------
-    // 插件通过 Document.register(name, factory) 注册；
-    // 引导器按开关决定是否把 factory 的返回值塞进 docsify 的 plugins 数组。
+    // 插件通过 Document.register(name, featureKey, factory) 注册。
+    //
+    // 关键时序问题：docsify-config.js 里用 document.write 注入的插件脚本，
+    // 会在 docsify-config.js 自身执行完之后才执行。也就是说组装
+    // $docsify.plugins 的那一刻，registry 还是空的。
+    //
+    // 解法：注册时如果 $docsify 已经存在，就直接把工厂推进 plugins 数组。
+    // 这样无论插件脚本先执行还是后执行，都一定会进到 docsify 的插件列表里。
     var registry = [];
     var registered = {};
+
+    function syncIntoDocsify(factory) {
+        var d = window.$docsify;
+        if (!d) return;
+        if (!Array.isArray(d.plugins)) d.plugins = [];
+        if (d.plugins.indexOf(factory) === -1) d.plugins.push(factory);
+    }
 
     function register(name, featureKey, factory) {
         if (registered[name]) return;   // 防止重复注册
         registered[name] = true;
         registry.push({ name: name, feature: featureKey, factory: factory });
+        // $docsify 若已建好（正常情况），立刻同步进去
+        syncIntoDocsify(factory);
     }
 
     // ---------- 路由生命周期 ----------

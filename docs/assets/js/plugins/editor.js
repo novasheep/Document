@@ -627,10 +627,17 @@
                             return 'https://github.com/' + OWNER + '/' + REPO + '/edit/' + BRANCH + '/' + routeFiles()[0];
                         }
 
-                        // 点「页内编辑」：已存令牌直接进编辑器，否则弹令牌弹窗
+                        // 点「页内编辑」的分派逻辑：
+                        //   1. 已有可用令牌 → 直接进编辑器
+                        //   2. 配好了 OAuth（有 clientId + 换 token 通道）→ 走官方授权对话框
+                        //   3. 否则 → 退回令牌弹窗
                         function onInlineEditClick() {
                             if (state.token && state.canPush) {
                                 enterInlineEdit();
+                                return;
+                            }
+                            if (canExchangeToken()) {
+                                openDialog();
                                 return;
                             }
                             openTokenDialog();

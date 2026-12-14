@@ -20,10 +20,47 @@ window.DOCUMENT_CONFIG = {
         description: '一个用 Markdown 写作、推送即发布的文档站模板。',
         // 副标题 / 标语：显示在封面页
         tagline: 'Markdown 写作 · 推送即发布',
-        // 语言：zh-CN / en
-        language: 'zh-CN',
+        // 语言：站点默认语言（英文为默认，中文镜像在 docs/zh/）
+        language: 'en',
         // 站点图标，相对 docs/ 的路径
         logo: './logo.svg'
+    },
+
+    // ---------- 国际化 ----------
+    // 目录约定：英文在 docs/（访问路径 /），中文在 docs/zh/（访问路径 /zh/）
+    i18n: {
+        // 默认语言。没有检测到中文环境、用户也没有手动选过时，用这个
+        defaultLanguage: 'en',
+        // 是否启用「按用户环境自动切换语言」
+        // 判断依据只有浏览器语言和时区，不请求任何外部服务，不上报 IP
+        autoDetect: true,
+        // 自动检测时，只要命中以下任一条件就认为用户偏好中文
+        detect: {
+            // 浏览器语言偏好以这些前缀开头
+            chineseLanguages: ['zh', 'zh-cn', 'zh-tw', 'zh-hk', 'zh-sg'],
+            // 时区属于中文使用区
+            chineseTimezones: [
+                'Asia/Shanghai',
+                'Asia/Chongqing',
+                'Asia/Harbin',
+                'Asia/Urumqi',
+                'Asia/Hong_Kong',
+                'Asia/Macau',
+                'Asia/Taipei',
+                'Asia/Singapore'
+            ]
+        },
+        // 语言前缀
+        localePrefixes: {
+            zh: 'zh'
+        },
+        // 切换器上显示的语言名
+        labels: {
+            en: 'English',
+            zh: '中文'
+        },
+        // 用户手动切过语言后，是否记住选择（存 localStorage）
+        rememberChoice: true
     },
 
     // ---------- 作者信息 ----------

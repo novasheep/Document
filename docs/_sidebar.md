@@ -1,17 +1,34 @@
-- [首页](README.md)
-- [项目统计](stats/README.md)
-- 博客
-    - [博客索引](blog/README.md)
-    - [标签](blog/tags.md)
-    - [归档](blog/2026/README.md)
-- 作品集
-    - 所有作品
-        - [农历新年倒计时](showcase/new-year-countdown.html ':ignore')
-        - [阳历新年倒计时](showcase/new-year-2026.html ':ignore')
-        - [南京浪漫之旅 2026](showcase/nanjing-trip-2026.html ':ignore')
-        - [浏览器路由栈实验室](showcase/browser-routing-lab.html ':ignore')
-- 使用指南
-    - [文档结构](guide/structure.md)
-    - [写作语法](guide/markdown.md)
-    - [部署与 Actions](guide/deploy.md)
-    - [评论配置](guide/comment.md)
+- [Home](README.md)
+- Getting started
+    - [Five-minute setup](guide/getting-started.md)
+    - [Project structure](guide/structure.md)
+    - [Markdown syntax](guide/markdown.md)
+- Feature configuration
+    - [Overview](guide/features/README.md)
+    - Reading
+        - [Full-text search](guide/features/search.md)
+        - [Themes](guide/features/theme.md)
+        - [Sidebar and navigation](guide/features/sidebar.md)
+        - [Markdown extensions](guide/features/markdown-ext.md)
+        - [Internationalisation](guide/features/i18n.md)
+    - Optional
+        - [giscus comments](guide/features/comment.md)
+        - [In-page editor](guide/features/editor.md)
+        - [GitHub OAuth](guide/features/oauth.md)
+        - [Music player](guide/features/music.md)
+        - [Statistics](guide/features/stats.md)
+        - [Tags and archive](guide/features/tags.md)
+    - Deployment
+        - [Deploy configuration](guide/features/deploy-config.md)
+- Blog
+    - [Blog index](blog/README.md)
+    - [Tags](blog/tags.md)
+    - Sample
+        - [Hello, Document](blog/demo/hello-document.md)
+- Portfolio
+    - [All pages](showcase/README.md)
+        - [Lunar New Year countdown](showcase/new-year-countdown.html ':ignore')
+        - [Browser routing lab](showcase/browser-routing-lab.html ':ignore')
+- [Statistics](stats/README.md)
+- 中文
+    - [中文首页](/zh/README.md)
