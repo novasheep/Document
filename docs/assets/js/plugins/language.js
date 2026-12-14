@@ -144,21 +144,31 @@
         }
 
         // ---------- 首屏重定向 ----------
-        // 如果环境/记忆判断为中文，但当前停在英文默认页，自动跳到中文镜像。
-        // 只在「首次进入站点根路径」时跳，避免打断用户阅读。
+        // 封面页（根路径 #/）永远展示，不做自动跳转——用户需要在封面上
+        // 看到语言切换按钮，自己决定读哪种语言。自动语言匹配只作用于
+        // 直接访问某个内容页（如 #/guide/xxx）时，按用户环境补上语言前缀。
         var redirected = false;
 
         function maybeRedirect() {
             if (redirected) return;
             var path = currentPath();
-            // 只在根路径做自动重定向，其它页面尊重用户当前所在地
-            if (path !== '/' && path !== '/README' && path !== '/README.md') return;
 
-            var target = resolveLang();
+            // 根路径 = 封面页，不跳，让封面正常显示
+            if (path === '/' || path === '' || path === '/README' || path === '/README.md') {
+                return;
+            }
+
+            // 已经带语言前缀（/zh/ 或 /en/）或用户手动选过，尊重现状
+            if (new RegExp('^/' + ZH_PREFIX + '(/|$)').test(path)) return;
+            if (/^\/en(\/|$)/.test(path)) return;
+            if (savedLang()) return;
+
+            // 没带前缀、没手动选过：按环境补前缀
+            var target = detectByEnvironment();
             if (target === 'zh') {
                 redirected = true;
                 window.location.replace(
-                    window.location.pathname + window.location.search + '#' + localizedPath('/', 'zh')
+                    window.location.pathname + window.location.search + '#' + localizedPath(path, 'zh')
                 );
             }
         }
