@@ -1,0 +1,94 @@
+/* ---------- 表格：细边框 + 斑马纹 + 表头加粗（图3 / 图6 风格） ---------- */
+        .markdown-section table {
+            display: table;
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            font-size: 14px;
+            margin: 20px 0;
+            border: 1px solid var(--table-border);
+            border-radius: 0;
+            overflow: hidden;
+        }
+        .markdown-section th,
+        .markdown-section td {
+            border: 1px solid var(--table-border);
+            padding: 9px 14px;
+            text-align: left;
+            color: var(--text-body);
+            vertical-align: middle;
+        }
+        .markdown-section th {
+            background: var(--th-bg);
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 14px;
+        }
+        /* 统计页表格：宽度与正文对齐（占满内容区），内容居中。
+           注意：docsify 会给每个 td/th 写 align="left"，必须提高优先级才能覆盖。 */
+        .center-table {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .markdown-section .center-table table {
+            /* 与正文同宽，左右不缩进 —— 这样和上下段落边界完全对齐 */
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            margin-left: 0;
+            margin-right: 0;
+            table-layout: auto;
+        }
+        .markdown-section .center-table th,
+        .markdown-section .center-table td,
+        .markdown-section .center-table td[align],
+        .markdown-section .center-table th[align] {
+            text-align: center !important;
+        }
+        /* 但纯数字列仍然右对齐，读数字更顺 */
+        .markdown-section .center-table td.num,
+        .markdown-section .center-table td.num[align] {
+            text-align: right !important;
+        }
+        /* Markdown 的冒号对齐：:--- 左、:---: 中、---: 右 */
+        .markdown-section th[align="center"],
+        .markdown-section td[align="center"] {
+            text-align: center;
+        }
+        .markdown-section th[align="right"],
+        .markdown-section td[align="right"] {
+            text-align: right;
+        }
+        .markdown-section th[align="left"],
+        .markdown-section td[align="left"] {
+            text-align: left;
+        }
+        /* 数字列右对齐更好读：内容是纯数字时自动靠右 */
+        .markdown-section td.num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+        /* 合并单元格：被合并掉的格子隐藏 */
+        .markdown-section td[colspan]:not([colspan="1"]),
+        .markdown-section th[colspan]:not([colspan="1"]) {
+            text-align: inherit;
+        }
+        /* 斑马纹：偶数行浅底，表格更好读 */
+        .markdown-section tbody tr:nth-child(2n) td {
+            background: var(--table-stripe);
+        }
+        .markdown-section tr:hover td {
+            background: var(--tr-hover);
+        }
+        /* 表格内的行内代码不撑高单元格 */
+        .markdown-section td code,
+        .markdown-section th code {
+            white-space: nowrap;
+        }
+        .markdown-section code {
+            background: var(--code-inline-bg);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.88em;
+            color: var(--code-inline-text);
+        }

@@ -1,0 +1,228 @@
+/* ---------- 封面页（首页）：整体居中 ---------- */
+        section.cover .cover-main {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        /* 封面 logo：限制成小图标，别被撑成整屏，并居中 */
+        section.cover .cover-main img:not([alt="color"]) {
+            width: 96px !important;
+            max-width: 96px !important;
+            height: auto !important;
+            margin: 0 auto 18px;
+            display: block;
+        }
+        /* 「背景色」那张 #ffffff 图必须彻底隐藏，否则会占满一屏 */
+        section.cover .cover-main img[alt="color"] {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        section.cover .cover-main h1 {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin: 0 0 12px;
+            color: var(--text-main);
+            text-align: center;
+        }
+        section.cover .cover-main blockquote {
+            margin: 0 0 10px;
+            color: var(--text-body);
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            border-left: 0 !important;
+            padding-left: 0 !important;
+        }
+        section.cover .cover-main p {
+            margin: 6px 0;
+            color: var(--text-muted);
+            font-size: 14.5px;
+            text-align: center;
+        }
+        section.cover .cover-main ul {
+            /* docsify 主题给 ul 加了 max-width:500px，块级元素左对齐会导致整体偏左，
+               必须左右 auto 才能和上面的标题/段落同一条中轴线 */
+            margin: 18px auto 24px !important;
+            max-width: 500px;
+            padding: 0;
+            list-style: none;
+            text-align: center;
+        }
+        section.cover .cover-main ul li {
+            display: block;
+            margin: 6px 0;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.7;
+            text-align: center;
+        }
+        section.cover .cover-main ul li::before {
+            content: none !important;
+        }
+        /* 按钮也居中 */
+        section.cover .cover-main > p:last-child,
+        section.cover .cover-main .cover-buttons {
+            text-align: center;
+        }
+        section.cover .cover-main a.button,
+        section.cover .cover-main > p > a {
+            display: inline-block;
+            margin: 6px 5px;
+        }
+
+        /* 语言切换器 + 主题按钮：贴在搜索栏同一高度，各自贴合内容大小。
+           right 留够 100px，避开右上角 80px 宽的 GitHub 角标，避免被遮挡点不到 */
+        .app-nav {
+            position: fixed;
+            right: 100px;
+            top: 25px;
+            transform: translateY(-50%);
+            z-index: 60;
+            padding: 0;
+            margin: 0;
+            line-height: 1;
+            /* 导航容器本身不要底色，只有内部两个小控件自带边框 */
+            background: transparent !important;
+        }
+        .app-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 1;
+        }
+        .app-nav li {
+            display: inline-flex;
+            align-items: center;
+        }
+        /* docsify 在封面页给 body 加 .close，会把 .app-nav / 角标一起隐藏。
+           这里强制显示，并抬到封面之上，保证首页也能切换语言 / 明暗模式。 */
+        body.close .app-nav,
+        body.close .github-corner {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+        body.close .app-nav ul {
+            display: flex !important;
+        }
+        /* 封面是 position:relative 的全屏层，会盖住 fixed 定位的控件，
+           这里把控件抬到更高层 */
+        .app-nav {
+            z-index: 60;
+        }
+        .github-corner {
+            z-index: 59;
+        }
+        /* 两个控件都按自身内容收缩，背景只覆盖小块本身 */
+        #lang-selector,
+        #theme-toggle {
+            box-sizing: border-box;
+        }
+        /* 语言切换：按钮 + 下拉菜单 */
+        .lang-switch {
+            position: relative;
+        }
+        #lang-selector {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: transparent;
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            padding: 0 9px;
+            height: 32px;
+            font-size: 13px;
+            line-height: 1;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color .15s ease, border-color .15s ease;
+        }
+        #lang-selector:hover,
+        #lang-selector:focus {
+            outline: none;
+            border-color: var(--theme-color);
+            color: var(--theme-color);
+        }
+        #lang-selector svg {
+            transition: transform .15s ease;
+        }
+        .lang-switch.open #lang-selector svg {
+            transform: rotate(180deg);
+        }
+        .lang-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 6px);
+            min-width: 118px;
+            margin: 0;
+            padding: 4px;
+            list-style: none;
+            background: var(--bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+            z-index: 70;
+        }
+        .lang-switch.open .lang-menu {
+            display: block;
+        }
+        .lang-menu li {
+            margin: 0;
+        }
+        .lang-menu button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 7px 10px;
+            border: 0;
+            border-radius: 5px;
+            background: transparent;
+            color: var(--text-body);
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+        .lang-menu button:hover {
+            background: var(--theme-soft);
+            color: var(--theme-color);
+        }
+        /* 明暗模式切换按钮 */
+        #theme-toggle {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border-soft);
+            background: transparent !important;
+            border-radius: 6px;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 6px;
+            transition: color .15s ease, border-color .15s ease;
+            vertical-align: middle;
+        }
+        #theme-toggle:hover {
+            color: var(--theme-color);
+            border-color: var(--theme-color);
+        }
+        /* 深色模式下语言菜单与按钮配色 */
+        body.theme-dark .lang-menu {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
+        }
+        body.theme-dark .lang-menu button:hover {
+            background: rgba(255, 255, 255, .07);
+        }
+
+        /* 字数统计 */
+        .count {
+            font-size: 12px !important;
+            color: #a8b1ba !important;
+        }

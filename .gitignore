@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -77,3 +77,21 @@ temp/
 
 # 同步脚本运行时产物
 *.sync.log
+
+# 音频源文件：模板不携带版权内容。
+# 把自己的歌放进 docs/assets/music/songs/ 本地听可以，但不要提交。
+# 歌单 JSON（local.json / playlist.json）是要提交的。
+docs/assets/music/songs/
+docs/assets/music/*.mp3
+docs/assets/music/*.m4a
+docs/assets/music/*.flac
+docs/assets/music/*.wav
+docs/assets/music/*.ogg
+
+# 本地自检页（无头浏览器测试用，不入库）
+docs/_selftest.html
+docs/_i18ncheck.html
+docs/_regression.html
+
+# 一次性迁移工具（已完成使命，不入库）
+tools/

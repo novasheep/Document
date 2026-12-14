@@ -48,7 +48,8 @@ jobs:
           commit_message: "chore(stats): 自动更新项目统计"
           commit_user_name: "github-actions[bot]"
           commit_user_email: "41898282+github-actions[bot]@users.noreply.github.com"
-          file_pattern: "docs/stats/README.md docs/blog/tags.md data/stats.json data/stats-history.json"
+          # 双语站点：中英文的统计页与标签页都要提交
+          file_pattern: "docs/stats/README.md docs/zh/stats/README.md docs/blog/tags.md docs/zh/blog/tags.md data/stats.json data/stats-history.json"
 
       - name: 触发站点重新部署
         if: steps.commit.outputs.changes_detected == 'true'

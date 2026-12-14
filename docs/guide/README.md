@@ -1,25 +1,47 @@
-# 使用指南
+# Guides
 
-这几页讲的是**这个站自己**怎么运作：目录怎么分、Markdown 怎么写、怎么发到线上、评论怎么配。
+These pages explain how this site works: where files go, how to write, and how
+to publish. If you only want to read posts, you can skip this section.
 
-如果你只是想读文章，这部分可以跳过。如果你想照着搭一个类似的站点，从第一篇开始看就行。
+## Start here
 
-| 页面 | 讲什么 |
+| Page | Covers |
 | :--- | :--- |
-| [文档结构](structure.md) | 目录怎么划分，文件放哪里 |
-| [写作语法](markdown.md) | 常用的 Markdown 写法速查 |
-| [部署与 Actions](deploy.md) | 从提交到上线的完整链路 |
-| [评论配置](comment.md) | giscus 怎么接、踩过哪些坑 |
+| [Getting started](getting-started.md) | Create a repo, configure it, publish |
+| [Project structure](structure.md) | What lives where, and why |
+| [Markdown syntax](markdown.md) | Everything the site renders |
 
-## 一句话版本
+## Feature configuration
 
-站点就是 `docs` 目录，全是 Markdown。浏览器打开时由 docsify 现场解析，没有构建步骤。推到 `main` 后由 GitHub Actions 发布到 Pages。
+One page per feature, each describing its switch, its configuration keys and
+what happens when it is off.
 
-## 想自己搭一个
+| Section | Pages |
+| :--- | :--- |
+| Reading | [Search](features/search.md) · [Theme](features/theme.md) · [Sidebar](features/sidebar.md) · [Markdown extensions](features/markdown-ext.md) · [i18n](features/i18n.md) |
+| Optional | [Comments](features/comment.md) · [Editor](features/editor.md) · [OAuth](features/oauth.md) · [Music](features/music.md) · [Statistics](features/stats.md) · [Tags](features/tags.md) |
+| Deployment | [Deploy configuration](features/deploy-config.md) |
 
-1. 装 [Node.js](https://nodejs.org/) 或直接用 Python 起个静态服务器；
-2. 复制 `docs` 目录，改 `index.html` 里的 `name`、`repo`；
-3. 推到一个新仓库，在 **Settings → Pages** 里把 Source 设成 **GitHub Actions**；
-4. 把 `.github/workflows/deploy.yml` 一起复制过去。
+Start with the [feature overview](features/README.md) if you are not sure which
+page you need.
 
-不需要 Webpack、不需要 Vite，也不需要在本地跑构建。
+## The short version
+
+The site is the `docs` folder, all Markdown. docsify parses it in the browser —
+no build step. Pushing to `main` triggers GitHub Actions, which publishes it to
+Pages.
+
+English lives at `/`, Chinese at `/zh/`. Everything that can be configured lives
+in `docs/config/`: three files, no need to read framework code.
+
+## Recommended reading order
+
+1. **New to the template** — [Getting started](getting-started.md), then
+   [Project structure](structure.md).
+2. **Writing your first post** — [Markdown syntax](markdown.md), then the
+   [blog index](/blog/README.md) for the file conventions.
+3. **Turning on comments, music or the editor** — the matching page under
+   [features](features/), plus [Deploy configuration](features/deploy-config.md)
+   if your site is not at a github.io root path.
+4. **Changing the look** — [Theme](features/theme.md), then
+   `docs/assets/css/`.

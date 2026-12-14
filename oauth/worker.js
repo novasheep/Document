@@ -31,8 +31,10 @@ export default {
   async fetch(request, env) {
     const allowed = env.ALLOWED_ORIGIN || '*';
     const origin = request.headers.get('Origin') || '';
-    // 只允许站点自己的来源，避免被别的网站当成免费换令牌的通道
-    const headers = corsHeaders(allowed === '*' ? '*' : (origin === allowed ? allowed : allowed));
+    // 只允许站点自己的来源，避免被别的网站当成免费换令牌的通道。
+    // ALLOWED_ORIGIN 未配置时退回 '*'（便于本地调试，生产环境应显式配置）。
+    const allowOrigin = allowed === '*' ? '*' : (origin === allowed ? allowed : 'null');
+    const headers = corsHeaders(allowOrigin);
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers });
@@ -41,11 +43,22 @@ export default {
       return json({ error: 'method_not_allowed' }, 405, headers);
     }
 
-    let payload;
+    // 前端可能发 JSON，也可能发表单（application/x-www-form-urlencoded）。
+    // 两种都接，避免前后端协议不一致导致 invalid_json。
+    let payload = {};
+    const contentType = (request.headers.get('Content-Type') || '').toLowerCase();
     try {
-      payload = await request.json();
+      if (contentType.indexOf('application/json') !== -1) {
+        payload = await request.json();
+      } else {
+        const form = await request.formData();
+        payload = {};
+        for (const [key, value] of form.entries()) {
+          payload[key] = typeof value === 'string' ? value : '';
+        }
+      }
     } catch (e) {
-      return json({ error: 'invalid_json' }, 400, headers);
+      return json({ error: 'invalid_body' }, 400, headers);
     }
 
     const code = String(payload.code || '');

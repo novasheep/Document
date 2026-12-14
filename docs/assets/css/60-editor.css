@@ -1,0 +1,686 @@
+/* ---------- 编辑按钮 ---------- */
+        /* 字号、颜色和旁边的「851 字 | 3 分钟」保持一致（那串是 0.9em） */
+        .page-edit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.9em;
+            line-height: inherit;
+            color: var(--count-color, #a8b1ba);
+            background: transparent;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            vertical-align: middle;
+            font-family: inherit;
+            font-weight: 400;
+            transition: color .15s ease;
+        }
+        .page-edit-btn:hover {
+            color: var(--theme-color);
+        }
+        /* 已授权状态：按钮变绿 */
+        .page-edit-btn.authed {
+            color: var(--theme-color);
+        }
+        .page-edit-btn.authed:hover {
+            opacity: .8;
+        }
+        .page-edit-btn svg {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        /* ---------- 编辑按钮组（页内编辑 / 网页编辑 / 在线编辑 / 退出） ---------- */
+        /* 排版：胶囊开关 + 按钮组，按钮尺寸对齐编辑栏里的「保存」 */
+        .edit-tools {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            vertical-align: middle;
+        }
+        .edit-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .edit-actions .page-edit-btn {
+            /* 与 .ie-btn（保存）同高：6px 内边距 + 1px 边框 + 12.5px 字号 */
+            padding: 5px 13px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            font-size: 12.5px;
+            line-height: 1.5;
+        }
+        .edit-actions .page-edit-btn:hover {
+            background: var(--hover-bg);
+            border-color: var(--border-soft);
+        }
+        .edit-actions .page-edit-out {
+            color: #e05656;
+        }
+        .edit-actions .page-edit-out:hover {
+            background: rgba(224, 86, 86, .1);
+            border-color: rgba(224, 86, 86, .35);
+            color: #e05656;
+        }
+        /* 胶囊开关：控制上面这排编辑按钮显示与否 */
+        .edit-switch {
+            position: relative;
+            flex: none;
+            width: 36px;
+            height: 20px;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: var(--border-soft);
+            cursor: pointer;
+            vertical-align: middle;
+            transition: background .18s ease;
+        }
+        .edit-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, .25);
+            transition: transform .18s ease;
+        }
+        .edit-switch.on {
+            background: var(--theme-color);
+        }
+        .edit-switch.on::after {
+            transform: translateX(16px);
+        }
+        .edit-switch:focus-visible {
+            outline: 2px solid var(--theme-color);
+            outline-offset: 2px;
+        }
+
+        /* ---------- 令牌弹窗（居中模态，替代原来模糊的小面板） ---------- */
+        .token-mask {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(16, 24, 40, .42);
+            opacity: 0;
+            transition: opacity .16s ease;
+        }
+        .token-mask.open {
+            opacity: 1;
+        }
+        .token-dialog {
+            width: min(520px, 100%);
+            background: var(--bg);
+            border: 1px solid var(--border-soft);
+            border-radius: 13px;
+            box-shadow: 0 20px 50px rgba(16, 24, 40, .26);
+            overflow: hidden;
+            transform: translateY(8px) scale(.985);
+            transition: transform .16s ease;
+        }
+        .token-mask.open .token-dialog {
+            transform: translateY(0) scale(1);
+        }
+        .token-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .token-title {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .token-close {
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 19px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 2px;
+        }
+        .token-close:hover {
+            color: var(--text-main);
+        }
+        .token-body {
+            padding: 16px 18px 8px;
+        }
+        .token-tip {
+            margin: 0 0 13px;
+            font-size: 12.5px;
+            line-height: 1.75;
+            color: var(--text-muted);
+        }
+        .token-tip strong {
+            color: var(--text-body);
+        }
+        .token-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: 'SF Mono', Menlo, Consolas, monospace;
+            background: var(--bg);
+            color: var(--text-body);
+            outline: none;
+        }
+        .token-input:focus {
+            border-color: var(--theme-color);
+        }
+        .token-help {
+            margin: 10px 0 0;
+            font-size: 11.5px;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+        .token-help code {
+            background: var(--code-inline-bg);
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+        .token-status {
+            margin: 10px 0 4px;
+            min-height: 16px;
+            font-size: 12px;
+            color: var(--theme-color);
+        }
+        .token-status.err {
+            color: #e74c3c;
+        }
+        .token-foot {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 12px 18px 16px;
+        }
+        .token-btn {
+            border-radius: 7px;
+            padding: 8px 16px;
+            font-size: 12.5px;
+            font-family: inherit;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .token-btn.ghost {
+            background: transparent;
+            color: var(--text-muted);
+            border-color: var(--border-soft);
+        }
+        .token-btn.ghost:hover {
+            color: var(--text-main);
+            border-color: var(--text-muted);
+        }
+        .token-btn.primary {
+            background: var(--theme-color);
+            color: #fff;
+        }
+        .token-btn.primary:hover {
+            filter: brightness(1.06);
+        }
+        .token-btn.primary:disabled {
+            opacity: .6;
+            cursor: default;
+        }
+        body.theme-dark .token-dialog {
+            background: var(--code-bg);
+            border-color: var(--table-border);
+        }
+
+        /* ---------- 页内 Markdown 编辑器 ---------- */
+        .inline-editor {
+            margin: 0 0 28px;
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--bg);
+            box-shadow: 0 2px 8px rgba(16, 24, 40, .05);
+        }
+        .inline-editor-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            background: var(--placeholder-bg);
+            border-bottom: 1px solid var(--border-soft);
+            font-size: 12.5px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+            /* 常驻顶部：编辑长文时按钮不会滚出视野。
+               z-index 高于右上角固定的语言 / 明暗按钮，避免被压住。 */
+            position: sticky;
+            top: 0;
+            z-index: 70;
+        }
+        /* 状态文字贴最右边，不挤压按钮 */
+        .inline-editor-status {
+            flex: none;
+            margin-left: auto;
+            text-align: right;
+            max-width: 36%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        /* 同步滚动开关：标签 + 胶囊开关，默认开启 */
+        .ie-sync-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            flex: none;
+        }
+        .ie-sync-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        .inline-editor-file {
+            font-family: 'SF Mono', Menlo, Consolas, monospace;
+            color: var(--text-body);
+            font-size: 12px;
+        }
+        .inline-editor-who {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+        .inline-editor-spacer {
+            flex: 1;
+        }
+        .inline-editor-status {
+            font-size: 12px;
+            color: var(--theme-color);
+        }
+        .ie-btn {
+            border: 0;
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-size: 12.5px;
+            cursor: pointer;
+            background: var(--theme-color);
+            color: #fff;
+            font-family: inherit;
+            flex: none;
+        }
+        .ie-btn:hover {
+            filter: brightness(1.06);
+        }
+        .ie-btn:disabled {
+            opacity: .6;
+            cursor: default;
+        }
+        .ie-ghost {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-soft);
+        }
+        .ie-ghost:hover {
+            color: #e05656;
+            border-color: #e05656;
+            filter: none;
+        }
+        .inline-editor-area {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            border: 0;
+            outline: none;
+            resize: none;
+            padding: 16px 18px;
+            font-family: 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
+            font-size: 13.5px;
+            line-height: 1.75;
+            color: var(--text-body);
+            background: var(--bg);
+            tab-size: 2;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+        body.theme-dark .inline-editor-area {
+            background: var(--code-bg);
+        }
+        /* 左右分栏：左编辑 / 中间可拖动分隔条 / 右实时预览 */
+        .inline-editor-split {
+            display: grid;
+            grid-template-columns: calc(50% - 3px) 6px calc(50% - 3px);
+            height: calc(100vh - 210px);
+            min-height: 460px;
+        }
+        /* 中间可拖动的分隔条 */
+        .ie-divider {
+            position: relative;
+            background: var(--border-soft);
+            cursor: col-resize;
+            transition: background .15s ease;
+            touch-action: none;
+        }
+        .ie-divider::after {
+            /* 中间加一道细纹，提示这里可以拖 */
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 2px;
+            height: 34px;
+            margin: -17px 0 0 -1px;
+            border-radius: 1px;
+            background: var(--text-muted);
+            opacity: .45;
+        }
+        .ie-divider:hover,
+        .ie-divider.dragging {
+            background: var(--theme-color);
+        }
+        .ie-divider:hover::after,
+        .ie-divider.dragging::after {
+            background: #fff;
+            opacity: .9;
+        }
+        /* 拖动时禁止选中文字、禁止光标跳动 */
+        body.ie-resizing,
+        body.ie-resizing * {
+            cursor: col-resize !important;
+            user-select: none !important;
+        }
+        /* 编辑时正文区放宽，给编辑器更大空间 */
+        .markdown-section.ie-editing {
+            max-width: 96%;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+        /* 细滚动条（编辑区 / 预览区）
+           Chrome 里只要写了 scrollbar-width 或 scrollbar-color，就会切到标准滚动条
+           渲染并忽略 ::-webkit-scrollbar（宽度只能到 10~15px）。
+           这里两者都不写，纯用 webkit 规则，才能真正做到 8px。 */
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar,
+        .inline-editor-area::-webkit-scrollbar,
+        .inline-editor-preview::-webkit-scrollbar,
+        .sidebar::-webkit-scrollbar,
+        .content::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        html::-webkit-scrollbar-track,
+        body::-webkit-scrollbar-track,
+        .sidebar::-webkit-scrollbar-track,
+        .content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        html::-webkit-scrollbar-thumb,
+        body::-webkit-scrollbar-thumb,
+        .sidebar::-webkit-scrollbar-thumb,
+        .content::-webkit-scrollbar-thumb {
+            background: var(--border-soft);
+            border-radius: 4px;
+        }
+        html::-webkit-scrollbar-thumb:hover,
+        body::-webkit-scrollbar-thumb:hover,
+        .sidebar::-webkit-scrollbar-thumb:hover,
+        .content::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+        .inline-editor-area::-webkit-scrollbar,
+        .inline-editor-preview::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .inline-editor-area::-webkit-scrollbar-track,
+        .inline-editor-preview::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .inline-editor-area::-webkit-scrollbar-thumb,
+        .inline-editor-preview::-webkit-scrollbar-thumb {
+            background: var(--border-soft);
+            border-radius: 3px;
+        }
+        .inline-editor-area::-webkit-scrollbar-thumb:hover,
+        .inline-editor-preview::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+        /* 编辑时把右上角的语言 / 明暗按钮收起来，避免和编辑栏顶部重叠 */
+        body.ie-active .app-nav {
+            display: none !important;
+        }
+        /* 编辑时隐藏原正文，避免「淡化半透明」那种糊掉的感觉 */
+        .markdown-section.ie-editing > *:not(.inline-editor) {
+            display: none !important;
+        }
+        /* 预览区沿用正文排版，但去掉外框与限宽 */
+        .inline-editor-preview.markdown-section {
+            max-width: none;
+            margin: 0;
+            padding: 16px 20px 40px;
+            overflow-y: auto;
+            background: var(--placeholder-bg);
+        }
+        .inline-editor-preview.markdown-section > :first-child {
+            margin-top: 0;
+        }
+        .inline-editor-preview .ie-preview-empty {
+            color: var(--text-muted);
+            font-size: 13px;
+            padding: 8px 0;
+        }
+        @media screen and (max-width: 1000px) {
+            .inline-editor-split {
+                grid-template-columns: 1fr;
+                grid-template-rows: 46vh 6px 46vh;
+                height: auto;
+            }
+            .ie-divider {
+                cursor: row-resize;
+            }
+            .ie-divider::after {
+                width: 34px;
+                height: 2px;
+                margin: -1px 0 0 -17px;
+            }
+            body.ie-resizing,
+            body.ie-resizing * {
+                cursor: row-resize !important;
+            }
+        }
+
+        /* ---------- 编辑弹窗（已不再使用，保留兜底样式） ---------- */
+        .edit-mask {
+            position: fixed;
+            inset: 0;
+            background: rgba(16, 24, 40, .45);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .18s ease;
+        }
+        .edit-mask.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .edit-dialog {
+            width: min(1000px, 92vw);
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+            border-radius: 14px;
+            box-shadow: 0 18px 48px rgba(16, 24, 40, .28);
+            overflow: hidden;
+            transform: translateY(10px);
+            transition: transform .18s ease;
+        }
+        .edit-mask.open .edit-dialog {
+            transform: translateY(0);
+        }
+        .edit-dialog-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-soft);
+            flex: none;
+        }
+        .edit-dialog-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .edit-dialog-title small {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-left: 8px;
+        }
+        .edit-dialog-close {
+            border: 0;
+            background: transparent;
+            color: var(--muted-ui);
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+        .edit-dialog-close:hover {
+            color: var(--text-main);
+        }
+        .edit-dialog-body {
+            padding: 18px 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .edit-dialog-foot {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 12px 20px;
+            border-top: 1px solid var(--border-soft);
+            flex: none;
+        }
+        .edit-dialog-foot .status-text {
+            margin-right: auto;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            min-height: 18px;
+        }
+        .edit-btn-primary {
+            background: var(--theme-color);
+            color: #fff;
+            border: 0;
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .edit-btn-primary:hover {
+            opacity: .9;
+        }
+        .edit-btn-primary:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+        .edit-btn-ghost {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+        .edit-btn-ghost:hover {
+            color: var(--theme-color);
+            border-color: var(--theme-color);
+        }
+        .edit-auth-pane p {
+            margin: 0 0 12px;
+            font-size: 13.5px;
+            color: var(--text-body);
+            line-height: 1.75;
+        }
+        .edit-auth-pane a {
+            color: var(--theme-color);
+        }
+        .edit-field {
+            margin-bottom: 14px;
+        }
+        .edit-field label {
+            display: block;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .edit-field input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-family: inherit;
+            background: var(--bg);
+            color: var(--text-body);
+            outline: none;
+        }
+        .edit-field input:focus {
+            border-color: var(--theme-color);
+        }
+        .edit-textarea {
+            width: 100%;
+            min-height: 46vh;
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-family: 'SF Mono', Menlo, Consolas, monospace;
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: var(--text-body);
+            background: var(--bg);
+            resize: vertical;
+            outline: none;
+            tab-size: 2;
+        }
+        .edit-textarea:focus {
+            border-color: var(--theme-color);
+        }
+        .edit-file-path {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-family: 'SF Mono', Menlo, Consolas, monospace;
+            margin-bottom: 10px;
+            padding: 6px 10px;
+            background: var(--placeholder-bg);
+            border-radius: 6px;
+            display: inline-block;
+        }
+        .edit-who {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+        .edit-who img {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }

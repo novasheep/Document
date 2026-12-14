@@ -33,6 +33,11 @@
 *.woff2     binary
 *.ttf       binary
 
-# 统计数据：由脚本生成，diff 噪音大，折叠显示
+# 统计数据与标签页：由脚本生成，diff 噪音大，折叠显示
+# 双语站点：中英文各一份，都要标记
 data/stats.json linguist-generated=true
+data/stats-history.json linguist-generated=true
 docs/stats/README.md linguist-generated=true
+docs/zh/stats/README.md linguist-generated=true
+docs/blog/tags.md linguist-generated=true
+docs/zh/blog/tags.md linguist-generated=true
