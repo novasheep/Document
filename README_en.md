@@ -1,213 +1,301 @@
-# Document
-
 <div align="center">
-  <img src="./logo.svg" alt="Logo" width="80">
-  <h2>A personal documentation site for notes and projects</h2>
-  <p><em>Write in Markdown · Push to publish · Branch-based workflow</em></p>
+  <img src="./logo.svg" alt="Logo" width="88">
+  <h1>Document</h1>
+  <p><em>Write. Record. Share.</em></p>
+  <p>A zero-build blog template built on docsify — write Markdown, push, and it's live</p>
 </div>
 
 <div align="center">
   <a href="https://novasheep.github.io/Document/">
-    <img src="https://img.shields.io/badge/📖_Live_Site-Open-42b883?style=for-the-badge&logoColor=white" alt="Live site"/>
+    <img src="https://img.shields.io/badge/📖_Live_demo-Visit-42b883?style=for-the-badge&logoColor=white" alt="Live demo"/>
   </a>
-  <a href="https://github.com/novasheep/Document/actions/workflows/deploy.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/novasheep/Document/deploy.yml?style=for-the-badge&label=Deploy&logo=githubactions&logoColor=white" alt="Deploy status"/>
+  <a href="https://github.com/novasheep/Document/generate">
+    <img src="https://img.shields.io/badge/🚀_Use_this_template-Create_repo-6c8ebf?style=for-the-badge&logo=github&logoColor=white" alt="Use this template"/>
   </a>
 </div>
 
 <div align="center">
-  <img src="https://img.shields.io/github/stars/novasheep/Document?style=flat-square&logo=github&color=42b883" alt="GitHub stars"/>
-  <img src="https://img.shields.io/github/forks/novasheep/Document?style=flat-square&color=6c8ebf" alt="GitHub forks"/>
-  <img src="https://img.shields.io/github/last-commit/novasheep/Document?style=flat-square&color=e6a23c" alt="Last commit"/>
-  <img src="https://img.shields.io/github/license/novasheep/Document?style=flat-square&color=b06cbf" alt="License"/>
-  <img src="https://img.shields.io/badge/Python-3.9+-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python"/>
   <img src="https://img.shields.io/badge/docsify-4.x-42b883?style=flat-square" alt="docsify"/>
+  <img src="https://img.shields.io/badge/build-none-6c8ebf?style=flat-square" alt="Zero build"/>
+  <img src="https://img.shields.io/badge/Python-3.9+-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/license-MIT-e6a23c?style=flat-square" alt="License"/>
 </div>
 
 <div align="center">
-  <a href="README.md">🌏 中文</a> ·
+  <a href="README.md">🀄 中文</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
-  <a href="https://novasheep.github.io/Document/#/en/guide/structure">Site Structure</a>
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="SECURITY.md">Security</a>
 </div>
 
 ---
 
-## Overview
+## What it is
 
-**Document** is a personal documentation site built on [docsify](https://docsify.js.org/). Content is written in Markdown and published to GitHub Pages by GitHub Actions on every push to `main`. No build step, no framework — write, push, done.
+**Document** is a static blog template written in Markdown. Push a file to the
+repository and GitHub Actions publishes it to Pages — the site is live in about
+a minute.
 
-The site has four sections:
+No bundler, no front-end framework, no Node required. Apart from the optional
+statistics script (which needs Python), everything runs in the browser.
 
-| Section | Path | Content |
-| :--- | :--- | :--- |
-| 📝 Blog | `docs/blog/` | Technical notes archived by year |
-| 🎨 Showcase | `docs/showcase/` | Standalone HTML pages (countdowns, visual demos) |
-| 📖 Guides | `docs/guide/` | Structure, Markdown syntax, deployment, comments |
-| 📊 Statistics | `docs/stats/` | Generated word counts, code lines, commit activity |
+What sets it apart from a bare docsify template is the **integration**: blog,
+portfolio, comments, music player, in-page editor, automatic statistics and
+one-click sync are all included — and every one of them can be switched off.
 
-**Highlights:**
+## Why use it
 
-- **No build step** — Markdown is rendered in the browser
-- **Full-text search** — built-in docsify search plugin
-- **Comments** — giscus backed by GitHub Discussions, no backend
-- **One-click sync** — double-click `sync.bat` to commit, pull and push
-- **Automated statistics** — a Python script refreshes the stats page daily
-- **Branch workflow** — lightweight `main` / `dev` / `feat/*` model
+| Trait | In practice |
+| :--- | :--- |
+| **Zero build** | No webpack, vite or npm. Edit Markdown, refresh the browser. |
+| **Configuration first** | Site name, repo, theme colour and 21 feature switches live in three files under `docs/config/`. |
+| **Load on demand** | A disabled feature loads no scripts and makes no requests. |
+| **Content isolation** | Posts live in `docs/blog/`. Upgrading the template never touches them. |
+| **Modular** | 10 plugins, each in its own file. Add or remove one without ripple effects. |
 
 ## Quick start
 
-### 1. Clone
+### 1. Create a repository
+
+Click **Use this template** above, or:
 
 ```bash
-git clone git@github.com:novasheep/Document.git
-cd Document
+git clone https://github.com/novasheep/Document.git my-blog
+cd my-blog
+rm -rf .git && git init
 ```
 
-### 2. Preview locally
+> Repositories created from the template start with a fresh history. This is
+> the recommended route.
 
-Double-click `preview.bat`, or run:
+### 2. Edit the configuration
+
+One file is enough to get running — `docs/config/site.config.js`:
+
+```javascript
+site: {
+    name: 'My Blog',
+    description: 'Notes on code and life',
+},
+repository: {
+    owner: 'your-github-username',
+    name: 'your-repo-name',
+    branch: 'main'
+}
+```
+
+### 3. Preview locally
 
 ```bash
 python -m http.server 3000 --directory docs
 ```
 
-Then open <http://localhost:3000>.
+Open <http://localhost:3000>. On Windows you can just double-click `preview.bat`.
 
-> The site must be served over HTTP. Opening `docs/index.html` directly via `file://` breaks the sidebar and search due to CORS restrictions.
+> Serve over HTTP. Opening `docs/index.html` directly fails because `file://`
+> blocks the requests the sidebar and search need.
 
-### 3. Write
+### 4. Enable Pages
+
+In **Settings → Pages**, set **Source** to **GitHub Actions** (not
+`Deploy from a branch`).
+
+### 5. Write and publish
 
 ```bash
-mkdir docs/blog/2026/my-post
-echo "# My Post" > docs/blog/2026/my-post/README.md
+mkdir -p docs/blog/2026
+echo "# My first post" > docs/blog/2026/my-first-post.md
 ```
 
-Add one line under the Blog section of `docs/_sidebar.md`:
+Add a line to `docs/_sidebar.md`, then:
 
-```markdown
-- [My Post](blog/2026/my-post/README.md)
+```bash
+git add -A
+git commit -m "feat(blog): add first post"
+git push origin main
 ```
 
-### 4. Publish
+Wait for the workflow (about 1–2 minutes) and the site is updated. On Windows,
+`sync.bat` does the commit, pull and push in one step.
 
-Double-click `sync.bat` in the repository root:
+## Project layout
 
 ```text
-check env → refresh stats → commit → pull --rebase → push
-                                                        ↓
-                             GitHub Actions deploys (about 1-2 minutes)
-                                                        ↓
-                             https://novasheep.github.io/Document/
-```
-
-Pass a custom commit message if you like:
-
-```bat
-sync.bat "feat(blog): add an Actions deployment note"
-```
-
-### 5. Helper scripts
-
-| Script | Purpose |
-| :--- | :--- |
-| `sync.bat` | Commit, pull and push — triggers deployment |
-| `preview.bat` | Serve the site locally at <http://localhost:3000> |
-| `stats.bat` | Regenerate the statistics page |
-
-## Directory layout
-
-```bash
 Document
-├─ docs/                       # GitHub Pages source
-│  ├─ README.md                # Home page
-│  ├─ _coverpage.md            # Cover page
-│  ├─ _sidebar.md              # Sidebar navigation
-│  ├─ index.html               # docsify configuration
-│  ├─ blog/                    # Blog posts, archived by year
-│  ├─ showcase/                # Standalone HTML pages
-│  ├─ guide/                   # Guides for this site
-│  ├─ stats/                   # Generated statistics page
-│  ├─ en/                      # English mirror
-│  └─ .nojekyll                # Disable Jekyll processing
-├─ code/                       # Python tooling
-│  ├─ analyze_docs.py          # Document and code statistics
-│  ├─ check_links.py           # Internal link checker
-│  └─ check_encoding.py        # Encoding checker
-├─ data/                       # Statistics output (stats.json)
-├─ scripts/                    # Sync scripts (PowerShell)
-├─ .github/workflows/          # Deploy / CI / stats workflows
-├─ sync.bat                    # One-click sync entry
-├─ preview.bat                 # Local preview entry
-├─ stats.bat                   # Statistics refresh entry
-├─ CONTRIBUTING.md             # Branching and commit conventions
-├─ README_en.md
-└─ README.md
+├─ docs/                        Published by GitHub Pages
+│  ├─ index.html                Entry point, 75 lines
+│  ├─ config/                   ★ Configuration centre
+│  │  ├─ site.config.js         Name, author, repo, theme
+│  │  ├─ features.config.js     21 feature switches
+│  │  └─ services.config.js     Comment / OAuth / music credentials
+│  ├─ assets/
+│  │  ├─ css/                   9 stylesheets by concern
+│  │  └─ js/
+│  │     ├─ core/               bootstrap.js, docsify-config.js
+│  │     └─ plugins/            10 independent plugins
+│  ├─ blog/                     Posts
+│  ├─ showcase/                 Self-contained HTML pages
+│  ├─ guide/                    Guides (currently Chinese)
+│  ├─ stats/                    Generated statistics
+│  └─ en/                       English mirror
+├─ code/                        Python tooling
+├─ scripts/                     Sync and build scripts
+├─ oauth/                       Optional OAuth token exchange worker
+├─ data/                        Statistics output
+└─ .github/workflows/           Deploy / CI / stats
 ```
+
+## Features
+
+### On by default
+
+- **Full-text search** — local index, Chinese and English
+- **Light / dark theme** — follows the system, manual toggle available
+- **Collapsible sidebar** — remembers which groups are open
+- **Math** — KaTeX, including chemistry via mhchem
+- **Diagrams** — Mermaid flowcharts, sequence diagrams, class diagrams
+- **Code blocks** — language label, copy button, collapse
+- **Table enhancement** — numeric columns right-aligned, `^` for row merging
+- **Word count**, **image zoom**, **prev/next pagination**
+- **Automatic statistics** — word counts, code lines, commit activity
+- **Tags and archive** — generated from post metadata
+
+### Off by default (needs your own setup)
+
+| Feature | What it needs | Guide |
+| :--- | :--- | :--- |
+| giscus comments | Discussions enabled + the giscus app | [Comments](https://novasheep.github.io/Document/#/guide/features/comment) |
+| In-page editor | GitHub OAuth or an access token | [Editor](https://novasheep.github.io/Document/#/guide/features/editor) |
+| Music player | Audio sources, optionally a self-hosted API | [Music](https://novasheep.github.io/Document/#/guide/features/music) |
+
+These three are off on purpose: each requires credentials or content of your
+own, and each talks to a third-party service. While off, none of their code is
+loaded and no request is made.
+
+## Configuration
+
+```javascript
+// features.config.js — one switch decides whether anything loads
+window.DOCUMENT_FEATURES = {
+    search: true,
+    math: true,
+    comments: false,      // off → giscus is never loaded
+    music: false,         // off → player is never loaded
+    onlineEditor: false,  // off → editor is never loaded
+};
+```
+
+| File | Contents |
+| :--- | :--- |
+| `site.config.js` | Site name, description, author, repository, theme, deploy path, footer |
+| `features.config.js` | 21 feature switches |
+| `services.config.js` | giscus credentials, OAuth settings, music API |
+
+**What to change after forking:**
+
+| File | Key | Change to |
+| :--- | :--- | :--- |
+| `site.config.js` | `site.name` | Your site name |
+| `site.config.js` | `site.description` | Your description |
+| `site.config.js` | `repository.owner` | Your GitHub username |
+| `site.config.js` | `repository.name` | Your repository name |
+| `docs/_coverpage.md` | GitHub link | Your repository URL |
+| `docs/README.md`, `README.md` | Badge links | Your repository URL |
+
+That's the whole migration.
+
+## Writing
+
+Posts live in `docs/blog/`. The first line must be a level-1 heading, followed
+by date and tags:
+
+```markdown
+# My first post
+
+> 2026-12-14
+>
+> Tags: notes / tinkering
+
+Body text…
+```
+
+Tags feed the tag page; the date is used for ordering. Remember to add a line
+to `docs/_sidebar.md`.
 
 ## Tech stack
 
 | Layer | Choice | Notes |
 | :--- | :--- | :--- |
-| Rendering | [docsify](https://docsify.js.org/) 4.x | Markdown parsed in the browser |
-| Theme | Vue theme + custom CSS | Accent colour `#42b883` |
-| Search | docsify search plugin | Local index, CJK friendly |
-| Math | KaTeX | `$...$` and `$$...$$` |
-| Diagrams | Mermaid | Fenced ```mermaid blocks |
-| Comments | [giscus](https://giscus.app/) | Backed by GitHub Discussions |
-| Deployment | GitHub Pages + Actions | Push to `main` publishes |
-| Statistics | Python 3.9+ (stdlib only) | No third-party dependencies |
+| Rendering | [docsify](https://docsify.js.org/) 4.x | Parses Markdown in the browser |
+| Theme | Vue theme + custom CSS | Primary colour `#42b883`, configurable |
+| Comments | [giscus](https://giscus.app/) | Optional, backed by Discussions |
+| Music | [APlayer](https://aplayer.js.org/) | Optional |
+| Deploy | GitHub Pages + Actions | Pushes to `main` publish automatically |
+| Stats | Python 3.9+ (stdlib only) | No third-party dependencies |
 
-## Workflows
+All external dependencies come from CDNs; versions are declared in the
+`DEPENDENCIES` table in `assets/js/core/docsify-config.js`.
 
-| File | Trigger | Purpose |
+## Commands
+
+```bash
+# Validation
+python code/check_links.py --all        # internal dead links
+python code/check_encoding.py           # UTF-8 without BOM
+python code/analyze_docs.py --check     # statistics script self-check
+python code/build_tags.py --check       # tag script self-check
+
+# Generation
+python code/analyze_docs.py             # stats page + data/stats.json
+python code/build_tags.py               # tags page
+node scripts/build_music.js             # local playlist (needs Node)
+```
+
+## Branches
+
+| Branch | Purpose | Long-lived |
 | :--- | :--- | :--- |
-| `.github/workflows/deploy.yml` | push to `main` (`docs/**`) / manual | Deploy `docs/` to Pages |
-| `.github/workflows/ci.yml` | push / PR to `main`, `dev` | Syntax, link and encoding checks |
-| `.github/workflows/stats.yml` | daily 02:00 (UTC+8) / manual | Regenerate and commit statistics |
+| `main` | Released template, deploys on push | Yes |
+| `dev` | Integration branch | Yes |
+| `archive/personal` | Original author's personal site snapshot | Yes |
+| `feat/*` `fix/*` `docs/*` `refactor/*` | Short-lived work | No |
 
-Set **Settings → Pages → Source** to **GitHub Actions** before the first deployment.
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full conventions.
 
-## Branching
+## License
 
-| Branch | Purpose |
-| :--- | :--- |
-| `main` | Production, PR-only, every push deploys |
-| `dev` | Integration branch |
-| `feat/*` | New features and pages |
-| `fix/*` | Bug fixes |
-| `docs/*` | Documentation only |
-| `chore/*` | Scripts, workflows, dependencies |
+**Code** is licensed under [MIT](LICENSE) — free for commercial use.
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), e.g. `feat(blog): add an Actions deployment note`.
+**Sample posts and demo pages** (content under `docs/blog/` and
+`docs/showcase/`) are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
+Personal content in the `archive/personal` branch is not covered by either
+license.
 
-## Comments
-
-The giscus widget ships disabled — the page footer shows a setup hint instead. To enable it:
-
-1. Enable **Discussions** under **Settings → General**;
-2. Install the [giscus App](https://github.com/apps/giscus);
-3. Generate `repo-id` and `category-id` at [giscus.app](https://giscus.app), paste them into the `GISCUS` block in `docs/index.html` and set `enabled: true`.
+Third-party resources (docsify, APlayer, KaTeX, Mermaid, giscus) remain under
+their own licenses.
 
 ## Contributing
 
 Issues and pull requests are welcome:
 
-- 🚨 **Bugs / broken links** — [open an issue](https://github.com/novasheep/Document/issues)
-- 💭 **Content suggestions** — leave a comment on the relevant page
-- 📚 **Documentation** — fork, branch from `docs/*`, open a PR
+- 🐛 **Bugs / dead links** — [open an issue](https://github.com/novasheep/Document/issues)
+- 💡 **Feature ideas** — [open an issue](https://github.com/novasheep/Document/issues)
+- 📝 **Docs** — fork, branch as `docs/*`, open a PR
+- 🔧 **Code** — read [CONTRIBUTING.md](CONTRIBUTING.md) and run the checks first
 
-## Star History
+Please report security issues privately as described in [SECURITY.md](SECURITY.md).
 
-[![Star History Chart](https://api.star-history.com/svg?repos=novasheep/Document&type=Date)](https://star-history.com/#novasheep/Document&Date)
+## Roadmap
 
-## License
+- ✅ **v1.0** — Template: config centre, modularisation, feature switches, docs
+- 🚧 **v1.1** — Blogging: richer front matter, auto sidebar, RSS / Sitemap
+- 📋 **v2.0** — Modernisation: docsify v5, theme system, visual config generator
 
-<a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey" /></a>
-
-This work is licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-nc-sa/4.0/).
+Details in [CHANGELOG.md](CHANGELOG.md).
 
 <div align="center">
-  <p>If this project helps you, a ⭐️ is always welcome.</p>
+  <p>If this template helps you, a ⭐️ is always welcome.</p>
 </div>

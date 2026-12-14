@@ -1,0 +1,34 @@
+- [首页](/zh/README.md)
+- 快速开始
+    - [五分钟上手](/zh/guide/getting-started.md)
+    - [目录结构](/zh/guide/structure.md)
+    - [写作语法](/zh/guide/markdown.md)
+- 功能配置
+    - [功能总览](/zh/guide/features/README.md)
+    - 阅读体验
+        - [全文搜索](/zh/guide/features/search.md)
+        - [深浅色主题](/zh/guide/features/theme.md)
+        - [侧边栏与导航](/zh/guide/features/sidebar.md)
+        - [Markdown 扩展](/zh/guide/features/markdown-ext.md)
+        - [多语言](/zh/guide/features/i18n.md)
+    - 可选功能
+        - [giscus 评论](/zh/guide/features/comment.md)
+        - [网页内编辑](/zh/guide/features/editor.md)
+        - [GitHub OAuth](/zh/guide/features/oauth.md)
+        - [音乐播放器](/zh/guide/features/music.md)
+        - [自动统计](/zh/guide/features/stats.md)
+        - [标签与归档](/zh/guide/features/tags.md)
+    - 部署相关
+        - [部署配置](/zh/guide/features/deploy-config.md)
+- 博客
+    - [博客索引](/zh/blog/README.md)
+    - [标签](/zh/blog/tags.md)
+    - 示例
+        - [你好，Document](/zh/blog/demo/hello-document.md)
+- 作品集
+    - [所有作品](/zh/showcase/README.md)
+        - [农历新年倒计时](/zh/showcase/new-year-countdown.html ':ignore')
+        - [浏览器路由栈实验室](/zh/showcase/browser-routing-lab.html ':ignore')
+- [项目统计](/zh/stats/README.md)
+- 切换语言
+    - [English site](/README.md ':ignore')

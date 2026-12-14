@@ -74,8 +74,10 @@ def resolve(source: Path, target: str) -> Path | None:
     if target.startswith("/"):
         return (DOCS_DIR / target.lstrip("/")).resolve()
     if source.name in SIDEBAR_NAMES:
-        # _sidebar.md 的链接相对于站点根目录解析
-        return (DOCS_DIR / target).resolve()
+        # 侧边栏的链接相对于「它自己所在的语言目录」解析。
+        # docs/_sidebar.md       → docs/
+        # docs/zh/_sidebar.md    → docs/zh/      （双语站点的中文镜像）
+        return (source.parent / target).resolve()
     return (source.parent / target).resolve()
 
 

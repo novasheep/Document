@@ -44,11 +44,16 @@ jobs:
       - name: 标签页是否与文章同步
         run: |
           python code/build_tags.py
-          if ! git diff --quiet -- docs/blog/tags.md; then
-            echo "::error file=docs/blog/tags.md::标签页已过期，请本地运行 python code/build_tags.py 后提交"
-            git --no-pager diff -- docs/blog/tags.md | head -40
-            exit 1
-          fi
+          # 双语：中英文标签页都要检查
+          STALE=0
+          for f in docs/blog/tags.md docs/zh/blog/tags.md; do
+            if [ -f "$f" ] && ! git diff --quiet -- "$f"; then
+              echo "::error file=$f::标签页已过期，请本地运行 python code/build_tags.py 后提交"
+              git --no-pager diff -- "$f" | head -40
+              STALE=1
+            fi
+          done
+          if [ "$STALE" = "1" ]; then exit 1; fi
           echo "标签页已同步"
 
       - name: 站内链接检查
@@ -57,13 +62,50 @@ jobs:
       - name: 检查站点必需文件
         run: |
           set -e
-          for f in docs/index.html docs/README.md docs/_sidebar.md docs/.nojekyll; do
+          # 双语站点：英文在根，中文在 zh/，两边都必须有入口与侧边栏
+          REQUIRED="
+            docs/index.html
+            docs/README.md
+            docs/_sidebar.md
+            docs/_coverpage.md
+            docs/.nojekyll
+            docs/config/site.config.js
+            docs/config/features.config.js
+            docs/config/services.config.js
+            docs/assets/js/core/bootstrap.js
+            docs/assets/js/core/docsify-config.js
+            docs/zh/README.md
+            docs/zh/_sidebar.md
+            docs/zh/_coverpage.md
+          "
+          MISSING=0
+          for f in $REQUIRED; do
             if [ ! -f "$f" ]; then
               echo "::error file=$f::缺少站点必需文件 $f"
-              exit 1
+              MISSING=1
             fi
           done
+          if [ "$MISSING" = "1" ]; then exit 1; fi
           echo "站点必需文件齐全"
+
+      - name: JavaScript 语法检查
+        run: |
+          set -e
+          fail=0
+          for f in $(find docs/assets/js docs/config -name '*.js'); do
+            if ! node --check "$f"; then
+              echo "::error file=$f::JavaScript 语法错误"
+              fail=1
+            fi
+          done
+          if [ "$fail" = "1" ]; then exit 1; fi
+          echo "JavaScript 语法检查通过"
+
+      - name: 配置文件有效性检查
+        run: node code/check_config.js
+
+      - name: 功能开关一致性检查
+        run: python code/check_features.py
 
       - name: 检查 Markdown 文件编码
         run: python code/check_encoding.py

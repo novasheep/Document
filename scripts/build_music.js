@@ -1,7 +1,7 @@
-/**
+﻿/**
  * 扫描 docs/assets/music/songs/ 下的 mp3，生成 docs/assets/music/local.json。
  *
- * 用法：双击 scripts/music.bat，或 `node scripts/build_music.js`
+ * 用法：双击 music.bat，或 `node scripts/build_music.js`
  *
  * 文件名约定：「歌名 - 歌手.mp3」，例如 `晴天 - 周杰伦.mp3`。
  * 只写歌名也行（`晴天.mp3`），歌手会留空。
@@ -45,7 +45,7 @@ function main() {
 
   const data = {
     title: '本地歌单',
-    note: '把音频放进 docs/assets/music/songs/，文件名写成「歌名 - 歌手.mp3」，运行 scripts/music.bat 自动生成。',
+    note: '把音频放进 docs/assets/music/songs/，文件名写成「歌名 - 歌手.mp3」，运行 music.bat 自动生成。',
     count: tracks.length,
     tracks: tracks
   };

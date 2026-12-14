@@ -1,68 +1,119 @@
-# 第一节 文档结构
+# Project structure
 
-站点根目录是 `docs/`，GitHub Pages 发布的就是这个目录。整体结构如下：
+The site is split into three layers that you should treat differently:
 
-```bash
-Document
-├─ docs/                  <--- 站点根目录（Pages 发布源）
-│  ├─ README.md           <--- 首页
-│  ├─ _coverpage.md       <--- 封面
-│  ├─ _sidebar.md         <--- 侧边栏目录
-│  ├─ index.html          <--- docsify 配置（评论、插件）
-│  ├─ blog/               <--- 博客文章（按年份归档）
-│  │  ├─ README.md        <--- 博客索引
-│  │  └─ 2026/
-│  │     ├─ README.md     <--- 年度归档
-│  │     └─ xxx.md        <--- 单篇文章
-│  ├─ showcase/           <--- 作品集（独立 HTML）
-│  │  ├─ README.md        <--- 作品总览
-│  │  └─ xxx.html         <--- 单页作品
-│  ├─ guide/              <--- 使用指南
-│  ├─ stats/              <--- 统计页（脚本生成）
-│  ├─ en/                 <--- 英文文档
-│  │  ├─ README.md
-│  │  ├─ _sidebar.md
-│  │  └─ guide/
-│  ├─ assets/             <--- 公共静态资源
-│  ├─ logo.svg
-│  └─ .nojekyll           <--- 防止 GitHub 忽略下划线开头文件
-├─ code/                  <--- Python 脚本
-├─ data/                  <--- 统计数据输出
-├─ oauth/                 <--- GitHub OAuth 令牌交换（Worker）
-├─ scripts/               <--- 一键同步脚本
-├─ sync.bat               <--- 双击同步入口
-├─ .github/workflows/     <--- 部署 / 校验 / 统计工作流
-├─ .gitignore
-├─ CONTRIBUTING.md        <--- 分支与提交规范
-├─ README_en.md
-└─ README.md
+- **Configuration** — the files you change
+- **Framework** — the code that reads your configuration
+- **Content** — your writing
+
+Upgrading the template means replacing the framework layer. Your configuration
+and content stay untouched.
+
+## Full tree
+
+```text
+Document/
+├─ docs/                         GitHub Pages source, published as-is
+│  ├─ index.html                 Entry point, ~80 lines
+│  ├─ config/                    ★ where you make changes
+│  │  ├─ site.config.js          Site, author, repository, theme, deploy, i18n
+│  │  ├─ features.config.js      21 feature switches
+│  │  └─ services.config.js      Credentials for giscus / OAuth / music
+│  ├─ assets/
+│  │  ├─ css/                    9 stylesheets, split by concern
+│  │  │  ├─ 00-base.css          Variables, dark theme
+│  │  │  ├─ 10-layout.css        Page frame
+│  │  │  ├─ 20-tables.css        Table styling
+│  │  │  ├─ 30-code.css          Code blocks
+│  │  │  ├─ 40-sidebar.css       Sidebar and navigation
+│  │  │  ├─ 50-cover.css         Cover page, language and theme buttons
+│  │  │  ├─ 60-editor.css        In-page editor
+│  │  │  ├─ 70-music.css         Music player
+│  │  │  └─ 90-overrides.css     Dark-mode overrides, loaded last
+│  │  └─ js/
+│  │     ├─ core/
+│  │     │  ├─ bootstrap.js      Merges config, injects theme, plugin registry
+│  │     │  ├─ docsify-config.js Assembles $docsify, loads features on demand
+│  │     │  └─ oauth-callback.js Handles ?code= from the OAuth redirect
+│  │     └─ plugins/             11 independent plugin files
+│  ├─ guide/                     English guides (you are here)
+│  ├─ blog/                      English posts
+│  ├─ showcase/                  English portfolio pages
+│  ├─ stats/                     Generated statistics
+│  └─ zh/                        Chinese mirror, identical layout
+│     ├─ guide/  blog/  showcase/  stats/
+│     ├─ _sidebar.md             Chinese sidebar
+│     ├─ _coverpage.md           Chinese cover
+│     └─ README.md               Chinese home page
+├─ code/                         Python tooling
+├─ scripts/                      Sync and build scripts
+├─ oauth/                        Optional OAuth token exchange worker
+├─ data/                         Statistics output
+└─ .github/workflows/            Deploy / CI / stats
 ```
 
-## 三条放置规则
+## Where does a piece of content go?
 
-| 内容类型 | 放哪 | 说明 |
+There is one question to ask:
+
+> Can this be written as Markdown?
+
+| Answer | Destination | Example |
 | :--- | :--- | :--- |
-| 能写成 Markdown 的文章 | `docs/blog/<年份>/` | 技术笔记、年度总结 |
-| 必须整页独立运行的页面 | `docs/showcase/` | 单文件 HTML，自带样式与脚本 |
-| 讲站点自身怎么用的文档 | `docs/guide/` | 结构、语法、部署、评论 |
+| Yes | `docs/blog/` | A technical note, a reading summary |
+| It must run as its own page | `docs/showcase/` | A canvas demo, an interactive tool |
+| It explains how this site works | `docs/guide/` | Setup, configuration, conventions |
 
-## 几个关键文件
+If you are writing in Chinese, the same three folders exist under `docs/zh/`.
 
-- **`docs/_sidebar.md`**：侧边栏目录。新增文章后必须在这里补一行，否则页面上找不到入口。
-- **`docs/index.html`**：docsify 的全部配置。评论、搜索、插件都在这里，改之前建议先备份。
-- **`docs/.nojekyll`**：空文件，作用是告诉 GitHub Pages 不要用 Jekyll 处理，否则下划线开头的 `_sidebar.md`、`_coverpage.md` 会被吃掉。
-- **`docs/stats/README.md`**：由 `code/analyze_docs.py` 生成，**不要手改**，下次运行会被覆盖。
+## Which files actually matter
 
-## 英文文档
+| File | Role | Edit it? |
+| :--- | :--- | :--- |
+| `docs/config/*.js` | All configuration | **Yes, this is the point** |
+| `docs/_sidebar.md` | English navigation | Yes, when adding pages |
+| `docs/zh/_sidebar.md` | Chinese navigation | Yes, when adding pages |
+| `docs/index.html` | Loads config, core, CSS | Rarely |
+| `docs/assets/js/core/` | Framework behaviour | Only to extend the framework |
+| `docs/assets/js/plugins/` | Individual features | Only to change a feature |
+| `docs/assets/css/` | Styling | Yes, to rebrand |
+| `docs/_coverpage.md` | Cover page | Yes, to rebrand |
 
-`docs/en/` 是英文镜像目录，结构与中文一致，`_sidebar.md` 独立。docsify 通过 `alias` 把 `en/` 下的路径映射到英文侧边栏：
+## How the page boots
 
-```javascript
-alias: {
-    '/en/_sidebar.md': '/en/_sidebar.md',
-    '/en/.*/_sidebar.md': '/en/_sidebar.md',
-    '/.*/_sidebar.md': '/_sidebar.md'
-}
+Understanding this order saves time when debugging:
+
+```text
+index.html loads
+  ├─ config/site.config.js          → window.DOCUMENT_CONFIG
+  ├─ config/features.config.js      → window.DOCUMENT_FEATURES
+  ├─ config/services.config.js      → window.DOCUMENT_SERVICES
+  ├─ core/bootstrap.js              → merges config, injects theme, creates registry
+  ├─ core/oauth-callback.js         → handles ?code= if present
+  ├─ assets/css/*.css               → in order, 00 through 90
+  ├─ core/docsify-config.js         → builds $docsify, document.write's plugins + deps
+  └─ docsify.min.js                 → renders the page, runs registered plugins
 ```
 
-英文内容不是必须同步翻译，可以只维护重点页面。
+The `document.write` call in step 7 is deliberate: it makes the plugin scripts
+execute synchronously, in document order, before docsify initialises. Without
+it, plugins would register after docsify had already read the plugin list.
+
+## The `.nojekyll` file
+
+An empty file at `docs/.nojekyll`. It tells GitHub Pages not to run Jekyll —
+Jekyll silently ignores files and folders whose names start with an underscore,
+which would drop `_sidebar.md` and `_coverpage.md`.
+
+Do not delete it.
+
+## Generated files
+
+Three files are written by scripts. Do not edit them by hand; the next run
+overwrites them.
+
+| File | Generated by |
+| :--- | :--- |
+| `docs/stats/README.md`, `docs/zh/stats/README.md` | `code/analyze_docs.py` |
+| `data/stats.json`, `data/stats-history.json` | `code/analyze_docs.py` |
+| `docs/blog/tags.md`, `docs/zh/blog/tags.md` | `code/build_tags.py` |
