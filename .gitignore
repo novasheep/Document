@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -93,7 +93,5 @@ docs/_selftest.html
 docs/_i18ncheck.html
 docs/_regression.html
 
-# 重构过程中的临时工具与备份
-tools/index.original.html
-tools/split_index.py
-tools/split_plugins.py
+# 一次性迁移工具（已完成使命，不入库）
+tools/
