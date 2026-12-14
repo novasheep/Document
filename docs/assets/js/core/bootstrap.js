@@ -30,7 +30,7 @@
         theme: { mode: 'auto', primaryColor: '#42b883', darkModeToggle: true, sidebarWidth: '300px' },
         deploy: { baseUrl: '', subPath: '' },
         navigation: { pagination: true, expandActive: true, collapsibleGroups: true, auto2top: true },
-        footer: { enabled: true, text: '© {year} {name}', links: [] }
+        footer: { enabled: false, text: '', links: [] }
     };
 
     var FEATURE_DEFAULTS = {

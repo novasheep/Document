@@ -64,11 +64,17 @@
             var footer = cfg.footer || {};
             if (feat.footer === false || footer.enabled === false) return;
 
+            // 文案为空时不渲染：以前这里会回退到默认版权行，
+            // 导致清空 text 反而冒出「© 年份 站点名」，与「不要页脚文字」的意图相反。
+            var raw = String(footer.text || '').trim();
+            var links = footer.links || [];
+            if (!raw && !links.length) return;
+
             var section = document.querySelector('.markdown-section');
             if (!section) return;
 
             var year = new Date().getFullYear();
-            var text = String(footer.text || '© {year} {name}')
+            var text = raw
                 .replace(/\{year\}/g, String(year))
                 .replace(/\{name\}/g, cfg.site.name)
                 .replace(/\{owner\}/g, (cfg.repository && cfg.repository.owner) || '');
@@ -77,11 +83,12 @@
             box.id = 'doc-footer';
             box.className = 'doc-footer';
 
-            var p = document.createElement('p');
-            p.textContent = text;
-            box.appendChild(p);
+            if (text) {
+                var p = document.createElement('p');
+                p.textContent = text;
+                box.appendChild(p);
+            }
 
-            var links = footer.links || [];
             if (links.length) {
                 var row = document.createElement('p');
                 row.className = 'doc-footer-links';

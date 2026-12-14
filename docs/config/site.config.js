@@ -135,10 +135,13 @@ window.DOCUMENT_CONFIG = {
     },
 
     // ---------- 页脚 ----------
+    // 默认不显示页脚。想加自己的版权行就把 enabled 设为 true 并填 text，
+    // 支持 {year} {name} {owner} 占位符，例如：
+    //   enabled: true,
+    //   text: '© {year} {name}',
     footer: {
-        enabled: true,
-        // 支持 {year} {name} {owner} 占位符
-        text: '© {year} {name} · 基于 Document 构建',
+        enabled: false,
+        text: '',
         // 页脚附加链接：{ label, url }
         links: []
     }

@@ -32,7 +32,7 @@ No configuration needed.
 | Tags / archive | `tags` `archive` | Generated from post metadata | [Tags](tags.md) |
 | Statistics | `statistics` | Words, code lines, commit activity | [Statistics](stats.md) |
 | Portfolio | `portfolio` | Self-contained HTML pages | — |
-| Footer | `footer` | Configurable text and links | — |
+| Footer | `footer` | Configurable text and links; **off by default** | — |
 
 ## Integrations
 
