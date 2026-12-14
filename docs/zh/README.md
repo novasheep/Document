@@ -56,17 +56,17 @@
 | 表格增强 | 开启 | 数字右对齐、纵向合并 |
 | 自动统计 | 开启 | Python 脚本，GitHub Actions 定时跑 |
 | 标签与归档 | 开启 | 脚本从文章元信息生成 |
-| giscus 评论 | 关闭 | 需要你自己的 Discussions |
-| 音乐播放器 | 关闭 | 需要音源与接口 |
-| 网页内编辑 | 关闭 | 需要 GitHub OAuth 或令牌 |
+| giscus 评论 | 开启 | 凭据留空时显示占位提示 |
+| 音乐播放器 | 开启 | 只播本地歌单，在线搜索需接口 |
+| 网页内编辑 | 开启 | 没配 OAuth 时退回令牌方式 |
 
-默认关闭的三项都需要你自己申请凭据或准备内容，配好之后在 `docs/config/features.config.js` 里打开即可。每一项的配置步骤写在 [功能配置](guide/features/) 里。
+三项集成默认开启，凭据缺失时会优雅降级。想关闭，去 `docs/config/integrations.config.js` 把对应项改成 `false`。每一项的配置步骤写在 [功能配置](guide/features/) 里。
 
 ## 三条设计原则
 
 **一、内容与框架分离。** 你的文章放在 `docs/blog/`，框架代码在 `docs/assets/`，配置在 `docs/config/`。升级模板时不会覆盖你的文章。
 
-**二、配置优于改代码。** 站点名、仓库地址、主题色、功能开关，全部在 `docs/config/` 下的三个文件里。正常情况下你不需要动 `assets/js/core/`。
+**二、配置优于改代码。** 站点名、仓库地址、主题色、功能开关，全部在 `docs/config/` 下的四个文件里。正常情况下你不需要动 `assets/js/core/`。
 
 **三、关闭的功能零开销。** 不需要的功能关掉后，对应的脚本和第三方依赖根本不会加载，也不会发出任何网络请求。
 
@@ -78,7 +78,8 @@ Document
 │  ├─ index.html            入口，约 80 行
 │  ├─ config/               配置中心（你主要改这里）
 │  │  ├─ site.config.js     站点名、仓库、主题色、i18n
-│  │  ├─ features.config.js 21 个功能开关
+│  │  ├─ features.config.js 18 个核心功能开关
+│  │  ├─ integrations.config.js 评论 / 编辑 / 音乐（默认开启）
 │  │  └─ services.config.js 评论 / OAuth / 音乐的凭据
 │  ├─ assets/
 │  │  ├─ css/               9 个样式文件，按职责拆分

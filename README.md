@@ -2,59 +2,59 @@
   <img src="./logo.svg" alt="Logo" width="88">
   <h1>Document</h1>
   <p><em>Write. Record. Share.</em></p>
-  <p>一个基于 docsify 的零构建博客模板 —— Markdown 写作，推送即发布</p>
+  <p>A zero-build blog template built on docsify — write Markdown, push, and it's live</p>
 </div>
 
 <div align="center">
   <a href="https://novasheep.github.io/Document/">
-    <img src="https://img.shields.io/badge/📖_在线演示-立即访问-42b883?style=for-the-badge&logoColor=white" alt="Live demo"/>
+    <img src="https://img.shields.io/badge/📖_Live_demo-Visit-42b883?style=for-the-badge&logoColor=white" alt="Live demo"/>
   </a>
   <a href="https://github.com/novasheep/Document/generate">
-    <img src="https://img.shields.io/badge/🚀_Use_this_template-创建仓库-6c8ebf?style=for-the-badge&logo=github&logoColor=white" alt="Use this template"/>
+    <img src="https://img.shields.io/badge/🚀_Use_this_template-Create_repo-6c8ebf?style=for-the-badge&logo=github&logoColor=white" alt="Use this template"/>
   </a>
 </div>
 
 <div align="center">
   <img src="https://img.shields.io/badge/docsify-4.x-42b883?style=flat-square" alt="docsify"/>
-  <img src="https://img.shields.io/badge/build-零构建-6c8ebf?style=flat-square" alt="Zero build"/>
+  <img src="https://img.shields.io/badge/build-none-6c8ebf?style=flat-square" alt="Zero build"/>
   <img src="https://img.shields.io/badge/Python-3.9+-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python"/>
   <img src="https://img.shields.io/badge/license-MIT-e6a23c?style=flat-square" alt="License"/>
   <img src="https://img.shields.io/github/last-commit/novasheep/Document?style=flat-square&color=b06cbf" alt="Last commit"/>
 </div>
 
 <div align="center">
-  <a href="README_en.md">🌍 English</a> ·
-  <a href="CONTRIBUTING.md">贡献指南</a> ·
-  <a href="CHANGELOG.md">更新日志</a> ·
-  <a href="SECURITY.md">安全政策</a> ·
-  <a href="https://novasheep.github.io/Document/#/guide/getting-started">快速开始</a>
+  <a href="README_zh.md">🀄 中文</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="https://novasheep.github.io/Document/#/guide/getting-started">Get started</a>
 </div>
 
 ---
 
-## 这是什么
+## What is this
 
-**Document** 是一个用 Markdown 写博客的静态站点模板。把文件推进仓库，GitHub Actions 自动发布到 Pages，一分钟左右就能访问。
+**Document** is a static site template for writing a blog in Markdown. Push a file and GitHub Actions publishes it to Pages — the site is live in about a minute.
 
-不需要打包、不需要前端框架、不用装 Node。除了可选的统计脚本需要 Python，其余功能在浏览器里跑。
+No bundler, no front-end framework, no Node required. Apart from the optional statistics script, which needs Python, everything runs in the browser.
 
-它和普通 docsify 模板的区别在于**集成度**：博客、作品集、评论、音乐播放器、网页内编辑、自动统计、一键同步都做好了，但每个都能单独关掉。
+What separates it from a bare docsify template is the **integration**: blog, portfolio, comments, music player, in-page editor, automatic statistics and one-click sync are all included — and every one of them can be switched off in a single configuration file.
 
-## 为什么用它
+## Why use it
 
-| 特点 | 具体表现 |
+| Trait | In practice |
 | :--- | :--- |
-| **零构建** | 没有 webpack / vite / npm，改完 Markdown 直接刷新 |
-| **配置优先** | 站点名、仓库、主题色、21 个功能开关，全在 `docs/config/` 三个文件里 |
-| **按需加载** | 关掉的功能不加载脚本、不发请求，首屏更干净 |
-| **内容隔离** | 文章在 `docs/blog/`，升级模板不会覆盖你的内容 |
-| **模块化** | 10 个插件独立成文件，想加想删都不牵一发动全身 |
+| **Zero build** | No webpack, vite or npm. Edit Markdown, refresh the browser. |
+| **Configuration first** | Site name, repo, accent colour and 21 feature switches live in four files under `docs/config/`. |
+| **Load on demand** | A disabled feature loads no scripts and makes no requests. |
+| **Content isolation** | Posts live in `docs/blog/`. Upgrading the template never touches them. |
+| **Modular** | 12 plugins, each in its own file. Add or remove one without ripple effects. |
 
-## 五分钟上手
+## Five-minute setup
 
-### 1. 创建仓库
+### 1. Create your repository
 
-点击页面顶部的 **Use this template**，或者：
+Click **Use this template** above, or:
 
 ```bash
 git clone https://github.com/novasheep/Document.git my-blog
@@ -62,251 +62,254 @@ cd my-blog
 rm -rf .git && git init
 ```
 
-> 用模板创建的新仓库有独立历史，不会带上本项目的提交记录。这是推荐方式。
+> A repository created from the template starts with a fresh history, without this project's commits. That is the recommended route.
 
-### 2. 改配置
+### 2. Edit the configuration
 
-只改一个文件就能跑起来 —— `docs/config/site.config.js`：
+One file is enough to get running — `docs/config/site.config.js`:
 
 ```javascript
 site: {
-    name: '我的博客',              // 站点名
-    description: '记录技术与生活',
+    name: 'My Blog',
+    description: 'Notes on code and life',
 },
 repository: {
-    owner: '你的GitHub用户名',
-    name: '你的仓库名',
+    owner: 'your-github-username',
+    name: 'your-repo-name',
     branch: 'main'
 }
 ```
 
-### 3. 本地预览
+### 3. Preview locally
 
 ```bash
 python -m http.server 3000 --directory docs
 ```
 
-打开 <http://localhost:3000>。Windows 用户可以直接双击 `preview.bat`。
+Open <http://localhost:3000>. On Windows you can double-click `preview.bat`.
 
-> 必须走 HTTP 服务。直接双击 `docs/index.html` 会因为 `file://` 跨域限制导致侧边栏和搜索失效。
+> Serve over HTTP. Opening `docs/index.html` directly fails because `file://` blocks the requests the sidebar and search depend on.
 
-### 4. 开启 Pages
+### 4. Enable GitHub Pages
 
-仓库 **Settings → Pages**，把 **Source** 设为 **GitHub Actions**（不是 `Deploy from a branch`）。
+In **Settings → Pages**, set **Source** to **GitHub Actions** — not "Deploy from a branch".
 
-### 5. 写第一篇并发布
+### 5. Write and publish
 
 ```bash
 mkdir -p docs/blog/2026
-echo "# 我的第一篇文章" > docs/blog/2026/my-first-post.md
+echo "# My first post" > docs/blog/2026/my-first-post.md
 ```
 
-在 `docs/_sidebar.md` 里补一行入口，然后：
+Add a sidebar entry in `docs/_sidebar.md`, then:
 
 ```bash
 git add -A
-git commit -m "feat(blog): 新增第一篇文章"
+git commit -m "feat(blog): add first post"
 git push origin main
 ```
 
-等 Actions 跑完（约 1-2 分钟），站点就更新了。Windows 上双击 `sync.bat` 可以一步完成。
+The workflow takes a minute or two. On Windows, `sync.bat` does the commit, pull and push in one step.
 
-完整步骤见 [快速开始](https://novasheep.github.io/Document/#/guide/getting-started)。
+Full walkthrough: [Getting started](https://novasheep.github.io/Document/#/guide/getting-started).
 
-## 目录结构
+## Project layout
 
 ```text
 Document
-├─ docs/                        站点本体，Pages 发布这个目录
-│  ├─ index.html                入口，只有 75 行
-│  ├─ config/                   ★ 配置中心
-│  │  ├─ site.config.js         站点名、作者、仓库、主题
-│  │  ├─ features.config.js     21 个功能开关
-│  │  └─ services.config.js     评论 / OAuth / 音乐的凭据
+├─ docs/                        Published by GitHub Pages
+│  ├─ index.html                Entry point, 78 lines
+│  ├─ config/                   ★ Configuration centre
+│  │  ├─ site.config.js         Name, author, repository, theme, i18n
+│  │  ├─ features.config.js     18 core switches
+│  │  ├─ integrations.config.js Comments / editor / music (on by default)
+│  │  └─ services.config.js     Comments / OAuth / music credentials
 │  ├─ assets/
-│  │  ├─ css/                   9 个样式文件，按职责拆分
+│  │  ├─ css/                   9 stylesheets by concern
 │  │  └─ js/
-│  │     ├─ core/               bootstrap.js、docsify-config.js
-│  │     └─ plugins/            10 个独立插件
-│  ├─ blog/                     文章
-│  ├─ showcase/                 自包含的单页 HTML
-│  ├─ guide/                    使用指南
-│  ├─ stats/                    统计页（脚本生成）
-│  └─ en/                       英文镜像
-├─ code/                        Python 工具（统计 / 链接 / 编码 / 标签）
-├─ scripts/                     同步与构建脚本
-├─ oauth/                       可选的 OAuth 换令牌服务
-├─ data/                        统计输出
-└─ .github/workflows/           部署 / CI / 统计
+│  │     ├─ core/               bootstrap, docsify-config, oauth-callback
+│  │     └─ plugins/            12 independent plugins
+│  ├─ guide/                    Guides (English)
+│  ├─ blog/                     Posts (English)
+│  ├─ showcase/                 Self-contained HTML pages
+│  ├─ stats/                    Generated statistics
+│  └─ zh/                       Chinese mirror, same structure
+├─ code/                        Python tooling
+├─ scripts/                     Sync and build scripts
+├─ oauth/                       Optional OAuth token exchange worker
+├─ data/                        Statistics output
+└─ .github/workflows/           Deploy / CI / stats
 ```
 
-## 功能一览
+## Features
 
-### 默认开启
+### On by default
 
-- **全文搜索** — 本地索引，中英文都支持
-- **深浅色主题** — 跟随系统，也能手动切换
-- **多级侧边栏** — 分组折叠，记住展开状态
-- **数学公式** — KaTeX，含 mhchem 化学式
-- **流程图** — Mermaid，流程图 / 时序图 / 类图
-- **代码增强** — 语言名、复制按钮、折叠
-- **表格增强** — 数字列自动右对齐，`^` 纵向合并
-- **字数统计** — 页面上显示本页字数
-- **图片缩放** — 点击图片放大
-- **上下篇分页** — 按侧边栏顺序
-- **自动统计** — 字数、代码量、提交活跃度
-- **标签与归档** — 从文章元信息生成
+- **Full-text search** — local index, English and Chinese
+- **Light / dark theme** — follows the system, manual toggle available
+- **Collapsible sidebar** — remembers which groups are open
+- **Math** — KaTeX, including chemistry via mhchem
+- **Diagrams** — Mermaid flowcharts, sequence and class diagrams
+- **Code blocks** — language label, copy button, collapse toggle
+- **Table enhancement** — numeric columns right-aligned, `^` merges rows
+- **Word count**, **image zoom**, **prev/next pagination**
+- **Automatic statistics** — word counts, code lines, commit activity
+- **Tags and archive** — generated from post metadata
+- **giscus comments** — drop-in reader discussion, no backend
+- **In-page editor** — edit a post in the browser and commit it
+- **Music player** — search, play, favourite, local playlists
 
-### 默认关闭（需自行配置）
+### Bilingual
 
-| 功能 | 需要什么 | 配置指南 |
-| :--- | :--- | :--- |
-| giscus 评论 | 开通 Discussions + giscus App | [评论](https://novasheep.github.io/Document/#/guide/features/comment) |
-| 网页内编辑 | GitHub OAuth 或访问令牌 | [编辑](https://novasheep.github.io/Document/#/guide/features/editor) |
-| 音乐播放器 | 音源 + 可选的自建 API | [音乐](https://novasheep.github.io/Document/#/guide/features/music) |
+- **English** — `/` (default)
+- **中文** — `/zh/`
 
-这三项默认关闭是有意的：它们都需要你自己申请凭据或准备内容，且涉及第三方服务。关闭状态下不会加载任何相关代码，也不会发出请求。
+The button in the top-right switches between them and keeps you on the same page. On a first visit the site picks a language from the browser's preferences, then the time zone. That check runs entirely in the browser: no IP lookup, no external request.
 
-## 配置
+### Switching features off
 
-所有配置在 `docs/config/` 下三个文件里，正常情况下不需要动 `assets/js/core/`。
+The three integrations (comments, editor, music) are controlled by one file,
+`docs/config/integrations.config.js`:
 
 ```javascript
-// features.config.js —— 一个开关决定加载与否
-window.DOCUMENT_FEATURES = {
-    search: true,
-    math: true,
-    comments: false,      // 关着就不加载 giscus
-    music: false,         // 关着就不加载播放器
-    onlineEditor: false,  // 关着就不加载编辑器
+window.DOCUMENT_INTEGRATIONS = {
+    comments: true,       // set to false and giscus never loads
+    music: true,          // set false → APlayer never loads
+    onlineEditor: true,   // set false → the editor never loads
 };
 ```
 
-| 文件 | 内容 |
+Turning one off means its scripts, styles and third-party dependencies are never fetched.
+
+## Configuration
+
+| File | Contents |
 | :--- | :--- |
-| `site.config.js` | 站点名、简介、作者、仓库、主题色、部署路径、页脚 |
-| `features.config.js` | 21 个功能开关 |
-| `services.config.js` | giscus 凭据、OAuth 配置、音乐接口 |
+| `docs/config/site.config.js` | Site name, description, author, repository, theme, deploy path, i18n |
+| `docs/config/features.config.js` | 18 core feature switches |
+| `docs/config/integrations.config.js` | Comments / editor / music switches |
+| `docs/config/services.config.js` | giscus credentials, OAuth settings, music API |
 
-**fork 之后必须改的地方：**
+**What to change after forking:**
 
-| 文件 | 配置项 | 改成什么 |
+| File | Key | Change to |
 | :--- | :--- | :--- |
-| `site.config.js` | `site.name` | 你的站点名 |
-| `site.config.js` | `site.description` | 你的站点简介 |
-| `site.config.js` | `repository.owner` | 你的 GitHub 用户名 |
-| `site.config.js` | `repository.name` | 你的仓库名 |
-| `docs/_coverpage.md` | GitHub 链接 | 你的仓库地址 |
-| `docs/README.md` | 徽章链接 | 你的仓库地址 |
-| `README.md` | 徽章链接 | 你的仓库地址 |
+| `site.config.js` | `site.name` | Your site name |
+| `site.config.js` | `site.description` | Your description |
+| `site.config.js` | `repository.owner` | Your GitHub username |
+| `site.config.js` | `repository.name` | Your repository name |
+| `docs/_coverpage.md` | GitHub link | Your repository URL |
+| `docs/zh/_coverpage.md` | GitHub link | Your repository URL |
+| `docs/README.md`, `docs/zh/README.md` | Badge links | Your repository URL |
+| `README.md`, `README_zh.md` | Badge links | Your repository URL |
 
-改完这几处，站点就是你的了。其余功能按需开启。
+That is the whole migration.
 
-## 写作
+## Writing
 
-文章放在 `docs/blog/`，首行必须是一级标题，标题下面写日期和标签：
+Posts go under `docs/blog/` (English) or `docs/zh/blog/` (Chinese). The first line must be a level-1 heading; add date and tags underneath:
 
 ```markdown
-# 我的第一篇文章
+# My first post
 
 > 2026-12-14
 >
-> 标签：笔记 / 折腾
+> Tags: notes / tinkering
 
-正文……
+Body text…
 ```
 
-标签用来生成[标签页](https://novasheep.github.io/Document/#/blog/tags)，日期用来排序。新建文章后记得在 `docs/_sidebar.md` 补入口。
+Tags feed the tag page, the date is used for ordering. Remember to add a sidebar entry.
 
-写作语法速查见 [写作语法](https://novasheep.github.io/Document/#/guide/markdown)。
+Reference: [Markdown syntax](https://novasheep.github.io/Document/#/guide/markdown).
 
-## 技术栈
+## Tech stack
 
-| 层 | 选型 | 说明 |
+| Layer | Choice | Notes |
 | :--- | :--- | :--- |
-| 文档渲染 | [docsify](https://docsify.js.org/) 4.x | 浏览器端解析 Markdown |
-| 主题 | Vue 主题 + 自定义 CSS | 主色 `#42b883`，可配置 |
-| 评论 | [giscus](https://giscus.app/) | 可选，基于 Discussions |
-| 音乐 | [APlayer](https://aplayer.js.org/) | 可选 |
-| 部署 | GitHub Pages + Actions | 推送 `main` 自动发布 |
-| 统计 | Python 3.9+（仅标准库） | 无第三方依赖 |
+| Rendering | [docsify](https://docsify.js.org/) 4.x | Parses Markdown in the browser |
+| Theme | Vue theme + custom CSS | Accent `#42b883`, configurable |
+| Comments | [giscus](https://giscus.app/) | Backed by GitHub Discussions |
+| Music | [APlayer](https://aplayer.js.org/) | Optional API for online search |
+| Deploy | GitHub Pages + Actions | Pushing to `main` publishes |
+| Stats | Python 3.9+ (stdlib only) | No third-party dependencies |
 
-外部依赖全部走 CDN，版本在 `assets/js/core/docsify-config.js` 的 `DEPENDENCIES` 表里集中管理。
+All external libraries come from CDNs; versions are declared in the `DEPENDENCIES` table inside `docs/assets/js/core/docsify-config.js`.
 
-## 脚本
+## Scripts
 
-| 脚本 | 平台 | 作用 |
+| Script | Platform | Purpose |
 | :--- | :--- | :--- |
-| `sync.bat` | Windows | 一键提交、拉取、推送 |
-| `preview.bat` | Windows | 本地预览 |
-| `stats.bat` | Windows | 重新生成统计与标签页 |
-| `scripts/sync.ps1` | PowerShell | 同步脚本本体，可跨平台用 pwsh 跑 |
-| `scripts/build_music.js` | Node（可选） | 扫描歌曲目录生成歌单 |
+| `sync.bat` | Windows | Commit, pull, push in one step |
+| `preview.bat` | Windows | Local preview |
+| `stats.bat` | Windows | Regenerate statistics and tags |
+| `scripts/sync.ps1` | PowerShell | The sync implementation, cross-platform via pwsh |
+| `scripts/build_music.js` | Node (optional) | Scan the songs folder, build the playlist |
 
-非 Windows 平台直接敲命令即可，功能等价：
+On other platforms the commands are equivalent:
 
 ```bash
-python -m http.server 3000 --directory docs   # 预览
-python code/analyze_docs.py                    # 统计
-python code/build_tags.py                      # 标签页
-python code/check_links.py --all               # 死链检查
+python -m http.server 3000 --directory docs   # preview
+python code/analyze_docs.py                    # statistics
+python code/build_tags.py                      # tag page
+python code/check_links.py --all               # dead links
 ```
 
-## 常用命令
+## Verification commands
 
 ```bash
-# 校验
-python code/check_links.py --all        # 站内死链
-python code/check_encoding.py           # 文件编码（UTF-8 无 BOM）
-python code/analyze_docs.py --check     # 统计脚本自检
-python code/build_tags.py --check       # 标签脚本自检
+# Checks
+python code/check_links.py --all        # internal links resolve
+python code/check_encoding.py           # UTF-8 without BOM
+python code/check_features.py           # switches match their consumers
+python code/analyze_docs.py --check     # statistics script runs
+python code/build_tags.py --check       # tag script runs
+node code/check_config.js               # configuration is valid
 
-# 生成
-python code/analyze_docs.py             # 统计页 + data/stats.json
-python code/build_tags.py               # 标签页
-node scripts/build_music.js             # 本地歌单（需 Node）
+# Generation
+python code/analyze_docs.py             # stats pages + data/stats.json
+python code/build_tags.py               # tag pages
+node scripts/build_music.js             # local playlist (needs Node)
 ```
 
-## 分支模型
+## Branches
 
-| 分支 | 用途 | 长期保留 |
+| Branch | Purpose | Long-lived |
 | :--- | :--- | :--- |
-| `main` | 模板正式版，推送即部署 | 是 |
-| `dev` | 集成分支 | 是 |
-| `archive/personal` | 原作者个人站点快照 | 是 |
-| `feat/*` `fix/*` `docs/*` `refactor/*` | 短期开发分支 | 否 |
+| `main` | Released template, deploys on push | Yes |
+| `dev` | Integration branch | Yes |
+| `archive/personal` | Original author's site snapshot | Yes |
+| `feat/*` `fix/*` `docs/*` `refactor/*` | Short-lived work | No |
 
-提交信息遵循 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/)。完整规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/). Full conventions in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## 许可证
+## License
 
-**代码**以 [MIT](LICENSE) 授权，可自由用于商业项目。
+Everything in this repository — framework, configuration, scripts, workflows and sample content — is released under the [MIT License](LICENSE). Use it commercially, modify it, redistribute it.
 
-**本站的示例文章与演示内容**（`docs/blog/` 下的示例、`docs/showcase/` 下的页面）以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。
+Third-party libraries loaded from CDNs keep their own licences (all MIT).
 
-`archive/personal` 分支中的个人内容不在上述授权范围内。
+Personal material on the `archive/personal` branch predates the template and is outside this grant.
 
-第三方资源（docsify、APlayer、KaTeX、Mermaid、giscus 等）遵循各自许可证。
+## Contributing
 
-## 贡献
+Issues and pull requests are welcome:
 
-欢迎提 Issue 与 PR：
+- 🐛 **Bugs / dead links** — [open an issue](https://github.com/novasheep/Document/issues)
+- 💡 **Feature ideas** — [open an issue](https://github.com/novasheep/Document/issues)
+- 📝 **Docs** — fork, branch as `docs/*`, open a PR
+- 🔧 **Code** — read [CONTRIBUTING.md](CONTRIBUTING.md) and run the checks first
 
-- 🐛 **Bug / 死链** — [提 Issue](https://github.com/novasheep/Document/issues)
-- 💡 **功能建议** — [提 Issue](https://github.com/novasheep/Document/issues)
-- 📝 **文档改进** — Fork → `docs/*` 分支 → PR
-- 🔧 **代码贡献** — 先看 [CONTRIBUTING.md](CONTRIBUTING.md)，跑一遍校验命令
+For security issues, please follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
 
-安全问题请不要公开开 Issue，按 [SECURITY.md](SECURITY.md) 的方式反馈。
+## Roadmap
 
-## 路线图
+- ✅ **v1.0** — Template: config centre, modularisation, feature switches, bilingual, docs
+- 🚧 **v1.1** — Blogging: richer front matter, auto sidebar, RSS / Sitemap
+- 📋 **v2.0** — Modernisation: docsify v5, theme system, visual config generator
 
-- ✅ **v1.0** — 模板化：配置中心、代码模块化、功能开关、文档体系
-- 🚧 **v1.1** — 博客化：Front Matter 增强、自动侧边栏、RSS / Sitemap
-- 📋 **v2.0** — 现代化：Docsify v5 迁移、主题系统、可视化配置生成器
-
-详细计划见 [CHANGELOG.md](CHANGELOG.md)。
+Details in [CHANGELOG.md](CHANGELOG.md).
 
 <div align="center">
-  <p>如果这个模板帮到了你，欢迎点一个 ⭐️</p>
+  <p>If this template helps you, a ⭐️ is always welcome.</p>
 </div>

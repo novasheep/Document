@@ -1,12 +1,12 @@
 # GitHub OAuth
 
-为页内编辑提供「点一下按钮、在 GitHub 官方页面授权」的登录方式。**默认关闭**，要让链路跑起来需要你自己注册 OAuth App、部署一个换令牌的小服务。配合 [页内在线编辑](/zh/guide/features/editor.md) 使用。
+为页内编辑提供「点一下按钮、在 GitHub 官方页面授权」的登录方式。**默认开启**，但要让链路跑起来需要你自己注册 OAuth App、部署一个换令牌的小服务；没配好之前编辑器自动退回细粒度令牌方式。配合 [页内在线编辑](/zh/guide/features/editor.md) 使用。
 
 ## 配置
 
 | 配置项 | 所在文件 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `onlineEditor` | `docs/config/features.config.js` | `false` | 编辑功能总开关，关闭时 OAuth 入口也不会出现 |
+| `onlineEditor` | `docs/config/integrations.config.js` | `true` | 编辑功能总开关，关闭时 OAuth 入口也不会出现 |
 | `oauth.clientId` | `docs/config/services.config.js` | `''` | OAuth App 的 Client ID，前端可见，可以公开 |
 | `oauth.exchangeUrl` | `docs/config/services.config.js` | `''` | 你自建的令牌交换服务地址（推荐） |
 | `oauth.allowPublicProxy` | `docs/config/services.config.js` | `false` | 是否允许使用第三方公共 CORS 代理 |
@@ -55,7 +55,7 @@ Worker 只接受 POST，会按 CORS 头返回 `ALLOWED_ORIGIN`，响应里只保
 
 ## 开关
 
-开关是 `features.config.js` 里的 `onlineEditor`，默认 `false`。关闭后 `editor.js` 不加载，不会出现「使用 GitHub 授权」按钮，也不会发起登录或换令牌请求；源码里的 `oauth-callback.js` 虽常驻加载，但没有 `code` 参数时直接返回。没配 `clientId` 或没有可用的换令牌通道时，`canExchangeToken()` 为假，编辑器自动退回令牌弹窗或 github.dev。
+开关是 `integrations.config.js` 里的 `onlineEditor`，默认 `true`。关闭后 `editor.js` 不加载，不会出现「使用 GitHub 授权」按钮，也不会发起登录或换令牌请求；源码里的 `oauth-callback.js` 虽常驻加载，但没有 `code` 参数时直接返回。没配 `clientId` 或没有可用的换令牌通道时，`canExchangeToken()` 为假，编辑器自动退回令牌弹窗或 github.dev。
 
 ## 安全提醒
 

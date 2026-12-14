@@ -29,6 +29,7 @@ CONFIG_DIR = REPO_ROOT / "docs" / "config"
 JS_DIR = REPO_ROOT / "docs" / "assets" / "js"
 
 FEATURES_FILE = CONFIG_DIR / "features.config.js"
+INTEGRATIONS_FILE = CONFIG_DIR / "integrations.config.js"
 DOCSIFY_CONFIG = JS_DIR / "core" / "docsify-config.js"
 PLUGINS_DIR = JS_DIR / "plugins"
 
@@ -60,6 +61,22 @@ def parse_features() -> list[str]:
     # 匹配形如 `  search: true,` 的行，跳过注释
     keys: list[str] = []
     block = re.search(r"window\.DOCUMENT_FEATURES\s*=\s*\{(.*?)\n\};", text, re.S)
+    body = block.group(1) if block else text
+    for line in body.splitlines():
+        line = line.split("//")[0].strip()
+        m = re.match(r"([A-Za-z_$][\w$]*)\s*:\s*(true|false)\s*,?$", line)
+        if m:
+            keys.append(m.group(1))
+    return keys
+
+
+def parse_integrations() -> list[str]:
+    """从 integrations.config.js 里取出集成开关名（comments/onlineEditor/music）。"""
+    if not INTEGRATIONS_FILE.is_file():
+        return []
+    text = read(INTEGRATIONS_FILE)
+    keys: list[str] = []
+    block = re.search(r"window\.DOCUMENT_INTEGRATIONS\s*=\s*\{(.*?)\n\};", text, re.S)
     body = block.group(1) if block else text
     for line in body.splitlines():
         line = line.split("//")[0].strip()
@@ -108,6 +125,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     declared = parse_features()
+    declared.extend(parse_integrations())
     if not declared:
         problems.append("features.config.js 里没有解析到任何开关")
 

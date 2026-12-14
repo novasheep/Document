@@ -1,8 +1,8 @@
 # 功能总览
 
-站点内置的功能分成两类：**默认开启**的阅读能力，以及**默认关闭**、需要你自己配凭据的可选功能。
+站点内置的功能分成两类：阅读能力，以及评论、页内编辑、音乐这三项集成功能。**所有功能默认全部开启。** 三项集成在凭据缺失时会优雅降级 —— 评论显示占位提示、编辑器退回细粒度令牌、音乐只播本地歌单 —— 所以即使还没配好，默认开启也是安全的。
 
-所有开关都在 `docs/config/features.config.js` 一个文件里。关闭之后，对应的脚本、样式和第三方依赖都不会加载，也不会发出任何网络请求 —— 不是把界面藏起来，是真的不加载。
+核心开关在 `docs/config/features.config.js`；评论、编辑、音乐三个集成开关单独放在 `docs/config/integrations.config.js`。关闭之后，对应的脚本、样式和第三方依赖都不会加载，也不会发出任何网络请求 —— 不是把界面藏起来，是真的不加载。
 
 ## 默认开启
 
@@ -26,9 +26,9 @@
 | 作品集 | `portfolio` | 独立运行的单页 HTML | — |
 | 页脚 | `footer` | 文案与链接可配置 | — |
 
-## 默认关闭
+## 集成功能
 
-这三项都需要你自己申请凭据，或者准备内容。关闭状态下不加载任何相关代码。
+默认开启。没有凭据时各自降级，关闭状态下不加载任何相关代码。
 
 | 功能 | 开关名 | 你需要准备 | 文档 |
 | :--- | :--- | :--- | :--- |
@@ -38,27 +38,27 @@
 
 OAuth 的完整配置流程单独讲在 [GitHub OAuth](oauth.md) 里。
 
-## 怎么打开一个开关
+## 怎么关掉一个集成功能
 
-改 `docs/config/features.config.js`，把那项改成 `true`：
+改 `docs/config/integrations.config.js`，把那项改成 `false`：
 
 ```javascript
-window.DOCUMENT_FEATURES = {
-    search: true,
-    comments: false,      // 改成 true 就会加载 giscus
-    music: false,         // 改成 true 才会加载 APlayer
-    onlineEditor: false,  // 改成 true 才会加载编辑器
+window.DOCUMENT_INTEGRATIONS = {
+    comments: false,      // 关闭后不加载 giscus
+    music: false,         // 关闭后不加载 APlayer
+    onlineEditor: false,  // 关闭后不加载编辑器
 };
 ```
 
-然后去对应的配置指南里填凭据。凭据放在 `docs/config/services.config.js`，不要写进 `features.config.js`。
+然后去对应的配置指南里填凭据。凭据放在 `docs/config/services.config.js`。
 
-## 三种配置文件的区别
+## 配置文件的区别
 
 | 文件 | 放什么 | 举例 |
 | :--- | :--- | :--- |
 | `site.config.js` | 站点自身的信息 | 站点名、作者、仓库、主题色、语言 |
-| `features.config.js` | 功能开关 | `music: true` |
+| `features.config.js` | 核心功能开关 | `search: true` |
+| `integrations.config.js` | 评论 / 编辑 / 音乐开关 | `music: true` |
 | `services.config.js` | 第三方服务凭据 | giscus 的 repoId、OAuth 的 clientId |
 
 ## 部署相关

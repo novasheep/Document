@@ -134,7 +134,8 @@ periodically; CDN-hosted libraries are not patched for you.
 
 ## Content licensing
 
-Code is MIT. Sample content (the demo post and showcase pages) is CC BY 4.0.
-Personal content on the `archive/personal` branch is outside both licences. If
-you deploy this template, you are responsible for the licensing of content you
-add.
+The entire repository — framework, configuration, scripts, workflows and the
+sample content shipped with the template — is licensed under MIT. Personal
+content on the `archive/personal` branch predates the template and is outside
+that grant. If you deploy this template, you are responsible for the licensing
+of content you add.

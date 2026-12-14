@@ -18,7 +18,8 @@ Document/
 │  ├─ index.html                  入口，78 行：加载配置 → 核心 → 样式 → docsify
 │  ├─ config/                     ★ 配置中心
 │  │  ├─ site.config.js           站点名、localized 文案、作者、仓库、主题、i18n、部署、页脚
-│  │  ├─ features.config.js       21 个功能开关
+│  │  ├─ features.config.js       18 个核心功能开关
+│  │  ├─ integrations.config.js   评论 / 编辑 / 音乐开关（默认开启）
 │  │  └─ services.config.js       giscus / OAuth / 音乐的凭据
 │  ├─ assets/
 │  │  ├─ css/                     9 个样式文件，按职责拆分
@@ -64,14 +65,14 @@ Document/
 │  ├─ check_links.py              站内死链检查
 │  ├─ check_encoding.py           UTF-8 / BOM 检查
 │  ├─ check_features.py           开关与插件一致性检查
-│  ├─ check_config.js             三个配置文件结构校验（Node）
+│  ├─ check_config.js             四个配置文件结构校验（Node）
 │  └─ backfill_history.py         统计历史补录
 ├─ scripts/                       sync.ps1（同步）、build_music.js（歌单生成）
 ├─ oauth/                         worker.js + README：可选的换令牌服务
 ├─ data/                          stats.json、stats-history.json（生成物）
 ├─ .github/workflows/             deploy.yml / ci.yml / stats.yml
 ├─ sync.bat  preview.bat  stats.bat  music.bat    Windows 双击入口
-├─ CONTRIBUTING.md  README.md  README_en.md  REFACTOR-PLAN.md
+├─ CONTRIBUTING.md  README.md  README_zh.md
 └─ .gitattributes  .gitignore  .gitmessage  LICENSE  logo.svg
 ```
 
@@ -91,7 +92,7 @@ Document/
 
 | 目录 | 职责 | 谁写 |
 | :--- | :--- | :--- |
-| `docs/config/` | 全部可调项。三个文件加起来就是完整配置 | 你（fork 后必改） |
+| `docs/config/` | 全部可调项。四个文件加起来就是完整配置 | 你（fork 后必改） |
 | `docs/assets/js/core/` | 引导与装配：合并配置、注入主题、按开关加载依赖 | 维护框架时 |
 | `docs/assets/js/plugins/` | 每个功能一个文件，独立开关、独立失效 | 加/改功能时 |
 | `docs/assets/css/` | 按职责拆分的样式，数字前缀决定加载顺序 | 换主题皮肤时 |
@@ -112,6 +113,7 @@ Document/
 index.html 开始解析
   ├─ config/site.config.js        → window.DOCUMENT_CONFIG
   ├─ config/features.config.js    → window.DOCUMENT_FEATURES
+  ├─ config/integrations.config.js → window.DOCUMENT_INTEGRATIONS
   ├─ config/services.config.js    → window.DOCUMENT_SERVICES
   ├─ core/bootstrap.js            → 合并配置、注入 --theme-color、注册插件入口
   ├─ core/oauth-callback.js       → 有 ?code= 时先处理并跳回原路由

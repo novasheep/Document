@@ -71,6 +71,7 @@ jobs:
             docs/.nojekyll
             docs/config/site.config.js
             docs/config/features.config.js
+            docs/config/integrations.config.js
             docs/config/services.config.js
             docs/assets/js/core/bootstrap.js
             docs/assets/js/core/docsify-config.js

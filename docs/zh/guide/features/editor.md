@@ -1,12 +1,12 @@
 # 页内在线编辑
 
-在页面上直接改当前这篇 Markdown，保存后通过 GitHub API 提交到仓库。**默认关闭**，需要你配置 OAuth 或自己准备一个访问令牌。
+在页面上直接改当前这篇 Markdown，保存后通过 GitHub API 提交到仓库。**默认开启**，凭据留空时会优雅降级（退回令牌方式），所以可以安全地保持开启。
 
 ## 配置
 
 | 配置项 | 所在文件 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `onlineEditor` | `docs/config/features.config.js` | `false` | 编辑功能开关，打开后加载 `editor.js` |
+| `onlineEditor` | `docs/config/integrations.config.js` | `true` | 编辑功能开关，打开后加载 `editor.js` |
 | `repository.owner` | `docs/config/site.config.js` | `'novasheep'` | 提交目标的仓库 owner |
 | `repository.name` | `docs/config/site.config.js` | `Document` | 仓库名 |
 | `repository.branch` | `docs/config/site.config.js` | `'main'` | 提交到哪个分支，也用于编辑链接 |
@@ -19,7 +19,7 @@
 
 ## 开关
 
-开关是 `features.config.js` 里的 `onlineEditor`，默认 `false`。关闭后 `editor.js` 不会加载，页面没有编辑按钮，也不会向 GitHub API 发任何请求。`assets/js/core/oauth-callback.js` 是常驻脚本，但它只在地址栏带 `code` 或 `error` 参数时才执行，平时零动作。
+开关是 `integrations.config.js` 里的 `onlineEditor`，默认 `true`。关闭后 `editor.js` 不会加载，页面没有编辑按钮，也不会向 GitHub API 发任何请求。`assets/js/core/oauth-callback.js` 是常驻脚本，但它只在地址栏带 `code` 或 `error` 参数时才执行，平时零动作。
 
 打开后，正文右上角（紧跟字数统计）会出现一排按钮：**页内编辑**、**网页编辑**、**在线编辑**，已授权时多一个**退出**。旁边的胶囊开关可以把这排按钮收起或展开，状态记在 localStorage 的 `docsify-edit-ui`。
 

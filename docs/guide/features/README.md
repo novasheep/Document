@@ -1,12 +1,16 @@
 # Feature overview
 
-The site's features fall into two groups: reading capabilities that are **on by
-default**, and optional integrations that are **off by default** because they
-need credentials of your own.
+The site's features fall into two groups: reading capabilities and integrations
+(comments, in-page editing, music). **Everything is on by default.** The three
+integrations degrade gracefully when credentials are missing — comments show a
+placeholder, the editor falls back to a fine-grained token, and the music player
+plays only local tracks — so turning them on is safe even before you configure
+anything.
 
-Every switch lives in one file: `docs/config/features.config.js`. Turning a
-feature off means its scripts, styles and third-party dependencies are never
-loaded, and no request is made — it is not merely hidden from the UI.
+Core switches live in `docs/config/features.config.js`; the three integrations
+live in their own file, `docs/config/integrations.config.js`. Turning a feature
+off means its scripts, styles and third-party dependencies are never loaded,
+and no request is made — it is not merely hidden from the UI.
 
 ## On by default
 
@@ -30,10 +34,10 @@ No configuration needed.
 | Portfolio | `portfolio` | Self-contained HTML pages | — |
 | Footer | `footer` | Configurable text and links | — |
 
-## Off by default
+## Integrations
 
-Each of these needs credentials or content you supply. While off, none of their
-code is loaded.
+On by default. Each degrades gracefully without credentials, and while off, none
+of its code is loaded.
 
 | Feature | Switch | What you need | Guide |
 | :--- | :--- | :--- | :--- |
@@ -43,28 +47,28 @@ code is loaded.
 
 The full OAuth setup is covered separately in [GitHub OAuth](oauth.md).
 
-## Turning a feature on
+## Turning an integration off
 
-Edit `docs/config/features.config.js` and set the key to `true`:
+Edit `docs/config/integrations.config.js` and set the key to `false`:
 
 ```javascript
-window.DOCUMENT_FEATURES = {
-    search: true,
-    comments: false,      // set to true to load giscus
-    music: false,         // set to true to load APlayer
-    onlineEditor: false,  // set to true to load the editor
+window.DOCUMENT_INTEGRATIONS = {
+    comments: false,      // off → giscus never loads
+    music: false,         // off → APlayer never loads
+    onlineEditor: false,  // off → the editor never loads
 };
 ```
 
 Then fill in the credentials in the matching guide. Credentials go in
-`docs/config/services.config.js`, never in `features.config.js`.
+`docs/config/services.config.js`.
 
-## The three configuration files
+## The configuration files
 
 | File | Contents | Example |
 | :--- | :--- | :--- |
 | `site.config.js` | Information about the site itself | Name, author, repository, accent colour, language |
-| `features.config.js` | Feature switches | `music: true` |
+| `features.config.js` | Core feature switches | `search: true` |
+| `integrations.config.js` | Comments / editor / music switches | `music: true` |
 | `services.config.js` | Third-party credentials | giscus repoId, OAuth clientId |
 
 ## Deployment

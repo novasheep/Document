@@ -56,13 +56,14 @@
 | Table enhancement | On | Numbers right-aligned, `^` merges rows |
 | Statistics | On | Python script, scheduled by Actions |
 | Tags and archive | On | Generated from post metadata |
-| giscus comments | Off | Needs your own Discussions |
-| Music player | Off | Needs audio sources and an API |
-| In-page editor | Off | Needs GitHub OAuth or a token |
+| giscus comments | On | Shows a placeholder until you add your IDs |
+| Music player | On | Plays local tracks; online search needs an API |
+| In-page editor | On | Falls back to a fine-grained token without OAuth |
 
-The three that are off each require credentials or content of your own. Turn
-them on in `docs/config/features.config.js` once configured. Each has a setup
-guide under [Features](guide/features/).
+Everything is on by default. The three integrations degrade gracefully when
+credentials are missing, so you can deploy immediately and configure them later.
+Switches live in `docs/config/integrations.config.js`; each has a setup guide
+under [Features](guide/features/).
 
 ## Three design rules
 
@@ -71,7 +72,7 @@ framework code in `docs/assets/`, configuration in `docs/config/`. Upgrading the
 template never overwrites your writing.
 
 **Two — configure, do not patch.** Site name, repository, accent colour and all
-feature switches live in three files under `docs/config/`. You should not need to
+feature switches live in four files under `docs/config/`. You should not need to
 touch `assets/js/core/`.
 
 **Three — a disabled feature costs nothing.** Turn it off and its scripts and
@@ -85,7 +86,8 @@ Document
 │  ├─ index.html             Entry point, ~80 lines
 │  ├─ config/                Configuration centre — you mostly edit here
 │  │  ├─ site.config.js      Name, repo, theme, i18n
-│  │  ├─ features.config.js  21 feature switches
+│  │  ├─ features.config.js  18 core switches
+│  │  ├─ integrations.config.js  Comments / editor / music (on by default)
 │  │  └─ services.config.js  Comment / OAuth / music credentials
 │  ├─ assets/
 │  │  ├─ css/                9 stylesheets by concern

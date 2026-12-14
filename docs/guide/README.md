@@ -32,7 +32,7 @@ no build step. Pushing to `main` triggers GitHub Actions, which publishes it to
 Pages.
 
 English lives at `/`, Chinese at `/zh/`. Everything that can be configured lives
-in `docs/config/`: three files, no need to read framework code.
+in `docs/config/`: four files, no need to read framework code.
 
 ## Recommended reading order
 

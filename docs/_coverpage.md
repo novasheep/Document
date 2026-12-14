@@ -12,7 +12,6 @@ A zero-build, static, configurable blog template.
 - Math, diagrams, code blocks, table enhancement
 - Comments, music and in-page editing — off by default, ready when you are
 - 21 feature switches: turn one off and it genuinely does not load
-
 [Get started](/guide/getting-started.md)
 [Live demo](https://novasheep.github.io/Document/)
 [GitHub](https://github.com/novasheep/Document/)

@@ -21,35 +21,19 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---------------------------------------------------------------------------
-Scope of this licence
+Scope
 ---------------------------------------------------------------------------
 
-This MIT licence covers the framework code in this repository:
+This MIT licence covers the entire repository: the framework code, the
+configuration, the scripts, the workflows, and the sample content shipped with
+the template (the demo posts under docs/blog/demo/ and docs/zh/blog/demo/, and
+the showcase pages under docs/showcase/ and docs/zh/showcase/).
 
-  docs/index.html
-  docs/config/
-  docs/assets/
-  code/
-  scripts/
-  oauth/
-  .github/
+You may use all of it commercially, modify it, and redistribute it, provided
+the copyright notice and this permission notice are retained.
 
-It does NOT automatically cover content:
-
-1. Sample content shipped with the template — the demo post under
-   docs/blog/demo/ and docs/zh/blog/demo/, and the showcase pages under
-   docs/showcase/ and docs/zh/showcase/ — is licensed under
-   Creative Commons Attribution 4.0 International (CC BY 4.0):
-   https://creativecommons.org/licenses/by/4.0/
-
-2. Personal material on the `archive/personal` branch (the maintainer's own
-   blog posts, photographs and portfolio pages) is not covered by either
-   licence. Do not redistribute it.
-
-3. Content you add to your own deployment is licensed by you, however you
-   choose.
-
-Third-party components keep their own licences:
+Third-party components keep their own licences. They are loaded from CDNs at
+runtime and are not vendored in this repository:
 
   docsify                MIT
   APlayer                MIT
@@ -61,8 +45,6 @@ Third-party components keep their own licences:
   docsify-pagination     MIT
   docsify-copy-code      MIT
 
-Those are loaded from CDNs at runtime and are not vendored here.
-
-If you reuse the framework for your own site, keeping the MIT notice is all
-that is required. Attribution for the visual design is appreciated but not
-required.
+Personal material on the `archive/personal` branch, which predates this
+template and belongs to the original author, is not part of the template and
+is not covered by the permission above.

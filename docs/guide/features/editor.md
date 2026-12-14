@@ -1,14 +1,14 @@
 # In-page editor
 
 Edit the current Markdown page in place and commit it to the repository through
-the GitHub API. **Off by default** — it needs either a GitHub OAuth app or a
-personal access token of your own.
+the GitHub API. **On by default** — with the credentials left empty it degrades
+gracefully (falling back to the token method), so it is safe to leave on.
 
 ## Configuration
 
 | Setting | File | Default | Notes |
 | :--- | :--- | :--- | :--- |
-| `onlineEditor` | `docs/config/features.config.js` | `false` | Loads `editor.js` |
+| `onlineEditor` | `docs/config/integrations.config.js` | `true` | Loads `editor.js` |
 | `repository.owner` | `docs/config/site.config.js` | `'novasheep'` | Owner of the target repository |
 | `repository.name` | `docs/config/site.config.js` | `'Document'` | Repository name |
 | `repository.branch` | `docs/config/site.config.js` | `'main'` | Commit branch, also used in the GitHub edit links |
@@ -26,7 +26,7 @@ is only a debugging hook.
 
 ## Switch
 
-The switch is `onlineEditor` in `features.config.js`, `false` by default. While
+The switch is `onlineEditor` in `integrations.config.js`, `true` by default. While
 it is off, `editor.js` is not loaded: no edit buttons appear and no request goes
 to the GitHub API.
 

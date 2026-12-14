@@ -8,7 +8,7 @@
 | :--- | :--- |
 | 站点根 | `docs/`，GitHub Pages 直接发布这个目录 |
 | 技术栈 | docsify 4 + 原生 CSS/JS，零构建，没有打包器 |
-| 配置中心 | `docs/config/` 三个文件：`site.config.js`、`features.config.js`、`services.config.js` |
+| 配置中心 | `docs/config/` 四个文件：`site.config.js`、`features.config.js`、`integrations.config.js`、`services.config.js` |
 | 发布 | 推送到 `main` → `.github/workflows/deploy.yml` → GitHub Pages |
 
 ## 核心指南
@@ -18,11 +18,11 @@
 | [快速开始](/zh/guide/getting-started.md) | 从 Use this template 建仓库到第一篇上线，含 fork 后必改清单 | 第一次搭站 |
 | [目录结构](/zh/guide/structure.md) | 真实目录树、三类内容放哪、页面启动顺序、生成文件 | 找文件、判断内容归属 |
 | [写作语法](/zh/guide/markdown.md) | 本站真正支持的 Markdown 写法速查，示例可直接复制 | 写文章前 |
-| [功能总览](/zh/guide/features/README.md) | 21 个开关按「默认开启 / 默认关闭」分组，附对应配置页 | 想开或关某个功能 |
+| [功能总览](/zh/guide/features/README.md) | 21 个开关按「核心 / 集成」分组，附对应配置页 | 想开或关某个功能 |
 
 ## 功能配置
 
-以下 12 篇按配置对象划分。默认关闭的三项（评论、在线编辑、音乐）都需要你自己准备凭据或内容。
+以下 12 篇按配置对象划分。评论、在线编辑、音乐三项默认开启，凭据留空时会优雅降级。
 
 | 页面 | 开关 / 配置 | 讲什么 |
 | :--- | :--- | :--- |
@@ -31,10 +31,10 @@
 | [侧边栏与导航](/zh/guide/features/sidebar.md) | `sidebarFold`、`navigation.*` | 多级折叠、展开状态记忆、上下篇、回顶 |
 | [Markdown 扩展能力](/zh/guide/features/markdown-ext.md) | `codeEnhance`、`tableEnhance`、`math`、`mermaid`、`zoomImage`、`wordCount` | 代码块、表格、公式、流程图、图片缩放 |
 | [多语言](/zh/guide/features/i18n.md) | `i18n`、`i18n.*` | 英文 `/` 与中文 `/zh/`、自动检测、切换器 |
-| [giscus 评论](/zh/guide/features/comment.md) | `comments`、`giscus.*` | Discussions 评论接入（默认关闭） |
-| [页内在线编辑](/zh/guide/features/editor.md) | `onlineEditor`、`repository.*`、`oauth.*` | 网页内改 Markdown 并提交（默认关闭） |
+| [giscus 评论](/zh/guide/features/comment.md) | `comments`、`giscus.*` | Discussions 评论接入（默认开启） |
+| [页内在线编辑](/zh/guide/features/editor.md) | `onlineEditor`、`repository.*`、`oauth.*` | 网页内改 Markdown 并提交（默认开启） |
 | [GitHub OAuth](/zh/guide/features/oauth.md) | `oauth.*` | 注册 OAuth App、回调地址、换令牌服务 |
-| [音乐播放器](/zh/guide/features/music.md) | `music`、`music.*` | APlayer、本地歌单与版权提醒（默认关闭） |
+| [音乐播放器](/zh/guide/features/music.md) | `music`、`music.*` | APlayer、本地歌单与版权提醒（默认开启） |
 | [自动统计](/zh/guide/features/stats.md) | `statistics`、`analyze_docs.py` | 统计页输出、`stats.yml` 定时刷新 |
 | [标签与归档](/zh/guide/features/tags.md) | `tags`、`archive`、`build_tags.py` | 标签页生成、两种标签写法、CI 校验 |
 | [部署配置](/zh/guide/features/deploy-config.md) | `deploy.*` | `baseUrl`、`subPath` 与 Pages 子路径规则 |

@@ -1,14 +1,15 @@
 # GitHub OAuth
 
 The "click one button and authorise on GitHub's own page" route into the
-[in-page editor](editor.md). **Off by default** — it needs a registered OAuth app
-and a small token-exchange service you deploy yourself.
+[in-page editor](editor.md). **On by default** — it needs a registered OAuth app
+and a small token-exchange service you deploy yourself. Until you configure
+those, the editor falls back to a fine-grained token.
 
 ## Configuration
 
 | Setting | File | Default | Notes |
 | :--- | :--- | :--- | :--- |
-| `onlineEditor` | `docs/config/features.config.js` | `false` | Without it no OAuth entry point appears |
+| `onlineEditor` | `docs/config/integrations.config.js` | `true` | Without it no OAuth entry point appears |
 | `oauth.clientId` | `docs/config/services.config.js` | `''` | OAuth app client ID; public by design |
 | `oauth.exchangeUrl` | `docs/config/services.config.js` | `''` | Your token-exchange endpoint (recommended) |
 | `oauth.allowPublicProxy` | `docs/config/services.config.js` | `false` | Allow a third-party public CORS proxy |
@@ -79,7 +80,7 @@ production.
 
 `oauth/README.md` is current: it points at the `oauth` block in
 `docs/config/services.config.js` and the `onlineEditor` switch in
-`features.config.js`. An older revision mentioned pasting values into
+`integrations.config.js`. An older revision mentioned pasting values into
 `window.__GITHUB_OAUTH` in `docs/index.html`; the code still accepts that legacy
 object, but the config centre wins.
 
@@ -97,8 +98,8 @@ a `proxyUrl` as well, and that value is only read from the legacy
 
 ## Switch
 
-The switch is `onlineEditor` in `features.config.js`, `false` by default. With it
-off, `editor.js` never loads, so no **使用 GitHub 授权** button exists and no
+The switch is `onlineEditor` in `integrations.config.js`, `true` by default. With
+it off, `editor.js` never loads, so no **使用 GitHub 授权** button exists and no
 authorisation or exchange request is made. `oauth-callback.js` is always loaded
 but returns immediately without a `code` parameter.
 

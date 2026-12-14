@@ -1,12 +1,12 @@
 # 音乐播放器
 
-页面右下角挂一个以 APlayer 为核心的播放器面板，支持本地歌单、网易云搜索、账号登录和歌单管理。**默认关闭**，需要你自己准备音源和（可选的）音乐接口。
+页面右下角挂一个以 APlayer 为核心的播放器面板，支持本地歌单、网易云搜索、账号登录和歌单管理。**默认开启**，接口留空时会优雅降级为只播本地歌单，所以可以安全地保持开启。
 
 ## 配置
 
 | 配置项 | 所在文件 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `music` | `docs/config/features.config.js` | `false` | 播放器开关，打开后加载 `music.js` 与 APlayer |
+| `music` | `docs/config/integrations.config.js` | `true` | 播放器开关，打开后加载 `music.js` 与 APlayer |
 | `music.api` | `docs/config/services.config.js` | `''` | 网易云 API 基地址；留空则只播放本地歌单 |
 | `music.localPlaylist` | `docs/config/services.config.js` | `'./assets/music/local.json'` | 本地歌单文件，相对 `docs/` 的路径 |
 | `music.onlineSearch` | `docs/config/services.config.js` | `false` | 是否允许搜索在线音乐；**当前插件未读取此键** |
@@ -16,7 +16,7 @@
 
 ## 开关
 
-开关是 `features.config.js` 里的 `music`，默认 `false`。关闭后：
+开关是 `integrations.config.js` 里的 `music`，默认 `true`。关闭后：
 
 - 不加载 `assets/js/plugins/music.js`；
 - 不加载 APlayer 的 CSS（`aplayer@1.10.1/dist/APlayer.min.css`）和 JS（`aplayer@1.10.1/dist/APlayer.min.js`）；

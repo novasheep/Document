@@ -21,9 +21,10 @@ blog.
 
 ### Added
 
-- **Configuration centre.** All settings live in three files under
+- **Configuration centre.** All settings live in four files under
   `docs/config/`: `site.config.js` (name, author, repository, theme, deployment,
-  i18n), `features.config.js` (21 switches), `services.config.js` (giscus, OAuth
+  i18n), `features.config.js` (18 core switches), `integrations.config.js`
+  (comments, editor, music — on by default), `services.config.js` (giscus, OAuth
   and music credentials). No need to read framework code to rebrand the site.
 - **Bilingual site.** English at `/`, Chinese mirrored at `/zh/`, with a
   switcher in the top navigation. Language is resolved from the URL prefix, then
@@ -94,8 +95,9 @@ blog.
 
 - Public proxy is opt-in, not a silent default.
 - OAuth `client_secret` is never present in front-end code; PKCE is used.
-- Code is MIT; sample content is CC BY 4.0. Previously the README claimed
-  CC BY-NC-SA while `LICENSE` said MIT.
+- The whole repository is licensed under MIT. Previously the README claimed
+  CC BY-NC-SA while `LICENSE` said MIT; the conflict is resolved in favour of
+  a single MIT licence.
 
 ## [0.x] — before 2026-12-14
 

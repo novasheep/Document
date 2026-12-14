@@ -24,7 +24,8 @@ docsify 4 驱动的零构建静态站点，GitHub Pages 发布 `docs/` 目录。
 | 文件 | 为什么读 |
 | :--- | :--- |
 | `docs/config/site.config.js` | 全部站点配置与 `localized` 双语文案 |
-| `docs/config/features.config.js` | 21 个开关，决定哪些插件与 CDN 依赖被加载 |
+| `docs/config/features.config.js` | 18 个核心开关，决定哪些插件与 CDN 依赖被加载 |
+| `docs/config/integrations.config.js` | 评论 / 编辑 / 音乐开关（默认开启），合并进 `Document.features` |
 | `docs/config/services.config.js` | giscus / OAuth / 音乐凭据 |
 | `docs/assets/js/core/bootstrap.js` | 配置合并、主题注入、插件注册表 |
 | `docs/assets/js/core/docsify-config.js` | `$docsify` 组装、`DEPENDENCIES` 与 `PLUGIN_FILES` 两张表 |
@@ -89,7 +90,7 @@ Conventional Commits，描述用中文祈使句，不超过 50 字，结尾不�
 ```bash
 python code/check_links.py --all          # 站内死链（含仓库根 README）
 python code/check_encoding.py --quiet     # UTF-8 且不带 BOM
-node code/check_config.js                 # 三个配置文件结构合法
+node code/check_config.js                 # 四个配置文件结构合法
 python code/check_features.py --quiet     # 开关与插件一致（开关没人读 / 读了不存在的键）
 python code/analyze_docs.py --check       # 统计脚本自检
 python code/build_tags.py --check         # 标签脚本自检
@@ -128,7 +129,7 @@ node --check docs/assets/js/core/bootstrap.js   # JS 语法（CI 用同一命令
 
 **三、配置与开关**
 
-`node code/check_config.js` 会实际执行三个配置文件并校验字段类型与枚举值；`python code/check_features.py` 会交叉比对开关、`PLUGIN_FILES` 与插件文件是否存在。改配置后这两条必跑。
+`node code/check_config.js` 会实际执行四个配置文件并校验字段类型与枚举值；`python code/check_features.py` 会交叉比对开关、`PLUGIN_FILES` 与插件文件是否存在。改配置后这两条必跑。
 
 **四、脚本产物**
 

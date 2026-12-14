@@ -37,9 +37,16 @@
         search: true, sidebarFold: true, tableEnhance: true, codeEnhance: true,
         math: true, mermaid: true, wordCount: true, zoomImage: true,
         pagination: true, darkMode: true, i18n: true,
-        comments: false, onlineEditor: false, music: false,
         statistics: true, portfolio: true, tags: true, archive: true,
         footer: true, rss: false, sitemap: false
+    };
+
+    // 集成功能默认值：评论 / 编辑 / 音乐。它们与核心阅读功能分开存放，
+    // 但最终合并进 features，插件仍然只从 Document.features 读取。
+    var INTEGRATION_DEFAULTS = {
+        comments: true,
+        onlineEditor: true,
+        music: true
     };
 
     var SERVICE_DEFAULTS = {
@@ -73,6 +80,8 @@
     var siteConfig = merge(DEFAULTS, window.DOCUMENT_CONFIG || {});
     var features = merge(FEATURE_DEFAULTS, window.DOCUMENT_FEATURES || {});
     var services = merge(SERVICE_DEFAULTS, window.DOCUMENT_SERVICES || {});
+    // 集成开关（integrations.config.js）合并进 features，插件读取方式不变
+    features = merge(features, merge(INTEGRATION_DEFAULTS, window.DOCUMENT_INTEGRATIONS || {}));
 
     // ---------- 解析部署根地址 ----------
     // GitHub Pages 项目站的地址形如 https://user.github.io/repo/

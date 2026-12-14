@@ -1,14 +1,15 @@
 # Music player
 
 An APlayer panel in the bottom-right corner with a local playlist, NetEase Cloud
-Music search, account lookup and playlist management. **Off by default** — it
-needs audio sources and, optionally, a music API you run yourself.
+Music search, account lookup and playlist management. **On by default** — with
+the API left empty it degrades gracefully to the local playlist, so it is safe
+to leave on.
 
 ## Configuration
 
 | Setting | File | Default | Notes |
 | :--- | :--- | :--- | :--- |
-| `music` | `docs/config/features.config.js` | `false` | Loads `music.js` and APlayer |
+| `music` | `docs/config/integrations.config.js` | `true` | Loads `music.js` and APlayer |
 | `music.api` | `docs/config/services.config.js` | `''` | NetEase-compatible API base URL; empty means local playlist only |
 | `music.localPlaylist` | `docs/config/services.config.js` | `'./assets/music/local.json'` | Local playlist file, relative to `docs/` |
 | `music.onlineSearch` | `docs/config/services.config.js` | `false` | Reserved — the plugin never reads it |
@@ -22,7 +23,7 @@ account panel has no backend to talk to. What actually decides the capability is
 
 ## Switch
 
-The switch is `music` in `features.config.js`, `false` by default. While it is
+The switch is `music` in `integrations.config.js`, `true` by default. While it is
 off:
 
 - `assets/js/plugins/music.js` is not loaded;

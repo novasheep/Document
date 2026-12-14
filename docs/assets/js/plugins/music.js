@@ -2245,11 +2245,19 @@
                             return path === '/' || path === '';
                         }
 
-                        // 封面页也不显示语言 / 明暗切换按钮
+                        // 封面页只隐藏「播放器按钮」，语言切换与明暗模式按钮照常显示。
+                        // 封面页恰恰是最需要切换语言的地方：访客第一眼就想切到自己
+                        // 熟悉的语言，所以 .app-nav 不能整个藏起来。
                         function syncTopControls() {
                             var nav = document.querySelector('.app-nav');
                             if (!nav) return;
-                            nav.style.display = isCoverPage() ? 'none' : '';
+                            nav.style.display = '';
+
+                            var toggle = document.getElementById('music-toggle');
+                            if (toggle && toggle.parentElement) {
+                                var holder = toggle.closest('li') || toggle.parentElement;
+                                holder.style.display = isCoverPage() ? 'none' : '';
+                            }
                         }
 
                         hook.doneEach(function() {

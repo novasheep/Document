@@ -37,18 +37,10 @@ window.DOCUMENT_FEATURES = {
     // 多语言切换（英文在 docs/，中文镜像在 docs/zh/）
     i18n: true,
 
-    // ========== 可选功能：默认关闭 ==========
-    // 评论（giscus）：需要你自己的 repoId / categoryId
-    // 配置见 guide/features/comment.md
-    comments: false,
-
-    // 页内在线编辑：需要 GitHub OAuth 或访问令牌
-    // 配置见 guide/features/editor.md
-    onlineEditor: false,
-
-    // 音乐播放器：需要可用的音乐 API，且你放进音乐的文件要有版权
-    // 配置见 guide/features/music.md
-    music: false,
+    // ========== 集成功能：见 integrations.config.js ==========
+    // 评论（comments）、页内编辑（onlineEditor）、音乐（music）三项
+    // 已移到独立的 integrations.config.js，默认开启。
+    // 这里不再重复声明，改它们请去那个文件。
 
     // 项目统计页：需要 Python + git 历史
     // 配置见 guide/features/stats.md

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 校验 docs/config/ 下三个配置文件的结构是否合法。
+ * 校验 docs/config/ 下四个配置文件的结构是否合法。
  *
  * 检查内容：
  *   1. 文件能被 JS 引擎解析（语法错误会直接失败）
@@ -123,6 +123,18 @@ if (features) {
   }
 }
 
+// ---------- integrations.config.js ----------
+const integrations = loadConfig('integrations.config.js', 'DOCUMENT_INTEGRATIONS');
+if (integrations) {
+  for (const key of ['comments', 'onlineEditor', 'music']) {
+    if (!(key in integrations)) {
+      fail(`integrations.config.js 缺少开关 ${key}`);
+    } else if (typeof integrations[key] !== 'boolean') {
+      fail(`集成开关 ${key} 必须是 true 或 false`);
+    }
+  }
+}
+
 // ---------- services.config.js ----------
 const services = loadConfig('services.config.js', 'DOCUMENT_SERVICES');
 if (services) {
@@ -142,14 +154,17 @@ if (services) {
 }
 
 // ---------- 功能与服务的联动检查 ----------
-if (features && services) {
-  if (features.comments === true && !services.giscus.repoId) {
-    fail('comments 已开启，但 services.giscus.repoId 为空，评论区会显示占位提示');
+// 集成功能默认开启，但凭据留空时对应功能会降级（评论显示占位、编辑器退回
+// 令牌方式、音乐只播本地）。这属于允许的降级，不是错误，所以这里只提示不报错。
+if (integrations && services) {
+  if (integrations.comments && !services.giscus.repoId) {
+    console.warn('  [提示] comments 已开启，但 services.giscus.repoId 为空，评论区将显示占位提示。');
   }
-  if (features.onlineEditor === true && !services.oauth.clientId &&
-      !services.oauth.exchangeUrl) {
-    fail('onlineEditor 已开启，但 OAuth 未配置；编辑器会退回令牌方式，这是允许的，'
-      + '但请确认你确实要这样');
+  if (integrations.onlineEditor && !services.oauth.clientId && !services.oauth.exchangeUrl) {
+    console.warn('  [提示] onlineEditor 已开启，但 OAuth 未配置，编辑器将退回细粒度令牌方式。');
+  }
+  if (integrations.music && !services.music.api) {
+    console.warn('  [提示] music 已开启，但 services.music.api 为空，只播放本地歌单。');
   }
 }
 
@@ -160,4 +175,4 @@ if (problems.length) {
   process.exit(1);
 }
 
-console.log('配置文件检查通过：site / features / services 结构合法。');
+console.log('配置文件检查通过：site / features / integrations / services 结构合法。');

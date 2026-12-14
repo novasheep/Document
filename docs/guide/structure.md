@@ -17,7 +17,8 @@ Document/
 │  ├─ index.html                 Entry point, ~80 lines
 │  ├─ config/                    ★ where you make changes
 │  │  ├─ site.config.js          Site, author, repository, theme, deploy, i18n
-│  │  ├─ features.config.js      21 feature switches
+│  │  ├─ features.config.js      18 core feature switches
+│  │  ├─ integrations.config.js  Comments / editor / music (on by default)
 │  │  └─ services.config.js      Credentials for giscus / OAuth / music
 │  ├─ assets/
 │  │  ├─ css/                    9 stylesheets, split by concern
@@ -87,6 +88,7 @@ Understanding this order saves time when debugging:
 index.html loads
   ├─ config/site.config.js          → window.DOCUMENT_CONFIG
   ├─ config/features.config.js      → window.DOCUMENT_FEATURES
+  ├─ config/integrations.config.js  → window.DOCUMENT_INTEGRATIONS
   ├─ config/services.config.js      → window.DOCUMENT_SERVICES
   ├─ core/bootstrap.js              → merges config, injects theme, creates registry
   ├─ core/oauth-callback.js         → handles ?code= if present

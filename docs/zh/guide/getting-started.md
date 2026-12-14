@@ -57,9 +57,9 @@ repository: {
 | `docs/_coverpage.md` | GitHub 链接、在线演示链接 | 你的仓库地址 |
 | `docs/zh/_coverpage.md` | GitHub 链接、在线演示链接 | 你的仓库地址 |
 | `docs/README.md`、`docs/zh/README.md` | 徽章与卡片链接 | 你的仓库地址 |
-| `README.md`、`README_en.md` | 徽章、在线演示、Issue 等链接 | 你的仓库地址 |
+| `README.md`、`README_zh.md` | 徽章、在线演示、Issue 等链接 | 你的仓库地址 |
 
-`docs/index.html` 不需要改；站点名、仓库、主题色、功能开关、外部凭据都在 `docs/config/` 下三个文件里。中文侧边栏和中文页面里的站内链接必须带 `/zh/` 前缀，否则会被解析到英文页面。
+`docs/index.html` 不需要改；站点名、仓库、主题色、功能开关、外部凭据都在 `docs/config/` 下四个文件里。中文侧边栏和中文页面里的站内链接必须带 `/zh/` 前缀，否则会被解析到英文页面。
 
 ## 3. 本地预览
 

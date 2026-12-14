@@ -1,14 +1,15 @@
 # giscus comments
 
 A GitHub Discussions thread appended to the bottom of every article, with the
-comments stored in your own repository. **Off by default** — it needs a giscus
-configuration that only you can create.
+comments stored in your own repository. **On by default** — with the credentials
+left empty it degrades gracefully (a placeholder is shown), so it is safe to
+leave on.
 
 ## Configuration
 
 | Setting | File | Default | Notes |
 | :--- | :--- | :--- | :--- |
-| `comments` | `docs/config/features.config.js` | `false` | Master switch; loads `comments.js` |
+| `comments` | `docs/config/integrations.config.js` | `true` | Master switch; loads `comments.js` |
 | `giscus.repo` | `docs/config/services.config.js` | `''` | Discussion repository as `owner/name` |
 | `giscus.repoId` | `docs/config/services.config.js` | `''` | Repository ID from giscus, e.g. `R_kgDOxxxxxx` |
 | `giscus.category` | `docs/config/services.config.js` | `'Announcements'` | Discussion category name |
@@ -24,7 +25,7 @@ configuration that only you can create.
 
 ## Switch
 
-The switch is `comments` in `docs/config/features.config.js`, `false` by
+The switch is `comments` in `docs/config/integrations.config.js`, `true` by
 default. While it is off, `docsify-config.js` never injects
 `assets/js/plugins/comments.js`, the page never creates the
 `https://giscus.app/client.js` tag, and no request reaches giscus. With the
@@ -46,7 +47,8 @@ other route gets a `#page-comments` container at the end of
    values it prints.
 4. Fill the repository name, both IDs and the category name into the `giscus`
    block of `docs/config/services.config.js`.
-5. Set `comments: true` in `features.config.js` and reload the page.
+5. `comments` is `true` by default in `integrations.config.js`, so just confirm
+   it is enabled and reload the page.
 
 To check step 1 and 2 before wiring anything up:
 
