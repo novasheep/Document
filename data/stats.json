@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-13 15:13:25",
-  "generated_at_iso": "2026-12-13T15:13:25.386629+08:00",
+  "generated_at": "2026-12-14 15:17:53",
+  "generated_at_iso": "2026-12-14T15:17:53.562581+08:00",
   "repo": {
     "name": "Document",
     "total_files": 73,
-    "total_bytes": 35828337,
+    "total_bytes": 35828200,
     "suffix_counts": {
       ".md": 29,
       ".mp3": 8,
@@ -23,9 +23,9 @@
       ".mp3": 34972921,
       ".html": 466129,
       ".jpg": 161501,
-      ".md": 112762,
+      ".md": 112714,
       ".py": 50946,
-      ".json": 36948,
+      ".json": 36859,
       ".ps1": 9244,
       ".svg": 5652,
       ".js": 5182,
@@ -56,9 +56,9 @@
       "自动化脚本": 62353,
       "仓库根目录": 39334,
       "使用指南": 20774,
-      "统计面板": 20022,
+      "统计面板": 19974,
       "英文文档": 19124,
-      "数据与模型": 14332,
+      "数据与模型": 14243,
       "博客": 13995,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
@@ -67,10 +67,10 @@
     },
     "image_count": 8,
     "image_bytes": 167153,
-    "code_lines": 14301,
+    "code_lines": 14300,
     "code_language_lines": {
       "HTML": 10434,
-      "JSON": 1837,
+      "JSON": 1836,
       "Python": 1492,
       "PowerShell": 258,
       "JavaScript": 146,
@@ -80,13 +80,13 @@
   },
   "markdown": {
     "files": 29,
-    "words": 21666,
+    "words": 21658,
     "lines": 2769,
     "headings": 246,
     "code_blocks": 65,
     "images": 59,
     "links": 151,
-    "bytes": 112762
+    "bytes": 112714
   },
   "markdown_by_section": {
     "仓库根目录": {
@@ -111,7 +111,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3353,
+      "words": 3345,
       "lines": 184
     },
     "站点首页": {
@@ -134,9 +134,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 20022,
+      "bytes": 19974,
       "lines": 184,
-      "words": 3353,
+      "words": 3345,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -314,15 +314,15 @@
   ],
   "git": {
     "available": true,
-    "head": "cdaee91",
+    "head": "6ccc1c4",
     "branch": "main",
-    "total_commits": 153,
+    "total_commits": 154,
     "first_commit_date": "2026-12-13",
     "last_commit_date": "2026-12-13",
-    "last_commit_subject": "merge: 播放器账号输入说明",
+    "last_commit_subject": "chore(stats): 自动更新项目统计",
     "contributors": [
       {
-        "commits": 153,
+        "commits": 154,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -330,9 +330,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 137
+      "2026-12": 138
     },
     "recent_commits": [
+      {
+        "hash": "6ccc1c4",
+        "date": "2026-12-13",
+        "subject": "chore(stats): 自动更新项目统计"
+      },
       {
         "hash": "cdaee91",
         "date": "2026-12-13",
@@ -367,11 +372,6 @@
         "hash": "ca53721",
         "date": "2026-12-13",
         "subject": "merge: 精简音乐账号面板说明"
-      },
-      {
-        "hash": "a67fe5a",
-        "date": "2026-12-13",
-        "subject": "chore(stats): 同步播放器文案更新统计"
       }
     ],
     "tags": [],
@@ -509,6 +509,18 @@
       "total_bytes": 35828337,
       "total_files": 73,
       "commits": 153
+    },
+    {
+      "date": "2026-12-14",
+      "generated_at": "2026-12-14 15:17:53",
+      "md_files": 29,
+      "md_words": 21658,
+      "md_lines": 2769,
+      "md_bytes": 112714,
+      "code_lines": 14300,
+      "total_bytes": 35828200,
+      "total_files": 73,
+      "commits": 154
     }
   ]
 }
