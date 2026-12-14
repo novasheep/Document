@@ -95,17 +95,16 @@ that shape if you edit the code.
 
 ## Notes
 
-- The placeholder text inside `comments.js` still mentions a `GISCUS` block in
-  `docs/index.html` and an `enabled: true` flag. That guidance is stale: the
-  live configuration is the `giscus` block in `services.config.js`, and the
-  switch is in `features.config.js`.
-- That same placeholder links to `#/guide/comment`, an old path. The current page
-  is `/guide/features/comment.md`.
+- The placeholder inside `comments.js` is bilingual: it follows
+  `Document.lang()` and links to `#/guide/features/comment` or
+  `#/zh/guide/features/comment`, and it names the real configuration files. Older
+  revisions pointed at a `GISCUS` block in `docs/index.html`; ignore any such copy
+  you find elsewhere.
 - To pin a fixed giscus theme, replace the `theme` expression in `comments.js`
   with `'light'`, `'dark'` or `'preferred_color_scheme'`. Following the site
   theme is the default for a reason.
-- The plugin skips `/stats/` but not `/zh/stats/`, so the Chinese stats page
-  keeps its comment box. That is a mismatch in the route check, not a design
-  choice.
+- The route guard skips `/stats/` but not `/zh/stats/`, so the Chinese statistics
+  page keeps its comment box while the English one does not. That is an
+  asymmetry in the route check, not a design choice.
 - Comments live under the repository's Discussions tab; deleting or locking them
   works exactly like any other discussion.

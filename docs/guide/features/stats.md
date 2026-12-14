@@ -19,7 +19,7 @@ run.
 | `SKIP_DIRS` | `code/analyze_docs.py` | `.git`, `.github/workflows`, `.idea`, `.vscode`, `.venv`, `venv`, `node_modules`, `__pycache__`, `.tmp_tools`, `logs` | Directories excluded from the walk |
 | `SECTION_LABELS` | `code/analyze_docs.py` | Chinese names for `blog` / `showcase` / `guide` / `stats` / `en` / `assets` | Section display names |
 | `CODE_SUFFIXES` | `code/analyze_docs.py` | `.py` `.js` `.ts` `.ps1` `.bat` `.sh` `.yml` `.json` `.html` `.css` | Files counted as code |
-| `repo_slug` | `code/analyze_docs.py` (`render_markdown`) | `"novasheep/Document"` | Hard-coded base for commit links |
+| `repo_slug` | `code/analyze_docs.py` (`read_repo_slug`) | `repository.owner` + `repository.name` from `site.config.js` | Base for commit links; empty disables the links |
 
 Two of the reserved keys matter if you expect behaviour from them.
 `feature-guards.js` hides the entry by matching a fixed route list
@@ -102,17 +102,18 @@ English files.
 ## Changing the scope
 
 - **Skip more directories**: extend `SKIP_DIRS`.
-- **Add or rename a section label**: edit `SECTION_LABELS`. There is no `zh`
-  entry, so the Chinese mirror's section shows up as `zh`.
+- **Add or rename a section label**: edit `SECTION_LABELS`. It maps `zh` to
+  `中文镜像` and has no `en` entry, so a hypothetical English section would fall
+  back to its raw directory name.
 - **Keep more history**: change `HISTORY_LIMIT`.
 - **Move the output**: change `OUT_MARKDOWN` / `OUT_JSON` / `HISTORY_JSON`, and
   update `file_pattern` in `stats.yml` to match.
 - **Count different file types as code**: edit `CODE_SUFFIXES`.
 
-If you fork the repository, change `repo_slug` inside `render_markdown` — commit
-links in the "recent commits" table are hard-coded to `novasheep/Document`. The
-generated page also tells readers to run `scripts/stats.bat`, which does not
-exist; the entry point is `stats.bat` at the repository root.
+Commit links come from `read_repo_slug()`, which parses `repository.owner` and
+`repository.name` out of `docs/config/site.config.js`. A fork therefore points at
+its own repository with no script edits; if the parse fails, the table shows bare
+hashes rather than broken URLs.
 
 ## Local preview
 

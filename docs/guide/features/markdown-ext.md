@@ -72,9 +72,8 @@ To merge a cell upward, write `^`:
 
 The plugin walks up the column, finds the nearest matching cell of the same tag,
 increments its `rowSpan` and removes the `^` cell. If nothing matches — or the
-cell above is a `th` while this one is a `td` — the `^` stays as text. Tables are
-reprocessed after render and via a `MutationObserver`, so tables injected later
-still get handled.
+cell above is a `th` while this one is a `td` — the `^` stays as text. Reprocessed
+after render and via a `MutationObserver`, so late tables are handled too.
 
 ## Mermaid
 
@@ -107,10 +106,9 @@ $$
 ```
 
 A bare `$100` is not treated as math: the regex rejects pure numbers and empty
-content. A failure inside KaTeX produces a `.katex-error` element instead of
-breaking the page, and inline matching never crosses a line break. Because
-substitution runs on the raw Markdown, `$...$` inside a fenced code block is
-converted too — avoid paired dollar signs in samples, or disable `math` there.
+content. A KaTeX failure produces a `.katex-error` element instead of breaking
+the page. Because substitution runs on the raw Markdown, `$...$` inside a fenced
+code block is converted too — avoid paired dollar signs in samples.
 
 ## Footnotes
 
@@ -130,17 +128,13 @@ The same plugin fills in portfolio thumbnails declared as
 
 ## Images
 
-Ordinary Markdown images work; with `zoomImage` on, clicking one enlarges it.
-
-`image-path.js` is always active and rewrites relative image sources against the
-current route directory, so `./images/a.png` in a nested article resolves where
-you expect. Sources starting with `http://`, `https://`, `//` or `/` are left
-untouched.
+`zoomImage` enlarges an image on click. `image-path.js` is always active and
+rewrites relative image sources against the current route directory, so
+`./images/a.png` in a nested article resolves where you expect. Sources starting
+with `http://`, `https://`, `//` or `/` are left untouched.
 
 ## Combinations to watch
 
 - Mermaid fences win over the code header bar when both `mermaid` and
   `codeEnhance` are on.
 - `^` inside a table is reserved syntax; put it in inline code to show it.
-- Footnotes and image paths have no switch — adding `math: false` or
-  `codeEnhance: false` never removes them.

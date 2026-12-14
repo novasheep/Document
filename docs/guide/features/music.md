@@ -52,10 +52,6 @@ The script scans `docs/assets/music/songs/`, writes
 `{ title, note, count, tracks: [{ name, artist, src }] }`, and sorts naturally by
 name. Reload the page afterwards.
 
-Two stale details in that script: the `note` field it writes still says
-`scripts/music.bat`, while the entry point is `music.bat` at the repository root,
-and the header comment names the same wrong path.
-
 If `songs/` does not exist the script creates it and says so. If `local.json`
 holds no tracks, the player falls back to the `favorites` array in
 `docs/assets/music/playlist.json`.

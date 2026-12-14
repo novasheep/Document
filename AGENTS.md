@@ -21,12 +21,14 @@ docsify 4 驱动的零构建静态站点，GitHub Pages 发布 `docs/` 目录。
 
 按顺序读，别跳过：
 
-1. `docs/config/site.config.js` — 全部站点配置与 `localized` 双语文案
-2. `docs/config/features.config.js` — 21 个开关，决定哪些插件与 CDN 依赖被加载
-3. `docs/config/services.config.js` — giscus / OAuth / 音乐凭据
-4. `docs/assets/js/core/bootstrap.js` — 配置合并、主题注入、插件注册表
-5. `docs/assets/js/core/docsify-config.js` — `$docsify` 组装、`DEPENDENCIES` 与 `PLUGIN_FILES` 两张表
-6. `docs/index.html` — 78 行，加载顺序即依赖顺序
+| 文件 | 为什么读 |
+| :--- | :--- |
+| `docs/config/site.config.js` | 全部站点配置与 `localized` 双语文案 |
+| `docs/config/features.config.js` | 21 个开关，决定哪些插件与 CDN 依赖被加载 |
+| `docs/config/services.config.js` | giscus / OAuth / 音乐凭据 |
+| `docs/assets/js/core/bootstrap.js` | 配置合并、主题注入、插件注册表 |
+| `docs/assets/js/core/docsify-config.js` | `$docsify` 组装、`DEPENDENCIES` 与 `PLUGIN_FILES` 两张表 |
+| `docs/index.html` | 78 行，加载顺序即依赖顺序 |
 
 改插件前再看对应文件开头的注释块：每个插件都写了「功能开关是哪个」。
 
@@ -85,49 +87,30 @@ Conventional Commits，描述用中文祈使句，不超过 50 字，结尾不�
 ## 校验命令（提交前必跑）
 
 ```bash
-# 站内死链（含仓库根 README）
-python code/check_links.py --all
-
-# 编码：UTF-8 且不带 BOM
-python code/check_encoding.py --quiet
-
-# 三个配置文件结构合法性
-node code/check_config.js
-
-# 功能开关与插件是否一致（开关没人读 / 读了不存在的键）
-python code/check_features.py --quiet
-
-# 脚本自检
-python code/analyze_docs.py --check
-python code/build_tags.py --check
-
-# JS 语法（CI 用同一命令）
-node --check docs/assets/js/core/bootstrap.js
+python code/check_links.py --all          # 站内死链（含仓库根 README）
+python code/check_encoding.py --quiet     # UTF-8 且不带 BOM
+node code/check_config.js                 # 三个配置文件结构合法
+python code/check_features.py --quiet     # 开关与插件一致（开关没人读 / 读了不存在的键）
+python code/analyze_docs.py --check       # 统计脚本自检
+python code/build_tags.py --check         # 标签脚本自检
+node --check docs/assets/js/core/bootstrap.js   # JS 语法（CI 用同一命令）
 ```
 
 `ci.yml` 还会检查：`py_compile` 四个 Python 脚本、双语 `tags.md` 是否与文章同步、站点必需文件是否齐全、`docs/assets/js` 与 `docs/config` 下所有 `*.js` 的 `node --check`。本地提前跑一遍能省一次 push。
 
 ## 如何验证改动
 
-**一、预览**
+**一、预览**：`python -m http.server 3000 --directory docs`，Windows 双击 `preview.bat`。必须走 HTTP，`file://` 下侧边栏、搜索、插件全部失效。
 
-```bash
-python -m http.server 3000 --directory docs
-```
-
-Windows 双击 `preview.bat`。必须走 HTTP，`file://` 下侧边栏、搜索、插件全部失效。
-
-**二、页面自检（无头浏览器）**
-
-本机装了 Chrome 时，用 dump-dom 检查渲染结果里有没有预期的 DOM 标记：
+**二、页面自检（无头浏览器）**：本机装了 Chrome 时，用 dump-dom 检查渲染结果里有没有预期的 DOM 标记：
 
 ```powershell
 & "C:\Program Files\Google\Chrome\Application\chrome.exe" `
   --headless=new --disable-gpu --no-sandbox --virtual-time-budget=12000 `
-  --dump-dom "http://127.0.0.1:3311/#/zh/blog/demo/hello-document" > "$env:TEMP\dom.html"
+  --dump-dom "http://127.0.0.1:3000/#/zh/blog/demo/hello-document" > "$env:TEMP\dom.html"
 ```
 
-然后在 `$env:TEMP\dom.html` 里搜这些标记，缺任何一个都说明对应插件没生效：
+缺任何一个标记都说明对应插件没生效：
 
 | 标记 | 对应功能 |
 | :--- | :--- |

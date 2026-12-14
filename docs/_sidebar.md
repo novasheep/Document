@@ -30,5 +30,5 @@
         - [Lunar New Year countdown](showcase/new-year-countdown.html ':ignore')
         - [Browser routing lab](showcase/browser-routing-lab.html ':ignore')
 - [Statistics](stats/README.md)
-- 中文
-    - [中文首页](/zh/README.md)
+- Switch language
+    - [中文站点](/zh/README.md ':ignore')

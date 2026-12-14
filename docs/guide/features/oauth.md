@@ -74,12 +74,14 @@ The Worker only accepts `POST`, echoes `ALLOWED_ORIGIN` back in the CORS header,
 and trims its response to `access_token`, `token_type` and `scope`. It accepts
 both JSON and form-encoded request bodies, so the current client works as-is. If
 `GITHUB_CLIENT_SECRET` is absent it falls back to PKCE alone, and if
-`ALLOWED_ORIGIN` is unset it allows `*` — fine for local testing, not for
+`ALLOWED_ORIGIN` is unset it allows `*` — fine for local testing, never for
 production.
 
-`oauth/README.md` still tells you to paste configuration into
-`window.__GITHUB_OAUTH` in `docs/index.html`. That is out of date; use the
-`oauth` block in `docs/config/services.config.js`.
+`oauth/README.md` is current: it points at the `oauth` block in
+`docs/config/services.config.js` and the `onlineEditor` switch in
+`features.config.js`. An older revision mentioned pasting values into
+`window.__GITHUB_OAUTH` in `docs/index.html`; the code still accepts that legacy
+object, but the config centre wins.
 
 ## Why the public proxy is off by default
 

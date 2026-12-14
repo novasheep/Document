@@ -63,7 +63,9 @@ entry that matches the current route.
 - Everything else shows `Search` and `No Results`.
 
 English pages sit at the root, so the `/` key is the fallback and must stay.
-Order does not matter — matching is by prefix.
+The plugin picks the first key found as a substring of the current path, so
+`'/zh/'` must come before `'/'` in the object literal — reverse them and every
+Chinese page would show `Search`.
 
 ## How searching works
 

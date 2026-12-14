@@ -135,7 +135,8 @@
 
                                 // 封面页与统计页不显示评论
                                 if (path === '/' && document.querySelector('.cover')) return;
-                                if (/^\/stats\//.test(path)) return;
+                                // 统计页不显示评论（双语：/stats/ 与 /zh/stats/）
+                            if (/^\/(zh\/)?stats\//.test(path)) return;
 
                                 var old = document.getElementById('page-comments');
                                 if (old) old.parentNode.removeChild(old);

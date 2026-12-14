@@ -1,8 +1,8 @@
 # Sidebar and navigation
 
-The left-hand tree is built from each Markdown directory's `_sidebar.md`, with
-nested groups and remembered collapse state. **On by default**: `loadSidebar` and
-`alias` drive the structure, and the `sidebarFold` switch drives the collapsing.
+The left-hand tree comes from one `_sidebar.md` per language root, with nested
+groups and remembered collapse state. **On by default**: `loadSidebar` and `alias`
+drive the structure, and the `sidebarFold` switch drives the collapsing.
 
 ## Configuration
 
@@ -15,17 +15,21 @@ nested groups and remembered collapse state. **On by default**: `loadSidebar` an
 | `navigation.expandActive` | `docs/config/site.config.js` | `true` | Reserved; `sidebar-fold.js` never reads it |
 | `loadSidebar` | `docs/assets/js/core/docsify-config.js` | `true` | Turns the sidebar on |
 | `subMaxLevel` | `docs/assets/js/core/docsify-config.js` | `0` | In-page headings under the current article |
-| `alias` | `docs/assets/js/core/docsify-config.js` | see below | Points every nested `_sidebar.md` at the language root |
+| `alias` | `docs/assets/js/core/docsify-config.js` | see below | Keeps nested `_sidebar.md` requests inside the right language |
 
 The alias map is what makes one sidebar per language work:
 
 ```javascript
 alias: {
     '/zh/_sidebar.md': '/zh/_sidebar.md',
-    '/zh/(.*)/_sidebar.md': '/zh/_sidebar.md',
-    '/(.*)/_sidebar.md': '/_sidebar.md'
+    '/zh/.*/_sidebar.md': '/zh/_sidebar.md',
+    '/[^z].*/_sidebar.md': '/_sidebar.md'
 }
 ```
+
+It is a fallback for deep subdirectories, not a catch-all. Mapping every `/zh/`
+path back to the root `/_sidebar.md` would break the Chinese sidebar, because its
+relative links would then resolve as English paths.
 
 ## Switch
 

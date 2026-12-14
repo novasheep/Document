@@ -34,7 +34,25 @@
                                 var m = (code.className || '').match(/(?:language|lang)-([\w-]+)/);
                                 if (m) lang = m[1].toLowerCase();
                             }
-                            var label = LANG_MAP[lang] || lang.toUpperCase() || '代码';
+                            // 界面文案按当前语言取，英文站点不再出现中文按钮
+                            var zh = Document.lang && Document.lang() === 'zh';
+                            var T = zh ? {
+                                code: '代码',
+                                collapse: '折叠 / 展开代码',
+                                copy: '复制',
+                                copyAria: '复制代码',
+                                copied: '已复制',
+                                copyFail: '复制失败'
+                            } : {
+                                code: 'Code',
+                                collapse: 'Collapse / expand code',
+                                copy: 'Copy',
+                                copyAria: 'Copy code',
+                                copied: 'Copied',
+                                copyFail: 'Copy failed'
+                            };
+
+                            var label = LANG_MAP[lang] || lang.toUpperCase() || T.code;
 
                             var head = document.createElement('div');
                             head.className = 'code-head';
@@ -46,7 +64,7 @@
                             var btn = document.createElement('button');
                             btn.className = 'code-collapse';
                             btn.type = 'button';
-                            btn.setAttribute('aria-label', '折叠 / 展开代码');
+                            btn.setAttribute('aria-label', T.collapse);
                             btn.innerHTML = CHEVRON;
 
                             head.appendChild(langSpan);
@@ -64,14 +82,14 @@
                             var copyBtn = document.createElement('button');
                             copyBtn.className = 'code-copy';
                             copyBtn.type = 'button';
-                            copyBtn.textContent = '复制';
-                            copyBtn.setAttribute('aria-label', '复制代码');
+                            copyBtn.textContent = T.copy;
+                            copyBtn.setAttribute('aria-label', T.copyAria);
                             copyBtn.addEventListener('click', function(e) {
                                 e.stopPropagation();
                                 var text = code ? code.textContent : '';
                                 copyText(text).then(function(ok) {
-                                    copyBtn.textContent = ok ? '已复制' : '复制失败';
-                                    setTimeout(function() { copyBtn.textContent = '复制'; }, 1800);
+                                    copyBtn.textContent = ok ? T.copied : T.copyFail;
+                                    setTimeout(function() { copyBtn.textContent = T.copy; }, 1800);
                                 });
                             });
                             head.insertBefore(copyBtn, btn);

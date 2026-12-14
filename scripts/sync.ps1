@@ -42,9 +42,21 @@ $SiteUrl = ''
 if (Test-Path $SiteConfigPath) {
     try {
         $configText = Get-Content -Path $SiteConfigPath -Raw -Encoding UTF8
-        if ($configText -match "owner:\s*'([^']*)'") { $SiteOwner = $Matches[1] }
-        if ($configText -match "name:\s*'([^']*)'") { $SiteRepo = $Matches[1] }
-        if ($configText -match "baseUrl:\s*'([^']*)'") { $SiteUrl = $Matches[1] }
+
+        # 只在 repository: { ... } 段里取 owner / name，
+        # 否则会误命中上面 site.name（站点名和仓库名常常不同）
+        $repoBlock = ''
+        if ($configText -match "(?s)repository\s*:\s*\{(.*?)\}") {
+            $repoBlock = $Matches[1]
+        }
+        if ($repoBlock -match "owner\s*:\s*'([^']*)'") { $SiteOwner = $Matches[1] }
+        if ($repoBlock -match "name\s*:\s*'([^']*)'") { $SiteRepo = $Matches[1] }
+
+        # baseUrl 在 deploy 段里，全文匹配即可（该键只出现一次）
+        if ($configText -match "(?s)deploy\s*:\s*\{(.*?)\}") {
+            $deployBlock = $Matches[1]
+            if ($deployBlock -match "baseUrl\s*:\s*'([^']*)'") { $SiteUrl = $Matches[1] }
+        }
     } catch {
         # 配置读取失败不阻塞同步，后面会回退到默认提示
     }

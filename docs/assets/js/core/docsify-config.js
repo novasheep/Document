@@ -115,14 +115,15 @@
         writeScript('assets/js/plugins/' + item.file);
     });
 
-    // ---------- 4. 代码复制按钮中文文案 ----------
+    // ---------- 4. 代码复制按钮文案 ----------
+    // 按当前语言给文案；页面实际用 code-enhance 的自绘按钮，
+    // 这里保证即使某处落回 docsify-copy-code 的原生按钮也不出现错语言。
     if (feat.codeEnhance) {
+        var isZh = D.lang && D.lang() === 'zh';
         window.$docsify = window.$docsify || {};
-        window.$docsify.copyCode = {
-            buttonText: '复制',
-            errorText: '复制失败',
-            successText: '已复制'
-        };
+        window.$docsify.copyCode = isZh
+            ? { buttonText: '复制', errorText: '复制失败', successText: '已复制' }
+            : { buttonText: 'Copy', errorText: 'Copy failed', successText: 'Copied' };
     }
 
     // ---------- 5. 搜索路径 ----------
@@ -146,12 +147,15 @@
         subMaxLevel: 0,
         relativePath: false,
         homepage: 'README.md',
-        // 双语侧边栏：英文用根目录的 _sidebar.md，中文用 docs/zh/_sidebar.md
-        // docsify 默认会为每个目录找它自己的 _sidebar.md，这里显式兜底
+        // 双语侧边栏
+        // docsify 按「页面所在目录」逐级向上找 _sidebar.md。中文镜像在
+        // docs/zh/ 下，所以 /zh/ 开头的路径必须落到 /zh/_sidebar.md。
+        // 这里的 alias 只做兜底（覆盖深层子目录），不能把 /zh/ 映射到根：
+        // 否则中文侧边栏里的相对链接会被当成英文路径，点了跳到英文页。
         alias: {
             '/zh/_sidebar.md': '/zh/_sidebar.md',
-            '/zh/(.*)/_sidebar.md': '/zh/_sidebar.md',
-            '/(.*)/_sidebar.md': '/_sidebar.md'
+            '/zh/.*/_sidebar.md': '/zh/_sidebar.md',
+            '/[^z].*/_sidebar.md': '/_sidebar.md'
         },
         // 此时插件已全部注册完毕（document.write 是同步执行的）
         plugins: D.activePlugins().map(function (item) { return item.factory; })

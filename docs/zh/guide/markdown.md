@@ -9,10 +9,9 @@
 ## 二级标题
 ### 三级标题
 ```
+一级标题是脚本取文章名的依据（`analyze_docs.py`、`build_tags.py` 都读它）。标题自动生成锚点 ID：英文转小写、去 ASCII 标点、空格换 `-`，中文与全角标点原样保留 —— `## 目录结构` → `目录结构`，`## Node 与 Python` → `node-与-python`。要指定固定锚点：`## 自定义锚点 :id=my-anchor`。
 
-一级标题是脚本取文章名的依据（`analyze_docs.py`、`build_tags.py` 都读它）。标题自动生成锚点 ID：英文转小写、去 ASCII 标点、空格换 `-`；中文与全角标点原样保留。`## 目录结构` → `目录结构`，`## Node 与 Python` → `node-与-python`。指定固定锚点：`## 自定义锚点 :id=my-anchor`。
-
-## 强调与列表
+## 强调、列表、引用
 
 ```markdown
 **粗体**  *斜体*  ***粗斜体***  ~~删除线~~
@@ -21,19 +20,14 @@
 - 无序项
     - 二级缩进
 1. 有序项
-- [ ] 未完成（复选框只展示）
-- [x] 已完成
-```
+- [ ] 未完成（复选框只展示，不能点）
 
-## 引用
-
-```markdown
 > 单行引用
 >
 > 第二段引用
 ```
 
-本站支持 docsify 的两种提示块，分别渲染为 `.tip`、`.warn` 样式；`> [!NOTE]` 这类 GitHub callout 不会渲染：
+docsify 另有两种提示块，渲染成 `.tip` / `.warn` 样式；`> [!NOTE]` 这类 GitHub callout 本站不渲染：
 
 ```markdown
 !> 重要提示
@@ -48,12 +42,12 @@
 [带标题](https://docsify.js.org "hover 提示")
 ```
 
-站内链接必须写根绝对路径：中文页面用 `/zh/` 开头，英文页面用 `/` 开头。
+站内链接必须写根绝对路径：中文页面 `/zh/` 开头，英文页面 `/` 开头。
 
 ```markdown
 [目录结构](/zh/guide/structure.md)        ← 写在 docs/zh/ 下
 [Project structure](/guide/structure.md)  ← 写在 docs/ 下
-[倒计时](/zh/showcase/new-year-countdown.html ':ignore')   ← 直接开真实文件
+[倒计时](/zh/showcase/new-year-countdown.html ':ignore')   ← 直接打开真实文件
 ```
 
 > 别用相对链接（`structure.md`、`./structure.md`），docsify 会解析成 `#/structure.md`，路由错乱。
@@ -75,28 +69,18 @@
 | a | b | c |
 ```
 
-**数字列自动右对齐**，不用写对齐冒号（纯数字单元格会加 `.num` 类）：
+**数字列自动右对齐**，不用写对齐冒号（纯数字单元格会加 `.num` 类）。**纵向合并**：单元格写 `^` 表示与上一行同列合并。
 
 ```markdown
-| 项目 | 数量 | 占比 |
+| 分类 | 条目 | 数量 |
 | :--- | :--- | :--- |
-| 博客 | 12 | 46% |
-| 作品集 | 4 | 15% |
-```
-
-**纵向合并**：单元格写 `^` 表示与上一行同列合并。
-
-```markdown
-| 分类 | 条目 | 说明 |
-| :--- | :--- | :--- |
-| 写文章 | 新建 Markdown | 放 `docs/zh/blog/` |
-| ^ | 补侧边栏 | 在 `docs/zh/_sidebar.md` 加一行 |
-| 做页面 | 单文件 HTML | 放 `docs/zh/showcase/` |
+| 写文章 | 新建 Markdown | 12 |
+| ^ | 补侧边栏 | 46% |
 ```
 
 ## 代码块
 
-行内代码用单反引号。代码块第一行反引号后写语言标识，会显示语言名、复制按钮、折叠箭头：
+行内代码用单反引号。代码块第一行反引号后写语言标识，会显示语言名、复制按钮、折叠箭头；示例本身要用四个反引号包住：
 
 ````markdown
 ```python
@@ -105,14 +89,7 @@ def hello(name: str) -> str:
 ```
 ````
 
-已做中文名映射的标识：`bash` `sh` `shell` `python` `py` `javascript` `js` `typescript` `ts` `json` `yaml` `yml` `html` `css` `markdown` `md` `text` `txt`。其它语言（`sql`、`diff`、`java`、`cpp` 等）照常高亮，标题栏显示大写标识。`diff` 带增删配色：
-
-````markdown
-```diff
-+ 新增的行
-- 删除的行
-```
-````
+已做中文名映射的标识：`bash` `sh` `shell` `python` `py` `javascript` `js` `typescript` `ts` `json` `yaml` `yml` `html` `css` `markdown` `md` `text` `txt`。其它语言（`sql`、`diff`、`java`、`cpp` 等）照常高亮，标题栏显示大写标识。
 
 ## 数学公式
 
@@ -130,7 +107,7 @@ $$
 
 纯数字 `$100` 不会被当成公式。正文要显示美元符号又不触发公式，用实体写 `&#36;E = mc^2&#36;`。
 
-## 流程图（Mermaid）
+## 流程图
 
 用 `mermaid` 代码块，支持流程图、时序图、类图、甘特图：
 
@@ -145,7 +122,7 @@ flowchart LR
 
 ## 脚注
 
-正文写 `[^1]`，页面底部生成可跳转的脚注块。定义必须用 `<p>` 包起来：
+正文写 `[^1]`，页面底部生成可跳转的脚注块。定义**必须用 `<p>` 包起来**：
 
 ```markdown
 正文里需要出处的地方[^1]。
@@ -153,42 +130,30 @@ flowchart LR
 <p>[^1]: 脚注内容写在这里。</p>
 ```
 
-裸写 `[^1]: 内容` 不会生成脚注块——docsify 会把它并进上一段，`footnote.js` 只认被 `<p>` 包裹的定义。
+裸写 `[^1]: 内容` 不会生成脚注块 —— docsify 会把它并进上一段，`footnote.js` 只认被 `<p>` 包裹的定义。
 
-## 目录（TOC）
+## 目录、分隔线、原生 HTML
 
-docsify **没有** `[TOC]` 语法，写了会原样输出。手写链接即可，锚点按标题规则生成：
+docsify **没有** `[TOC]` 语法，写了会原样输出。手写链接即可，锚点按上面的标题规则生成；侧边栏的多级目录来自 `docs/zh/_sidebar.md` 的嵌套列表，与正文无关。
 
 ```markdown
 ## 目录
 
 - [标题](#标题)
-- [表格](#表格)
 - [自定义锚点](#my-anchor)
 ```
 
-侧边栏的多级目录来自 `docs/zh/_sidebar.md` 的嵌套列表，与正文无关。
-
-## 分隔线与原生 HTML
-
-```markdown
----
-```
-
-紧贴文字下一行的 `---` 会被当成 setext 标题（二级标题），上下各留一个空行才是分隔线。原生 HTML 可内联，样式全部内联——站点 CSS 不认识你临时起的类名：
-
-```html
-<div align="center"><strong>居中加粗</strong></div>
-```
+紧贴文字下一行的 `---` 会被当成 setext 标题（二级标题），上下各留一个空行才是分隔线。原生 HTML 可以直接内联（`<div align="center"><strong>居中加粗</strong></div>`），样式请全部内联 —— 站点 CSS 不认识你临时起的类名。
 
 ## 本站不支持的写法
+
+下面这些在原文档里出现过，但本站没有对应插件，写了只会原样输出：
 
 | 写法 | 现状 |
 | :--- | :--- |
 | 注音符号 `{汉字\|hàn zì}` | 无插件，原样显示 |
 | 横屏幻灯片 `<![图1](a.jpg),![图2](b.jpg)>` | 无插件，原样显示 |
 | `[TOC]` 自动目录 | 不支持，手写链接或用侧边栏 |
-| `> [!NOTE]` / `> [!TIP]` | 不渲染，用 `!>` / `?>` 代替 |
-| 代码块里套代码块 | 外层用四个反引号 |
+| `> [!NOTE]` / `> [!TIP]` callout | 不渲染，用 `!>` / `?>` 代替 |
 
 需要这些能力时，在 `docs/assets/js/plugins/` 下加插件，并在 `docsify-config.js` 的 `PLUGIN_FILES` 与 `features.config.js` 里登记。

@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-14 17:44:26",
-  "generated_at_iso": "2026-12-14T17:44:26.898584+08:00",
+  "generated_at": "2026-12-14 17:51:42",
+  "generated_at_iso": "2026-12-14T17:51:42.142490+08:00",
   "repo": {
     "name": "Document",
-    "total_files": 128,
-    "total_bytes": 1463017,
+    "total_files": 126,
+    "total_bytes": 1462810,
     "suffix_counts": {
-      ".md": 62,
+      ".md": 60,
       ".js": 21,
       ".css": 9,
       ".py": 8,
@@ -21,23 +21,23 @@
     },
     "suffix_bytes": {
       ".html": 438817,
-      ".md": 327260,
-      ".js": 324776,
+      ".js": 326288,
+      ".md": 312388,
       ".jpg": 154754,
       ".css": 110936,
-      ".py": 68101,
-      ".json": 15045,
-      ".ps1": 10205,
-      "(无扩展名)": 4668,
+      ".py": 79843,
+      ".json": 15130,
+      ".ps1": 10700,
+      "(无扩展名)": 5499,
       ".svg": 4614,
       ".bat": 3495,
       ".yml": 346
     },
     "section_files": {
-      "中文镜像": 31,
+      "中文镜像": 29,
       "静态资源": 26,
-      "仓库根目录": 21,
-      "使用指南": 16,
+      "仓库根目录": 20,
+      "使用指南": 17,
       "自动化脚本": 9,
       "作品集": 5,
       "工作流配置": 4,
@@ -51,15 +51,15 @@
       "统计面板": 1
     },
     "section_bytes": {
-      "仓库根目录": 448594,
-      "静态资源": 414213,
-      "中文镜像": 251364,
+      "仓库根目录": 441052,
+      "静态资源": 415725,
+      "中文镜像": 242937,
       "作品集": 115038,
-      "使用指南": 87052,
-      "自动化脚本": 78481,
-      "统计面板": 19977,
-      "数据与模型": 14710,
-      "站点首页": 11506,
+      "自动化脚本": 90718,
+      "使用指南": 88888,
+      "统计面板": 20050,
+      "数据与模型": 14795,
+      "站点首页": 11525,
       "config": 10656,
       "博客": 5573,
       "logo-full.svg": 2809,
@@ -69,52 +69,52 @@
     },
     "image_count": 7,
     "image_bytes": 159368,
-    "code_lines": 22241,
+    "code_lines": 22598,
     "code_language_lines": {
       "HTML": 9886,
-      "JavaScript": 5942,
+      "JavaScript": 5965,
       "CSS": 3340,
-      "Python": 1985,
+      "Python": 2307,
       "JSON": 668,
-      "PowerShell": 286,
+      "PowerShell": 298,
       "Batch": 126,
       "YAML": 8
     }
   },
   "markdown": {
-    "files": 62,
-    "words": 57275,
-    "lines": 6842,
-    "headings": 561,
-    "code_blocks": 195,
+    "files": 60,
+    "words": 54168,
+    "lines": 6408,
+    "headings": 527,
+    "code_blocks": 171,
     "images": 41,
-    "links": 251,
-    "bytes": 327260
+    "links": 272,
+    "bytes": 312388
   },
   "markdown_by_section": {
     "中文镜像": {
-      "files": 27,
-      "words": 28172,
-      "lines": 2524
+      "files": 25,
+      "words": 26473,
+      "lines": 2238
     },
     "使用指南": {
-      "files": 16,
-      "words": 12326,
-      "lines": 2006
+      "files": 17,
+      "words": 12588,
+      "lines": 2044
     },
     "仓库根目录": {
-      "files": 8,
-      "words": 10856,
-      "lines": 1521
+      "files": 7,
+      "words": 9170,
+      "lines": 1335
     },
     "统计面板": {
       "files": 1,
-      "words": 3350,
+      "words": 3365,
       "lines": 185
     },
     "站点首页": {
       "files": 3,
-      "words": 1037,
+      "words": 1038,
       "lines": 210
     },
     "博客": {
@@ -137,9 +137,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "项目统计",
-      "bytes": 19977,
+      "bytes": 20050,
       "lines": 185,
-      "words": 3350,
+      "words": 3365,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -149,9 +149,9 @@
     {
       "path": "docs/zh/stats/README.md",
       "title": "项目统计",
-      "bytes": 19977,
+      "bytes": 20050,
       "lines": 185,
-      "words": 3350,
+      "words": 3365,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -180,7 +180,7 @@
       "code_blocks": 5,
       "images": 0,
       "links": 0,
-      "last_modified": ""
+      "last_modified": "2026-12-14"
     },
     {
       "path": "docs/zh/guide/features/i18n.md",
@@ -192,18 +192,6 @@
       "code_blocks": 2,
       "images": 0,
       "links": 0,
-      "last_modified": ""
-    },
-    {
-      "path": "docs/zh/guide/markdown.md",
-      "title": "写作语法",
-      "bytes": 6671,
-      "lines": 254,
-      "words": 1408,
-      "headings": 20,
-      "code_blocks": 29,
-      "images": 4,
-      "links": 8,
       "last_modified": "2026-12-14"
     },
     {
@@ -216,7 +204,7 @@
       "code_blocks": 1,
       "images": 0,
       "links": 0,
-      "last_modified": ""
+      "last_modified": "2026-12-14"
     },
     {
       "path": "docs/zh/guide/features/sidebar.md",
@@ -228,7 +216,7 @@
       "code_blocks": 1,
       "images": 0,
       "links": 8,
-      "last_modified": ""
+      "last_modified": "2026-12-14"
     },
     {
       "path": "docs/zh/guide/getting-started.md",
@@ -240,7 +228,7 @@
       "code_blocks": 8,
       "images": 0,
       "links": 4,
-      "last_modified": ""
+      "last_modified": "2026-12-14"
     },
     {
       "path": "docs/zh/README.md",
@@ -276,7 +264,7 @@
       "code_blocks": 2,
       "images": 0,
       "links": 0,
-      "last_modified": ""
+      "last_modified": "2026-12-14"
     },
     {
       "path": "docs/zh/guide/features/tags.md",
@@ -288,7 +276,7 @@
       "code_blocks": 4,
       "images": 0,
       "links": 0,
-      "last_modified": ""
+      "last_modified": "2026-12-14"
     },
     {
       "path": "docs/zh/guide/features/music.md",
@@ -300,6 +288,18 @@
       "code_blocks": 1,
       "images": 0,
       "links": 0,
+      "last_modified": "2026-12-14"
+    },
+    {
+      "path": "docs/zh/guide/markdown.md",
+      "title": "写作语法",
+      "bytes": 5134,
+      "lines": 159,
+      "words": 1097,
+      "headings": 16,
+      "code_blocks": 15,
+      "images": 4,
+      "links": 7,
       "last_modified": "2026-12-14"
     },
     {
@@ -317,15 +317,15 @@
   ],
   "git": {
     "available": true,
-    "head": "12d92e9",
+    "head": "63ba14c",
     "branch": "refactor/template-v1",
-    "total_commits": 157,
+    "total_commits": 158,
     "first_commit_date": "2026-12-14",
     "last_commit_date": "2026-12-14",
-    "last_commit_subject": "feat(i18n): 改为英文默认 + 中文镜像 /zh，按环境自动匹配语言",
+    "last_commit_subject": "docs: 补齐双语文档体系与开源规范文件",
     "contributors": [
       {
-        "commits": 157,
+        "commits": 158,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -333,9 +333,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 141
+      "2026-12": 142
     },
     "recent_commits": [
+      {
+        "hash": "63ba14c",
+        "date": "2026-12-14",
+        "subject": "docs: 补齐双语文档体系与开源规范文件"
+      },
       {
         "hash": "12d92e9",
         "date": "2026-12-14",
@@ -370,11 +375,6 @@
         "hash": "5be2b76",
         "date": "2026-12-13",
         "subject": "docs: 补充网易云主页链接、用户 ID 和 Cookie 输入说明"
-      },
-      {
-        "hash": "b971cb7",
-        "date": "2026-12-13",
-        "subject": "merge: 播放器账号头像"
       }
     ],
     "tags": [
@@ -510,15 +510,15 @@
     },
     {
       "date": "2026-12-14",
-      "generated_at": "2026-12-14 17:44:26",
-      "md_files": 62,
-      "md_words": 57275,
-      "md_lines": 6842,
-      "md_bytes": 327260,
-      "code_lines": 22241,
-      "total_bytes": 1463017,
-      "total_files": 128,
-      "commits": 157
+      "generated_at": "2026-12-14 17:51:42",
+      "md_files": 60,
+      "md_words": 54168,
+      "md_lines": 6408,
+      "md_bytes": 312388,
+      "code_lines": 22598,
+      "total_bytes": 1462810,
+      "total_files": 126,
+      "commits": 158
     }
   ]
 }
