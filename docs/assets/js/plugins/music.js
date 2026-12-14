@@ -2245,18 +2245,15 @@
                             return path === '/' || path === '';
                         }
 
-                        // 封面页只隐藏「播放器按钮」，语言切换与明暗模式按钮照常显示。
-                        // 封面页恰恰是最需要切换语言的地方：访客第一眼就想切到自己
-                        // 熟悉的语言，所以 .app-nav 不能整个藏起来。
+                        // 封面页：整个 .app-nav（语言/主题/音乐按钮）由 feature-guards.js
+                        // 统一隐藏。这里只负责在封面页不渲染播放器本体；
+                        // 音乐按钮本身挂在 .app-nav 里，会被一起隐藏，无需单独处理。
                         function syncTopControls() {
-                            var nav = document.querySelector('.app-nav');
-                            if (!nav) return;
-                            nav.style.display = '';
-
-                            var toggle = document.getElementById('music-toggle');
-                            if (toggle && toggle.parentElement) {
-                                var holder = toggle.closest('li') || toggle.parentElement;
-                                holder.style.display = isCoverPage() ? 'none' : '';
+                            // 播放器按钮随 .app-nav 一起被 feature-guards 控制，
+                            // 这里只清理封面页的播放器实例。
+                            if (isCoverPage()) {
+                                var el = document.getElementById(PLAYER_ID);
+                                if (el) { el.parentNode.removeChild(el); ap = null; }
                             }
                         }
 

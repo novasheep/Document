@@ -66,10 +66,33 @@
         section.cover .cover-main .cover-buttons {
             text-align: center;
         }
-        section.cover .cover-main a.button,
+        /* 封面大按钮：markdown 里相邻的 [text](url) 链接渲染成按钮 */
         section.cover .cover-main > p > a {
             display: inline-block;
-            margin: 6px 5px;
+            margin: 10px 6px;
+            padding: 10px 26px;
+            border: 2px solid var(--theme-color, #42b883);
+            border-radius: 8px;
+            color: var(--theme-color, #42b883);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.5;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: background-color .18s ease, color .18s ease, transform .18s ease;
+        }
+        section.cover .cover-main > p > a:hover {
+            background-color: var(--theme-color, #42b883);
+            color: #fff;
+            text-decoration: none;
+        }
+        section.cover .cover-main > p > a:first-child {
+            background-color: var(--theme-color, #42b883);
+            color: #fff;
+        }
+        section.cover .cover-main > p > a:first-child:hover {
+            background-color: #37946d;
+            border-color: #37946d;
         }
 
         /* 语言切换器 + 主题按钮：贴在搜索栏同一高度，各自贴合内容大小。
@@ -99,17 +122,14 @@
             display: inline-flex;
             align-items: center;
         }
-        /* docsify 在封面页给 body 加 .close，会把 .app-nav / 角标一起隐藏。
-           这里强制显示，并抬到封面之上，保证首页也能切换语言 / 明暗模式。 */
-        body.close .app-nav,
+        /* docsify 在封面页给 body 加 .close，会把 GitHub 角标一起隐藏。
+           这里只恢复角标；右上角的语言/明暗切换按钮由 feature-guards.js
+           在封面页主动隐藏（封面只保留自身的大按钮），进入内容页再显示。 */
         body.close .github-corner {
             display: block !important;
             visibility: visible !important;
             opacity: 1 !important;
             pointer-events: auto !important;
-        }
-        body.close .app-nav ul {
-            display: flex !important;
         }
         /* 封面是 position:relative 的全屏层，会盖住 fixed 定位的控件，
            这里把控件抬到更高层 */

@@ -99,9 +99,29 @@
             section.appendChild(box);
         }
 
+        // 封面页导航控制：封面页（根路径 #/）只显示封面本身的大按钮，
+        // 不显示右上角的语言切换与明暗模式按钮；进入内容页后恢复。
+        function isCoverPage() {
+            var hash = window.location.hash || '';
+            if (hash === '' || hash === '#') return true;
+            var path = hash.replace(/^#/, '').split('?')[0];
+            return path === '/' || path === '';
+        }
+
+        function syncTopControls() {
+            var nav = document.querySelector('body > .app-nav');
+            if (!nav) return;
+            nav.style.display = isCoverPage() ? 'none' : '';
+        }
+
         hook.doneEach(function () {
             pruneSidebar();
             renderFooter();
+            syncTopControls();
+        });
+
+        hook.mounted(function () {
+            syncTopControls();
         });
     });
 
