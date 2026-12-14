@@ -52,7 +52,7 @@ SECTION_LABELS = {
     "showcase": "作品集",
     "guide": "使用指南",
     "stats": "统计面板",
-    "en": "英文文档",
+    "zh": "中文镜像",
     "assets": "静态资源",
 }
 
@@ -150,6 +150,32 @@ def write_utf8(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
+
+
+def read_repo_slug() -> str:
+    """从 docs/config/site.config.js 里取出 owner/name，用于生成提交链接。
+
+    读不到时返回空串，调用方应自行降级（不生成外链）。
+    这样 fork 之后统计页的提交链接会自动指向使用者的仓库。
+    """
+    config = DOCS_DIR / "config" / "site.config.js"
+    try:
+        text = config.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+
+    # 只在 repository: { ... } 段里找，避免误取 site.name
+    block = re.search(r"repository\s*:\s*\{(.*?)\}", text, re.S)
+    if not block:
+        return ""
+    body = block.group(1)
+
+    def pick(key: str) -> str:
+        m = re.search(rf"{key}\s*:\s*['\"]([^'\"]*)['\"]", body)
+        return m.group(1).strip() if m else ""
+
+    owner, name = pick("owner"), pick("name")
+    return f"{owner}/{name}" if owner and name else ""
 
 
 # --------------------------------------------------------------------------- #
@@ -693,7 +719,7 @@ def render_markdown(payload: dict) -> str:
     add("")
     add(
         f'> 数据由 `code/analyze_docs.py` 自动生成于 **{payload["generated_at"]}**（UTC+8）。'
-        f' 本地运行 `scripts/stats.bat` 或推送后由 GitHub Actions 自动刷新。'
+        f' 本地运行 `stats.bat` 或推送后由 GitHub Actions 自动刷新。'
     )
     add("")
 
@@ -814,12 +840,18 @@ def render_markdown(payload: dict) -> str:
         add("")
         add("| 提交 | 日期 | 说明 |")
         add("| :---: | :---: | :--- |")
-        repo_slug = "novasheep/Document"
+        # 仓库标识从 config/site.config.js 读取，fork 后链接自动指向自己的仓库，
+        # 不需要改脚本。
+        repo_slug = read_repo_slug()
         for commit in git["recent_commits"]:
             subject = commit["subject"].replace("|", "\\|")
             sha = commit["hash"]
-            # 提交哈希直接跳到 GitHub 上对应的 commit 页面
-            link = f"[`{sha}`](https://github.com/{repo_slug}/commit/{sha})"
+            # 有仓库标识时链接到 GitHub 的 commit 页；没有就只显示哈希，
+            # 避免生成 https://github.com//commit/... 这种坏链接
+            if repo_slug:
+                link = f"[`{sha}`](https://github.com/{repo_slug}/commit/{sha})"
+            else:
+                link = f"`{sha}`"
             add(f'| {link} | {commit["date"]} | {subject} |')
         add("")
 

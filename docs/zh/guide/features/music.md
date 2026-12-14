@@ -12,7 +12,7 @@
 | `music.onlineSearch` | `docs/config/services.config.js` | `false` | 是否允许搜索在线音乐；**当前插件未读取此键** |
 | `music.account` | `docs/config/services.config.js` | `false` | 是否支持账号登录；**当前插件未读取此键** |
 
-说明：无论 `onlineSearch` / `account` 取什么值，只要 `api` 非空，搜索框和账号面板都会出现；`api` 留空时搜索会指向相对路径从而失败，账号登录也没有可用的后端。真正决定能力的是 `api` 是否配置。
+说明：无论 `onlineSearch` / `account` 取什么值，只要 `api` 非空，搜索框和账号面板都会出现；`api` 留空时搜索会指向相对路径从而失败，账号登录也没有可用的后端。真正决定能力的是 `api` 是否配置。`onlineSearch`、`account` 这两个键目前是为后续扩展保留的，插件里没有读取。
 
 ## 开关
 

@@ -12,7 +12,6 @@
 | `search.maxAge` | `docs/assets/js/core/docsify-config.js` | `86400000` | 索引缓存时长，单位毫秒，默认一天 |
 | `search.placeholder` | `docs/assets/js/core/docsify-config.js` | `{'/zh/': '搜索', '/': 'Search'}` | 搜索框占位文字，按路径前缀匹配 |
 | `search.noData` | `docs/assets/js/core/docsify-config.js` | `{'/zh/': '找不到结果', '/': 'No Results'}` | 无结果提示 |
-| `count.*` | `docs/assets/js/core/docsify-config.js` | `language: 'chinese'` | 字数统计配置，不属于搜索但同处一处 |
 
 ## 开关
 
@@ -58,10 +57,12 @@ var searchPaths = [
 
 ## 搜索行为
 
-- 输入框固定在侧边栏顶部，`/`、`Ctrl+K`、`Cmd+K` 可以聚焦搜索框；
-- 结果按标题命中权重高于正文排序，正文里会高亮关键词；
-- 索引在 `mounted` 时构建，按 `searchPaths` 逐个拉取 Markdown 并解析，标题层级由 `depth: 6` 决定；
-- 结果只包含标题和片段，本身不展示全文；索引缓存键是 `docsify.search.index` 和 `docsify.search.expires`。
+- 搜索框由 docsify 的 search 插件插在侧边栏（`aside`）前面，视觉上位于侧边栏顶部；
+- 输入会做防抖，停顿约 100ms 后才触发检索；点清除按钮清空结果；
+- 结果按标题命中权重高于正文排序，正文里命中词用 `<em class="search-keyword">` 高亮；
+- 索引在 `mounted` 时构建，按 `searchPaths` 逐个拉取 Markdown 并解析，标题层级由 `depth: 6` 决定；只索引 `depth` 以内的标题，更深的标题不会单独成条；
+- 索引缓存写在 localStorage 的 `docsify.search.index` 与 `docsify.search.expires`，超过 `maxAge` 自动重建；
+- 当前用的 docsify 4.13 版本没有内置 `/` 或 `Ctrl+K` 聚焦快捷键（那是 5.x 的功能），要快捷键得自己加监听。
 
 ## 常见问题
 

@@ -7,7 +7,9 @@
  *  关闭后不仅界面不显示，对应的脚本、CSS、第三方依赖都不会加载，
  *  也不会发出任何网络请求——这是 fork 后能直接上线的前提。
  *
- *  打开某一项之前，先看 docs/guide/features/ 下对应的配置指南。
+ *  打开某一项之前，先看对应的配置指南：
+ *    docs/guide/features/       （英文）
+ *    docs/zh/guide/features/    （中文）
  * ============================================================ */
 
 window.DOCUMENT_FEATURES = {
@@ -32,7 +34,7 @@ window.DOCUMENT_FEATURES = {
     pagination: true,
     // 暗色模式切换按钮
     darkMode: true,
-    // 多语言切换（需要 docs/en/ 有对应内容）
+    // 多语言切换（英文在 docs/，中文镜像在 docs/zh/）
     i18n: true,
 
     // ========== 可选功能：默认关闭 ==========

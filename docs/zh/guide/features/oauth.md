@@ -22,7 +22,7 @@ GitHub 的令牌端点 `https://github.com/login/oauth/access_token` 不返回 C
 ## 授权流程
 
 1. 点「页内编辑」→「使用 GitHub 授权」。`editor.js` 生成 64 位 `verifier` 和 20 位 `state`，存进 localStorage，计算 `S256` challenge，在新标签页打开 `https://github.com/login/oauth/authorize`。
-2. GitHub 授权后带着 `?code=&state=` 跳回站点根地址。常驻脚本 `docs/config/../assets/js/core/oauth-callback.js`（实际路径 `docs/assets/js/core/oauth-callback.js`）把授权码写进 localStorage 的 `docsify-edit-code`，清掉地址栏 query，再跳回原来的 hash 路由。
+2. GitHub 授权后带着 `?code=&state=` 跳回站点根地址。常驻脚本 `docs/assets/js/core/oauth-callback.js` 把授权码写进 localStorage 的 `docsify-edit-code`，清掉地址栏 query，再跳回原来的 hash 路由。
 3. 原页面收到 `storage` 事件后调用 `exchangeCode()`，以 `application/x-www-form-urlencoded` POST 到 `oauth.exchangeUrl`，参数是 `client_id`、`code`、`redirect_uri`、`code_verifier`。
 4. 转发服务返回 JSON 里的 `access_token`，编辑器校验身份和写权限后进入编辑状态。
 

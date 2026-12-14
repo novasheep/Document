@@ -7,7 +7,7 @@
 | 配置项 | 所在文件 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
 | `onlineEditor` | `docs/config/features.config.js` | `false` | 编辑功能开关，打开后加载 `editor.js` |
-| `repository.owner` | `docs/config/site.config.js` | 仓库所有者 | 提交目标的仓库 owner |
+| `repository.owner` | `docs/config/site.config.js` | `'novasheep'` | 提交目标的仓库 owner |
 | `repository.name` | `docs/config/site.config.js` | `Document` | 仓库名 |
 | `repository.branch` | `docs/config/site.config.js` | `'main'` | 提交到哪个分支，也用于编辑链接 |
 | `oauth.clientId` | `docs/config/services.config.js` | `''` | GitHub OAuth App 的 Client ID |

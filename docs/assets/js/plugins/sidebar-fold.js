@@ -14,9 +14,12 @@
     }
 
     Document.register('sidebar-fold', 'sidebarFold', function (hook) {
-        // 侧边栏折叠受 site.config.js 的 navigation.collapsibleGroups 控制
+        // 双层控制：
+        //   features.config.js 的 sidebarFold        —— 这个插件整体是否加载
+        //   site.config.js 的 navigation.collapsibleGroups —— 加载后是否允许折叠
         var NAV_CFG = Document.config.navigation || {};
         if (NAV_CFG.collapsibleGroups === false) return;
+        if (Document.enabled && !Document.enabled('sidebarFold')) return;
 
         var STORE_KEY = 'docsify-nav-fold-v2';
                         var watchedNav = null;

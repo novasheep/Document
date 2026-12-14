@@ -76,7 +76,7 @@
         { feature: null, file: 'image-path.js' },        // 相对路径修正，始终需要
         { feature: null, file: 'footnote.js' },          // 脚注增强
         { feature: null, file: 'feature-guards.js' },    // 落实 statistics/portfolio/tags/footer 等开关
-        { feature: null, file: 'sidebar-fold.js' },      // 内部读 navigation.collapsibleGroups
+        { feature: 'sidebarFold', file: 'sidebar-fold.js' },   // 内部还要看 navigation.collapsibleGroups
         { feature: 'darkMode', file: 'theme.js' },       // 深色模式切换按钮
         { feature: 'tableEnhance', file: 'table-enhance.js' },
         { feature: 'math', file: 'math.js' },

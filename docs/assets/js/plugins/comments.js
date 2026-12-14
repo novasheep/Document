@@ -47,15 +47,37 @@
                         }
 
                         function buildPlaceholder() {
+                            // 占位提示跟随当前语言，双语站点两边都能看懂
+                            var zh = Document.lang && Document.lang() === 'zh';
+                            var guide = zh
+                                ? '#/zh/guide/features/comment'
+                                : '#/guide/features/comment';
+                            if (zh) {
+                                return '' +
+                                    '<div class="giscus-wrap">' +
+                                    '<div class="giscus-title">💬 评论与讨论</div>' +
+                                    '<div class="giscus-placeholder">' +
+                                    '评论区尚未启用：先在仓库里开启 <strong>Discussions</strong>，' +
+                                    '再到 <a href="https://giscus.app" target="_blank" rel="noopener">giscus.app</a> ' +
+                                    '拿到 <code>repoId</code> 与 <code>categoryId</code>，' +
+                                    '填入 <code>docs/config/services.config.js</code> 的 <code>giscus</code> 段，' +
+                                    '并在 <code>docs/config/features.config.js</code> 里把 ' +
+                                    '<code>comments</code> 设为 <code>true</code>。' +
+                                    '详细步骤见 <a href="' + guide + '">评论配置指南</a>。' +
+                                    '</div></div>';
+                            }
                             return '' +
                                 '<div class="giscus-wrap">' +
-                                '<div class="giscus-title">💬 评论与讨论</div>' +
+                                '<div class="giscus-title">💬 Comments</div>' +
                                 '<div class="giscus-placeholder">' +
-                                '评论区尚未启用：请先在本仓库开启 <strong>Discussions</strong>，' +
-                                '然后到 <a href="https://giscus.app" target="_blank" rel="noopener">giscus.app</a> ' +
-                                '授权并复制生成的 <code>data-repo-id</code> 与 <code>data-category-id</code>，' +
-                                '填入 <code>docs/index.html</code> 中的 <code>GISCUS</code> 配置并设为 ' +
-                                '<code>enabled: true</code>。详细步骤见 <a href="#/guide/comment">评论配置指南</a>。' +
+                                'Comments are not enabled. Turn on <strong>Discussions</strong> in the ' +
+                                'repository, get <code>repoId</code> and <code>categoryId</code> from ' +
+                                '<a href="https://giscus.app" target="_blank" rel="noopener">giscus.app</a>, ' +
+                                'put them in the <code>giscus</code> section of ' +
+                                '<code>docs/config/services.config.js</code>, then set ' +
+                                '<code>comments</code> to <code>true</code> in ' +
+                                '<code>docs/config/features.config.js</code>. ' +
+                                'Full steps: <a href="' + guide + '">comments guide</a>.' +
                                 '</div></div>';
                         }
 

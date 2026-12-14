@@ -48,10 +48,21 @@ https://giscus.app/api/discussions/categories?repo=用户名/仓库名
 ## 行为说明
 
 - 主题：`comments.js` 根据 `body.theme-dark` 决定初始主题，切换明暗模式时由 `theme.js` 用 `postMessage` 通知 iframe 同步。
-- 唯一性：同一路由只挂一次脚本，路由变化时移除旧容器重建；记住逻辑里 `mountedFor` 用来避免重复注入。
+- 唯一性：同一路由只挂一次脚本，路由变化时移除旧容器重建；`mountedFor` 记录已挂载的路由，避免重复注入。
 - 发第一条评论时才会创建 Discussion；控制台里出现 `Discussion not found` 只是还没人评论，不是错误。
 - 评论区需要的 `repo` 必须是公开仓库，否则访客看不到讨论。
 
-## 注意事项
+## 评论不显示怎么查
 
-源码里占位提示仍写着「填入 `docs/index.html` 中的 `GISCUS` 配置」，那是旧版说明；当前配置以 `docs/config/services.config.js` 为准。
+1. 打开浏览器控制台，看有没有 `giscus is not installed`：有的话是第二步 App 没装到对应仓库。
+2. 看到 `Discussion not found` 不用慌，这是还没人发过言，第一条评论发出后才会创建讨论串。
+3. 检查 `giscus.repo` 与 `giscus.repoId` 是否属于同一个仓库；换了仓库要重新在 giscus.app 生成。
+4. 检查 `services.config.js` 里的 `category` 和 `categoryId` 是否对应同一个分类，分类被删或改名都会挂不上。
+5. 页面是 `file://` 直接打开时不会工作，必须走 HTTP 服务（`preview.bat` 或 `python -m http.server`）。
+
+## 备注
+
+- 源码头部的注释和占位提示里还留着 `docs/index.html` 中 `GISCUS` 配置、`enabled: true` 的旧说法；当前实际读取的是 `docs/config/services.config.js` 的 `giscus` 段，开关在 `features.config.js`。
+- 占位提示里的「详细步骤见 评论配置指南」链接指向旧路径 `#/guide/comment`，中文站点应访问 `/zh/guide/features/comment.md`。
+- 想改 giscus 的颜色，最省事的是跟随全局明暗（默认行为）；要固定主题，可在 `comments.js` 里把 `theme` 改成 `light`、`dark` 或 `preferred_color_scheme`。
+- 评论数据存在仓库的 Discussions 标签页，想删、想锁跟普通讨论一样操作。

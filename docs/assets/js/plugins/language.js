@@ -264,6 +264,8 @@
                 current.textContent = LABELS[lang];
                 document.documentElement.setAttribute('lang', HTML_LANG[lang] || 'en');
             }
+            // 标题与 meta description 随语言变化
+            if (typeof D.refreshMeta === 'function') D.refreshMeta();
         });
 
         // 暴露给其它插件/调试使用

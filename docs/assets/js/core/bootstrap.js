@@ -172,21 +172,42 @@
         document.documentElement.setAttribute('data-theme-mode', mode);
     }
 
+    // ---------- 当前语言与本地化文案 ----------
+    // 语言前缀约定：中文在 /zh/，其余一律视为默认语言（英文）
+    function currentLang() {
+        var path = window.location.hash || '';
+        path = path.replace(/^#/, '').split('?')[0];
+        return /^\/zh(\/|$)/.test(path) ? 'zh' : 'en';
+    }
+
+    // 取某个字段的本地化值：优先 localized[lang]，回退到 site 本身
+    function localized(field) {
+        var lang = currentLang();
+        var loc = (siteConfig.localized && siteConfig.localized[lang]) || {};
+        if (loc[field] !== undefined && loc[field] !== '') return loc[field];
+        return (siteConfig.site && siteConfig.site[field]) || '';
+    }
+
     // ---------- 注入 meta 与标题 ----------
     function applyMeta() {
-        document.title = siteConfig.site.name +
-            (siteConfig.site.tagline ? ' · ' + siteConfig.site.tagline : '');
+        var tagline = localized('tagline');
+        var desc = localized('description');
 
-        var desc = document.querySelector('meta[name="description"]');
-        if (!desc) {
-            desc = document.createElement('meta');
-            desc.setAttribute('name', 'description');
-            document.head.appendChild(desc);
+        document.title = siteConfig.site.name + (tagline ? ' · ' + tagline : '');
+
+        var meta = document.querySelector('meta[name="description"]');
+        if (!meta) {
+            meta = document.createElement('meta');
+            meta.setAttribute('name', 'description');
+            document.head.appendChild(meta);
         }
-        desc.setAttribute('content', siteConfig.site.description || siteConfig.site.name);
+        meta.setAttribute('content', desc || siteConfig.site.name);
 
-        // 语言
-        document.documentElement.setAttribute('lang', siteConfig.site.language || 'zh-CN');
+        // 语言标记：让浏览器与屏幕阅读器知道当前页语言
+        document.documentElement.setAttribute(
+            'lang',
+            currentLang() === 'zh' ? 'zh-CN' : (siteConfig.site.language || 'en')
+        );
     }
 
     // ---------- 插件注册表 ----------
@@ -257,6 +278,12 @@
         enabled: function (key) {
             return features[key] === true;
         },
+
+        // 当前语言与本地化文案（供插件使用）
+        lang: currentLang,
+        localized: localized,
+        // 语言切换后刷新标题与 meta
+        refreshMeta: applyMeta,
 
         // 内部使用：按注册顺序返回启用的插件工厂
         activePlugins: function () {

@@ -1,160 +1,217 @@
-# 贡献指南
+# Contributing
 
-这个仓库是个人文档站，但也欢迎提 Issue / PR。下面是我自己用的分支与提交规则，照着做能省掉很多来回沟通。
+Thanks for taking the time to contribute. This page covers the conventions that
+keep the project consistent.
 
-## 在网页端直接编辑
+## Ways to contribute
 
-每篇文章右上角、「834 字」左边有 **编辑** 按钮。点开后在弹窗里改这篇 Markdown，保存即提交到 GitHub，Actions 自动部署，不用开终端。
+| Type | How |
+| :--- | :--- |
+| Bug, dead link, broken layout | Open an issue with the page URL and a screenshot |
+| Feature idea | Open an issue describing the use case first |
+| Documentation fix | Branch as `docs/*`, open a PR |
+| Code change | Branch as `feat/*` or `fix/*`, run the checks, open a PR |
+| Security issue | **Do not** open a public issue — see [SECURITY.md](SECURITY.md) |
 
-### 方式一：GitHub 官方授权（推荐，配置一次即可）
+## Branch model
 
-站点顶部的 `window.__GITHUB_OAUTH` 填好 `clientId` 与 `exchangeUrl` 之后，「编辑」会直接弹出
-**GitHub 官方授权窗口**：点 `Authorize` → 回到页面自动进入编辑，不需要手动粘贴任何令牌。
+Short-lived branches off `main`. No Git Flow.
 
-- 注册 OAuth App：<https://github.com/settings/developers>，回调地址填站点根地址；
-- 令牌交换服务：部署仓库里 [`oauth/worker.js`](oauth/worker.js) 到 Cloudflare Workers（免费额度足够）；
-- 完整步骤见 [`oauth/README.md`](oauth/README.md)。
+| Branch | Purpose | Deploys? |
+| :--- | :--- | :--- |
+| `main` | Released template | Yes, on push |
+| `dev` | Integration, for larger changes | No |
+| `archive/personal` | Original author's site snapshot | No |
+| `feat/*` | New capability | No |
+| `fix/*` | Bug fix | No |
+| `docs/*` | Documentation only | No |
+| `refactor/*` | Restructuring, behaviour unchanged | No |
 
-授权只申请 `public_repo`；令牌只存在当前标签页的 `sessionStorage`，关闭标签页即失效；
-保存前会调用 API 校验账号对该仓库确实有 `contents: write` 权限，没有权限的账号无法提交。
+Lowercase, hyphen-separated: `feat/auto-sidebar`, `fix/sidebar-404`.
 
-### 方式二：细粒度访问令牌（没有配置 OAuth 时的回退）
-
-1. 打开 <https://github.com/settings/personal-access-tokens/new>；
-2. Resource owner 选 `novasheep`，Repository access 只勾 `Document` 这一个仓库；
-3. Repository permissions 给 **Contents: Read and write**，其余都不用开；
-4. 过期时间设 30～90 天，生成后复制令牌（只显示一次）。
-
-把令牌粘进弹窗、点「验证并进入编辑」，同样会先校验写权限。想提前作废，去 <https://github.com/settings/tokens> 撤销它。
-
-### 方式三：直接进 GitHub 官方编辑器
-
-弹窗里的「在 GitHub 中编辑此页」会跳到 github.dev（GitHub 自带的网页版 VS Code），
-用你已登录的会话直接改文件、提交，连令牌都不用建，权限也由 GitHub 自己校验。
-
-## 分支模型
-
-项目用「主干 + 短生命周期功能分支」的轻量模型，不搞 Git Flow 那一套。
-
-| 分支 | 用途 | 谁能推 | 部署 |
-| :--- | :--- | :--- | :--- |
-| `main` | 线上版本，随时可发布 | 仅通过 PR 合并 | 自动部署到 Pages |
-| `dev` | 集成分支，攒下一次发布的改动 | 维护者 | 不部署 |
-| `feat/*` | 新功能、新页面、新文章 | 任何人 | 不部署 |
-| `fix/*` | 修 Bug、修错别字、修死链 | 任何人 | 不部署 |
-| `docs/*` | 纯文档调整 | 任何人 | 不部署 |
-| `chore/*` | 依赖、脚本、工作流调整 | 维护者 | 不部署 |
-
-> 分支名一律小写，用短横线分隔：`feat/showcase-thumbnails`、`fix/sidebar-404`。
-
-## 日常工作流
+## Workflow
 
 ```bash
-# 1. 从最新 main 开分支
 git switch main
 git pull --rebase
-git switch -c feat/my-new-post
+git switch -c feat/my-change
 
-# 2. 写内容
-#    docs/blog/2026/my-new-post.md
-#    docs/_sidebar.md 增加一行
+# make your changes
 
-# 3. 提交（用 sync.bat 也行，会自动带上前缀）
 git add -A
-git commit -m "feat(blog): 新增一篇 Actions 部署笔记"
-
-# 4. 推送并开 PR
-git push -u origin feat/my-new-post
+git commit -m "feat(sidebar): 支持按标题自动生成目录"
+git push -u origin feat/my-change
 ```
 
-在 GitHub 上开 PR 到 `main`，CI 会跑链接检查与编码检查，通过后合并即可。
+Then open a pull request against `main`. CI must pass.
 
-## 提交信息规范
+## Commit messages
 
-采用 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/)：
+[Conventional Commits](https://www.conventionalcommits.org/):
 
 ```text
-<类型>(<范围>): <描述>
+<type>(<scope>): <description>
 ```
 
-| 类型 | 含义 | 例子 |
+| Type | Use for | Example |
 | :--- | :--- | :--- |
-| `feat` | 新内容、新功能 | `feat(showcase): 新增路由栈演示页` |
-| `fix` | 修复问题 | `fix(sidebar): 修正统计页链接` |
-| `docs` | 文档调整 | `docs(guide): 补充评论配置步骤` |
-| `style` | 格式调整，不影响内容 | `style: 统一表格对齐` |
-| `refactor` | 重构，行为不变 | `refactor(scripts): 拆分同步脚本` |
-| `chore` | 杂项、依赖、工作流 | `chore(ci): 升级 setup-python` |
-| `perf` | 性能优化 | `perf(assets): 压缩作品集图片` |
+| `feat` | New capability | `feat(music): 支持本地歌单` |
+| `fix` | Bug fix | `fix(editor): 修正 OAuth 回调丢失` |
+| `docs` | Documentation | `docs(guide): 补充部署路径说明` |
+| `style` | Formatting only | `style: 统一表格对齐` |
+| `refactor` | Restructure, same behaviour | `refactor(core): 拆分插件注册` |
+| `perf` | Performance | `perf(css): 精简重复选择器` |
+| `test` | Tests | `test(ci): 增加功能开关检查` |
+| `chore` | Maintenance, deps, workflows | `chore(ci): 升级 setup-python` |
 
-**描述用中文，祈使句，不超过 50 字，结尾不加句号。**
+Description in Chinese or English, imperative, under 50 characters, no trailing
+period. Breaking changes get a `!` and a `BREAKING CHANGE:` footer.
 
-破坏性变更在类型后加 `!`，并在正文说明影响：
+## Where changes belong
 
-```text
-feat(guide)!: 调整目录结构，旧链接全部失效
+This matters more than anything else in this file. Getting it wrong means a
+future template upgrade either overwrites your work or silently drops it.
 
-BREAKING CHANGE: chapter1/ 与 chapter2/ 已合并到 guide/
+| You are changing… | Edit |
+| :--- | :--- |
+| Site name, owner, repo, accent colour, language | `docs/config/site.config.js` |
+| Whether a feature is on | `docs/config/features.config.js` |
+| giscus / OAuth / music credentials | `docs/config/services.config.js` |
+| Navigation entries | `docs/_sidebar.md`, `docs/zh/_sidebar.md` |
+| Colours, spacing, typography | `docs/assets/css/*.css` |
+| One feature's behaviour | `docs/assets/js/plugins/<feature>.js` |
+| How configuration becomes `$docsify` | `docs/assets/js/core/docsify-config.js` |
+| Configuration defaults, theme injection | `docs/assets/js/core/bootstrap.js` |
+| Page shell | `docs/index.html` (rarely) |
+
+**Do not** add configuration keys directly to `bootstrap.js` or hardcode values
+in plugins. Everything user-facing goes through `config/`.
+
+## Adding a plugin
+
+1. Create `docs/assets/js/plugins/my-feature.js`:
+
+```javascript
+(function () {
+    'use strict';
+    if (!window.Document) return;
+
+    Document.register('my-feature', 'myFeature', function (hook) {
+        hook.doneEach(function () {
+            // work here
+        });
+    });
+})();
 ```
 
-## 发布流程
+2. Add `myFeature: false` to `docs/config/features.config.js`.
+3. Register the file in `PLUGIN_FILES` inside `docs/assets/js/core/docsify-config.js`.
 
-```text
-feat/*  →  dev  →  main  →  Actions 自动部署
+Three rules for plugins:
+
+- **Register, do not self-execute.** `Document.register` de-duplicates, so
+  repeated hook registration cannot double-bind handlers.
+- **Respect the switch.** If your plugin needs a third-party library, add it to
+  `DEPENDENCIES` keyed by the same switch, so it is never loaded when off.
+- **Do not leak.** If you attach listeners to `window` or `document`, pair them
+  with `Document.onNavigate` cleanup.
+
+`code/check_features.py` fails the build if a declared switch has no consumer, or
+if a plugin file is not registered.
+
+## Adding a post
+
+Put it under `docs/blog/` (English) or `docs/zh/blog/` (Chinese). First line is a
+level-1 heading; follow with date and tags:
+
+```markdown
+# 文章标题
+
+> 2026-12-14
+>
+> 标签：笔记 / 折腾
 ```
 
-1. 功能分支开发完成，PR 到 `dev`；
-2. 攒够一批改动，从 `dev` 开 PR 到 `main`；
-3. CI 通过、自己 review 一遍，squash merge；
-4. `main` 更新触发 `deploy.yml`，1–2 分钟后线上生效；
-5. 打标签记录版本：`git tag -a v2.1.0 -m "站点 2.1"`，`git push --tags`。
+English posts use `> Tags: notes / tinkering` — both forms are parsed.
 
-个人站点可以简化：小改动直接 `feat/*` → `main`，`dev` 只在做大改版时启用。
-
-## 内容约定
-
-### 文章
-
-- 文件名用英文 `kebab-case`，中文标题写在正文一级标题；
-- 首行必须是 `# 标题`（统计脚本靠它取名）；
-- 图片放同级 `images/` 目录，用相对路径引用；
-- 每篇写完在 `docs/_sidebar.md` 补目录项。
-
-### 作品页
-
-- 放 `docs/showcase/`，单文件 HTML，自带样式；
-- 必须有 `<title>` 与 `<meta name="viewport">`；
-- 侧边栏引用时加 `':ignore'`，避免 docsify 尝试解析。
-
-### 禁止事项
-
-- 不要手改 `docs/stats/README.md` 与 `data/stats.json`（脚本生成）；
-- 不要提交 `.env`、`*.key`、`*.secret` 或任何含密钥的文件；
-- 不要提交超过 5MB 的单文件（图片先压缩，见下）；
-- 不要直接 push 到 `main`（紧急修复除外，事后补 PR 说明）。
-
-## 图片压缩
+Add a sidebar entry. Then regenerate the tag page:
 
 ```bash
-# 需要 pillow
+python code/build_tags.py
+```
+
+## Writing in both languages
+
+The site has two parallel trees:
+
+| Language | Content | Sidebar | Access path |
+| :--- | :--- | :--- | :--- |
+| English (default) | `docs/blog/`, `docs/guide/` … | `docs/_sidebar.md` | `/` |
+| Chinese | `docs/zh/blog/`, `docs/zh/guide/` … | `docs/zh/_sidebar.md` | `/zh/` |
+
+If you add a page in one language, add the counterpart too, or at minimum leave
+the sidebar entry out of the other language so visitors do not hit a 404. A link
+inside a Chinese page must carry the `/zh/` prefix:
+
+```markdown
+[结构说明](/zh/guide/structure.md)
+```
+
+Shared assets (logos, thumbnails) are not duplicated.
+
+## Before opening a PR
+
+Run these. CI runs the same checks, so doing it locally saves a round trip.
+
+```bash
+python code/check_links.py --all        # internal links resolve
+python code/check_encoding.py           # UTF-8 without BOM
+python code/check_features.py           # switches match their consumers
+python code/analyze_docs.py --check     # statistics script runs
+python code/build_tags.py --check       # tag script runs
+node code/check_config.js               # configuration is valid
+```
+
+Check JavaScript syntax if you touched any:
+
+```bash
+node --check docs/assets/js/plugins/<file>.js
+```
+
+And preview with your own eyes:
+
+```bash
+python -m http.server 3000 --directory docs
+```
+
+## Prohibited
+
+- No secrets: `.env`, `*.key`, `*.secret`, tokens of any kind
+- No single file over 5 MB — compress images first
+- Do not hand-edit generated files: `docs/stats/README.md`,
+  `docs/zh/stats/README.md`, `docs/blog/tags.md`, `docs/zh/blog/tags.md`,
+  `data/stats.json`, `data/stats-history.json`
+- Do not push directly to `main` — use a branch and a PR
+- Do not add a CSS/JS framework or a build step; the zero-build constraint is
+  deliberate
+
+## Image compression
+
+```bash
 python -c "from PIL import Image; im=Image.open('big.png'); im.thumbnail((1600,1600)); im.save('big.webp','WEBP',quality=82)"
 ```
 
-截图类图片优先 WebP，质量 80–85 肉眼几乎无差；照片类可用 JPEG。
+Screenshots work well as WebP at quality 80–85. Photographs can stay JPEG.
 
-## 本地检查清单
+## Release process
 
-提交前建议跑一遍（`sync.bat` 已自动执行前两项）：
-
-```bash
-python code/analyze_docs.py --check   # 统计脚本可运行
-python code/check_links.py --all      # 站内链接无死链
-python code/check_encoding.py         # 文件都是 UTF-8
-preview.bat                           # 本地预览，肉眼确认
+```text
+feat/* → dev → main → Actions deploys
 ```
 
-## 问题反馈
-
-- Bug / 死链：开 [Issue](https://github.com/novasheep/Document/issues)，附页面链接与截图；
-- 内容建议：在对应页面的评论区留言（基于 Discussions）；
-- 安全相关：不要公开开 Issue，直接邮件联系仓库所有者。
+1. Merge the feature PR into `dev` when it is a larger change, or straight to
+   `main` for small ones.
+2. CI must pass.
+3. Update `CHANGELOG.md` — add the entry under a new version heading.
+4. Tag: `git tag -a v1.1.0 -m "..."` then `git push --tags`.
+5. `main` updating triggers `deploy.yml`; the site is live in a minute or two.

@@ -20,9 +20,9 @@
 
 - 不注入 `assets/js/plugins/theme.js`；
 - 右上角没有太阳/月亮按钮；
-- 初始主题仍由 `bootstrap.js` 的 `applyTheme()` 按 `theme.mode` 应用，切换系统明暗时也会更新（只改根元素 class，不存在 `body.theme-dark`，请看下面的原理）。
+- 初始主题仍由 `bootstrap.js` 的 `applyTheme()` 按 `theme.mode` 应用，系统明暗变化时也会更新根元素的 `dark-scheme`；但 `body.theme-dark` 会一直不存在，而样式表里不少组件级深色规则写的是 `body.theme-dark ...`，所以关掉后深色模式只生效一部分（变量变暗、部分标题和表格没有跟着反色）。要的是完整深色效果，保留 `darkMode: true`。
 
-如果只想隐藏按钮但保留初始主题，也可以保留 `darkMode: true`，把 `site.config.js` 里的 `theme.darkModeToggle` 设为 `false`：`theme.js` 加载后立即返回，不注入按钮。
+如果只想隐藏按钮但保留深色能力，把 `site.config.js` 里的 `theme.darkModeToggle` 设为 `false`：`theme.js` 加载后直接返回，不注入按钮；但这也意味着 `body.theme-dark` 不会被加，和直接关 `darkMode` 的效果相同。
 
 ## 深色模式原理
 
@@ -33,7 +33,7 @@
 
 `00-base.css` 里同时用 `body.theme-dark, html.dark-scheme body` 定义了一套深色 CSS 变量，所以只要根元素带 `dark-scheme`，颜色变量就会切到深色；`theme.js` 负责把 `body.theme-dark` 也同步上，保证第三方组件和 iframe（如 giscus）能读到。
 
-切换按钮的优先级优先级：localStorage 里的 `docsify-theme`（`dark` / `light`）> `theme.mode` > 系统 `prefers-color-scheme`。点按钮会写入 `docsify-theme`，之后覆盖系统设置。
+切换按钮的优先级：localStorage 里的 `docsify-theme`（`dark` / `light`）> `theme.mode` > 系统 `prefers-color-scheme`。点按钮会写入 `docsify-theme`，之后覆盖系统设置。
 
 ## 改配色
 
@@ -53,7 +53,7 @@
 - `theme.mode` 和按钮的区别：`mode` 是初始值，用户点过按钮后以 localStorage 为准；
 - 关闭深色模式想彻底去掉深色样式，可以删掉 `00-base.css` 里的深色变量块，否则系统或旧缓存仍可能触发。
 
-## 开关与按钮的关系
+## 开关与按钮的组合
 
 | 设置 | 结果 |
 | :--- | :--- |

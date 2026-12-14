@@ -17,13 +17,27 @@ window.DOCUMENT_CONFIG = {
         // 站点名：左上角标题、封面、浏览器标签页
         name: 'Document',
         // 一句话简介：写进 <meta name="description">，也用于 SEO
-        description: '一个用 Markdown 写作、推送即发布的文档站模板。',
+        // 双语站点建议用 localized 分别给两种语言，见下方 localized 说明
+        description: 'A zero-build blog template: write Markdown, publish on push.',
         // 副标题 / 标语：显示在封面页
-        tagline: 'Markdown 写作 · 推送即发布',
+        tagline: 'Write in Markdown, publish on push',
         // 语言：站点默认语言（英文为默认，中文镜像在 docs/zh/）
         language: 'en',
         // 站点图标，相对 docs/ 的路径
         logo: './logo.svg'
+    },
+
+    // 按语言覆盖的文案。浏览器标题、meta description、页脚等会按当前语言取这里
+    // 的值；没写的语言回退到上面 site 的对应字段。
+    localized: {
+        en: {
+            description: 'A zero-build blog template: write Markdown, publish on push.',
+            tagline: 'Write in Markdown, publish on push'
+        },
+        zh: {
+            description: '一个用 Markdown 写作、推送即发布的博客模板。',
+            tagline: 'Markdown 写作 · 推送即发布'
+        }
     },
 
     // ---------- 国际化 ----------
