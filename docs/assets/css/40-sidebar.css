@@ -1,0 +1,323 @@
+/* ---------- 侧边栏（图3 风格：纯缩进层级，无“-”，无分割线） ---------- */
+        .sidebar-nav {
+            padding: 0 10px 28px;
+        }
+        .sidebar-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .sidebar-nav li {
+            margin: 0;
+            list-style: none;
+        }
+        /* 彻底去掉主题自带的圆点、“-” 前缀与下划线 */
+        .sidebar-nav li::before,
+        .sidebar-nav li::after,
+        .sidebar-nav .app-sub-sidebar li::before,
+        .sidebar-nav .app-sub-sidebar li::after {
+            display: none !important;
+            content: none !important;
+        }
+        .sidebar-nav a,
+        .sidebar-nav .fold-title {
+            display: flex;
+            align-items: center;
+            border-bottom: 0 !important;
+            border-radius: 5px;
+            line-height: 1.55;
+            text-decoration: none !important;
+            transition: color .14s ease, background .14s ease;
+        }
+        .sidebar-nav a:hover,
+        .sidebar-nav .fold-title:hover {
+            color: var(--theme-color);
+            background: var(--hover-bg);
+        }
+
+        /* 一级（根）：加粗、字号最大 */
+        .sidebar-nav > ul > li > a,
+        .sidebar-nav > ul > li > .fold-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            letter-spacing: .01em;
+            color: var(--nav-l1);
+            padding: 7px 8px;
+        }
+        /* 根级之间只留呼吸间距，不画分割线 */
+        .sidebar-nav > ul > li + li {
+            margin-top: 6px;
+        }
+
+        /* 二级 */
+        .sidebar-nav > ul > li > ul {
+            margin: 1px 0 2px;
+            padding-left: 16px;
+        }
+        .sidebar-nav > ul > li > ul > li > a,
+        .sidebar-nav > ul > li > ul > li > .fold-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--nav-l2);
+            padding: 5px 8px;
+        }
+
+        /* 三级 */
+        .sidebar-nav > ul > li > ul > li > ul {
+            margin: 1px 0 2px;
+            padding-left: 16px;
+        }
+        .sidebar-nav > ul > li > ul > li > ul > li > a,
+        .sidebar-nav > ul > li > ul > li > ul > li > .fold-title {
+            font-size: 13.5px;
+            font-weight: 400;
+            color: var(--nav-l3);
+            padding: 4px 8px;
+        }
+
+        /* 四级及更深：继续缩进，字号再小一档 */
+        .sidebar-nav > ul > li > ul > li > ul > li > ul {
+            margin: 1px 0 2px;
+            padding-left: 14px;
+        }
+        .sidebar-nav > ul > li > ul > li > ul > li > ul li > a {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--nav-l3);
+            padding: 3px 8px;
+            opacity: .88;
+        }
+
+        /* 折叠箭头：细 chevron（图2 风格），展开时朝下、收起时朝右 */
+        .sidebar-nav .fold-title .fold-arrow {
+            flex: none;
+            margin-left: 6px;
+            width: 12px;
+            height: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--nav-arrow);
+            transition: transform .18s ease, color .14s ease;
+            transform: rotate(90deg);
+        }
+        .sidebar-nav .fold-title .fold-arrow svg {
+            width: 11px;
+            height: 11px;
+            display: block;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .sidebar-nav li.collapsed > .fold-title .fold-arrow {
+            transform: rotate(0deg);
+        }
+        .sidebar-nav li.collapsed > ul {
+            display: none;
+        }
+        /* 根级分组：不显示折叠箭头，也不可折叠（图2 的“定制化”就是这样） */
+        .sidebar-nav > ul > li.flat-group > .fold-title {
+            cursor: default;
+        }
+        .sidebar-nav > ul > li.flat-group > .fold-title .fold-arrow {
+            display: none;
+        }
+        .sidebar-nav > ul > li.flat-group.collapsed > ul {
+            display: block;
+        }
+        .sidebar-nav .fold-title {
+            cursor: pointer;
+            user-select: none;
+        }
+        /* 带链接的分组标题：链接铺满整行，高亮交给 .fold-title */
+        .sidebar-nav .fold-title .fold-link {
+            flex: 1 1 auto;
+            min-width: 0;
+            padding: 0;
+            font-size: inherit;
+            font-weight: inherit;
+            color: inherit;
+            background: none !important;
+            border-radius: 0;
+        }
+        .sidebar-nav .fold-title .fold-link:hover {
+            background: none !important;
+        }
+        .sidebar-nav .fold-title .fold-arrow:hover {
+            color: var(--theme-color);
+        }
+
+        /* 文章内标题（subMaxLevel>0 时才会出现） */
+        .sidebar-nav .app-sub-sidebar a {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--nav-l3);
+            padding: 4px 8px;
+            opacity: .88;
+        }
+
+        /* 当前页：绿字 + 右侧笔直的绿色竖条（图4 效果）
+           docsify 把 active 加在 <li> 上，所以两种情况都要覆盖 */
+        .sidebar-nav li.active > a,
+        .sidebar-nav a.active,
+        .sidebar-nav li.active > .fold-title,
+        .sidebar-nav li.active .fold-link {
+            position: relative;
+            color: var(--theme-color) !important;
+            font-weight: 700;
+            background: var(--theme-soft);
+        }
+        /* 竖条用伪元素画在 li 上，笔直不出月牙 */
+        .sidebar-nav li.active {
+            position: relative;
+        }
+        .sidebar-nav li.active::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--theme-color);
+            border-radius: 0;
+            z-index: 1;
+        }
+        /* 行有圆角时，右侧两个角拉平，让竖条贴边 */
+        .sidebar-nav li.active > a,
+        .sidebar-nav li.active > .fold-title {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        /* 当前页所在分组：标题保持原色，便于区分“当前页” */
+        .sidebar-nav li.contains-active > .fold-title {
+            color: var(--nav-l1);
+        }
+
+        /* 评论区 */
+        .giscus-wrap {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border-soft);
+        }
+        .giscus-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            letter-spacing: .01em;
+        }
+        .giscus-placeholder {
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 16px 18px;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.75;
+            background: var(--placeholder-bg);
+        }
+        .giscus-placeholder code {
+            background: var(--code-inline-bg);
+            border-radius: 4px;
+            padding: 1px 5px;
+            color: #476582;
+        }
+        /* giscus iframe 内边距微调，去掉多余留白 */
+        .giscus iframe {
+            width: 100% !important;
+            border: 0 !important;
+        }
+
+        /* 脚注样式 */
+        .footnote {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-left: 3px solid var(--theme-color);
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        .footnote p {
+            margin: 0;
+        }
+        sup a {
+            color: var(--theme-color);
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 0 !important;
+        }
+        sup a:hover {
+            text-decoration: underline;
+        }
+        .footnote a {
+            color: var(--theme-color);
+            text-decoration: none;
+            margin-left: 5px;
+            border-bottom: 0 !important;
+        }
+        .footnote a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mermaid 图表：容器居中，图自适应宽度 */
+        .mermaid {
+            text-align: center;
+            margin: 26px 0;
+            background: transparent !important;
+            border: 0 !important;
+            overflow-x: auto;
+        }
+        .mermaid svg {
+            max-width: 100%;
+            height: auto;
+        }
+        /* 渲染失败时的降级：别把代码块样式套到图上 */
+        .mermaid[data-processed="true"] {
+            background: transparent;
+        }
+        /* KaTeX 数学公式 */
+        .katex-block {
+            overflow-x: auto;
+            overflow-y: hidden;
+            margin: 18px 0;
+            padding: 4px 0;
+        }
+        .katex-block .katex-display {
+            margin: 0;
+        }
+        .katex-error {
+            color: #e74c3c;
+            background: #fdf0ef;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* Logo */
+        .app-name-link {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 10px 0;
+        }
+        .app-name-link img {
+            max-height: 60px;
+            width: auto;
+            margin: 0 auto;
+            vertical-align: middle;
+            display: block !important;
+        }
+        .app-name {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        .app-name-link .app-name-text {
+            display: none;
+        }
+        .sidebar .app-name {
+            text-align: center;
+            padding: 15px 0;
+        }

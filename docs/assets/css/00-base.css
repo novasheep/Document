@@ -1,0 +1,325 @@
+/* ---------- 全局明暗模式 ---------- */
+        :root {
+            --theme-color: #42b883;
+            --theme-soft: #f7fbf9;
+            --text-main: #2c3e50;
+            --text-muted: #8b95a1;
+            --border-soft: #ebedf0;
+            --bg: #ffffff;
+            --text-body: #34495e;
+            --code-bg: #f6f8fa;
+            --code-border: #e8ecf1;
+            --code-text: #3b4a5a;
+            --code-inline-bg: #f4f6f8;
+            --code-inline-text: #476582;
+            --hover-bg: #f7fbf9;
+            --th-bg: #fafbfc;
+            --tr-hover: #fcfdfe;
+            --blockquote-text: #52606d;
+            --placeholder-bg: #fafbfc;
+            --muted-ui: #98a2ad;
+            --table-border: #e3e8ee;
+            --table-stripe: #fafbfc;
+            /* 侧边栏三级文字色与层级引导线 */
+            --nav-l1: #22303f;
+            --nav-l2: #40566c;
+            --nav-l3: #64798c;
+            --nav-guide: #e6edf3;
+            --nav-arrow: #b9c4cf;
+        }
+        /* 深色模式：body.theme-dark 生效；
+           html.dark-scheme 是 <head> 里提前恢复的等价标记，用于消除刷新闪白 */
+        body.theme-dark,
+        html.dark-scheme body {
+            --theme-color: #4ec99a;
+            --theme-soft: #1e2a26;
+            /* 深色下正文用纯白，副文本也提亮，避免发灰看不清 */
+            --text-main: #ffffff;
+            --text-muted: #b8c2cc;
+            --border-soft: #2e3540;
+            --bg: #1a1d22;
+            --text-body: #e8ecf0;
+            --code-bg: #23272e;
+            --code-border: #2e3540;
+            --code-text: #e8ecf0;
+            --code-inline-bg: #2e3540;
+            --code-inline-text: #9fc6e0;
+            --hover-bg: #23272e;
+            --th-bg: #23272e;
+            --tr-hover: #20242b;
+            --blockquote-text: #cdd5dd;
+            --placeholder-bg: #20242b;
+            --muted-ui: #9aa5b0;
+            --table-border: #333b46;
+            --table-stripe: #1f242b;
+            /* 侧边栏三级文字色与层级引导线（深色） */
+            --nav-l1: #ffffff;
+            --nav-l2: #d7dee5;
+            --nav-l3: #b8c2cc;
+            --nav-guide: #2f3641;
+            --nav-arrow: #7b8792;
+        }
+        html {
+            color-scheme: light;
+        }
+        html.dark-scheme {
+            color-scheme: dark;
+        }
+
+        /* 深色模式：覆盖 docsify vue 主题自带的固定颜色 */
+        body.theme-dark .markdown-section h1,
+        body.theme-dark .markdown-section h2,
+        body.theme-dark .markdown-section h3,
+        body.theme-dark .markdown-section h4,
+        body.theme-dark .markdown-section strong {
+            color: var(--text-main);
+        }
+        body.theme-dark .markdown-section {
+            color: var(--text-body);
+        }
+        body.theme-dark .sidebar {
+            border-right-color: var(--border-soft);
+        }
+        /* 深色下侧边栏颜色由 --nav-* 变量统一控制，这里只兜底非层级链接 */
+        body.theme-dark .sidebar-nav a {
+            color: var(--nav-l2);
+        }
+        /* 深色下同样去掉主题自带的前缀 */
+        body.theme-dark .sidebar-nav li::before,
+        body.theme-dark .sidebar-nav .app-sub-sidebar li::before {
+            display: none !important;
+            content: none !important;
+        }
+        body.theme-dark .sidebar-nav li.active > a,
+        body.theme-dark .sidebar-nav a.active {
+            color: var(--theme-color) !important;
+            background: var(--theme-soft);
+        }
+        body.theme-dark .search {
+            background: transparent;
+        }
+        /* 深色模式下搜索框背景跟随主题，不要留浅色块 */
+        body.theme-dark .search input {
+            background: var(--code-inline-bg) !important;
+            color: var(--text-main) !important;
+        }
+        body.theme-dark .search input::placeholder {
+            color: var(--text-muted) !important;
+        }
+        /* 左下角侧边栏开关：深色下换成深底浅图标，别留白块 */
+        body.theme-dark .sidebar-toggle,
+        body.theme-dark .sidebar-toggle .toggle-icon {
+            background: var(--bg) !important;
+            color: var(--text-main) !important;
+        }
+        /* 去掉搜索框底部的分割线（图4 红框那条） */
+        .search,
+        .sidebar .search,
+        .search input {
+            border: 0 !important;
+            border-bottom: 0 !important;
+        }
+        .sidebar > .search {
+            border-bottom: 0 !important;
+        }
+        body.theme-dark .search input,
+        body.theme-dark .search .clear-button {
+            background: var(--code-inline-bg);
+            color: var(--text-body);
+            border-color: var(--border-soft);
+        }
+        body.theme-dark .search input::placeholder {
+            color: var(--text-muted);
+        }
+        body.theme-dark .search .results-panel {
+            background: var(--bg);
+        }
+        body.theme-dark .search .matching-item,
+        body.theme-dark .search-results a {
+            color: var(--text-body);
+            border-bottom-color: var(--border-soft);
+        }
+        /* 深色模式下所有内联 SVG 图标（侧边栏折叠、主题、编辑、搜索等）
+           默认黑色会看不见，统一跟随文字色 */
+        body.theme-dark .sidebar-nav svg,
+        /* 深色模式下的 SVG 图标统一提亮（具体规则放在样式表末尾，见文件尾部） */
+        body.theme-dark .docsify-pagination-container a {
+            color: var(--text-body);
+            border-color: var(--border-soft);
+        }
+        body.theme-dark .docsify-pagination-item-title,
+        body.theme-dark .pagination-item-title {
+            color: var(--text-main) !important;
+        }
+        body.theme-dark .pagination-item-subtitle,
+        body.theme-dark .docsify-pagination-item-subtitle {
+            color: var(--text-muted) !important;
+        }
+        body.theme-dark .markdown-section tr:hover td {
+            background: var(--tr-hover);
+        }
+        /* docsify 主题对偶数列 hover 有独立白色规则，全部压掉 */
+        body.theme-dark .markdown-section tr:hover td:nth-child(2n),
+        body.theme-dark .markdown-section tr td:nth-child(2n) {
+            background: transparent;
+        }
+        body.theme-dark .markdown-section tr:hover td {
+            background: var(--tr-hover) !important;
+        }
+        /* 深色下斑马纹与边框跟随变量 */
+        body.theme-dark .markdown-section tbody tr:nth-child(2n) td {
+            background: var(--table-stripe);
+        }
+        body.theme-dark .markdown-section table,
+        body.theme-dark .markdown-section th,
+        body.theme-dark .markdown-section td {
+            border-color: var(--table-border);
+        }
+        body.theme-dark .markdown-section th {
+            background: var(--th-bg);
+            color: var(--text-main);
+        }
+        body.theme-dark .app-name-link img {
+            /* 新 logo 是黑描边的，深色下反色成白色才看得见 */
+            filter: invert(1) brightness(1.6);
+            opacity: .95;
+        }
+        /* 深色模式下，正文里的 logo 图（首页 logo-full.svg、英文页 logo.svg）
+           也是黑描边，同样要反成白色；徽章图（img.shields.io）不受影响。
+           封面页 section.cover 是纯白底，不在此范围，保持黑色。 */
+        body.theme-dark .markdown-section img[src*="logo-full.svg"],
+        body.theme-dark .markdown-section img[src*="logo.svg"] {
+            filter: invert(1) brightness(1.15);
+        }
+        body.theme-dark .github-corner svg {
+            /* 右上角 GitHub 角标在深色下换成浅绿 */
+            fill: var(--theme-color);
+        }
+        body.theme-dark .github-corner:hover .octo-arm {
+            animation: none;
+        }
+        body.theme-dark #lang-selector {
+            background: transparent !important;
+            border-color: var(--border-soft);
+            color: var(--text-muted);
+        }
+        body.theme-dark .markdown-section blockquote {
+            background: var(--theme-soft);
+            color: var(--blockquote-text);
+        }
+        body.theme-dark .footnote {
+            background: var(--placeholder-bg);
+        }
+        body.theme-dark .count {
+            color: var(--muted-ui) !important;
+        }
+
+        /* 全站背景 */
+        body,
+        .content,
+        .sidebar,
+        .markdown-section,
+        .app-nav {
+            background-color: var(--bg);
+        }
+        body {
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+        .sidebar {
+            border-right: 1px solid var(--border-soft);
+        }
+        .content {
+            left: 300px;
+        }
+        .markdown-section {
+            max-width: 80%;
+            padding: 32px 24px 64px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-body);
+        }
+        /* 标题：去掉下划线装饰，只保留文字；悬停显示锚点可点击跳转 */
+        .markdown-section h1 {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin: 8px 0 20px;
+            color: var(--text-main);
+            border-bottom: 0;
+        }
+        .markdown-section h2 {
+            font-size: 21px;
+            font-weight: 700;
+            margin: 40px 0 14px;
+            color: var(--text-main);
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+        .markdown-section h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 28px 0 10px;
+            color: var(--text-main);
+            border-bottom: 0;
+        }
+        .markdown-section h4,
+        .markdown-section h5,
+        .markdown-section h6 {
+            border-bottom: 0;
+        }
+        /* 标题右侧的锚点链接：默认淡显，悬停变绿，点一下就复制到地址栏并定位。
+           注意：docsify 会把标题文字整体包进 <a class="anchor"><span>文字</span></a>，
+           所以这里不能用 .anchor 控制文字显隐——否则标题会整个消失。
+           改为让 .anchor 沿袭标题颜色，只把末尾的「#」图标弱化。 */
+        .markdown-section h1 > a.anchor,
+        .markdown-section h2 > a.anchor,
+        .markdown-section h3 > a.anchor,
+        .markdown-section h4 > a.anchor {
+            color: inherit !important;
+            font-weight: inherit;
+            text-decoration: none;
+            border-bottom: 0 !important;
+            opacity: 1;
+        }
+        .markdown-section h1 > a.anchor > span,
+        .markdown-section h2 > a.anchor > span,
+        .markdown-section h3 > a.anchor > span,
+        .markdown-section h4 > a.anchor > span {
+            color: inherit;
+        }
+        /* 悬浮时整条标题给一点主题色反馈，提示「可点击跳转」 */
+        .markdown-section h1:hover,
+        .markdown-section h2:hover,
+        .markdown-section h3:hover,
+        .markdown-section h4:hover {
+            cursor: pointer;
+        }
+        .markdown-section h1 > a.anchor:hover,
+        .markdown-section h2 > a.anchor:hover,
+        .markdown-section h3 > a.anchor:hover,
+        .markdown-section h4 > a.anchor:hover {
+            color: var(--theme-color) !important;
+        }
+        .markdown-section h1 > a.anchor:hover > span,
+        .markdown-section h2 > a.anchor:hover > span,
+        .markdown-section h3 > a.anchor:hover > span,
+        .markdown-section h4 > a.anchor:hover > span {
+            color: var(--theme-color);
+        }
+        .markdown-section p {
+            margin: 14px 0;
+        }
+        .markdown-section a {
+            color: var(--theme-color);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(66, 184, 131, .3);
+        }
+        .markdown-section a:hover {
+            border-bottom-color: var(--theme-color);
+        }
+        .markdown-section hr {
+            border: 0;
+            border-top: 1px solid var(--border-soft);
+            margin: 40px 0;
+        }

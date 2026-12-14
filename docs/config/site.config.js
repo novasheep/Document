@@ -1,0 +1,94 @@
+/* ============================================================
+ *  Document · 站点配置
+ * ============================================================
+ *  这是 fork 之后唯一必须改的文件。改完这里，站点名称、仓库链接、
+ *  作者信息、主题色、部署路径就都对了。
+ *
+ *  功能开关在 features.config.js，评论和音乐等外部服务的密钥在
+ *  services.config.js。三个文件加起来就是全部配置。
+ *
+ *  注意：改完记得刷新浏览器（Ctrl+F5），配置走的是 CDN 之外的
+ *  本地文件，但浏览器可能缓存旧的。
+ * ============================================================ */
+
+window.DOCUMENT_CONFIG = {
+    // ---------- 站点基本信息 ----------
+    site: {
+        // 站点名：左上角标题、封面、浏览器标签页
+        name: 'Document',
+        // 一句话简介：写进 <meta name="description">，也用于 SEO
+        description: '一个用 Markdown 写作、推送即发布的文档站模板。',
+        // 副标题 / 标语：显示在封面页
+        tagline: 'Markdown 写作 · 推送即发布',
+        // 语言：zh-CN / en
+        language: 'zh-CN',
+        // 站点图标，相对 docs/ 的路径
+        logo: './logo.svg'
+    },
+
+    // ---------- 作者信息 ----------
+    // 这些内容用在封面、侧边栏底部与文章页脚；留空则不显示
+    author: {
+        name: '',
+        bio: '',
+        avatar: '',
+        github: '',
+        email: ''
+    },
+
+    // ---------- 仓库信息 ----------
+    // GitHub Pages 部署时，这决定了「编辑此页」的跳转地址与评论仓库
+    repository: {
+        // GitHub 用户名或组织名
+        owner: 'novasheep',
+        // 仓库名
+        name: 'Document',
+        // 页内编辑提交到哪个分支
+        branch: 'main'
+    },
+
+    // ---------- 主题 ----------
+    theme: {
+        // 初始模式：auto（跟随系统）/ light / dark
+        mode: 'auto',
+        // 主题色，会注入成 CSS 变量 --theme-color
+        primaryColor: '#42b883',
+        // 是否启用深色模式切换按钮
+        darkModeToggle: true,
+        // 侧边栏宽度
+        sidebarWidth: '300px'
+    },
+
+    // ---------- 部署 ----------
+    deploy: {
+        // 站点根地址，结尾必须带 /
+        // GitHub Pages 项目站形如 https://<owner>.github.io/<name>/
+        // 用户站 / 自定义域名形如 https://example.com/
+        // 留空则按当前访问地址自动推断（推荐，换域名不用改）
+        baseUrl: '',
+        // 仓库根路径是否带子目录（GitHub Pages 项目站会自动推断，一般不用改）
+        subPath: ''
+    },
+
+    // ---------- 导航 ----------
+    // 侧边栏、封面、页脚的行为
+    navigation: {
+        // 是否显示「上一章 / 下一章」
+        pagination: true,
+        // 是否自动展开当前页所在目录
+        expandActive: true,
+        // 侧边栏是否可折叠分组
+        collapsibleGroups: true,
+        // 回到顶部
+        auto2top: true
+    },
+
+    // ---------- 页脚 ----------
+    footer: {
+        enabled: true,
+        // 支持 {year} {name} {owner} 占位符
+        text: '© {year} {name} · 基于 Document 构建',
+        // 页脚附加链接：{ label, url }
+        links: []
+    }
+};

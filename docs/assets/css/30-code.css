@@ -1,0 +1,302 @@
+/* ---------- 代码块：浅色透明背景，macOS 标题栏可折叠 ---------- */
+        .markdown-section pre {
+            position: relative;
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: 10px;
+            padding: 0;
+            margin: 22px 0;
+            overflow: hidden;
+        }
+        /* 标题栏：红黄绿圆点 + 语言名 + 复制 + 折叠，同一行 */
+        .code-head {
+            display: flex;
+            align-items: center;
+            height: 40px;
+            padding: 0 10px 0 24px;
+            background: transparent;
+            cursor: pointer;
+            user-select: none;
+        }
+        .code-head::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 66px;
+            height: 40px;
+            background-image:
+                radial-gradient(circle at 18px 20px, #ff5f57 5px, transparent 5.5px),
+                radial-gradient(circle at 36px 20px, #febc2e 5px, transparent 5.5px),
+                radial-gradient(circle at 54px 20px, #28c840 5px, transparent 5.5px);
+            background-repeat: no-repeat;
+        }
+        .code-lang {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--muted-ui);
+            font-family: 'SF Mono', Menlo, Consolas, monospace;
+        }
+        /* 复制：纯文字，嵌在标题栏里（语言名和箭头中间），由插件注入后移到这里 */
+        .code-copy {
+            border: 0;
+            background: transparent;
+            color: var(--muted-ui);
+            font-size: 12px;
+            cursor: pointer;
+            padding: 3px 6px;
+            margin-left: 12px;
+            border-radius: 4px;
+            transition: color .15s ease;
+            flex: none;
+        }
+        .code-copy:hover {
+            color: var(--theme-color);
+        }
+        .code-collapse {
+            width: 24px;
+            height: 24px;
+            margin-left: 4px;
+            border: 0;
+            background: transparent;
+            color: var(--muted-ui);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            flex: none;
+            border-radius: 50%;
+            transition: color .15s ease, background .15s ease;
+        }
+        .code-collapse:hover {
+            color: var(--theme-color);
+            background: var(--theme-soft);
+        }
+        .code-collapse svg {
+            width: 12px;
+            height: 12px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            transition: transform .2s ease;
+        }
+        .markdown-section pre.collapsed .code-collapse svg {
+            transform: rotate(-180deg);
+        }
+        .markdown-section pre.collapsed code {
+            display: none;
+        }
+        .markdown-section pre code {
+            display: block;
+            background: transparent;
+            padding: 4px 20px 18px;
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: var(--code-text);
+            font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+            overflow-x: auto;
+        }
+        /* docsify 核心通过 pre[data-lang] 的 ::after 显示语言名，与标题栏重复，隐藏 */
+        .markdown-section pre[data-lang]::after {
+            display: none !important;
+            content: none !important;
+        }
+        /* docsify-copy-code 生成的原按钮：隐藏，标题栏里用我们自己的纯文字按钮 */
+        .markdown-section pre > .docsify-copy-code-button {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            clip: rect(0 0 0 0) !important;
+            pointer-events: none !important;
+        }
+        .markdown-section blockquote {
+            border-left: 3px solid var(--theme-color);
+            background: var(--theme-soft);
+            color: var(--blockquote-text);
+            padding: 12px 18px;
+            margin: 18px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .markdown-section blockquote p {
+            margin: 0;
+        }
+        .markdown-section ul,
+        .markdown-section ol {
+            padding-left: 1.4em;
+        }
+        .markdown-section li {
+            margin: 6px 0;
+        }
+
+        /* 首页徽章：可点击，去掉下划线 */
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 18px 0 6px;
+        }
+        .badge-row a {
+            border-bottom: 0 !important;
+            display: inline-block;
+        }
+        .badge-row img {
+            display: block;
+            height: 22px;
+        }
+
+        /* 首页作品卡片 */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin: 18px 0 26px;
+        }
+        .showcase-card {
+            display: block;
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 16px 18px;
+            background: var(--bg);
+            text-decoration: none !important;
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+        .showcase-card:hover {
+            border-color: var(--theme-color);
+            box-shadow: 0 4px 14px rgba(66, 184, 131, .1);
+        }
+        .showcase-card strong {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        .showcase-card span {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .showcase-card em {
+            display: inline-block;
+            margin-top: 10px;
+            font-style: normal;
+            font-size: 12px;
+            color: var(--theme-color);
+        }
+        /* 作品集缩略图：16:10 裁切，悬停轻微放大 */
+        .showcase-card .showcase-thumb {
+            display: block;
+            margin: -16px -18px 12px;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            background: var(--placeholder-bg);
+            aspect-ratio: 16 / 10;
+        }
+        .showcase-card .showcase-thumb img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            transition: transform .35s ease;
+        }
+        .showcase-card:hover .showcase-thumb img {
+            transform: scale(1.04);
+        }
+        /* 没有缩略图时（比如首页那排）保持原来的紧凑样式 */
+        .showcase-card:not(:has(.showcase-thumb)) {
+            padding: 16px 18px;
+        }
+
+        /* 统计页历史趋势图表 */
+        .markdown-section svg.chart {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            margin: 8px 0 4px;
+        }
+        .markdown-section .chart-grid {
+            stroke: var(--border-soft);
+            stroke-width: 1;
+            stroke-dasharray: 3 4;
+            opacity: .75;
+        }
+        .markdown-section .chart-axis {
+            fill: var(--text-muted);
+            font-size: 10.5px;
+            font-family: inherit;
+        }
+        .markdown-section .chart-value {
+            fill: var(--text-body);
+            font-size: 11.5px;
+            font-weight: 600;
+            font-family: inherit;
+        }
+        .chart-meta {
+            margin: 0 0 22px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+        body.theme-dark .markdown-section .chart-grid {
+            stroke: var(--table-border);
+        }
+        body.theme-dark .markdown-section svg.chart circle {
+            fill: var(--bg);
+        }
+
+        /* 标签云 */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0 24px;
+        }
+        .tag-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            font-size: 12.5px;
+            color: var(--text-body) !important;
+            text-decoration: none !important;
+            background: var(--placeholder-bg);
+            transition: all .16s ease;
+        }
+        .tag-chip:hover {
+            border-color: var(--theme-color);
+            color: var(--theme-color) !important;
+            background: var(--theme-soft);
+        }
+        .tag-chip .tag-count {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+        .tag-chip:hover .tag-count {
+            color: var(--theme-color);
+        }
+
+        /* 首页顶部引导 */
+        .home-hero {            border-left: 3px solid var(--theme-color);
+            background: var(--theme-soft);
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin: 20px 0 10px;
+        }
+        .home-hero p {
+            margin: 0;
+            color: var(--blockquote-text);
+            font-size: 15px;
+        }
