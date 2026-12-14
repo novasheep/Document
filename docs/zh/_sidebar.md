@@ -30,5 +30,3 @@
         - [农历新年倒计时](/zh/showcase/new-year-countdown.html ':ignore')
         - [浏览器路由栈实验室](/zh/showcase/browser-routing-lab.html ':ignore')
 - [项目统计](/zh/stats/README.md)
-- 切换语言
-    - [English site](/README.md ':ignore')

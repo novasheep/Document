@@ -1,18 +1,46 @@
 # 音乐播放器
 
-页面右下角挂一个以 APlayer 为核心的播放器面板，支持本地歌单、网易云搜索、账号登录和歌单管理。**默认开启**，接口留空时会优雅降级为只播本地歌单，所以可以安全地保持开启。
+页面右下角挂一个以 APlayer 为核心的播放器面板，支持本地歌单、网易云搜索、账号登录和歌单管理。**默认开启**，开箱即用：搜索框可以直接粘贴网易云链接或数字 ID，账号面板可以粘贴整段 Cookie。
 
 ## 配置
 
 | 配置项 | 所在文件 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
 | `music` | `docs/config/integrations.config.js` | `true` | 播放器开关，打开后加载 `music.js` 与 APlayer |
-| `music.api` | `docs/config/services.config.js` | `''` | 网易云 API 基地址；留空则只播放本地歌单 |
+| `music.api` | `docs/config/services.config.js` | `'https://ncm-api.vercel.app'` | 网易云 API 基地址；留空则只播放本地歌单 |
 | `music.localPlaylist` | `docs/config/services.config.js` | `'./assets/music/local.json'` | 本地歌单文件，相对 `docs/` 的路径 |
-| `music.onlineSearch` | `docs/config/services.config.js` | `false` | 是否允许搜索在线音乐；**当前插件未读取此键** |
-| `music.account` | `docs/config/services.config.js` | `false` | 是否支持账号登录；**当前插件未读取此键** |
+| `music.onlineSearch` | `docs/config/services.config.js` | `true` | 是否允许搜索在线音乐；**当前插件未读取此键**，实际由 `api` 是否配置决定 |
+| `music.account` | `docs/config/services.config.js` | `true` | 是否支持账号登录；**当前插件未读取此键**，实际由 `api` 是否配置决定 |
 
-说明：无论 `onlineSearch` / `account` 取什么值，只要 `api` 非空，搜索框和账号面板都会出现；`api` 留空时搜索会指向相对路径从而失败，账号登录也没有可用的后端。真正决定能力的是 `api` 是否配置。`onlineSearch`、`account` 这两个键目前是为后续扩展保留的，插件里没有读取。
+说明：无论 `onlineSearch` / `account` 取什么值，只要 `api` 非空，搜索框和账号面板都会出现。真正决定能力的是 `api` 是否配置。这两个键目前是为后续扩展保留的，插件里没有读取。
+
+## 搜索框支持粘贴链接和 ID
+
+搜索框（`搜索歌曲、歌手或歌单`）除了关键词，还直接识别网易云链接和纯数字 ID：
+
+| 输入 | 结果 |
+| :--- | :--- |
+| `https://music.163.com/#/playlist?id=13401847173` | 直接打开该歌单 |
+| `https://music.163.com/playlist?id=13401847173` | 同上（不带 `#` 也行） |
+| `https://y.music.163.com/m/playlist?id=999` | 同上（移动端链接） |
+| `https://music.163.com/#/song?id=123456` | 直接定位到该歌曲 |
+| `13401847173`（纯数字） | 歌单模式下当歌单 ID，单曲模式下当歌曲 ID |
+| `周杰伦 晴天` | 按关键词搜索 |
+
+识别在 `music.js` 的 `parseNcmRef()` 里完成：先看是否纯数字，再看是否是 `music.163.com` 域名下的链接，从 `?id=` 或 hash 里的 `?id=` 提取 ID，最后按路径里的 `playlist` / `song` / `album` 判断类型。不是网易云链接就退回普通关键词搜索。
+
+## 账号登录：Cookie 三种写法都认
+
+「账号」面板的 Cookie 标签页支持以下三种粘贴方式，都会自动规范成 `MUSIC_U=…`：
+
+| 粘贴内容 | 是否可用 |
+| :--- | :--- |
+| `MUSIC_U=abc123...` | ✅ 带前缀 |
+| `abc123...`（只有值） | ✅ 裸值，自动补前缀 |
+| `os=pc; MUSIC_U=abc123; __csrf=xyz`（整段 cookie） | ✅ 自动提取 `MUSIC_U` |
+| `cookie: MUSIC_U=abc123` | ✅ 自动去掉 `cookie:` 前缀 |
+
+规范化逻辑在 `normalizeCookie()` 里。Cookie 只存在本标签页 `sessionStorage`（勾选「记住」时存 `localStorage`），不上传、不进仓库。
 
 ## 开关
 

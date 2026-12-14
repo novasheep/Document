@@ -56,7 +56,7 @@
 | Table enhancement | On | Numbers right-aligned, `^` merges rows |
 | Statistics | On | Python script, scheduled by Actions |
 | Tags and archive | On | Generated from post metadata |
-| giscus comments | On | Shows a placeholder until you add your IDs |
+| giscus comments | On | Preconfigured; replace the IDs with your own repo's |
 | Music player | On | Plays local tracks; online search needs an API |
 | In-page editor | On | Falls back to a fine-grained token without OAuth |
 

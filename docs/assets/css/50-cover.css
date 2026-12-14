@@ -144,72 +144,37 @@
         #theme-toggle {
             box-sizing: border-box;
         }
-        /* 语言切换：按钮 + 下拉菜单 */
+        /* 语言切换：原生 select 下拉框 */
         .lang-switch {
             position: relative;
         }
         #lang-selector {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: transparent;
+            background: transparent !important;
             border: 1px solid var(--border-soft);
             border-radius: 6px;
-            padding: 0 9px;
+            padding: 0 22px 0 8px;
             height: 32px;
+            min-width: 0;
+            width: auto;
             font-size: 13px;
-            line-height: 1;
+            line-height: 30px;
             color: var(--text-muted);
             cursor: pointer;
-            transition: color .15s ease, border-color .15s ease;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='none' stroke='%2398a2ad' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 5 5l4-3.5'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 7px center !important;
+            background-size: 10px 6px !important;
+        }
+        #lang-selector option {
+            background: var(--bg);
+            color: var(--text-main);
         }
         #lang-selector:hover,
         #lang-selector:focus {
             outline: none;
             border-color: var(--theme-color);
-            color: var(--theme-color);
-        }
-        #lang-selector svg {
-            transition: transform .15s ease;
-        }
-        .lang-switch.open #lang-selector svg {
-            transform: rotate(180deg);
-        }
-        .lang-menu {
-            display: none;
-            position: absolute;
-            right: 0;
-            top: calc(100% + 6px);
-            min-width: 118px;
-            margin: 0;
-            padding: 4px;
-            list-style: none;
-            background: var(--bg);
-            border: 1px solid var(--border-soft);
-            border-radius: 8px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
-            z-index: 70;
-        }
-        .lang-switch.open .lang-menu {
-            display: block;
-        }
-        .lang-menu li {
-            margin: 0;
-        }
-        .lang-menu button {
-            display: block;
-            width: 100%;
-            text-align: left;
-            padding: 7px 10px;
-            border: 0;
-            border-radius: 5px;
-            background: transparent;
-            color: var(--text-body);
-            font-size: 13.5px;
-            cursor: pointer;
-        }
-        .lang-menu button:hover {
-            background: var(--theme-soft);
             color: var(--theme-color);
         }
         /* 明暗模式切换按钮 */
@@ -233,12 +198,11 @@
             color: var(--theme-color);
             border-color: var(--theme-color);
         }
-        /* 深色模式下语言菜单与按钮配色 */
-        body.theme-dark .lang-menu {
-            box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
-        }
-        body.theme-dark .lang-menu button:hover {
-            background: rgba(255, 255, 255, .07);
+        /* 深色模式下语言下拉框配色 */
+        body.theme-dark #lang-selector {
+            background: transparent !important;
+            border-color: var(--border-soft);
+            color: var(--text-muted);
         }
 
         /* 字数统计 */

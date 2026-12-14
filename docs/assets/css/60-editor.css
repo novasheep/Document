@@ -404,38 +404,8 @@
             padding-left: 12px;
             padding-right: 12px;
         }
-        /* 细滚动条（编辑区 / 预览区）
-           Chrome 里只要写了 scrollbar-width 或 scrollbar-color，就会切到标准滚动条
-           渲染并忽略 ::-webkit-scrollbar（宽度只能到 10~15px）。
-           这里两者都不写，纯用 webkit 规则，才能真正做到 8px。 */
-        html::-webkit-scrollbar,
-        body::-webkit-scrollbar,
-        .inline-editor-area::-webkit-scrollbar,
-        .inline-editor-preview::-webkit-scrollbar,
-        .sidebar::-webkit-scrollbar,
-        .content::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        html::-webkit-scrollbar-track,
-        body::-webkit-scrollbar-track,
-        .sidebar::-webkit-scrollbar-track,
-        .content::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        html::-webkit-scrollbar-thumb,
-        body::-webkit-scrollbar-thumb,
-        .sidebar::-webkit-scrollbar-thumb,
-        .content::-webkit-scrollbar-thumb {
-            background: var(--border-soft);
-            border-radius: 4px;
-        }
-        html::-webkit-scrollbar-thumb:hover,
-        body::-webkit-scrollbar-thumb:hover,
-        .sidebar::-webkit-scrollbar-thumb:hover,
-        .content::-webkit-scrollbar-thumb:hover {
-            background: var(--text-muted);
-        }
+        /* 细滚动条：全局（html/body/侧边栏/正文）的规则已移到 00-base.css，
+           这里只保留编辑区自己的更细滚动条。 */
         .inline-editor-area::-webkit-scrollbar,
         .inline-editor-preview::-webkit-scrollbar {
             width: 6px;

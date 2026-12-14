@@ -732,11 +732,16 @@
 
                         // ---------- 页内 Markdown 编辑器 ----------
                         var inline = null;
+                        // 防重入：findFile 是异步的，inline 要等回调才赋值，
+                        // 快速连点会在异步窗口期内并发插入多个编辑框。
+                        // 用 entering 在「发起读取」的瞬间同步置位，堵住窗口。
+                        var entering = false;
 
                         function enterInlineEdit() {
                             var section = document.querySelector('.markdown-section');
                             if (!section) return;
-                            if (inline) return; // 已经在编辑
+                            if (inline || entering) return; // 已经在编辑或正在进入
+                            entering = true;
 
                             findFile(routeFiles()).then(function(file) {
                                 state.path = file.path;
@@ -958,10 +963,12 @@
                                 });
 
                                 inline = { wrap: wrap, area: area, section: section };
+                                entering = false;
                                 area.focus();
                                 area.setSelectionRange(0, 0);
                                 wrap.scrollIntoView({ block: 'start', behavior: 'smooth' });
                             }).catch(function(e) {
+                                entering = false;
                                 section.classList.remove('ie-editing');
                                 alert('读取文件失败：' + e.message);
                             });
@@ -973,6 +980,7 @@
                             document.body.classList.remove('ie-active');
                             inline.wrap.remove();
                             inline = null;
+                            entering = false;
                             injectButton();
                         }
 

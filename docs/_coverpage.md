@@ -14,7 +14,6 @@ A zero-build, static, configurable blog template.
 - 21 feature switches: turn one off and it genuinely does not load
 
 [Get started](/guide/getting-started.md)
-[Live demo](https://novasheep.github.io/Document/)
 [GitHub](https://github.com/novasheep/Document/)
 
 <!-- background colour -->

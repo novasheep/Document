@@ -41,7 +41,7 @@
             'Asia/Hong_Kong', 'Asia/Macau', 'Asia/Taipei', 'Asia/Singapore'
         ];
 
-        // 语言显示名
+        // 语言显示名（select 里直接写中文/English，LABELS 仅用于可能的调试）
         var LABELS = {
             en: cfg.labels && cfg.labels.en ? cfg.labels.en : 'English',
             zh: cfg.labels && cfg.labels.zh ? cfg.labels.zh : '中文'
@@ -194,20 +194,14 @@
             var wrap = document.createElement('ul');
             wrap.className = 'app-nav-list';
 
-            // 语言切换：用按钮而不是 select，移动端更好点
+            // 语言切换：原生 select 下拉框（与历史版本一致）
             var li = document.createElement('li');
             li.className = 'lang-switch';
             li.innerHTML =
-                '<button id="lang-selector" type="button" aria-label="Switch language">' +
-                '<span class="lang-current"></span>' +
-                '<svg viewBox="0 0 20 20" width="12" height="12" fill="none" ' +
-                'stroke="currentColor" stroke-width="1.8" stroke-linecap="round">' +
-                '<path d="M4 7l6 6 6-6"/></svg>' +
-                '</button>' +
-                '<ul class="lang-menu" role="menu">' +
-                '<li><button type="button" data-lang="en">' + LABELS.en + '</button></li>' +
-                '<li><button type="button" data-lang="zh">' + LABELS.zh + '</button></li>' +
-                '</ul>';
+                '<select id="lang-selector" aria-label="切换语言">' +
+                '<option value="">中文</option>' +
+                '<option value="en">English</option>' +
+                '</select>';
             wrap.appendChild(li);
 
             // 只清掉语言切换器，保留 theme 插件可能已插入的按钮
@@ -221,40 +215,21 @@
                 nav.appendChild(wrap);
             }
 
-            var btn = li.querySelector('#lang-selector');
-            var menu = li.querySelector('.lang-menu');
-            var currentLabel = li.querySelector('.lang-current');
+            var selector = li.querySelector('#lang-selector');
             function syncLabel() {
                 var lang = langOf();
-                currentLabel.textContent = LABELS[lang];
+                selector.value = lang === 'zh' ? '' : 'en';
                 document.documentElement.setAttribute('lang', HTML_LANG[lang] || 'en');
             }
             syncLabel();
 
-            btn.addEventListener('click', function (e) {
-                e.preventDefault();
-                e.stopPropagation();
-                li.classList.toggle('open');
-            });
-
-            // 点菜单项：切换语言
-            menu.addEventListener('click', function (e) {
-                var target = e.target.closest ? e.target.closest('[data-lang]') : null;
-                if (!target) return;
-                e.preventDefault();
-
-                var lang = target.getAttribute('data-lang');
+            // 语言切换：值变化时跳转到对应语言的同一页面
+            selector.addEventListener('change', function (e) {
+                var lang = e.target.value === 'en' ? 'en' : 'zh';
                 saveLang(lang);
-                li.classList.remove('open');
-
                 var dest = localizedPath(currentPath(), lang);
                 window.location.hash = '#' + dest;
                 syncLabel();
-            });
-
-            // 点外面关闭菜单
-            document.addEventListener('click', function (e) {
-                if (!li.contains(e.target)) li.classList.remove('open');
             });
 
             return true;
@@ -267,11 +242,11 @@
         });
 
         hook.doneEach(function () {
-            // 路由切换后同步按钮上的语言名与 <html lang>
-            var current = document.querySelector('.lang-current');
-            if (current) {
+            // 路由切换后同步 select 的值与 <html lang>
+            var selector = document.getElementById('lang-selector');
+            if (selector) {
                 var lang = langOf();
-                current.textContent = LABELS[lang];
+                selector.value = lang === 'zh' ? '' : 'en';
                 document.documentElement.setAttribute('lang', HTML_LANG[lang] || 'en');
             }
             // 标题与 meta description 随语言变化

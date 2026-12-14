@@ -16,10 +16,10 @@ window.DOCUMENT_SERVICES = {
     // 详见 guide/features/comment.md
     giscus: {
         // 评论数据所在的仓库，一般就是你的站点仓库
-        repo: '',            // '你的用户名/仓库名'
-        repoId: '',          // data-repo-id，形如 R_kgDOxxxxxx
+        repo: 'novasheep/Document',
+        repoId: 'R_kgDOQnof-w',
         category: 'Announcements',
-        categoryId: '',      // data-category-id，形如 DIC_kwDOxxxxxx
+        categoryId: 'DIC_kwDOQnof-84DMYQj',
         // 映射方式：docsify 是 hash 路由，必须用 specific
         mapping: 'specific',
         // 是否启用严格匹配
@@ -34,7 +34,7 @@ window.DOCUMENT_SERVICES = {
     // 回调地址必须与站点根地址完全一致
     // 详见 guide/features/oauth.md
     oauth: {
-        clientId: '',
+        clientId: 'Ov23ct5WKGCuIOcjqZKk',
         // 令牌交换服务地址。GitHub 的 token 端点不返回 CORS 头，
         // 必须有一个小服务端代换。自建见 oauth/README.md
         exchangeUrl: '',
@@ -49,13 +49,13 @@ window.DOCUMENT_SERVICES = {
     // 详见 guide/features/music.md
     music: {
         // 网易云 API 基地址。留空则只播放本地歌单
-        api: '',
+        api: 'https://ncm-api.vercel.app',
         // 本地歌单文件，相对 docs/ 的路径
         localPlaylist: './assets/music/local.json',
         // 是否允许搜索在线音乐
-        onlineSearch: false,
+        onlineSearch: true,
         // 是否支持账号登录（扫码 / Cookie）
-        account: false
+        account: true
     },
 
     // ---------- 统计 ----------

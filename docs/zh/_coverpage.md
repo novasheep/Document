@@ -14,7 +14,6 @@
 - 21 个功能开关，关掉就真的不加载
 
 [快速开始](/zh/guide/getting-started.md)
-[在线演示](https://novasheep.github.io/Document/)
 [GitHub](https://github.com/novasheep/Document/)
 
 <!-- 背景色 -->

@@ -809,10 +809,10 @@
                                 '</div>' +
                                 // 粘贴 cookie
                                 '<div class="vip-cookie" id="vip-cookie-pane" style="display:none;">' +
-                                '<p class="music-vip-tip" id="vip-cookie-help">已有网易云登录凭证？此处仅接受 <code>MUSIC_U</code>，格式为 <code>MUSIC_U=…</code>。' +
-                                '按回车后由第三方服务验证。查看公开歌单只需填写用户 ID。</p>' +
+                                '<p class="music-vip-tip" id="vip-cookie-help">粘贴网易云登录 Cookie：支持整段（含 <code>MUSIC_U=…</code>）、单独 <code>MUSIC_U=…</code> 或裸值三种形式。' +
+                                '按回车后验证登录。查看公开歌单只需填写用户 ID。</p>' +
                                 '<div class="music-vip-row">' +
-                                '<input type="password" id="music-vip-cookie" aria-label="网易云登录凭证" aria-describedby="vip-cookie-help" placeholder="MUSIC_U=..." autocomplete="off">' +
+                                '<input type="password" id="music-vip-cookie" aria-label="网易云登录凭证" aria-describedby="vip-cookie-help" placeholder="MUSIC_U=… 或整段 cookie 或裸值" autocomplete="off">' +
                                 '<button type="button" id="music-vip-save">验证登录</button>' +
                                 '</div>' +
                                 '<label class="music-vip-remember"><input type="checkbox" id="music-vip-remember"> 记住</label>' +
@@ -1479,9 +1479,132 @@
                                 });
                             }
 
+                            // 从网易云链接里提取资源类型和 id：
+                            //   https://music.163.com/#/playlist?id=13401847173
+                            //   https://music.163.com/song?id=123   （也兼容 /#/song?id=）
+                            //   https://music.163.com/#/album?id=456
+                            // 纯数字也认（当歌单 id 或歌曲 id，视当前搜索模式而定）。
+                            function parseNcmRef(raw) {
+                                var s = String(raw || '').trim();
+                                if (!s) return null;
+
+                                // 纯数字：按当前模式解释
+                                if (/^\d{3,}$/.test(s)) {
+                                    return {
+                                        kind: searchMode === 'playlists' ? 'playlist' : 'song',
+                                        id: s
+                                    };
+                                }
+
+                                // 只处理网易云域名下的链接
+                                if (!/^https?:\/\//i.test(s)) return null;
+
+                                var url, host, path, params = null;
+                                try {
+                                    url = new URL(s);
+                                    host = url.hostname;
+                                    path = url.pathname;
+                                    params = url.searchParams;
+                                } catch (e) {
+                                    return null;
+                                }
+                                if (!/^(?:[a-z0-9-]+\.)?music\.163\.com$/i.test(host)) return null;
+
+                                // hash 路由形式：https://music.163.com/#/playlist?id=xxx
+                                // hash 里的 ?id= 不在 searchParams，需要手动解析
+                                var qid = params.get('id');
+                                if (!qid && url.hash) {
+                                    var m = /[?&]id=(\d+)/.exec(url.hash);
+                                    if (m) qid = m[1];
+                                }
+                                if (!qid) return null;
+
+                                // 判断资源类型：路径或 hash 里出现 playlist/song/album
+                                var full = (url.pathname + ' ' + url.hash).toLowerCase();
+                                var kind;
+                                if (/\/?playlist|\/?discover\/toplist/.test(full) || /playlist/.test(url.hash)) {
+                                    kind = 'playlist';
+                                } else if (/\bsong\b|\/song/.test(full)) {
+                                    kind = 'song';
+                                } else if (/album/.test(full)) {
+                                    kind = 'album';
+                                } else {
+                                    // 只有 id 没有明确类型：默认歌单（最常见的分享链接）
+                                    kind = 'playlist';
+                                }
+
+                                return { kind: kind, id: qid };
+                            }
+
+                            // 通过歌单 id 直接打开歌单（构造 {id,name} 后走 loadPlaylistAndShow）
+                            function openPlaylistById(pid) {
+                                var box = document.getElementById('music-results');
+                                box.innerHTML = '<div class="music-noresult">正在读取歌单 #' + escapeHtml(pid) + '…</div>';
+                                setView('search');
+                                showViewToggle(false);
+                                showListActions({ show: true, back: true, replace: true, restore: true });
+
+                                fetchPlaylistTrackIds(pid).then(function(ids) {
+                                    if (!ids.length) {
+                                        box.innerHTML = '<div class="music-noresult">这个歌单是空的，或 id 无效</div>';
+                                        return;
+                                    }
+                                    return fetchSongDetails(ids).then(function(songs) {
+                                        songs = songs.filter(Boolean);
+                                        if (!songs.length) {
+                                            box.innerHTML = '<div class="music-noresult">没读到歌曲，可能需要重新填 MUSIC_U</div>';
+                                            return;
+                                        }
+                                        // 歌单名先取 id，后续可用 detail 拿真名
+                                        var pl = { id: pid, name: '歌单 ' + pid };
+                                        // 尝试取真名
+                                        ncmGet('/playlist/detail?id=' + encodeURIComponent(pid)).then(function(j) {
+                                            if (j && j.playlist && j.playlist.name) pl.name = j.playlist.name;
+                                            currentPlaylist = pl;
+                                            currentSongs = songs;
+                                            renderResults(songs);
+                                            setResultsHead((pl.name || '歌单') + ' · ' + songs.length + ' 首', true);
+                                        });
+                                    });
+                                });
+                            }
+
+                            // 通过歌曲 id 直接定位到这首歌（放进结果列表并可直接播放）
+                            function openSongById(sid) {
+                                var box = document.getElementById('music-results');
+                                box.innerHTML = '<div class="music-noresult">正在定位歌曲…</div>';
+                                setView('search');
+                                showListActions({ show: false });
+                                fetchSongDetails([sid]).then(function(songs) {
+                                    songs = songs.filter(Boolean);
+                                    if (!songs.length) {
+                                        box.innerHTML = '<div class="music-noresult">没找到这首歌，id 可能无效或需要会员</div>';
+                                        return;
+                                    }
+                                    currentSongs = songs;
+                                    renderResults(songs);
+                                    setResultsHead('歌曲 · ' + songs.length + ' 首', true);
+                                });
+                            }
+
                             function runSearch() {
                                 var q = input.value.trim();
                                 if (!q) { input.focus(); return; }
+
+                                // 先尝试识别网易云链接 / 纯数字 id
+                                var ref = parseNcmRef(q);
+                                if (ref) {
+                                    if (ref.kind === 'playlist') {
+                                        openPlaylistById(ref.id);
+                                        return;
+                                    }
+                                    if (ref.kind === 'song') {
+                                        openSongById(ref.id);
+                                        return;
+                                    }
+                                    // album 暂不支持，退回关键词搜索
+                                }
+
                                 // 搜索是一个独立视图，统一走状态机
                                 setView('search');
 

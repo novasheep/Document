@@ -1,25 +1,56 @@
 # Music player
 
 An APlayer panel in the bottom-right corner with a local playlist, NetEase Cloud
-Music search, account lookup and playlist management. **On by default** — with
-the API left empty it degrades gracefully to the local playlist, so it is safe
-to leave on.
+Music search, account lookup and playlist management. **On by default** and works
+out of the box: paste a NetEase link or numeric ID into the search box, or paste a
+full cookie into the account panel.
 
 ## Configuration
 
 | Setting | File | Default | Notes |
 | :--- | :--- | :--- | :--- |
 | `music` | `docs/config/integrations.config.js` | `true` | Loads `music.js` and APlayer |
-| `music.api` | `docs/config/services.config.js` | `''` | NetEase-compatible API base URL; empty means local playlist only |
+| `music.api` | `docs/config/services.config.js` | `'https://ncm-api.vercel.app'` | NetEase-compatible API base URL; empty means local playlist only |
 | `music.localPlaylist` | `docs/config/services.config.js` | `'./assets/music/local.json'` | Local playlist file, relative to `docs/` |
-| `music.onlineSearch` | `docs/config/services.config.js` | `false` | Reserved — the plugin never reads it |
-| `music.account` | `docs/config/services.config.js` | `false` | Reserved — the plugin never reads it |
+| `music.onlineSearch` | `docs/config/services.config.js` | `true` | Reserved — the plugin never reads it |
+| `music.account` | `docs/config/services.config.js` | `true` | Reserved — the plugin never reads it |
 
 `onlineSearch` and `account` have no effect in either position. With a non-empty
-`api`, the search box and account panel appear regardless of their values. With
-`api` empty, search requests resolve against a relative path and fail, and the
-account panel has no backend to talk to. What actually decides the capability is
-`music.api`.
+`api`, the search box and account panel appear regardless of their values. What
+actually decides the capability is `music.api`.
+
+## Pasting links and IDs into the search box
+
+Besides keywords, the search box recognises NetEase URLs and bare numeric IDs:
+
+| Input | Result |
+| :--- | :--- |
+| `https://music.163.com/#/playlist?id=13401847173` | Opens that playlist directly |
+| `https://music.163.com/playlist?id=13401847173` | Same, without the `#` |
+| `https://y.music.163.com/m/playlist?id=999` | Same, mobile URL |
+| `https://music.163.com/#/song?id=123456` | Jumps to that track |
+| `13401847173` (digits only) | Playlist ID in playlist mode, song ID in song mode |
+| `Jay Chou sunny day` | Falls back to a keyword search |
+
+The parsing lives in `parseNcmRef()` in `music.js`: it checks for a bare number,
+then whether the host is under `music.163.com`, pulls the ID from `?id=` or from
+the hash, and finally classifies by whether the path mentions
+`playlist` / `song` / `album`. Anything else is treated as a keyword.
+
+## Account login: three cookie formats
+
+The Cookie tab accepts all of these and normalises them to `MUSIC_U=…`:
+
+| Paste | Works |
+| :--- | :--- |
+| `MUSIC_U=abc123...` | ✅ with prefix |
+| `abc123...` (value only) | ✅ bare value, prefix added |
+| `os=pc; MUSIC_U=abc123; __csrf=xyz` (whole cookie) | ✅ extracts `MUSIC_U` |
+| `cookie: MUSIC_U=abc123` | ✅ strips the `cookie:` prefix |
+
+The normalisation lives in `normalizeCookie()`. The cookie is kept in the tab's
+`sessionStorage` (or `localStorage` when "remember" is ticked); it is never
+uploaded and never committed.
 
 ## Switch
 

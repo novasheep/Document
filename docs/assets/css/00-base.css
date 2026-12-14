@@ -323,3 +323,40 @@
             border-top: 1px solid var(--border-soft);
             margin: 40px 0;
         }
+
+        /* ---------- 全局细滚动条 ----------
+           放在基础层而不是编辑器样式里：侧边栏滚动条与编辑器无关，
+           编辑器关闭时也必须保持纤细，否则展开目录会出现粗大的默认滚动条。
+           Chrome 里一旦写了 scrollbar-width / scrollbar-color 就会切到标准
+           滚动条并忽略 ::-webkit-scrollbar，所以这里只用 webkit 规则。 */
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar,
+        .sidebar::-webkit-scrollbar,
+        .content::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        html::-webkit-scrollbar-track,
+        body::-webkit-scrollbar-track,
+        .sidebar::-webkit-scrollbar-track,
+        .content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        html::-webkit-scrollbar-thumb,
+        body::-webkit-scrollbar-thumb,
+        .sidebar::-webkit-scrollbar-thumb,
+        .content::-webkit-scrollbar-thumb {
+            background: var(--border-soft);
+            border-radius: 4px;
+        }
+        html::-webkit-scrollbar-thumb:hover,
+        body::-webkit-scrollbar-thumb:hover,
+        .sidebar::-webkit-scrollbar-thumb:hover,
+        .content::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+        /* 侧边栏滚动容器：只允许纵向滚动，避免横向抖动产生第二条滚动条 */
+        .sidebar {
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
