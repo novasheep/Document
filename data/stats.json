@@ -1,49 +1,49 @@
 {
-  "generated_at": "2026-12-14 17:53:44",
-  "generated_at_iso": "2026-12-14T17:53:44.930758+08:00",
+  "generated_at": "2026-12-15 21:35:46",
+  "generated_at_iso": "2026-12-15T21:35:46.778989+08:00",
   "repo": {
     "name": "Document",
-    "total_files": 126,
-    "total_bytes": 1462520,
+    "total_files": 125,
+    "total_bytes": 1121590,
     "suffix_counts": {
       ".md": 60,
-      ".js": 21,
+      ".js": 22,
       ".css": 9,
-      ".py": 8,
-      ".html": 6,
+      ".py": 6,
       "(无扩展名)": 5,
+      ".html": 5,
       ".json": 4,
+      ".svg": 4,
       ".jpg": 4,
       ".bat": 4,
-      ".svg": 3,
       ".yml": 1,
       ".ps1": 1
     },
     "suffix_bytes": {
-      ".html": 438817,
-      ".js": 326288,
-      ".md": 312097,
+      ".js": 344301,
+      ".md": 320932,
       ".jpg": 154754,
-      ".css": 110936,
-      ".py": 79843,
-      ".json": 15131,
-      ".ps1": 10700,
-      "(无扩展名)": 5499,
-      ".svg": 4614,
-      ".bat": 3495,
+      ".css": 112163,
+      ".html": 74008,
+      ".py": 73244,
+      ".json": 14997,
+      ".ps1": 10998,
+      ".svg": 7152,
+      "(无扩展名)": 5132,
+      ".bat": 3563,
       ".yml": 346
     },
     "section_files": {
       "中文镜像": 29,
       "静态资源": 26,
-      "仓库根目录": 20,
+      "仓库根目录": 18,
       "使用指南": 17,
       "自动化脚本": 9,
       "作品集": 5,
       "工作流配置": 4,
       "站点首页": 4,
+      "config": 4,
       "博客": 3,
-      "config": 3,
       "数据与模型": 2,
       ".nojekyll": 1,
       "logo-full.svg": 1,
@@ -51,30 +51,30 @@
       "统计面板": 1
     },
     "section_bytes": {
-      "仓库根目录": 441052,
-      "静态资源": 415725,
-      "中文镜像": 242796,
-      "作品集": 115038,
-      "自动化脚本": 90718,
-      "使用指南": 88888,
+      "静态资源": 432538,
+      "中文镜像": 245818,
+      "作品集": 115317,
+      "自动化脚本": 92542,
+      "使用指南": 91819,
+      "仓库根目录": 73563,
       "统计面板": 19900,
-      "数据与模型": 14796,
-      "站点首页": 11525,
-      "config": 10656,
+      "数据与模型": 14662,
+      "config": 12265,
+      "站点首页": 11740,
       "博客": 5573,
       "logo-full.svg": 2809,
       "工作流配置": 2276,
       "logo.svg": 767,
       ".nojekyll": 1
     },
-    "image_count": 7,
-    "image_bytes": 159368,
-    "code_lines": 22598,
+    "image_count": 8,
+    "image_bytes": 161906,
+    "code_lines": 15005,
     "code_language_lines": {
-      "HTML": 9886,
-      "JavaScript": 5965,
-      "CSS": 3340,
-      "Python": 2307,
+      "JavaScript": 6259,
+      "CSS": 3348,
+      "HTML": 2189,
+      "Python": 2109,
       "JSON": 668,
       "PowerShell": 298,
       "Batch": 126,
@@ -83,29 +83,29 @@
   },
   "markdown": {
     "files": 60,
-    "words": 53935,
-    "lines": 6408,
-    "headings": 527,
-    "code_blocks": 171,
-    "images": 41,
-    "links": 272,
-    "bytes": 312097
+    "words": 55390,
+    "lines": 6536,
+    "headings": 537,
+    "code_blocks": 172,
+    "images": 44,
+    "links": 267,
+    "bytes": 320932
   },
   "markdown_by_section": {
     "中文镜像": {
       "files": 25,
-      "words": 26446,
-      "lines": 2238
+      "words": 27112,
+      "lines": 2279
     },
     "使用指南": {
       "files": 17,
-      "words": 12588,
-      "lines": 2044
+      "words": 13003,
+      "lines": 2102
     },
     "仓库根目录": {
       "files": 7,
-      "words": 9170,
-      "lines": 1335
+      "words": 9495,
+      "lines": 1359
     },
     "统计面板": {
       "files": 1,
@@ -114,8 +114,8 @@
     },
     "站点首页": {
       "files": 3,
-      "words": 1038,
-      "lines": 210
+      "words": 1041,
+      "lines": 209
     },
     "博客": {
       "files": 3,
@@ -129,8 +129,8 @@
     },
     "作品集": {
       "files": 1,
-      "words": 345,
-      "lines": 58
+      "words": 391,
+      "lines": 64
     }
   },
   "top_documents": [
@@ -159,11 +159,23 @@
       "last_modified": "2026-12-14"
     },
     {
+      "path": "docs/zh/guide/features/music.md",
+      "title": "音乐播放器",
+      "bytes": 7126,
+      "lines": 108,
+      "words": 1619,
+      "headings": 11,
+      "code_blocks": 1,
+      "images": 0,
+      "links": 0,
+      "last_modified": "2026-12-14"
+    },
+    {
       "path": "docs/zh/guide/structure.md",
       "title": "目录结构",
-      "bytes": 8704,
-      "lines": 145,
-      "words": 1490,
+      "bytes": 8855,
+      "lines": 147,
+      "words": 1511,
       "headings": 7,
       "code_blocks": 2,
       "images": 0,
@@ -233,9 +245,9 @@
     {
       "path": "docs/zh/README.md",
       "title": "README",
-      "bytes": 6103,
-      "lines": 143,
-      "words": 1184,
+      "bytes": 6243,
+      "lines": 144,
+      "words": 1213,
       "headings": 7,
       "code_blocks": 4,
       "images": 5,
@@ -245,9 +257,9 @@
     {
       "path": "docs/zh/guide/features/oauth.md",
       "title": "GitHub OAuth",
-      "bytes": 5631,
+      "bytes": 5700,
       "lines": 64,
-      "words": 1174,
+      "words": 1194,
       "headings": 9,
       "code_blocks": 0,
       "images": 0,
@@ -267,6 +279,18 @@
       "last_modified": "2026-12-14"
     },
     {
+      "path": "docs/guide/features/music.md",
+      "title": "Music player",
+      "bytes": 7582,
+      "lines": 162,
+      "words": 1131,
+      "headings": 12,
+      "code_blocks": 1,
+      "images": 0,
+      "links": 0,
+      "last_modified": "2026-12-14"
+    },
+    {
       "path": "docs/zh/guide/features/tags.md",
       "title": "标签与归档",
       "bytes": 4798,
@@ -279,35 +303,11 @@
       "last_modified": "2026-12-14"
     },
     {
-      "path": "docs/zh/guide/features/music.md",
-      "title": "音乐播放器",
-      "bytes": 4788,
-      "lines": 67,
-      "words": 1108,
-      "headings": 8,
-      "code_blocks": 1,
-      "images": 0,
-      "links": 0,
-      "last_modified": "2026-12-14"
-    },
-    {
-      "path": "docs/zh/guide/markdown.md",
-      "title": "写作语法",
-      "bytes": 5134,
-      "lines": 159,
-      "words": 1097,
-      "headings": 16,
-      "code_blocks": 15,
-      "images": 4,
-      "links": 7,
-      "last_modified": "2026-12-14"
-    },
-    {
       "path": "docs/zh/guide/features/comment.md",
       "title": "giscus 评论",
-      "bytes": 5154,
+      "bytes": 5237,
       "lines": 68,
-      "words": 1087,
+      "words": 1108,
       "headings": 8,
       "code_blocks": 1,
       "images": 0,
@@ -317,15 +317,15 @@
   ],
   "git": {
     "available": true,
-    "head": "27b2c0d",
-    "branch": "refactor/template-v1",
-    "total_commits": 159,
+    "head": "e46cfd6",
+    "branch": "main",
+    "total_commits": 173,
     "first_commit_date": "2026-12-14",
     "last_commit_date": "2026-12-14",
-    "last_commit_subject": "fix(i18n): 修正中文侧边栏指向英文页等双语缺陷",
+    "last_commit_subject": "fix(music): 账号面板 ID 栏支持粘贴歌单链接",
     "contributors": [
       {
-        "commits": 159,
+        "commits": 173,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -333,58 +333,59 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 143
+      "2026-12": 157
     },
     "recent_commits": [
       {
-        "hash": "27b2c0d",
+        "hash": "e46cfd6",
         "date": "2026-12-14",
-        "subject": "fix(i18n): 修正中文侧边栏指向英文页等双语缺陷"
+        "subject": "fix(music): 账号面板 ID 栏支持粘贴歌单链接"
       },
       {
-        "hash": "63ba14c",
+        "hash": "191fa4f",
         "date": "2026-12-14",
-        "subject": "docs: 补齐双语文档体系与开源规范文件"
+        "subject": "fix(music): 无歌曲时显示「暂无歌曲」而非「列表只剩一首」"
       },
       {
-        "hash": "12d92e9",
+        "hash": "ac70f9d",
         "date": "2026-12-14",
-        "subject": "feat(i18n): 改为英文默认 + 中文镜像 /zh，按环境自动匹配语言"
+        "subject": "fix(footer): 功能开关同步关闭，两处状态一致"
       },
       {
-        "hash": "1aaeff5",
+        "hash": "592eee1",
         "date": "2026-12-14",
-        "subject": "refactor(core): 拆分 index.html 为配置中心与模块化插件"
+        "subject": "fix(footer): 移除页脚版权文字，默认不显示"
       },
       {
-        "hash": "8885043",
+        "hash": "4b80baa",
         "date": "2026-12-14",
-        "subject": "chore(stats): 自动更新项目统计"
+        "subject": "fix: 侧边栏滚动条隐藏、编辑预览图片路径、README 结构"
       },
       {
-        "hash": "6ccc1c4",
-        "date": "2026-12-13",
-        "subject": "chore(stats): 自动更新项目统计"
+        "hash": "4eca711",
+        "date": "2026-12-14",
+        "subject": "fix: 恢复评论/音乐/编辑功能，语言切换改回下拉框"
       },
       {
-        "hash": "cdaee91",
-        "date": "2026-12-13",
-        "subject": "merge: 播放器账号输入说明"
+        "hash": "5531a5d",
+        "date": "2026-12-14",
+        "subject": "fix(cover): 恢复封面大按钮，封面隐藏语言/主题按钮"
       },
       {
-        "hash": "ed05bfa",
-        "date": "2026-12-13",
-        "subject": "chore(stats): 更新音乐账号提示统计"
+        "hash": "328247e",
+        "date": "2026-12-14",
+        "subject": "fix(i18n): 修复封面页按钮消失与语言切换失效"
       }
     ],
     "tags": [
+      "v1.0.0",
       "backup/pre-template-v1"
     ],
     "remote_branches": [
-      "origin",
       "origin/archive/personal",
       "origin/dev",
-      "origin/main"
+      "origin/main",
+      "origin/refactor/template-v1"
     ]
   },
   "history": [
@@ -519,6 +520,18 @@
       "total_bytes": 1462520,
       "total_files": 126,
       "commits": 159
+    },
+    {
+      "date": "2026-12-15",
+      "generated_at": "2026-12-15 21:35:46",
+      "md_files": 60,
+      "md_words": 55390,
+      "md_lines": 6536,
+      "md_bytes": 320932,
+      "code_lines": 15005,
+      "total_bytes": 1121590,
+      "total_files": 125,
+      "commits": 173
     }
   ]
 }
