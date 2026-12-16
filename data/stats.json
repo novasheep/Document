@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-15 21:35:46",
-  "generated_at_iso": "2026-12-15T21:35:46.778989+08:00",
+  "generated_at": "2026-12-16 16:17:00",
+  "generated_at_iso": "2026-12-16T16:17:00.721363+08:00",
   "repo": {
     "name": "Document",
     "total_files": 125,
-    "total_bytes": 1121590,
+    "total_bytes": 1123236,
     "suffix_counts": {
       ".md": 60,
       ".js": 22,
@@ -21,12 +21,12 @@
     },
     "suffix_bytes": {
       ".js": 344301,
-      ".md": 320932,
+      ".md": 321914,
       ".jpg": 154754,
       ".css": 112163,
       ".html": 74008,
       ".py": 73244,
-      ".json": 14997,
+      ".json": 15661,
       ".ps1": 10998,
       ".svg": 7152,
       "(无扩展名)": 5132,
@@ -52,13 +52,13 @@
     },
     "section_bytes": {
       "静态资源": 432538,
-      "中文镜像": 245818,
+      "中文镜像": 246309,
       "作品集": 115317,
       "自动化脚本": 92542,
       "使用指南": 91819,
       "仓库根目录": 73563,
-      "统计面板": 19900,
-      "数据与模型": 14662,
+      "统计面板": 20391,
+      "数据与模型": 15326,
       "config": 12265,
       "站点首页": 11740,
       "博客": 5573,
@@ -69,13 +69,13 @@
     },
     "image_count": 8,
     "image_bytes": 161906,
-    "code_lines": 15005,
+    "code_lines": 15030,
     "code_language_lines": {
       "JavaScript": 6259,
       "CSS": 3348,
       "HTML": 2189,
       "Python": 2109,
-      "JSON": 668,
+      "JSON": 693,
       "PowerShell": 298,
       "Batch": 126,
       "YAML": 8
@@ -83,19 +83,19 @@
   },
   "markdown": {
     "files": 60,
-    "words": 55390,
-    "lines": 6536,
+    "words": 55612,
+    "lines": 6538,
     "headings": 537,
     "code_blocks": 172,
     "images": 44,
     "links": 267,
-    "bytes": 320932
+    "bytes": 321914
   },
   "markdown_by_section": {
     "中文镜像": {
       "files": 25,
-      "words": 27112,
-      "lines": 2279
+      "words": 27223,
+      "lines": 2280
     },
     "使用指南": {
       "files": 17,
@@ -109,8 +109,8 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3159,
-      "lines": 185
+      "words": 3270,
+      "lines": 186
     },
     "站点首页": {
       "files": 3,
@@ -137,26 +137,26 @@
     {
       "path": "docs/zh/stats/README.md",
       "title": "项目统计",
-      "bytes": 19909,
-      "lines": 185,
-      "words": 3338,
+      "bytes": 20400,
+      "lines": 186,
+      "words": 3449,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
       "links": 23,
-      "last_modified": "2026-12-14"
+      "last_modified": "2026-12-15"
     },
     {
       "path": "docs/stats/README.md",
       "title": "Statistics",
-      "bytes": 19900,
-      "lines": 185,
-      "words": 3159,
+      "bytes": 20391,
+      "lines": 186,
+      "words": 3270,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
       "links": 23,
-      "last_modified": "2026-12-14"
+      "last_modified": "2026-12-15"
     },
     {
       "path": "docs/zh/guide/features/music.md",
@@ -317,15 +317,15 @@
   ],
   "git": {
     "available": true,
-    "head": "e46cfd6",
+    "head": "e88c3e2",
     "branch": "main",
-    "total_commits": 173,
-    "first_commit_date": "2026-12-14",
-    "last_commit_date": "2026-12-14",
-    "last_commit_subject": "fix(music): 账号面板 ID 栏支持粘贴歌单链接",
+    "total_commits": 174,
+    "first_commit_date": "2026-12-15",
+    "last_commit_date": "2026-12-15",
+    "last_commit_subject": "chore(stats): 自动更新项目统计",
     "contributors": [
       {
-        "commits": 173,
+        "commits": 174,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -333,9 +333,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 157
+      "2026-12": 158
     },
     "recent_commits": [
+      {
+        "hash": "e88c3e2",
+        "date": "2026-12-15",
+        "subject": "chore(stats): 自动更新项目统计"
+      },
       {
         "hash": "e46cfd6",
         "date": "2026-12-14",
@@ -370,11 +375,6 @@
         "hash": "5531a5d",
         "date": "2026-12-14",
         "subject": "fix(cover): 恢复封面大按钮，封面隐藏语言/主题按钮"
-      },
-      {
-        "hash": "328247e",
-        "date": "2026-12-14",
-        "subject": "fix(i18n): 修复封面页按钮消失与语言切换失效"
       }
     ],
     "tags": [
@@ -532,6 +532,18 @@
       "total_bytes": 1121590,
       "total_files": 125,
       "commits": 173
+    },
+    {
+      "date": "2026-12-16",
+      "generated_at": "2026-12-16 16:17:00",
+      "md_files": 60,
+      "md_words": 55612,
+      "md_lines": 6538,
+      "md_bytes": 321914,
+      "code_lines": 15030,
+      "total_bytes": 1123236,
+      "total_files": 125,
+      "commits": 174
     }
   ]
 }
