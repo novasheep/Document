@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-17 07:38:52",
-  "generated_at_iso": "2026-12-17T07:38:52.469838+08:00",
+  "generated_at": "2026-12-18 05:38:23",
+  "generated_at_iso": "2026-12-18T05:38:23.956262+08:00",
   "repo": {
     "name": "Document",
     "total_files": 125,
-    "total_bytes": 1124368,
+    "total_bytes": 1125493,
     "suffix_counts": {
       ".md": 60,
       ".js": 22,
@@ -21,12 +21,12 @@
     },
     "suffix_bytes": {
       ".js": 344301,
-      ".md": 322534,
+      ".md": 323138,
       ".jpg": 154754,
       ".css": 112163,
       ".html": 74008,
       ".py": 73244,
-      ".json": 16173,
+      ".json": 16694,
       ".ps1": 10998,
       ".svg": 7152,
       "(无扩展名)": 5132,
@@ -52,13 +52,13 @@
     },
     "section_bytes": {
       "静态资源": 432538,
-      "中文镜像": 246619,
+      "中文镜像": 246921,
       "作品集": 115317,
       "自动化脚本": 92542,
       "使用指南": 91819,
       "仓库根目录": 73563,
-      "统计面板": 20701,
-      "数据与模型": 15838,
+      "统计面板": 21003,
+      "数据与模型": 16359,
       "config": 12265,
       "站点首页": 11740,
       "博客": 5573,
@@ -69,13 +69,13 @@
     },
     "image_count": 8,
     "image_bytes": 161906,
-    "code_lines": 15054,
+    "code_lines": 15078,
     "code_language_lines": {
       "JavaScript": 6259,
       "CSS": 3348,
       "HTML": 2189,
       "Python": 2109,
-      "JSON": 717,
+      "JSON": 741,
       "PowerShell": 298,
       "Batch": 126,
       "YAML": 8
@@ -83,18 +83,18 @@
   },
   "markdown": {
     "files": 60,
-    "words": 55742,
+    "words": 55870,
     "lines": 6538,
     "headings": 537,
     "code_blocks": 172,
     "images": 44,
     "links": 267,
-    "bytes": 322534
+    "bytes": 323138
   },
   "markdown_by_section": {
     "中文镜像": {
       "files": 25,
-      "words": 27288,
+      "words": 27352,
       "lines": 2280
     },
     "使用指南": {
@@ -109,7 +109,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3335,
+      "words": 3399,
       "lines": 186
     },
     "站点首页": {
@@ -137,9 +137,9 @@
     {
       "path": "docs/zh/stats/README.md",
       "title": "项目统计",
-      "bytes": 20710,
+      "bytes": 21012,
       "lines": 186,
-      "words": 3514,
+      "words": 3578,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -149,9 +149,9 @@
     {
       "path": "docs/stats/README.md",
       "title": "Statistics",
-      "bytes": 20701,
+      "bytes": 21003,
       "lines": 186,
-      "words": 3335,
+      "words": 3399,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
@@ -317,15 +317,15 @@
   ],
   "git": {
     "available": true,
-    "head": "d2101a4",
+    "head": "b16f863",
     "branch": "main",
-    "total_commits": 175,
+    "total_commits": 176,
     "first_commit_date": "2026-12-16",
     "last_commit_date": "2026-12-16",
     "last_commit_subject": "chore(stats): 自动更新项目统计",
     "contributors": [
       {
-        "commits": 175,
+        "commits": 176,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -333,9 +333,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 159
+      "2026-12": 160
     },
     "recent_commits": [
+      {
+        "hash": "b16f863",
+        "date": "2026-12-16",
+        "subject": "chore(stats): 自动更新项目统计"
+      },
       {
         "hash": "d2101a4",
         "date": "2026-12-16",
@@ -370,11 +375,6 @@
         "hash": "4b80baa",
         "date": "2026-12-14",
         "subject": "fix: 侧边栏滚动条隐藏、编辑预览图片路径、README 结构"
-      },
-      {
-        "hash": "4eca711",
-        "date": "2026-12-14",
-        "subject": "fix: 恢复评论/音乐/编辑功能，语言切换改回下拉框"
       }
     ],
     "tags": [
@@ -556,6 +556,18 @@
       "total_bytes": 1124368,
       "total_files": 125,
       "commits": 175
+    },
+    {
+      "date": "2026-12-18",
+      "generated_at": "2026-12-18 05:38:23",
+      "md_files": 60,
+      "md_words": 55870,
+      "md_lines": 6538,
+      "md_bytes": 323138,
+      "code_lines": 15078,
+      "total_bytes": 1125493,
+      "total_files": 125,
+      "commits": 176
     }
   ]
 }
