@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-20 04:43:47",
-  "generated_at_iso": "2026-12-20T04:43:47.238642+08:00",
+  "generated_at": "2026-12-21 04:55:53",
+  "generated_at_iso": "2026-12-21T04:55:53.527660+08:00",
   "repo": {
     "name": "Document",
     "total_files": 125,
-    "total_bytes": 1127704,
+    "total_bytes": 1129293,
     "suffix_counts": {
       ".md": 60,
       ".js": 22,
@@ -21,12 +21,12 @@
     },
     "suffix_bytes": {
       ".js": 344301,
-      ".md": 324312,
+      ".md": 324938,
       ".jpg": 154754,
-      ".css": 112163,
+      ".css": 112593,
       ".html": 74008,
       ".py": 73244,
-      ".json": 17731,
+      ".json": 18264,
       ".ps1": 10998,
       ".svg": 7152,
       "(无扩展名)": 5132,
@@ -51,14 +51,14 @@
       "统计面板": 1
     },
     "section_bytes": {
-      "静态资源": 432538,
-      "中文镜像": 247508,
+      "静态资源": 432968,
+      "中文镜像": 247821,
       "作品集": 115317,
       "自动化脚本": 92542,
       "使用指南": 91819,
       "仓库根目录": 73563,
-      "统计面板": 21590,
-      "数据与模型": 17396,
+      "统计面板": 21903,
+      "数据与模型": 17929,
       "config": 12265,
       "站点首页": 11740,
       "博客": 5573,
@@ -69,13 +69,13 @@
     },
     "image_count": 8,
     "image_bytes": 161906,
-    "code_lines": 15126,
+    "code_lines": 15155,
     "code_language_lines": {
       "JavaScript": 6259,
-      "CSS": 3348,
+      "CSS": 3353,
       "HTML": 2189,
       "Python": 2109,
-      "JSON": 789,
+      "JSON": 813,
       "PowerShell": 298,
       "Batch": 126,
       "YAML": 8
@@ -83,18 +83,18 @@
   },
   "markdown": {
     "files": 60,
-    "words": 56122,
+    "words": 56258,
     "lines": 6538,
     "headings": 537,
     "code_blocks": 172,
     "images": 44,
     "links": 267,
-    "bytes": 324312
+    "bytes": 324938
   },
   "markdown_by_section": {
     "中文镜像": {
       "files": 25,
-      "words": 27478,
+      "words": 27546,
       "lines": 2280
     },
     "使用指南": {
@@ -109,7 +109,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 3525,
+      "words": 3593,
       "lines": 186
     },
     "站点首页": {
@@ -137,26 +137,26 @@
     {
       "path": "docs/zh/stats/README.md",
       "title": "项目统计",
-      "bytes": 21599,
+      "bytes": 21912,
       "lines": 186,
-      "words": 3704,
+      "words": 3772,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
       "links": 23,
-      "last_modified": "2026-12-18"
+      "last_modified": "2026-12-19"
     },
     {
       "path": "docs/stats/README.md",
       "title": "Statistics",
-      "bytes": 21590,
+      "bytes": 21903,
       "lines": 186,
-      "words": 3525,
+      "words": 3593,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
       "links": 23,
-      "last_modified": "2026-12-18"
+      "last_modified": "2026-12-19"
     },
     {
       "path": "docs/zh/guide/features/music.md",
@@ -317,15 +317,15 @@
   ],
   "git": {
     "available": true,
-    "head": "8beac86",
+    "head": "e83cdea",
     "branch": "main",
-    "total_commits": 178,
-    "first_commit_date": "2026-12-18",
-    "last_commit_date": "2026-12-18",
-    "last_commit_subject": "chore(stats): 自动更新项目统计",
+    "total_commits": 180,
+    "first_commit_date": "2026-12-20",
+    "last_commit_date": "2026-12-20",
+    "last_commit_subject": "fix(music): 修复深色模式下音乐播放器按钮图标不可见",
     "contributors": [
       {
-        "commits": 178,
+        "commits": 180,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -333,9 +333,19 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 162
+      "2026-12": 164
     },
     "recent_commits": [
+      {
+        "hash": "e83cdea",
+        "date": "2026-12-20",
+        "subject": "fix(music): 修复深色模式下音乐播放器按钮图标不可见"
+      },
+      {
+        "hash": "61cccc0",
+        "date": "2026-12-19",
+        "subject": "chore(stats): 自动更新项目统计"
+      },
       {
         "hash": "8beac86",
         "date": "2026-12-18",
@@ -365,16 +375,6 @@
         "hash": "e46cfd6",
         "date": "2026-12-14",
         "subject": "fix(music): 账号面板 ID 栏支持粘贴歌单链接"
-      },
-      {
-        "hash": "191fa4f",
-        "date": "2026-12-14",
-        "subject": "fix(music): 无歌曲时显示「暂无歌曲」而非「列表只剩一首」"
-      },
-      {
-        "hash": "ac70f9d",
-        "date": "2026-12-14",
-        "subject": "fix(footer): 功能开关同步关闭，两处状态一致"
       }
     ],
     "tags": [
@@ -592,6 +592,18 @@
       "total_bytes": 1127704,
       "total_files": 125,
       "commits": 178
+    },
+    {
+      "date": "2026-12-21",
+      "generated_at": "2026-12-21 04:55:53",
+      "md_files": 60,
+      "md_words": 56258,
+      "md_lines": 6538,
+      "md_bytes": 324938,
+      "code_lines": 15155,
+      "total_bytes": 1129293,
+      "total_files": 125,
+      "commits": 180
     }
   ]
 }
