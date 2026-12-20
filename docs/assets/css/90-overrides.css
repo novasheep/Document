@@ -1,4 +1,5 @@
-深色模式图标统一提亮（放在样式表最后，避免被前面的规则覆盖）
+/* ============================================================
+           深色模式图标统一提亮（放在样式表最后，避免被前面的规则覆盖）
            docsify 的图标多是内联 SVG，默认跟着黑色走，深色下会看不见。
            ============================================================ */
         body.theme-dark .sidebar-nav .fold-arrow svg,
@@ -24,10 +25,14 @@
             fill: var(--theme-color);
             stroke: var(--theme-color);
         }
-        /* 音乐按钮图标保持主题绿 */
+        /* 音乐按钮图标：它是描边型 SVG（几根竖线，fill 无效），
+           所以深色下必须保留 stroke。之前这里写成了 stroke: none，
+           导致深色模式只剩一个纯绿圆、看不见音波图标。
+           按钮本身是绿底白字（#music-toggle color: white），
+           stroke 用 currentColor 即可得到白色音波，与浅色一致。 */
         body.theme-dark .music-toggle svg {
-            fill: var(--theme-color);
-            stroke: none;
+            fill: none;
+            stroke: currentColor;
         }
         /* 侧边栏开关 */
         body.theme-dark .sidebar-toggle,
