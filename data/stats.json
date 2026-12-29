@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-29 09:22:41",
-  "generated_at_iso": "2026-12-29T09:22:41.561622+08:00",
+  "generated_at": "2026-12-30 06:57:00",
+  "generated_at_iso": "2026-12-30T06:57:00.701571+08:00",
   "repo": {
     "name": "Document",
     "total_files": 125,
-    "total_bytes": 1138747,
+    "total_bytes": 1139853,
     "suffix_counts": {
       ".md": 60,
       ".js": 22,
@@ -21,12 +21,12 @@
     },
     "suffix_bytes": {
       ".js": 344301,
-      ".md": 330038,
+      ".md": 330624,
       ".jpg": 154754,
       ".css": 112593,
       ".html": 74008,
       ".py": 73244,
-      ".json": 22618,
+      ".json": 23138,
       ".ps1": 10998,
       ".svg": 7152,
       "(无扩展名)": 5132,
@@ -52,13 +52,13 @@
     },
     "section_bytes": {
       "静态资源": 432968,
-      "中文镜像": 250371,
+      "中文镜像": 250664,
       "作品集": 115317,
       "自动化脚本": 92542,
       "使用指南": 91819,
       "仓库根目录": 73563,
-      "统计面板": 24453,
-      "数据与模型": 22283,
+      "统计面板": 24746,
+      "数据与模型": 22803,
       "config": 12265,
       "站点首页": 11740,
       "博客": 5573,
@@ -69,13 +69,13 @@
     },
     "image_count": 8,
     "image_bytes": 161906,
-    "code_lines": 15347,
+    "code_lines": 15371,
     "code_language_lines": {
       "JavaScript": 6259,
       "CSS": 3353,
       "HTML": 2189,
       "Python": 2109,
-      "JSON": 1005,
+      "JSON": 1029,
       "PowerShell": 298,
       "Batch": 126,
       "YAML": 8
@@ -83,18 +83,18 @@
   },
   "markdown": {
     "files": 60,
-    "words": 57388,
+    "words": 57510,
     "lines": 6538,
     "headings": 537,
     "code_blocks": 172,
     "images": 44,
     "links": 267,
-    "bytes": 330038
+    "bytes": 330624
   },
   "markdown_by_section": {
     "中文镜像": {
       "files": 25,
-      "words": 28111,
+      "words": 28172,
       "lines": 2280
     },
     "使用指南": {
@@ -109,7 +109,7 @@
     },
     "统计面板": {
       "files": 1,
-      "words": 4158,
+      "words": 4219,
       "lines": 186
     },
     "站点首页": {
@@ -137,26 +137,26 @@
     {
       "path": "docs/zh/stats/README.md",
       "title": "项目统计",
-      "bytes": 24462,
+      "bytes": 24755,
       "lines": 186,
-      "words": 4337,
+      "words": 4398,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
       "links": 23,
-      "last_modified": "2026-12-27"
+      "last_modified": "2026-12-29"
     },
     {
       "path": "docs/stats/README.md",
       "title": "Statistics",
-      "bytes": 24453,
+      "bytes": 24746,
       "lines": 186,
-      "words": 4158,
+      "words": 4219,
       "headings": 14,
       "code_blocks": 0,
       "images": 0,
       "links": 23,
-      "last_modified": "2026-12-27"
+      "last_modified": "2026-12-29"
     },
     {
       "path": "docs/zh/guide/features/music.md",
@@ -317,15 +317,15 @@
   ],
   "git": {
     "available": true,
-    "head": "a4cf28a",
+    "head": "58070ac",
     "branch": "main",
-    "total_commits": 188,
-    "first_commit_date": "2026-12-27",
-    "last_commit_date": "2026-12-27",
+    "total_commits": 189,
+    "first_commit_date": "2026-12-29",
+    "last_commit_date": "2026-12-29",
     "last_commit_subject": "chore(stats): 自动更新项目统计",
     "contributors": [
       {
-        "commits": 188,
+        "commits": 189,
         "name": "novasheep",
         "email": "2364917935@qq.com"
       }
@@ -333,9 +333,14 @@
     "contributor_count": 1,
     "monthly_commits": {
       "2025-12": 16,
-      "2026-12": 172
+      "2026-12": 173
     },
     "recent_commits": [
+      {
+        "hash": "58070ac",
+        "date": "2026-12-29",
+        "subject": "chore(stats): 自动更新项目统计"
+      },
       {
         "hash": "a4cf28a",
         "date": "2026-12-27",
@@ -369,11 +374,6 @@
       {
         "hash": "1ff05d6",
         "date": "2026-12-21",
-        "subject": "chore(stats): 自动更新项目统计"
-      },
-      {
-        "hash": "385aaed",
-        "date": "2026-12-20",
         "subject": "chore(stats): 自动更新项目统计"
       }
     ],
@@ -700,6 +700,18 @@
       "total_bytes": 1138747,
       "total_files": 125,
       "commits": 188
+    },
+    {
+      "date": "2026-12-30",
+      "generated_at": "2026-12-30 06:57:00",
+      "md_files": 60,
+      "md_words": 57510,
+      "md_lines": 6538,
+      "md_bytes": 330624,
+      "code_lines": 15371,
+      "total_bytes": 1139853,
+      "total_files": 125,
+      "commits": 189
     }
   ]
 }
